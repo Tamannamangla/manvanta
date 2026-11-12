@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { CATEGORIES, CONTACT, INDIAN_CITIES, getItem, itemLabel, type Category } from "@/data/products";
 import { cn } from "@/lib/utils";
+import { logEnquiry } from "@/lib/enquiryLog";
 
 export interface QuoteLine {
   slug: string;
@@ -20,6 +21,8 @@ export async function sendQuote(
   opts: { files?: File[]; unit?: string } = {},
 ) {
   const unit = opts.unit ?? "kg";
+  // Record every enquiry in the Google Sheet as well (runs alongside the email, never blocks it).
+  void logEnquiry(fields, lines, unit);
   const products = lines
     .filter((l) => l.slug)
     .map((l) => {

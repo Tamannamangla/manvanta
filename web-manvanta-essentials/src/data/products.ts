@@ -480,7 +480,7 @@ export const CONTACT = {
   mapsHref: "https://www.google.com/maps/search/?api=1&query=Budhpur%20Bijapur%2C%20Delhi%20110036",
   /** The official website, used on the catalogue, visiting card, QR codes and banner. */
   website: "manvantaessentials.com",
-  websiteHref: "http://manvantaessentials.com",
+  websiteHref: "https://manvantaessentials.com",
   reply: "We reply within 24 hours",
 };
 

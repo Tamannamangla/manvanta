@@ -8,10 +8,17 @@ import { DownloadCatalog } from "@/components/DownloadCatalog";
 import { TrustStrip } from "@/components/TrustStrip";
 import { FloatingShapes, Reveal } from "@/components/motion";
 import { HeroScene3D } from "@/components/three/Lazy3D";
+import { useSeo } from "@/lib/seo";
 
 export default function Products() {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(params.get("q") ?? "");
+
+  useSeo({
+    title: "Food Ingredients Catalogue | Manvanta Essentials, India",
+    description: `Browse ${ALL_ITEMS.length} food ingredient grades across ${CATEGORIES.length} families: ${CATEGORIES.map((c) => c.name.toLowerCase()).join(", ")}. B2B supply across India.`,
+    path: "/products",
+  });
 
   return (
     <>

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Leaf, Truck, Coins, Headset } from "lucide-react";
 import { CATEGORIES, getCategory, isRetired } from "@/data/products";
@@ -8,15 +7,22 @@ import { TrustStrip } from "@/components/TrustStrip";
 import { ProductCard } from "@/components/ProductCard";
 import { Catalog } from "@/components/Catalog";
 import { Reveal } from "@/components/motion";
+import { useSeo } from "@/lib/seo";
 import NotFound from "./NotFound";
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const category = getCategory(slug);
 
-  useEffect(() => {
-    if (category) document.title = `${category.name} | Manvanta Essentials`;
-  }, [category]);
+  useSeo(
+    category
+      ? {
+          title: `${category.name} Supplier in India | Manvanta Essentials`,
+          description: `${category.summary} ${category.items.length} grades, supplied to food businesses across India. Request a quotation from Manvanta Essentials.`,
+          path: `/products/${category.slug}`,
+        }
+      : null,
+  );
 
   if (!category) return isRetired(slug) ? <Navigate to="/products" replace /> : <NotFound />;
 

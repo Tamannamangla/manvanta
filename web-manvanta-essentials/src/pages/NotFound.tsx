@@ -1,6 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useSeo } from "@/lib/seo";
 
-const NotFound = () => (
+const NotFound = () => {
+  const { pathname } = useLocation();
+  useSeo({ title: "Page not found | Manvanta Essentials", description: "This page doesn't exist.", path: pathname, noindex: true });
+  return (
   <section className="hero-wash flex min-h-[60vh] items-center justify-center px-5">
     <div className="text-center">
       <img src="/images/manvanta-seal.png" alt="" className="mx-auto h-24 w-24" />
@@ -14,6 +18,7 @@ const NotFound = () => (
       </Link>
     </div>
   </section>
-);
+  );
+};
 
 export default NotFound;

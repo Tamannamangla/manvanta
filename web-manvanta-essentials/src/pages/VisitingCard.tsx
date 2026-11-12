@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Download, Globe2, Loader2, Mail, MapPin, Phone, RotateCw, UserPlus } from "lucide-react";
 import { CONTACT } from "@/data/products";
 import { Reveal, TiltCard } from "@/components/motion";
+import { useSeo } from "@/lib/seo";
 import { buildVCard, cardAddress, downloadCardPdf, downloadVCard, qrDataUrl } from "@/lib/visitingCard";
 
 function CardFront({ qr }: { qr: string | null }) {
@@ -84,8 +85,13 @@ const VisitingCard = () => {
   const [error, setError] = useState(false);
   const siteUrl = useMemo(() => CONTACT.websiteHref, []);
 
+  useSeo({
+    title: `${CONTACT.name} | Visiting Card | Manvanta Essentials`,
+    description: `Contact ${CONTACT.name}, Manvanta Essentials: phone, email, address and website. Save the contact or download the visiting card.`,
+    path: "/visiting-card",
+  });
+
   useEffect(() => {
-    document.title = `${CONTACT.name} | Visiting Card | Manvanta Essentials`;
     qrDataUrl(buildVCard(siteUrl)).then(setQr).catch(() => setQr(null));
   }, [siteUrl]);
 

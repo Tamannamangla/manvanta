@@ -4,10 +4,16 @@ import { CheckCircle2, Headset, Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT, getCategory, getItem, itemLabel } from "@/data/products";
 import { FullQuoteForm, type QuoteLine } from "@/components/QuoteForm";
 import { FloatingShapes, Reveal } from "@/components/motion";
+import { useSeo } from "@/lib/seo";
 
 export default function Contact() {
   const [params] = useSearchParams();
   const initial = params.get("product");
+  useSeo({
+    title: "Contact & Request a Quotation | Manvanta Essentials",
+    description: `Request a quotation, technical documents or regular supply of food ingredients. Call ${CONTACT.phone} or email ${CONTACT.email}. Delhi, India.`,
+    path: "/contact",
+  });
   const [lines, setLines] = useState<QuoteLine[]>([
     { slug: getItem(initial)?.id ?? getCategory(initial ?? undefined)?.items[0]?.id ?? "", qty: "" },
   ]);

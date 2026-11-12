@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Manvanta Essentials design system. All colors are HSL. */
+
+@layer base {
+  :root {
+    /* Palette: slate #384959, steel #6A89A7, sky #88BDF2, mist #BDDDFC */
+    --background: 0 0% 100%;
+    --foreground: 210 23% 28%; /* #384959 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 23% 28%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 23% 28%;
+
+    /* deep slate #384959 */
+    --primary: 210 23% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    /* mist #BDDDFC (soft tint for surfaces) */
+    --secondary: 210 91% 93%;
+    --secondary-foreground: 210 23% 28%;
+
+    --muted: 210 80% 97%;
+    --muted-foreground: 209 18% 40%; /* darker steel for readable small text */
+
+    /* sky #88BDF2 buttons with slate text */
+    --accent: 210 80% 74%;
+    --accent-foreground: 210 23% 28%;
+    /* steel #6A89A7 for icons and highlights */
+    --leaf: 209 26% 54%;
+
+    /* mist #BDDDFC */
+    --silver: 210 91% 86%;
+
+    /* catalogue-style surfaces: pale paper band and hairline rules */
+    --paper: 210 45% 97.5%;
+    --rule: 210 22% 84%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 60% 89%;
+    --input: 210 50% 84%;
+    --ring: 209 26% 54%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .hero-wash {
+    background:
+      radial-gradient(1200px 500px at 85% 20%, hsl(210 91% 86%) 0%, transparent 60%),
+      radial-gradient(900px 420px at 0% 100%, hsl(210 80% 90%) 0%, transparent 70%),
+      linear-gradient(180deg, hsl(210 91% 95%) 0%, hsl(0 0% 100%) 100%);
+  }
+
+  .card-raised {
+    @apply rounded-2xl border border-border bg-card;
+    box-shadow:
+      0 1px 2px hsl(210 23% 28% / 0.05),
+      0 12px 32px -12px hsl(210 23% 28% / 0.2);
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em];
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .swoosh {
+    position: absolute;
+    border-radius: 9999px;
+    border: 1px solid hsl(0 0% 100% / 0.7);
+    background: linear-gradient(120deg, hsl(0 0% 100% / 0.55), hsl(210 91% 86% / 0.25));
+    pointer-events: none;
+  }
+}

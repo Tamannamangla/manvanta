@@ -1,0 +1,10 @@
+{
+  "apps": [
+    {
+      "name": "Manvanta Essentials",
+      "path": "web-manvanta-essentials",
+      "framework": "web"
+    }
+  ],
+  "$schema": "https://rork.com/schema/rork.json"
+}

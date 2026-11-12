@@ -7,6 +7,7 @@ import { TrustStrip } from "@/components/TrustStrip";
 import { ProductCard } from "@/components/ProductCard";
 import { Catalog } from "@/components/Catalog";
 import { Reveal } from "@/components/motion";
+import { BuyingGuide } from "@/components/BuyingGuide";
 import { useSeo } from "@/lib/seo";
 import NotFound from "./NotFound";
 
@@ -82,6 +83,10 @@ export default function ProductDetail() {
           <Catalog family={category} />
         </div>
       </section>
+
+      <div className="mt-14">
+        <BuyingGuide category={category} />
+      </div>
 
       <section aria-label="Request a quote" className="mx-auto max-w-3xl px-5 py-14 lg:px-8">
         <QuickQuote category={category} />

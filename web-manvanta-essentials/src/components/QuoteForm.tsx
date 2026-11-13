@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { CATEGORIES, CONTACT, INDIAN_CITIES, getItem, itemLabel, type Category } from "@/data/products";
+import { BACKEND_URL } from "@/lib/backend";
 import { cn } from "@/lib/utils";
 
 export interface QuoteLine {
@@ -10,9 +11,21 @@ export interface QuoteLine {
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+/** Server answered with its own error: show it, don't retry elsewhere. */
+class EnquiryRejected extends Error {}
+
+const ERRORS: Record<string, string> = {
+  too_large: "Files must be 10 MB or less in total. Please email larger files.",
+  contact_required: "Please add an email or phone number.",
+  invalid_email: "Please check the email address.",
+  empty: "Please add a product or a note.",
+};
+
 /**
- * Sends the enquiry straight to the inbox through FormSubmit (no email app needed).
- * The very first submission triggers a one-time activation email to CONTACT.email.
+ * Sends the enquiry to the private enquiry server, which adds the (confidential) supplier
+ * for each product and forwards it to the inbox through FormSubmit. Only product ids,
+ * names and quantities leave the browser. If that server can't be reached, the enquiry
+ * goes straight to FormSubmit without supplier names, so no enquiry is ever lost.
  */
 export async function sendQuote(
   fields: Record<string, string>,
@@ -20,13 +33,22 @@ export async function sendQuote(
   opts: { files?: File[]; unit?: string } = {},
 ) {
   const unit = opts.unit ?? "kg";
-  const products = lines
+  const resolved = lines
     .filter((l) => l.slug)
     .map((l) => {
       const it = getItem(l.slug);
-      return `${it ? `${it.category.name}: ${itemLabel(it)} (${it.principal})` : l.slug} — ${l.qty || "?"} ${unit}`;
-    })
-    .join("\n");
+      return { id: it?.id ?? l.slug, label: it ? `${it.category.name}: ${itemLabel(it)}` : l.slug, qty: l.qty };
+    });
+
+  try {
+    await sendViaServer(fields, resolved, unit, opts.files);
+    return;
+  } catch (err) {
+    if (err instanceof EnquiryRejected) throw err;
+    // Server unreachable: fall through to the direct route.
+  }
+
+  const products = resolved.map((l) => `${l.label} — ${l.qty || "?"} ${unit}`).join("\n");
   const payload: Record<string, string> = {
     _subject: `${fields.subject || "Quote request"} — ${fields.company || fields.name || "New enquiry"}${fields.email ? ` (${fields.email})` : ""}`,
     _template: "table",
@@ -53,6 +75,31 @@ export async function sendQuote(
   });
   const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
   if (!res.ok || String(data.success) !== "true") throw new Error(data.message || `Request failed (${res.status})`);
+}
+
+async function sendViaServer(
+  fields: Record<string, string>,
+  lines: { id: string; label: string; qty: string }[],
+  unit: string,
+  files?: File[],
+) {
+  const body = { ...fields, page: window.location.href, unit };
+  let init: RequestInit;
+  if (files?.length) {
+    const form = new FormData();
+    for (const [k, v] of Object.entries(body)) if (v) form.append(k, v);
+    form.append("lines", JSON.stringify(lines));
+    files.forEach((f) => form.append("attachment", f, f.name));
+    init = { method: "POST", body: form };
+  } else {
+    init = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, lines }) };
+  }
+  const res = await fetch(`${BACKEND_URL}/enquiry`, init);
+  const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+  if (res.ok && data?.ok) return;
+  // A known validation error from our server is final; anything else (unpublished, down, send failed) falls back.
+  if (data?.error && ERRORS[data.error]) throw new EnquiryRejected(ERRORS[data.error]);
+  throw new Error(data?.error || `Enquiry server ${res.status}`);
 }
 
 /**

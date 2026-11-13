@@ -1,0 +1,8 @@
+{
+  "name": "web-manvanta-enquiry-api",
+  "main": "index.ts",
+  "compatibility_date": "2026-04-29",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}

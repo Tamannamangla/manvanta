@@ -1,90 +1,19 @@
 /**
- * Sector landing pages: Food Ingredients, Industrial & Food Chemicals, Specialty Materials.
+ * Sector landing pages (Food Ingredients, Industrial & Food Chemicals, Specialty Materials),
+ * plus the combined list of every landing page.
  * Built only from the real catalogue (grades, groups, uses), so they stay in sync with it.
  * Relative imports only: seoPages.ts (and so vite.config.ts) loads this file.
  */
-import { ALL_ITEMS, CATEGORIES, type Category, type Item } from "./products";
+import { ALL_ITEMS } from "./products";
+import { COMMON_FAQS, COMMON_POINTS, fam, section, type Landing } from "./landingKit";
+import { INDUSTRIES } from "./industries";
+import { LOCATIONS } from "./locations";
 
-export type LandingSlug = "food-ingredients" | "industrial-chemicals" | "specialty-materials";
-type CatItem = Item & { category: Category };
+export type { Landing, LandingSection, LandingKind } from "./landingKit";
 
-export interface LandingSection {
-  title: string;
-  text: string;
-  /** Family page that holds these grades. */
-  family: Category;
-  items: CatItem[];
-}
+const make = (l: Omit<Landing, "kind">): Landing => ({ kind: "sector", ...l });
 
-export interface Landing {
-  slug: LandingSlug;
-  /** Short label for links and breadcrumbs. */
-  name: string;
-  eyebrow: string;
-  h1: string;
-  lead: string;
-  title: string;
-  description: string;
-  keywords: string;
-  intro: string[];
-  sections: LandingSection[];
-  industries: { name: string; text: string }[];
-  points: { title: string; text: string }[];
-  faqs: { q: string; a: string }[];
-}
-
-const fam = (slug: string) => {
-  const c = CATEGORIES.find((x) => x.slug === slug);
-  if (!c) throw new Error(`Unknown family ${slug}`);
-  return c;
-};
-const itemsOf = (slug: string, groups?: string[]): CatItem[] =>
-  ALL_ITEMS.filter((i) => i.category.slug === slug && (!groups || (i.group && groups.includes(i.group))));
-
-const section = (title: string, text: string, slug: string, groups?: string[]): LandingSection => ({
-  title,
-  text,
-  family: fam(slug),
-  items: itemsOf(slug, groups),
-});
-
-const COMMON_POINTS = [
-  {
-    title: "Documents with every grade",
-    text: "Specifications, certificates of analysis and other technical documents are shared on request, before and with each order.",
-  },
-  {
-    title: "Origin shown for every grade",
-    text: "Each grade lists its country of origin, so your quality and purchase teams know exactly what they are approving.",
-  },
-  {
-    title: "Clear, quotation-based pricing",
-    text: "Send your grades and quantities and we reply with a written quotation, usually within 24 hours.",
-  },
-  {
-    title: "One point of contact",
-    text: "Quotations, documents and regular supply schedules are handled by one person who knows your account.",
-  },
-];
-
-const COMMON_FAQS = [
-  {
-    q: "Do you supply outside India?",
-    a: "No. Manvanta Essentials supplies businesses within India only, and does not export.",
-  },
-  {
-    q: "How do I get a price?",
-    a: "Prices are given by quotation. Send the grades and quantities you need through the enquiry form, by email to manthanmangla@gmail.com or by phone on +91 79883 57585, and we reply within 24 hours.",
-  },
-  {
-    q: "Can I get specifications and a COA before ordering?",
-    a: "Yes. Detailed specifications and documentation are available on request for every grade in the catalogue.",
-  },
-];
-
-const make = (l: Landing): Landing => l;
-
-export const LANDINGS: Landing[] = [
+export const SECTORS: Landing[] = [
   make({
     slug: "food-ingredients",
     name: "Food Ingredients",
@@ -95,10 +24,10 @@ export const LANDINGS: Landing[] = [
     description:
       "Wholesale food ingredients for manufacturers across India: milk powders, whey and plant proteins, cocoa, starch, sweeteners, flavours and bakery ingredients.",
     keywords:
-      "food ingredients supplier India, wholesale food ingredients, food ingredients supplier Delhi, B2B food ingredients, dairy ingredients supplier, milk powder supplier, whey protein supplier India, cocoa powder supplier, starch supplier India, bakery ingredients supplier, sweeteners supplier India, Manvanta Essentials",
+      "food ingredients supplier India, food ingredients supplier Delhi, food raw material supplier, food ingredients wholesaler, food ingredients distributor, bulk food ingredients supplier, wholesale food ingredients, B2B food ingredients, food processing ingredients supplier, food additives supplier India, food grade ingredients, dairy ingredients supplier, milk powder supplier, whey protein supplier India, cocoa powder supplier, starch supplier India, sweeteners supplier India, Manvanta Essentials",
     intro: [
       "Manvanta Essentials supplies food-grade ingredients to bakeries, dairies, beverage, confectionery, snack and nutrition manufacturers across India. Every grade in our catalogue shows its country of origin and typical applications, and detailed specifications are available on request.",
-      "Whether you need a single grade for a trial or a regular monthly supply, send us your requirement and we will come back with a written quotation and the documents your quality team needs.",
+      "As a food raw material supplier, wholesaler and distributor for businesses, we handle bulk and regular orders as well as single grades for a trial. Send us your requirement and we will come back with a written quotation and the documents your quality team needs.",
     ],
     sections: [
       section("Dairy ingredients", "Milk powders, caseins, whey and milk proteins, milk fats and cultures for nutrition, bakery, beverages and dairy products.", "dairy-ingredients"),
@@ -141,10 +70,10 @@ export const LANDINGS: Landing[] = [
     description:
       "Food-grade chemicals for manufacturers across India: citric and lactic acid, preservatives, phosphates, glycerine, propylene glycol and leavening agents.",
     keywords:
-      "industrial chemicals supplier India, food chemicals supplier India, food grade chemicals, chemical supplier Delhi, citric acid supplier, lactic acid supplier, sodium benzoate supplier, potassium sorbate supplier, calcium propionate supplier, STPP supplier, glycerine supplier, propylene glycol supplier, sodium bicarbonate supplier, Manvanta Essentials",
+      "industrial chemicals supplier India, food chemicals supplier India, food grade chemicals, chemical supplier Delhi, chemical dealers in Delhi, chemical distributor India, bulk chemical supplier, specialty chemical supplier, industrial raw material supplier, food processing chemicals supplier, citric acid supplier, lactic acid supplier, sodium benzoate supplier, potassium sorbate supplier, calcium propionate supplier, STPP supplier, glycerine supplier, propylene glycol supplier, sodium bicarbonate supplier, Manvanta Essentials",
     intro: [
       "Alongside food ingredients, Manvanta Essentials supplies the chemicals that food, pharma and processing plants use every day: acids for flavour and pH control, preservatives and antioxidants for shelf life, phosphates and minerals, processing aids and leavening agents.",
-      "The grades listed are food grade. Tell us your application and quantity and we will confirm a suitable grade, share its specification and send a quotation.",
+      "From our base in Delhi we work as a chemical dealer and distributor for food and pharma plants, in bulk or regular lots. The grades listed are food grade. Tell us your application and quantity and we will confirm a suitable grade, share its specification and send a quotation.",
     ],
     sections: [
       section("Food acids", "Acetic, lactic, citric, malic and ascorbic acid for acidity, flavour and pH control.", "acids-preservatives", ["Acids"]),
@@ -219,5 +148,10 @@ export const LANDINGS: Landing[] = [
     ],
   }),
 ];
+
+export { INDUSTRIES, LOCATIONS };
+
+/** Every landing page: sectors, industries and locations. */
+export const LANDINGS: Landing[] = [...SECTORS, ...INDUSTRIES, ...LOCATIONS];
 
 export const getLanding = (slug: string | undefined) => LANDINGS.find((l) => l.slug === slug);

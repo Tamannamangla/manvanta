@@ -13,6 +13,7 @@ const Products = lazy(() => import("./pages/Products"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
 const Landing = lazy(() => import("./pages/Landing"));
+const Hub = lazy(() => import("./pages/Hub"));
 const WhyManvanta = lazy(() => import("./pages/WhyManvanta"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -41,6 +42,10 @@ export const AppRoutes = () => (
       <Route path="/food-ingredients" element={<Landing />} />
       <Route path="/industrial-chemicals" element={<Landing />} />
       <Route path="/specialty-materials" element={<Landing />} />
+      <Route path="/industries" element={<Hub />} />
+      <Route path="/industries/:slug" element={<Landing />} />
+      <Route path="/locations" element={<Hub />} />
+      <Route path="/locations/:slug" element={<Landing />} />
       <Route path="/why-manvanta" element={<WhyManvanta />} />
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />

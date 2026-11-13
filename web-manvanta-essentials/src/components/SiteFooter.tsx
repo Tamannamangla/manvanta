@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Globe2, Mail, MapPin, Phone } from "lucide-react";
-import { CATEGORIES, CONTACT, USES } from "@/data/products";
+import { CATEGORIES, CONTACT } from "@/data/products";
+import { INDUSTRIES, LOCATIONS } from "@/data/landings";
 import { cn } from "@/lib/utils";
 import { DownloadCatalog } from "./DownloadCatalog";
 
@@ -95,13 +96,18 @@ export function SiteFooter() {
         <nav aria-label="Industries">
           <ColHead>Industries</ColHead>
           <ul className="mt-4 space-y-2.5 text-[14px]">
-            {USES.map((u) => (
-              <li key={u}>
-                <Link to={`/products?use=${u.toLowerCase()}`} className={link}>
-                  {u}
+            {INDUSTRIES.map((l) => (
+              <li key={l.slug}>
+                <Link to={`/${l.slug}`} className={link}>
+                  {l.name}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/industries" className={cn(link, "font-semibold text-accent")}>
+                All industries
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -146,6 +152,27 @@ export function SiteFooter() {
           </address>
         </div>
       </div>
+
+      {/* Locations served */}
+      <nav aria-label="Locations" className="border-t border-white/15">
+        <div className="mx-auto max-w-7xl px-5 py-6 lg:px-8">
+          <p className="eyebrow text-accent">Supplying across India</p>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[13px]">
+            {LOCATIONS.map((l) => (
+              <li key={l.slug}>
+                <Link to={`/${l.slug}`} className={link}>
+                  {l.name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/locations" className={cn(link, "font-semibold text-accent")}>
+                All locations
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </nav>
 
       {/* Bottom row */}
       <div className="border-t border-white/15">

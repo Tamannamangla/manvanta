@@ -10,6 +10,7 @@ import { Reveal } from "@/components/motion";
 import { BuyingGuide } from "@/components/BuyingGuide";
 import { useSeo } from "@/lib/seo";
 import { familyMeta } from "@/data/seoPages";
+import { FAMILY_SEO, familyInsLine } from "@/data/keywords";
 import NotFound from "./NotFound";
 
 export default function ProductDetail() {
@@ -22,6 +23,8 @@ export default function ProductDetail() {
 
   const origins = [...new Set(category.items.flatMap((i) => (i.origin ? i.origin.split(/,\s*/) : [])))];
   const others = CATEGORIES.filter((c) => c.slug !== category.slug).slice(0, 4);
+  const seo = FAMILY_SEO[category.slug];
+  const insLine = familyInsLine(category);
 
   return (
     <>
@@ -50,8 +53,15 @@ export default function ProductDetail() {
           </div>
 
           <Reveal eager className="order-1 lg:order-2">
+            {seo && <p className="eyebrow mb-3 text-[hsl(209_26%_42%)]">{seo.eyebrow}</p>}
             <h1 className="text-4xl font-extrabold leading-tight text-primary md:text-5xl">{category.name}</h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/85">{category.summary}</p>
+            {seo?.note && <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{seo.note}</p>}
+            {insLine && (
+              <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-muted-foreground">
+                <span className="font-semibold text-primary">INS numbers:</span> {insLine}
+              </p>
+            )}
             <div className="mt-6 flex flex-wrap gap-3">
               <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground">
                 <Leaf className="h-4 w-4" aria-hidden /> {category.items.length} grades · Food grade

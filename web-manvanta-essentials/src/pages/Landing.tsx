@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, MapPin, Phone } from "lucide-react";
 import { CONTACT, itemLabel } from "@/data/products";
-import { getLanding, LANDINGS } from "@/data/landings";
+import { getLanding } from "@/data/landings";
 import { getProductImage } from "@/data/productImages";
-import { landingMeta } from "@/data/seoPages";
+import { landingMeta, relatedOf } from "@/data/seoPages";
 import { Reveal } from "@/components/motion";
 import { SectionHead, LineLink } from "@/components/home/SectionHead";
 import { useSeo } from "@/lib/seo";
@@ -13,7 +13,7 @@ import NotFound from "./NotFound";
 
 const SHOWN = 8;
 
-/** Sector landing page (Food Ingredients, Industrial & Food Chemicals, Specialty Materials). */
+/** Landing page: sectors, industries (/industries/*) and locations (/locations/*). */
 export default function Landing() {
   const { pathname } = useLocation();
   const landing = getLanding(pathname.replace(/^\/|\/$/g, ""));
@@ -23,8 +23,10 @@ export default function Landing() {
   if (!landing) return <NotFound />;
 
   const total = landing.sections.reduce((n, s) => n + s.items.length, 0);
-  const others = LANDINGS.filter((l) => l.slug !== landing.slug);
+  const others = relatedOf(landing);
   const lead = landing.sections[0]?.items[0];
+  const n = (k: number) => String(k).padStart(2, "0");
+  const step = landing.areas ? 1 : 0;
 
   return (
     <>
@@ -34,6 +36,14 @@ export default function Landing() {
             <ChevronLeft className="h-4 w-4" aria-hidden /> Home
           </Link>
           <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
+          {landing.parent && (
+            <>
+              <Link to={landing.parent.path} className="font-semibold text-primary hover:underline">
+                {landing.parent.name}
+              </Link>
+              <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
+            </>
+          )}
           <span aria-current="page" className="font-semibold text-foreground">
             {landing.name}
           </span>
@@ -75,7 +85,7 @@ export default function Landing() {
             {lead && (
               <img
                 src={getProductImage(lead, lead.category)}
-                alt={`${itemLabel(lead)}, one of the ${landing.name.toLowerCase()} supplied by Manvanta Essentials`}
+                alt={`${itemLabel(lead)}, supplied by Manvanta Essentials${landing.kind === "location" ? ` to manufacturers in ${landing.name}` : ""}`}
                 width={1200}
                 height={800}
                 className="aspect-[5/4] w-full rounded-md bg-paper object-cover"
@@ -99,7 +109,7 @@ export default function Landing() {
 
       {/* Intro */}
       <section aria-labelledby="overview-title" className="mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHead index="01" label="Overview" id="overview-title" title={`About our ${landing.name.toLowerCase()}`} />
+        <SectionHead index="01" label="Overview" id="overview-title" title={landing.overviewTitle ?? `About our ${landing.name.toLowerCase()}`} />
         <Reveal eager>
           <div className="mt-8 grid gap-6 md:ml-[200px] md:grid-cols-2 lg:ml-[240px]">
             {landing.intro.map((p) => (
@@ -177,12 +187,21 @@ export default function Landing() {
 
       {/* Industries */}
       <section aria-labelledby="industries-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
-        <SectionHead index="03" label="Industries" id="industries-title" title="Industries we serve" />
+        <SectionHead index="03" label="Industries" id="industries-title" title={landing.industriesTitle ?? "Industries we serve"} />
         <Reveal>
           <ul className="mt-10 grid border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
             {landing.industries.map((x) => (
               <li key={x.name} className="border-b border-rule py-6 sm:pr-8">
-                <h3 className="font-display text-[19px] font-bold text-primary">{x.name}</h3>
+                <h3 className="font-display text-[19px] font-bold text-primary">
+                  {x.to ? (
+                    <Link to={x.to} className="group inline-flex items-center gap-1.5 hover:underline">
+                      {x.name}
+                      <ArrowUpRight className="h-4 w-4 text-[hsl(209_26%_45%)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                    </Link>
+                  ) : (
+                    x.name
+                  )}
+                </h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{x.text}</p>
               </li>
             ))}
@@ -190,10 +209,36 @@ export default function Landing() {
         </Reveal>
       </section>
 
+      {/* Areas served (location pages) */}
+      {landing.areas && (
+        <section aria-labelledby="areas-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
+          <SectionHead
+            index="04"
+            label="Areas"
+            id="areas-title"
+            title={landing.areas.title}
+            intro="Orders are dispatched from Delhi. Freight and delivery time are confirmed with each quotation."
+          />
+          <Reveal>
+            <ul className="mt-8 flex flex-wrap gap-2.5 md:ml-[200px] lg:ml-[240px]">
+              {landing.areas.list.map((a) => (
+                <li
+                  key={a}
+                  className="inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-4 py-2 text-[15px] font-semibold text-primary"
+                >
+                  <MapPin className="h-4 w-4 text-[hsl(209_26%_45%)]" aria-hidden />
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </section>
+      )}
+
       {/* Why us */}
       <section aria-labelledby="why-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
         <SectionHead
-          index="04"
+          index={n(4 + step)}
           label="Why Manvanta"
           id="why-title"
           title="Why buy from Manvanta Essentials"
@@ -220,7 +265,7 @@ export default function Landing() {
 
       {/* FAQ */}
       <section aria-labelledby="faq-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
-        <SectionHead index="05" label="Questions" id="faq-title" title="Frequently asked questions" />
+        <SectionHead index={n(5 + step)} label="Questions" id="faq-title" title="Frequently asked questions" />
         <Reveal>
           <div className="mt-8 border-t border-primary md:ml-[200px] lg:ml-[240px]">
             {landing.faqs.map((f) => (
@@ -239,7 +284,7 @@ export default function Landing() {
       {/* Other sectors */}
       <section aria-labelledby="more-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
         <h2 id="more-title" className="eyebrow border-t border-rule pt-6 text-[hsl(209_26%_42%)]">
-          Also from Manvanta Essentials
+          {landing.kind === "location" ? "Nearby locations" : landing.kind === "industry" ? "Related industries" : "Also from Manvanta Essentials"}
         </h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {others.map((l) => (
@@ -260,13 +305,19 @@ export default function Landing() {
           ))}
           <li>
             <Link
-              to="/products"
+              to={landing.kind === "location" ? "/locations" : landing.kind === "industry" ? "/industries" : "/products"}
               className="group flex h-full flex-col justify-between gap-6 rounded-md border border-rule p-6 transition-colors hover:border-primary hover:bg-paper"
             >
               <span>
-                <span className="block font-display text-[20px] font-bold text-primary">Full catalogue</span>
+                <span className="block font-display text-[20px] font-bold text-primary">
+                  {landing.kind === "location" ? "All locations" : landing.kind === "industry" ? "All industries" : "Full catalogue"}
+                </span>
                 <span className="mt-2 block text-[14px] leading-relaxed text-muted-foreground">
-                  Search every grade by name, application and origin.
+                  {landing.kind === "location"
+                    ? "Every city and state we supply from Delhi."
+                    : landing.kind === "industry"
+                      ? "Ingredients for bakery, dairy, beverages, confectionery, food processing and pharma."
+                      : "Search every grade by name, application and origin."}
                 </span>
               </span>
               <ArrowUpRight className="h-5 w-5 text-[hsl(209_26%_45%)] group-hover:text-primary" aria-hidden />

@@ -1,0 +1,401 @@
+/**
+ * Industry landing pages (/industries/<slug>). Each page gathers the real catalogue grades
+ * that one industry buys, across families. Relative imports only (loaded by vite.config.ts).
+ */
+import { ALL_ITEMS } from "./products";
+import { COMMON_FAQS, COMMON_POINTS, fam, pick, type Landing } from "./landingKit";
+
+const parent = { name: "Industries", path: "/industries" };
+
+const industry = (l: Omit<Landing, "kind" | "parent" | "points"> & { points?: Landing["points"] }): Landing => ({
+  kind: "industry",
+  parent,
+  points: COMMON_POINTS,
+  ...l,
+});
+
+export const INDUSTRIES: Landing[] = [
+  industry({
+    slug: "industries/bakery",
+    name: "Bakery & Biscuits",
+    eyebrow: "Industry · Bakery and biscuits",
+    h1: "Bakery ingredients supplier in India",
+    lead: "Emulsifiers, cake gels, yeast, leavening agents, preservatives, starches, fats, milk solids and cocoa for bread, cake, biscuit, rusk and pastry makers.",
+    title: "Bakery Ingredients Supplier in India | Bread, Cake & Biscuit",
+    description:
+      "Bakery raw materials for bread, cake, biscuit and rusk makers across India: emulsifiers, cake gel, yeast, baking powder, calcium propionate, shortening and cocoa.",
+    keywords:
+      "bakery ingredients supplier India, bakery raw material supplier, bakery ingredients wholesaler Delhi, bakery ingredients distributor, bread improver ingredients, cake gel supplier, bakery emulsifier supplier, yeast supplier India, baking powder supplier, calcium propionate for bread, biscuit ingredients supplier, rusk ingredients supplier, bakery shortening supplier, cocoa powder for bakery, Manvanta Essentials",
+    overviewTitle: "Ingredients for bakeries and biscuit makers",
+    intro: [
+      "Manvanta Essentials supplies the raw materials that commercial bakeries, biscuit and rusk plants and cake makers buy every week: emulsifiers and cake gels for crumb and volume, yeast and leavening agents, propionates for mould-free shelf life, shortenings, starches, milk solids, sweeteners and cocoa.",
+      "Buying from one bakery ingredients wholesaler keeps your purchase list short. Every grade shows its country of origin, specifications are shared before you order, and prices are given by written quotation.",
+    ],
+    sections: [
+      pick("Emulsifiers and cake gels", "Distilled monoglycerides, GMS, DATEM, SSL, PGMS, SMS, lecithin and sponge cake gel for softer crumb, volume and freshness.", "emulsifiers", { use: "Bakery" }),
+      pick("Yeast and leavening agents", "Instant, compressed and inactive yeast, baking powder, sodium and ammonium bicarbonate, SAPP, MCP and SALP.", "bakery-ingredients", { groups: ["Yeast", "Leavening"] }),
+      pick("Flour treatment, fibres and mixes", "Flour treatment, wheat and soy fibre, multigrain seed mix, tutti frutti, custard, egg and coconut powder.", "bakery-ingredients", { name: /Flour Treatment|Fibres|Inclusions|Multigrain/ }),
+      pick("Preservatives and acids", "Calcium and sodium propionate, sorbates, acids and antioxidants that help bread and cakes last longer.", "acids-preservatives", { use: "Bakery" }),
+      pick("Bakery fats", "Trans-fat-free puff, cookie and multipurpose shortenings, and cake and puff margarines.", "fatty-esters", { use: "Bakery" }),
+      pick("Starches", "Native, modified and wheat-based starches for fillings, cakes, muffins and dry baked goods.", "starch", { use: "Bakery" }),
+      pick("Milk solids and dairy proteins", "Milk powders, whey, caseinates, butter, butter oil and mawa compound for richer bakes.", "dairy-ingredients", { use: "Bakery" }),
+      pick("Sweeteners and syrups", "Sugars, icing sugar, liquid glucose, invert syrup, malt extract and sugar-reduction sweeteners.", "sweeteners", { use: "Bakery" }),
+      pick("Cocoa powder", "Natural and alkalized cocoa powders for chocolate cakes, biscuits, creams and fillings.", "cocoa-powder", { use: "Bakery" }),
+    ],
+    industriesTitle: "What these ingredients are used for",
+    industries: [
+      { name: "Bread and buns", text: "Yeast, DMG, DATEM, SSL, vital wheat gluten and calcium propionate for volume, softness and shelf life." },
+      { name: "Cakes and sponges", text: "Cake gel, GMS, baking powder, sweeteners and stabilised starches for even crumb and moist texture." },
+      { name: "Biscuits and cookies", text: "Ammonium and sodium bicarbonate, shortenings, milk solids, cocoa and flavours." },
+      { name: "Rusk and toast", text: "Yeast, emulsifiers, fibres and multigrain mixes for crisp, consistent rusk." },
+      { name: "Puff and pastry", text: "Puff shortenings and margarines for clean layering." },
+      { name: "Fillings, creams and glazes", text: "Cold-water swelling starch, pectin, cocoa, flavours and non-dairy creamer." },
+    ],
+    faqs: [
+      {
+        q: "Which emulsifiers do you supply for bread and cakes?",
+        a: "Distilled monoglycerides (DMG), GMS 40, DATEM, SSL, PGMS, sorbitan monostearate, soya lecithin and a sponge cake gel. Each grade's page shows its origin and typical use, and specifications are shared on request.",
+      },
+      {
+        q: "Do you supply calcium propionate for bread?",
+        a: "Yes. Calcium propionate and sodium propionate are both in the catalogue, alongside sorbic acid and potassium sorbate.",
+      },
+      {
+        q: "Can you supply all of a bakery's dry ingredients?",
+        a: "We supply emulsifiers, yeast, leavening agents, preservatives, fats, starches, milk solids, sweeteners, cocoa and flavours. Send your full ingredient list and we will quote for every grade we carry.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/confectionery", "industries/chocolate", "industries/dairy"],
+  }),
+
+  industry({
+    slug: "industries/dairy",
+    name: "Dairy Products",
+    eyebrow: "Industry · Dairy processing",
+    h1: "Dairy processing ingredients: cultures, stabilisers and milk solids",
+    lead: "Yoghurt, curd and cheese cultures, dairy stabilisers, milk powders, milk fats, dairy proteins and sweeteners for dairy plants across India.",
+    title: "Dairy Processing Ingredients Supplier India | Cultures & Stabilisers",
+    description:
+      "Ingredients for dairy plants across India: yoghurt, curd and cheese cultures, carrageenan and pectin stabilisers, milk powders, AMF, caseins and whey proteins.",
+    keywords:
+      "dairy processing ingredients, dairy stabiliser supplier India, yoghurt culture supplier, curd culture supplier, cheese culture supplier, probiotic culture supplier, flavoured milk stabiliser, lassi stabiliser, pectin for lassi, carrageenan for flavoured milk, cheese ingredients supplier, milk powder supplier Delhi, dairy whitener supplier, anhydrous milk fat supplier, dairy chemicals supplier, Manvanta Essentials",
+    overviewTitle: "Ingredients for dairy plants",
+    intro: [
+      "Dairy plants need ingredients that behave the same batch after batch. Manvanta Essentials supplies cultures for yoghurt, curd and cheese, stabilisers for flavoured milk, lassi, cheese sauces and whipped cream, and the milk solids, fats and proteins that build body and protein content.",
+      "Stabiliser grades are listed by application, so you can see which carrageenan, pectin or cellulose grade is made for your product before you ask for samples or a quotation.",
+    ],
+    sections: [
+      pick("Dairy cultures", "Yoghurt, probiotic yoghurt, curd and cheese cultures.", "dairy-ingredients", { groups: ["Dairy Cultures"] }),
+      pick("Stabilisers for dairy", "Carrageenan, pectin, gellan, guar, locust bean gum, CMC, xanthan and cellulose grades chosen by dairy application.", "gums", { use: "Dairy" }),
+      pick("Milk powders and milk fats", "Skimmed and whole milk powder, dairy whitener, fat-filled milk powder, condensed milk, AMF, butter oil and butter.", "dairy-ingredients", { groups: ["Milk Powders", "Milk Fats"] }),
+      pick("Dairy proteins", "Caseins, caseinates, whey and milk protein concentrates and isolates for protein fortification and cheese.", "dairy-ingredients", { use: "Dairy", not: /Milk Powders|Milk Fats|Dairy Cultures/ }),
+      pick("Emulsifiers", "Monoglycerides, GMS, SMS and ice cream systems for creams and desserts.", "emulsifiers", { use: "Dairy" }),
+      pick("Sweeteners", "Sugars and sugar-reduction sweeteners for flavoured milk, yoghurt and desserts.", "sweeteners", { use: "Dairy" }),
+      pick("Acids and preservatives", "Lactic acid, sorbic acid and potassium sorbate for dairy products.", "acids-preservatives", { use: "Dairy" }),
+    ],
+    industriesTitle: "Dairy products we supply for",
+    industries: [
+      { name: "Yoghurt and curd", text: "Yoghurt, probiotic and curd cultures with stabilisers for body and texture." },
+      { name: "Flavoured milk", text: "Carrageenan grades for chocolate and flavoured milk, cocoa, sweeteners and flavours." },
+      { name: "Lassi and buttermilk", text: "High methoxyl pectin made for lassi and buttermilk stability." },
+      { name: "Cheese and cheese sauce", text: "Cheese cultures, rennet casein and carrageenan for cheese and sauces." },
+      { name: "Whipped and non-dairy cream", text: "Methylcellulose, HPMC, carrageenan and non-dairy creamer." },
+      { name: "Ice cream and desserts", text: "See our ice cream page for stabiliser systems, milk solids and sweeteners.", to: "/industries/ice-cream" },
+    ],
+    faqs: [
+      {
+        q: "Which stabiliser is used for lassi?",
+        a: "Our catalogue lists High Methoxyl 182 pectin for lassi and buttermilk. Share your recipe and process and we will confirm the grade and dosage guidance from its specification.",
+      },
+      {
+        q: "Do you supply yoghurt and curd cultures?",
+        a: "Yes: yoghurt cultures, probiotic yoghurt cultures, curd culture and cheese cultures.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/ice-cream", "industries/beverages", "industries/bakery"],
+  }),
+
+  industry({
+    slug: "industries/ice-cream",
+    name: "Ice Cream & Frozen Desserts",
+    eyebrow: "Industry · Ice cream and frozen desserts",
+    h1: "Ice cream ingredients supplier in India",
+    lead: "Stabiliser and emulsifier systems, carrageenan, locust bean gum, milk solids, sweeteners, cocoa and flavours for ice cream, frozen dessert and kulfi makers.",
+    title: "Ice Cream Ingredients Supplier in India | Stabilisers & Milk Solids",
+    description:
+      "Ice cream raw materials across India: stabiliser and emulsifier systems, carrageenan, locust bean gum, GMS, milk powders, AMF, liquid glucose, cocoa and flavours.",
+    keywords:
+      "ice cream ingredients supplier India, ice cream stabiliser supplier, ice cream emulsifier supplier, frozen dessert ingredients, ice cream raw material supplier Delhi, locust bean gum for ice cream, carrageenan for ice cream, GMS for ice cream, skimmed milk powder for ice cream, liquid glucose for ice cream, cocoa powder for ice cream, kulfi ingredients, Manvanta Essentials",
+    overviewTitle: "Ingredients for ice cream makers",
+    intro: [
+      "Smooth ice cream depends on a balanced mix: milk solids and fat for body, sugars for sweetness and freezing point, and stabilisers and emulsifiers that control ice crystals, overrun and melt-down. Manvanta Essentials supplies each part of that mix.",
+      "Choose ready stabiliser and emulsifier systems, or individual gums and emulsifiers if you build your own blend. Every grade shows its origin, and specifications are shared before you order.",
+    ],
+    sections: [
+      pick("Stabiliser and emulsifier systems", "Ready ice cream systems plus DMG, GMS, PGMS and SMS for your own blends.", "emulsifiers", { use: "Dairy" }),
+      pick("Stabilisers and gums", "Carrageenan ice cream grades, locust bean gum, guar, gellan, CMC and methylcellulose.", "gums", { name: /Ice cream|Locust|Guar|CMC|Gellan|A4M/ }),
+      pick("Milk solids and fats", "Skimmed and whole milk powder, sweet whey powder, condensed milk, AMF and butter oil.", "dairy-ingredients", { name: /Skimmed|Whole Milk|Sweet Whey|Condensed|Mawa|Anhydrous|Butter Oil/ }),
+      pick("Sugars and syrups", "Sucrose, dextrose, liquid glucose, invert syrup and fructose.", "sweeteners", { name: /Sugar Sucrose|Dextrose|Liquid Glucose|Invert|Fructose/, not: /Particle/ }),
+      pick("Sugar-free and reduced-sugar options", "Erythritol and other polyols for reduced-sugar frozen desserts.", "polyols", { use: "Dairy" }),
+      pick("Cocoa powder", "Natural and alkalized cocoa for chocolate ice cream and coatings.", "cocoa-powder", { use: "Dairy" }),
+      pick("Flavours", "Fruit, sweet brown, cardamom, vanillin and Indian flavours for ice cream and kulfi.", "flavours", { use: "Dairy" }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Ice cream", text: "Stabiliser systems, milk solids and sugars for dairy ice cream." },
+      { name: "Frozen desserts", text: "Emulsifiers, non-dairy creamer and stabilisers for frozen desserts." },
+      { name: "Kulfi", text: "Milk solids, mawa compound, cardamom and Indian flavours." },
+      { name: "Chocolate coatings and sauces", text: "Cocoa powder, cocoa butter and sweet brown flavours.", to: "/industries/chocolate" },
+    ],
+    faqs: [
+      {
+        q: "Which stabiliser is used in ice cream?",
+        a: "Ice cream commonly uses a blend of locust bean gum, guar gum, carrageenan and sometimes CMC, with emulsifiers such as mono- and diglycerides. We supply ready stabiliser and emulsifier systems as well as the individual gums and emulsifiers.",
+      },
+      {
+        q: "Do you supply skimmed milk powder for ice cream?",
+        a: "Yes. Skimmed and whole milk powder, sweet whey powder, AMF and butter oil are all listed with their origin.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/dairy", "industries/chocolate", "industries/confectionery"],
+  }),
+
+  industry({
+    slug: "industries/beverages",
+    name: "Beverages",
+    eyebrow: "Industry · Beverages",
+    h1: "Beverage ingredients supplier in India",
+    lead: "Food acids, preservatives, sweeteners, stabilisers, proteins, flavours, vitamins and minerals for soft drinks, juices, dairy drinks, protein shakes and premixes.",
+    title: "Beverage Ingredients Supplier in India | Acids, Sweeteners & Stabilisers",
+    description:
+      "Beverage raw materials across India: citric and malic acid, sodium benzoate, sucralose, stevia, pectin, gellan, whey and plant proteins, flavours and vitamin premixes.",
+    keywords:
+      "beverage ingredients supplier India, beverage raw material supplier, soft drink raw material, juice ingredients supplier, citric acid for beverages, sodium benzoate for soft drinks, potassium sorbate for juice, beverage stabiliser, sucralose supplier India, stevia supplier India, protein drink ingredients, flavoured milk ingredients, beverage flavours supplier, tea and coffee premix ingredients, Manvanta Essentials",
+    overviewTitle: "Ingredients for beverage makers",
+    intro: [
+      "Manvanta Essentials supplies beverage plants with the acids that set taste and pH, the preservatives that protect shelf life, sweeteners from sugar and syrups to sucralose and stevia, and the stabilisers that keep pulp, protein and cocoa suspended.",
+      "For protein drinks and premixes we also supply whey, milk and plant proteins, fat-filled milk powder, dairy whitener, non-dairy creamer, vitamins and minerals.",
+    ],
+    sections: [
+      pick("Food acids", "Citric, malic, lactic and ascorbic acid for tartness and pH control.", "acids-preservatives", { groups: ["Acids"], use: "Beverages" }),
+      pick("Preservatives", "Sodium benzoate, potassium sorbate and SMBS for soft drinks, juices and squashes.", "acids-preservatives", { groups: ["Preservatives"], use: "Beverages" }),
+      pick("Sweeteners", "Sugars, syrups, sucralose, stevia, isomaltulose and fructose.", "sweeteners", { use: "Beverages" }),
+      pick("Polyols", "Erythritol, maltitol, xylitol and sorbitol for sugar-free drinks.", "polyols", { use: "Beverages" }),
+      pick("Stabilisers", "Pectin for juices, gellan, gum acacia, carrageenan for dairy drinks, CMC and xanthan.", "gums", { use: "Beverages" }),
+      pick("Dairy proteins and milk powders", "Whey protein concentrates and isolates, milk proteins, caseinates and milk powders.", "dairy-ingredients", { use: "Beverages" }),
+      pick("Plant proteins", "Soy, pea and yeast proteins for plant-based and protein drinks.", "plant-proteins", { use: "Beverages" }),
+      pick("Flavours", "Fruit, sweet brown, Indian and encapsulated flavours for drinks and premixes.", "flavours", { use: "Beverages" }),
+      pick("Vitamins, minerals and creamers", "Vitamin premix, calcium salts, beta carotene, silica and non-dairy creamer.", "food-additives", { use: "Beverages" }),
+    ],
+    industriesTitle: "Drinks we supply for",
+    industries: [
+      { name: "Soft drinks and juices", text: "Citric and malic acid, sodium benzoate, potassium sorbate, pectin and sweeteners." },
+      { name: "Dairy drinks", text: "Carrageenan for chocolate and flavoured milk, cocoa, milk powders and flavours.", to: "/industries/dairy" },
+      { name: "Protein and nutrition drinks", text: "Whey, milk and plant proteins, vitamins and minerals." },
+      { name: "Tea and coffee premixes", text: "Fat-filled milk powder, dairy whitener, non-dairy creamer and sugar." },
+      { name: "Sugar-free drinks", text: "Sucralose, stevia and polyols." },
+    ],
+    faqs: [
+      {
+        q: "Which preservatives do you supply for soft drinks and juices?",
+        a: "Sodium benzoate, potassium sorbate and sodium metabisulphite, along with citric, malic and ascorbic acid.",
+      },
+      {
+        q: "Do you supply sucralose and stevia?",
+        a: "Yes. Sucralose is offered in food grade and USP 36, and stevia (Reb A) in several sweetness grades.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/dairy", "industries/food-processing", "industries/pharma"],
+  }),
+
+  industry({
+    slug: "industries/confectionery",
+    name: "Confectionery",
+    eyebrow: "Industry · Confectionery",
+    h1: "Confectionery raw material supplier in India",
+    lead: "Gelling agents, sugars and syrups, polyols, food acids, flavours, emulsifiers and milk solids for jellies, gummies, candies, toffees and marshmallows.",
+    title: "Confectionery Raw Material Supplier in India | Jelly, Candy & Toffee",
+    description:
+      "Confectionery ingredients across India: carrageenan, pectin, agar, gellan, liquid glucose, icing sugar, maltitol, citric and malic acid, flavours and milk solids.",
+    keywords:
+      "confectionery raw material supplier, confectionery ingredients supplier India, candy raw materials, jelly and gummy ingredients, pectin for jelly, carrageenan for jelly, agar agar supplier, liquid glucose supplier, icing sugar supplier, sugar-free confectionery polyols, maltitol supplier, citric acid for candy, malic acid supplier, toffee ingredients, marshmallow ingredients, Manvanta Essentials",
+    overviewTitle: "Raw materials for confectioners",
+    intro: [
+      "Confectionery is made or lost on texture. Manvanta Essentials supplies carrageenan grades made for water jelly, jelly premix, chewy candy and marshmallow, pectins for fruit jelly and jams, agar and gellan, plus the sugars, syrups and polyols that build the body of every sweet.",
+      "Food acids, flavours, emulsifiers and milk solids complete the list, so one confectionery raw material supplier can cover most of your recipe.",
+    ],
+    sections: [
+      pick("Gelling agents", "Carrageenan, pectin, agar, gellan, gum acacia and cellulose grades for jellies, gummies and candies.", "gums", { use: "Confectionery" }),
+      pick("Sugars and syrups", "Icing and pulverized sugar, special particle size sucrose, liquid glucose, invert syrup and isomalt.", "sweeteners", { use: "Confectionery" }),
+      pick("Polyols for sugar-free sweets", "Maltitol, erythritol, xylitol and sorbitol.", "polyols", { use: "Confectionery" }),
+      pick("Food acids", "Citric, malic and lactic acid for sour and fruit flavours.", "acids-preservatives", { use: "Confectionery" }),
+      pick("Flavours", "Fruit, sweet brown, cooling and encapsulated flavours.", "flavours", { use: "Confectionery" }),
+      pick("Emulsifiers", "Lecithin, GMS, DMG, PGPR and SMS for toffee, chocolate and chewy candy.", "emulsifiers", { use: "Confectionery" }),
+      pick("Milk solids", "Milk powders, condensed milk, mawa compound and milk fats for toffee and milk sweets.", "dairy-ingredients", { use: "Confectionery" }),
+    ],
+    industriesTitle: "Sweets we supply for",
+    industries: [
+      { name: "Jellies and gummies", text: "Carrageenan, pectin, agar and gellan with acids and flavours." },
+      { name: "Hard and chewy candy", text: "Sugars, liquid glucose, isomalt, acids and cooling flavours." },
+      { name: "Toffees and caramels", text: "Milk solids, milk fats, emulsifiers and sweet brown flavours." },
+      { name: "Marshmallow", text: "Carrageenan grade made for marshmallow, sugars and syrups." },
+      { name: "Sugar-free confectionery", text: "Maltitol, erythritol, xylitol and isomalt." },
+      { name: "Chocolate", text: "Cocoa, cocoa butter, PGPR and lecithin.", to: "/industries/chocolate" },
+    ],
+    faqs: [
+      {
+        q: "Which gelling agent is best for jelly?",
+        a: "It depends on the texture: carrageenan gives clear water jellies, pectin suits fruit jellies and jams, and agar and gellan give firm, heat-stable gels. Our carrageenan and pectin grades are listed by application to make the choice easier.",
+      },
+      {
+        q: "Do you supply polyols for sugar-free sweets?",
+        a: "Yes: maltitol, erythritol, xylitol, sorbitol and isomalt.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/chocolate", "industries/bakery", "industries/ice-cream"],
+  }),
+
+  industry({
+    slug: "industries/chocolate",
+    name: "Cocoa & Chocolate",
+    eyebrow: "Industry · Cocoa and chocolate",
+    h1: "Cocoa and chocolate ingredients supplier",
+    lead: "Natural and alkalized cocoa powders, cocoa butter, PGPR and lecithin, milk solids, sugars, polyols and flavours for chocolate and compound makers.",
+    title: "Cocoa & Chocolate Ingredients Supplier in India | Manvanta",
+    description:
+      "Chocolate raw materials across India: natural and alkalized cocoa powder, black cocoa, cocoa butter, PGPR, soya lecithin, milk powders, icing sugar and maltitol.",
+    keywords:
+      "chocolate ingredients supplier India, cocoa and chocolate ingredients, chocolate raw material supplier Delhi, compound chocolate ingredients, alkalized cocoa powder supplier, natural cocoa powder supplier, black cocoa powder, cocoa butter supplier India, PGPR supplier, soya lecithin for chocolate, sugar-free chocolate maltitol, milk powder for chocolate, Manvanta Essentials",
+    overviewTitle: "Ingredients for chocolate and compound makers",
+    intro: [
+      "Chocolate and compound coatings need consistent colour, flavour and flow. Manvanta Essentials supplies natural and alkalized cocoa powders from light brown to black, natural cocoa butter, and the emulsifiers PGPR and lecithin that control viscosity.",
+      "Milk powders, milk fats, fine sugars, polyols for sugar-free chocolate and sweet brown flavours complete the recipe.",
+    ],
+    sections: [
+      pick("Cocoa powder and cocoa butter", "Natural, alkalized, reddish, dark and black cocoa powders and natural cocoa butter.", "cocoa-powder"),
+      pick("Emulsifiers", "PGPR and soya lecithin for chocolate viscosity and flow.", "emulsifiers", { name: /PGPR|Lecithin/ }),
+      pick("Milk solids and fats", "Skimmed and whole milk powder, sweet whey powder, AMF and butter oil.", "dairy-ingredients", { name: /Skimmed|Whole Milk|Sweet Whey|Anhydrous|Butter Oil/ }),
+      pick("Sugars", "Icing, pulverized and castor sugar and special particle size sucrose.", "sweeteners", { name: /Icing|Pulverized|Castor|Particle/ }),
+      pick("Polyols for sugar-free chocolate", "Maltitol, erythritol and xylitol.", "polyols", { use: "Confectionery" }),
+      pick("Flavours", "Vanillin, sweet brown and fatty mouthfeel flavours.", "flavours", { name: /Vanillin|Sweet Brown|Captarome/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Chocolate and compound", text: "Cocoa powder, cocoa butter, PGPR, lecithin, milk solids and sugar." },
+      { name: "Chocolate drinks", text: "Alkalized cocoa powders and carrageenan for chocolate milk.", to: "/industries/beverages" },
+      { name: "Bakery fillings and coatings", text: "Cocoa powders and sweet brown flavours for cakes, biscuits and creams.", to: "/industries/bakery" },
+      { name: "Ice cream", text: "Cocoa for chocolate ice cream and coatings.", to: "/industries/ice-cream" },
+    ],
+    faqs: [
+      {
+        q: "What is the difference between natural and alkalized cocoa powder?",
+        a: "Alkalized (Dutch-processed) cocoa is treated to reduce acidity, which gives a darker colour and milder taste. Natural cocoa is lighter and more acidic. We list natural light brown, several alkalized shades and black cocoa.",
+      },
+      {
+        q: "Do you supply cocoa butter?",
+        a: "Yes, natural cocoa butter is listed with its origin.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/confectionery", "industries/bakery", "industries/ice-cream"],
+  }),
+
+  industry({
+    slug: "industries/food-processing",
+    name: "Food Processing, Snacks & Sauces",
+    eyebrow: "Industry · Food processing",
+    h1: "Food processing ingredients and chemicals supplier",
+    lead: "Flavour enhancers, seasonings, starches, thickeners, proteins, phosphates, acids and preservatives for snack, namkeen, sauce, ready-meal and meat processors.",
+    title: "Food Processing Ingredients & Chemicals Supplier in India",
+    description:
+      "Food processing raw materials across India: MSG, I+G, yeast extract, seasonings, modified starch, xanthan, soy protein, TVP, STPP, silica and food preservatives.",
+    keywords:
+      "food processing ingredients supplier, food processing chemicals supplier, food raw material supplier, namkeen ingredients supplier, snack seasoning supplier, MSG supplier India, I+G supplier, yeast extract supplier, sauce thickener supplier, modified starch for sauces, STPP supplier, food grade phosphate supplier, soy protein for meat analogue, TVP supplier India, anti-caking agent silica, Manvanta Essentials",
+    overviewTitle: "Ingredients and chemicals for food processors",
+    intro: [
+      "Savoury processors buy a long list: flavour enhancers and seasonings for snacks and namkeen, starches and gums for sauces and soups, proteins for meat and plant-based products, and the phosphates, acids and preservatives that hold quality and shelf life.",
+      "Manvanta Essentials supplies these food processing ingredients and food-grade chemicals together, with origin on every grade and specifications on request.",
+    ],
+    sections: [
+      pick("Flavour enhancers and seasonings", "MSG, I+G, yeast extract, soy sauce powder, seasoning blends and savoury flavours.", "flavours", { use: "Savoury" }),
+      pick("Starches for sauces and snacks", "Native, modified and wheat starches for sauces, dressings, batters and snacks.", "starch", { use: ["Savoury", "Spreads"] }),
+      pick("Thickeners and binders", "Xanthan, guar, CMC, carrageenan and methylcellulose for sauces and meat binding.", "gums", { use: "Savoury" }),
+      pick("Proteins", "Soy protein isolate and concentrate, TVP and nuggets, soy flour and yeast protein.", "plant-proteins", { use: "Savoury" }),
+      pick("Phosphates and processing aids", "STPP, TCP, silica anti-caking agent and colours.", "food-additives", { use: "Savoury" }),
+      pick("Acids, preservatives and antioxidants", "Acetic, citric and lactic acid, sodium benzoate and TBHQ/BHA.", "acids-preservatives", { use: "Savoury" }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Snacks and namkeen", text: "Seasonings, MSG, I+G, starches, antioxidants and anti-caking silica." },
+      { name: "Sauces, ketchups and dressings", text: "Modified starch, xanthan, acetic and citric acid and sodium benzoate." },
+      { name: "Soups and ready meals", text: "Yeast extract, savoury flavours, starches and thickeners." },
+      { name: "Meat and plant-based products", text: "STPP, methylcellulose, soy protein and TVP." },
+      { name: "Pickles and chutneys", text: "Acetic and citric acid and sodium benzoate." },
+    ],
+    faqs: [
+      {
+        q: "Do you supply MSG and I+G?",
+        a: "Yes. Monosodium glutamate (MSG) and I+G (disodium inosinate and guanylate) are listed, with yeast extract, soy sauce powder and seasoning blends.",
+      },
+      {
+        q: "Which chemicals do you supply for food processing?",
+        a: "Food-grade acids, preservatives, antioxidants, phosphates such as STPP and TCP, silica and processing aids. We supply food-grade chemicals only.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/beverages", "industries/bakery", "industries/pharma"],
+  }),
+
+  industry({
+    slug: "industries/pharma",
+    name: "Pharma & Nutraceuticals",
+    eyebrow: "Industry · Pharma and nutraceuticals",
+    h1: "Pharmaceutical and nutraceutical raw materials",
+    lead: "IP, BP and USP grade sugars, sucralose (USP 36), sorbitol (IP), maltodextrin, calcium salts, glycerine, propylene glycol, proteins and vitamin premixes.",
+    title: "Pharma Raw Material Supplier India | IP, BP & USP Grade Sugars",
+    description:
+      "Raw materials for pharma and nutraceutical makers across India: IP/BP/USP sugars, USP sucralose, IP sorbitol, maltodextrin, DCP, calcium carbonate and proteins.",
+    keywords:
+      "pharmaceutical raw material supplier India, pharma raw material supplier Delhi, IP grade sugar supplier, BP grade sugar, USP grade sucrose, USP sucralose supplier, sorbitol IP supplier, sorbitol 70% solution supplier, maltodextrin for pharma, dicalcium phosphate supplier, calcium carbonate supplier, nutraceutical ingredients supplier, whey protein isolate supplier, vitamin premix supplier, Manvanta Essentials",
+    overviewTitle: "Raw materials for pharma and nutraceutical makers",
+    intro: [
+      "Manvanta Essentials supplies pharmacopoeia-grade sugars (IP, BP and USP), sucralose in USP 36 grade and sorbitol in IP grade, along with maltodextrin, dicalcium phosphate, calcium carbonate, glycerine and propylene glycol that are used in tablets, syrups and supplements.",
+      "Each product page states its grade. Grades not marked IP, BP or USP are food grade, so please confirm the pharmacopoeia grade your product needs when you enquire.",
+    ],
+    sections: [
+      {
+        title: "Pharmacopoeia grades (IP / BP / USP)",
+        text: "Sugars, sucralose and sorbitol offered in IP, BP or USP grades.",
+        family: fam("sweeteners"),
+        items: ALL_ITEMS.filter((i) => /\b(IP|BP|USP)\b/.test(i.grade ?? "")),
+      },
+      pick("Other materials used in pharma", "Maltodextrin, used as a carrier and filler in powders and tablets.", "starch", { use: "Pharma" }),
+      pick("Calcium salts and processing aids", "Dicalcium phosphate, calcium carbonate, glycerine and propylene glycol.", "food-additives", { use: "Pharma" }),
+      pick("Proteins for nutraceuticals", "Whey protein concentrates, isolates and hydrolysate and milk protein isolate.", "dairy-ingredients", { name: /WPC 80|WPI|Hydrolysate|Isolate/ }),
+      pick("Vitamins", "Vitamin D powder and vitamin premixes.", "food-additives", { groups: ["Vitamins"] }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Syrups and suspensions", text: "IP/BP/USP sucrose, sorbitol 70% solution, glycerine and sucralose." },
+      { name: "Tablets and powders", text: "Dicalcium phosphate, calcium carbonate, maltodextrin and fine sugars." },
+      { name: "Nutraceuticals and supplements", text: "Whey and milk proteins, vitamins and sugar-free sweeteners." },
+    ],
+    faqs: [
+      {
+        q: "Are all your materials pharmacopoeia grade?",
+        a: "No. Only grades marked IP, BP or USP on their product page are pharmacopoeia grades; the rest are food grade. Your quality team should confirm a grade's suitability from its specification.",
+      },
+      {
+        q: "Do you supply sorbitol 70% solution?",
+        a: "Yes. Sorbitol is offered as powder and 70% solution, in food grade and IP grade.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/beverages", "industries/food-processing", "industries/confectionery"],
+  }),
+];

@@ -12,6 +12,7 @@ import {
   Factory,
   FileCheck2,
   Globe2,
+  Hash,
   Layers,
   Link2,
   Maximize2,
@@ -23,6 +24,7 @@ import {
 import { CONTACT, getItem, isRetired, itemLabel, type Category, type Item } from "@/data/products";
 import { getProductDetail, type ProductDetail } from "@/data/productDetails";
 import { getProductImage } from "@/data/productImages";
+import { insOf } from "@/data/keywords";
 import { USE_ICONS } from "@/components/UseFilter";
 import { QuickQuote } from "@/components/QuoteForm";
 import { Reveal } from "@/components/motion";
@@ -153,6 +155,7 @@ export default function ProductPage() {
               <Fact icon={ShieldCheck} label="Grade" value={item.grade ?? "Food grade"} />
               <Fact icon={FileCheck2} label="Documents" value="Spec sheet & COA" />
               {item.pack && <Fact icon={Package} label="Standard pack" value={item.pack} />}
+              {insOf(item) && <Fact icon={Hash} label="INS number" value={`INS ${insOf(item)}`} />}
             </dl>
 
             <div className="mt-6">

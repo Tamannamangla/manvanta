@@ -9,7 +9,9 @@ const find = (family: string, name: string): CatalogItem | undefined =>
 const pickAll = (pairs: [string, string][]): CatalogItem[] =>
   pairs.map(([f, n]) => find(f, n)).filter((i): i is CatalogItem => !!i);
 
-export const imageOf = (i: CatalogItem) => getProductImage(i, i.category);
+/** Homepage tiles never exceed ~800 px, so use the lighter 800 px copies. */
+export const imageOf = (i: CatalogItem) =>
+  getProductImage(i, i.category).replace("/images/products/", "/images/products-800/");
 
 /** Rotating photographs in the hero. */
 export const HERO_ITEMS = pickAll([
@@ -70,7 +72,7 @@ export const FAMILIES = CATEGORIES.map((c) => {
 });
 
 /** Industries served, with a real product photo and what they typically make. */
-const P = (f: string) => `/images/products/${f}.webp`;
+const P = (f: string) => `/images/products-800/${f}.webp`;
 const INDUSTRY_INFO: Record<Use, { image: string; makes: string }> = {
   Bakery: { image: P("p-foodstar"), makes: "Cakes, biscuits, breads, fillings and glazes" },
   Beverages: { image: P("p-pectin_juice"), makes: "Juices, dairy drinks, protein shakes and instant mixes" },
@@ -78,7 +80,7 @@ const INDUSTRY_INFO: Record<Use, { image: string; makes: string }> = {
   Dairy: { image: P("p-pectin_lassi"), makes: "Ice cream, flavoured milk, lassi, cheese and desserts" },
   Savoury: { image: P("p-xanthan_mesh"), makes: "Sauces, dressings, seasonings and snacks" },
   Spreads: { image: P("p-mayofix"), makes: "Spreads, mayonnaise, fillings and creams" },
-  Pharma: { image: "/images/pharma_excipients.png", makes: "Tablets, capsules, syrups and nutraceuticals" },
+  Pharma: { image: "/images/pharma_excipients.webp", makes: "Tablets, capsules, syrups and nutraceuticals" },
 };
 
 export const INDUSTRIES = USES.map((u) => ({

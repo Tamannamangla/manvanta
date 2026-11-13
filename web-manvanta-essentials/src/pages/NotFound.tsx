@@ -7,7 +7,7 @@ const NotFound = () => {
   return (
   <section className="hero-wash flex min-h-[60vh] items-center justify-center px-5">
     <div className="text-center">
-      <img src="/images/manvanta-seal.png" alt="" className="mx-auto h-24 w-24" />
+      <img src="/images/manvanta-seal-400.webp" alt="" className="mx-auto h-24 w-24" />
       <h1 className="mt-6 text-4xl font-extrabold text-primary">Page not found</h1>
       <p className="mt-2 text-muted-foreground">The page you're looking for doesn't exist.</p>
       <Link

@@ -1,0 +1,279 @@
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Phone } from "lucide-react";
+import { CONTACT, itemLabel } from "@/data/products";
+import { getLanding, LANDINGS } from "@/data/landings";
+import { getProductImage } from "@/data/productImages";
+import { landingMeta } from "@/data/seoPages";
+import { Reveal } from "@/components/motion";
+import { SectionHead, LineLink } from "@/components/home/SectionHead";
+import { useSeo } from "@/lib/seo";
+import { cn } from "@/lib/utils";
+import NotFound from "./NotFound";
+
+const SHOWN = 8;
+
+/** Sector landing page (Food Ingredients, Industrial & Food Chemicals, Specialty Materials). */
+export default function Landing() {
+  const { pathname } = useLocation();
+  const landing = getLanding(pathname.replace(/^\/|\/$/g, ""));
+  useSeo(landing ? landingMeta(landing) : null);
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+
+  if (!landing) return <NotFound />;
+
+  const total = landing.sections.reduce((n, s) => n + s.items.length, 0);
+  const others = LANDINGS.filter((l) => l.slug !== landing.slug);
+  const lead = landing.sections[0]?.items[0];
+
+  return (
+    <>
+      <div className="border-b border-rule">
+        <nav aria-label="Breadcrumb" className="mx-auto flex max-w-7xl items-center gap-2 px-5 py-4 text-[15px] lg:px-8">
+          <Link to="/" className="flex items-center gap-1 font-semibold text-primary hover:underline">
+            <ChevronLeft className="h-4 w-4" aria-hidden /> Home
+          </Link>
+          <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
+          <span aria-current="page" className="font-semibold text-foreground">
+            {landing.name}
+          </span>
+        </nav>
+      </div>
+
+      {/* Hero */}
+      <section aria-labelledby="landing-title" className="relative bg-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-14 pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14 lg:px-8 lg:pb-20 lg:pt-16">
+          <div>
+            <p className="eyebrow flex items-center gap-3 text-[hsl(209_26%_42%)]">
+              <span className="h-px w-8 bg-primary/40" aria-hidden />
+              {landing.eyebrow}
+            </p>
+            <h1
+              id="landing-title"
+              className="mt-6 text-[38px] font-extrabold leading-[1.04] tracking-[-0.03em] text-primary sm:text-[50px] lg:text-[60px]"
+            >
+              {landing.h1}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">{landing.lead}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-[15px] font-bold text-white transition hover:bg-[hsl(210_23%_22%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                Request a quotation <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <a
+                href={CONTACT.phoneHref}
+                className="inline-flex items-center gap-2 rounded-md border border-primary/25 bg-white px-6 py-3.5 text-[15px] font-bold text-primary transition hover:border-primary"
+              >
+                <Phone className="h-4 w-4" aria-hidden /> <span className="tabular">{CONTACT.phone}</span>
+              </a>
+            </div>
+          </div>
+
+          <figure className="relative hidden lg:block">
+            {lead && (
+              <img
+                src={getProductImage(lead, lead.category)}
+                alt={`${itemLabel(lead)}, one of the ${landing.name.toLowerCase()} supplied by Manvanta Essentials`}
+                width={1200}
+                height={800}
+                className="aspect-[5/4] w-full rounded-md bg-paper object-cover"
+              />
+            )}
+            <figcaption className="mt-3 grid grid-cols-2 border-t border-rule pt-3">
+              <span>
+                <span className="eyebrow block text-[hsl(209_26%_42%)]">Grades</span>
+                <span className="tabular font-display text-[32px] font-extrabold leading-none text-primary">{total}</span>
+              </span>
+              <span className="border-l border-rule pl-5">
+                <span className="eyebrow block text-[hsl(209_26%_42%)]">Groups</span>
+                <span className="tabular font-display text-[32px] font-extrabold leading-none text-primary">
+                  {landing.sections.length}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Intro */}
+      <section aria-labelledby="overview-title" className="mx-auto max-w-7xl px-5 lg:px-8">
+        <SectionHead index="01" label="Overview" id="overview-title" title={`About our ${landing.name.toLowerCase()}`} />
+        <Reveal>
+          <div className="mt-8 grid gap-6 md:ml-[200px] md:grid-cols-2 lg:ml-[240px]">
+            {landing.intro.map((p) => (
+              <p key={p.slice(0, 24)} className="text-[17px] leading-relaxed text-foreground/85">
+                {p}
+              </p>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Range */}
+      <section aria-labelledby="range-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
+        <SectionHead
+          index="02"
+          label="The range"
+          id="range-title"
+          title="What we supply"
+          intro="Every grade shows its country of origin. Open a grade for its overview, applications and typical specifications."
+        />
+        <div className="mt-10 space-y-12">
+          {landing.sections.map((s) => {
+            const expanded = open[s.title] || s.items.length <= SHOWN;
+            const items = expanded ? s.items : s.items.slice(0, SHOWN);
+            return (
+              <Reveal key={s.title}>
+                <div className="grid grid-cols-1 gap-6 border-t border-primary pt-6 lg:grid-cols-[320px_1fr] lg:gap-10">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-[24px] font-bold leading-tight text-primary">{s.title}</h3>
+                    <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{s.text}</p>
+                    <Link to={`/products/${s.family.slug}`} className="group mt-4 inline-flex">
+                      <LineLink>
+                        {s.family.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                      </LineLink>
+                    </Link>
+                  </div>
+                  <div className="min-w-0">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2">
+                      {items.map((i) => (
+                        <li key={i.id} className="min-w-0">
+                          <Link
+                            to={`/product/${i.id}`}
+                            className="group flex items-center justify-between gap-3 border-b border-rule py-3 pr-1 transition-colors hover:bg-paper sm:px-2"
+                          >
+                            <span className="min-w-0">
+                              <span className="block truncate font-semibold text-primary">{itemLabel(i)}</span>
+                              <span className="block truncate text-[13px] text-muted-foreground">
+                                {i.origin ? `Origin: ${i.origin}` : (i.grade ?? "Food grade")}
+                              </span>
+                            </span>
+                            <ArrowUpRight
+                              className="h-4 w-4 shrink-0 text-[hsl(209_26%_45%)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                              aria-hidden
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    {!expanded && (
+                      <button
+                        type="button"
+                        onClick={() => setOpen((o) => ({ ...o, [s.title]: true }))}
+                        className="eyebrow mt-4 text-primary hover:underline"
+                      >
+                        Show all {s.items.length} grades
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section aria-labelledby="industries-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
+        <SectionHead index="03" label="Industries" id="industries-title" title="Industries we serve" />
+        <Reveal>
+          <ul className="mt-10 grid border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
+            {landing.industries.map((x) => (
+              <li key={x.name} className="border-b border-rule py-6 sm:pr-8">
+                <h3 className="font-display text-[19px] font-bold text-primary">{x.name}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{x.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </section>
+
+      {/* Why us */}
+      <section aria-labelledby="why-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
+        <SectionHead
+          index="04"
+          label="Why Manvanta"
+          id="why-title"
+          title="Why buy from Manvanta Essentials"
+          action={
+            <Link to="/why-manvanta" className="group inline-flex">
+              <LineLink>
+                Our 10 commitments <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </LineLink>
+            </Link>
+          }
+        />
+        <Reveal>
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-md border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+            {landing.points.map((p, n) => (
+              <li key={p.title} className="bg-white p-6">
+                <span className="eyebrow tabular text-[hsl(209_26%_42%)]">{String(n + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 font-display text-[18px] font-bold leading-snug text-primary">{p.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </section>
+
+      {/* FAQ */}
+      <section aria-labelledby="faq-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
+        <SectionHead index="05" label="Questions" id="faq-title" title="Frequently asked questions" />
+        <Reveal>
+          <div className="mt-8 border-t border-primary md:ml-[200px] lg:ml-[240px]">
+            {landing.faqs.map((f) => (
+              <details key={f.q} className="group border-b border-rule">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-[18px] font-bold text-primary [&::-webkit-details-marker]:hidden">
+                  <h3>{f.q}</h3>
+                  <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="max-w-3xl pb-5 text-[16px] leading-relaxed text-foreground/80">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Other sectors */}
+      <section aria-labelledby="more-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
+        <h2 id="more-title" className="eyebrow border-t border-rule pt-6 text-[hsl(209_26%_42%)]">
+          Also from Manvanta Essentials
+        </h2>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          {others.map((l) => (
+            <li key={l.slug}>
+              <Link
+                to={`/${l.slug}`}
+                className={cn(
+                  "group flex h-full flex-col justify-between gap-6 rounded-md border border-rule p-6 transition-colors hover:border-primary hover:bg-paper",
+                )}
+              >
+                <span>
+                  <span className="block font-display text-[20px] font-bold text-primary">{l.name}</span>
+                  <span className="mt-2 block text-[14px] leading-relaxed text-muted-foreground">{l.lead}</span>
+                </span>
+                <ArrowUpRight className="h-5 w-5 text-[hsl(209_26%_45%)] group-hover:text-primary" aria-hidden />
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              to="/products"
+              className="group flex h-full flex-col justify-between gap-6 rounded-md border border-rule p-6 transition-colors hover:border-primary hover:bg-paper"
+            >
+              <span>
+                <span className="block font-display text-[20px] font-bold text-primary">Full catalogue</span>
+                <span className="mt-2 block text-[14px] leading-relaxed text-muted-foreground">
+                  Search every grade by name, application and origin.
+                </span>
+              </span>
+              <ArrowUpRight className="h-5 w-5 text-[hsl(209_26%_45%)] group-hover:text-primary" aria-hidden />
+            </Link>
+          </li>
+        </ul>
+      </section>
+    </>
+  );
+}

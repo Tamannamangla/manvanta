@@ -79,7 +79,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "dairy-ingredients",
     name: "Dairy Ingredients",
-    image: "/images/acid_casein.png",
+    image: "/images/acid_casein.webp",
     powder: "#F3EBD8",
     summary:
       "Milk powders, caseins, whey and milk proteins, milk fats and dairy cultures for nutrition, bakery, beverages and dairy products.",
@@ -118,7 +118,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "plant-proteins",
     name: "Plant Proteins",
-    image: "/images/plant_proteins.png",
+    image: "/images/plant_proteins.webp",
     powder: "#EADBB8",
     summary:
       "Rice, soy, pea, wheat and yeast proteins, soy flours and textured soy for plant-based, high-protein and clean-label recipes.",
@@ -139,7 +139,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "cocoa-powder",
     name: "Cocoa Powder & Butter",
-    image: "/images/cocoa_powder.png",
+    image: "/images/cocoa_powder.webp",
     powder: "#6B3A22",
     summary:
       "Natural and alkalized cocoa powders, from light brown to deep black, plus natural cocoa butter, for colour and rich chocolate flavour.",
@@ -159,7 +159,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "flavours",
     name: "Flavours",
-    image: "/images/flavours.png",
+    image: "/images/flavours.webp",
     powder: "#F6EEDC",
     summary:
       "Flavour systems and savoury enhancers: heat-stable and encapsulated flavours, Indian ethnic, fruit, sweet brown and savoury profiles, MSG, yeast extract and seasonings.",
@@ -190,7 +190,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "gums",
     name: "Gums",
-    image: "/images/carrageenan.png",
+    image: "/images/carrageenan.webp",
     powder: "#F1E7CF",
     summary:
       "Carrageenan, gellan, acacia, locust bean, guar, agar, pectin, CMC, xanthan and cellulose ethers for gelling, thickening and stabilising every kind of recipe.",
@@ -235,7 +235,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "starch",
     name: "Starch",
-    image: "/images/starch.png",
+    image: "/images/starch.webp",
     powder: "#FCFCF8",
     summary:
       "Native, resistant, speciality, wheat and modified starches, plus maltodextrin, for texture, stability and clean-label baking, sauces and dressings.",
@@ -260,7 +260,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "sweeteners",
     name: "Sweeteners",
-    image: "/images/sweeteners.png",
+    image: "/images/sweeteners.webp",
     powder: "#FDFDFB",
     summary:
       "Isomalt, isomaltulose, fructose, sucralose, stevia, glucose, syrups, honey and IP/BP/USP, brown and speciality sugars for sweetness, body and sugar reduction across bakery, beverages, dairy and pharma.",
@@ -288,7 +288,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "polyols",
     name: "Polyols",
-    image: "/images/polyols.png",
+    image: "/images/polyols.webp",
     powder: "#FFFFFF",
     summary:
       "Erythritol, maltitol, xylitol and sorbitol (powder and 70% solution) for sugar-free and reduced-sugar confectionery, bakery, beverages and pharma.",
@@ -302,7 +302,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "fatty-esters",
     name: "Oils & Fats",
-    image: "/images/fatty_esters.png",
+    image: "/images/fatty_esters.webp",
     powder: "#F3E3A6",
     summary: "MCT oil from Malaysia, plus bakery shortenings and margarines for puff, cookies and cakes.",
     items: family("fatty-esters", [
@@ -314,7 +314,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "emulsifiers",
     name: "Emulsifiers",
-    image: "/images/emulsifiers.png",
+    image: "/images/emulsifiers.webp",
     powder: "#F5EFD9",
     summary:
       "Distilled monoglycerides, GMS, PGMS, lecithin, DATEM, SSL, PGPR, SMS, cake gel and ice cream systems for softer crumb, better aeration and stable emulsions.",
@@ -334,7 +334,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "bakery-ingredients",
     name: "Bakery Ingredients",
-    image: "/images/bakery_ingredients.png",
+    image: "/images/bakery_ingredients.webp",
     powder: "#F2E6CC",
     summary:
       "Yeast, leavening agents, flour treatment, fibres, multigrain mixes, inclusions and dry mixes for bread, cakes, biscuits and rusk.",
@@ -362,7 +362,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "acids-preservatives",
     name: "Acids & Preservatives",
-    image: "/images/acids_preservatives.png",
+    image: "/images/acids_preservatives.webp",
     powder: "#FBFBF7",
     summary:
       "Food acids, preservatives and antioxidants for acidity, flavour and longer shelf life in bakery, beverages, dairy and savoury products.",
@@ -384,7 +384,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "food-additives",
     name: "Food Additives",
-    image: "/images/food_additives.png",
+    image: "/images/food_additives.webp",
     powder: "#F7F5EE",
     summary:
       "Phosphates, minerals, processing aids, natural colours, vitamins and non-dairy creamers for everyday food production.",

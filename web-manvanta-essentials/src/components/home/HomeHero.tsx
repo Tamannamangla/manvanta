@@ -45,38 +45,41 @@ export function HomeHero() {
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-12 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:px-8 lg:pb-16 lg:pt-16">
         <div className="flex flex-col">
-          <motion.p
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="eyebrow flex items-center gap-3 text-[hsl(209_26%_42%)]"
-          >
-            <span className="h-px w-8 bg-primary/40" aria-hidden />
-            Food ingredient supply · India
-          </motion.p>
+          {/* One H1 for search engines: the keyword line (eyebrow) plus the tagline. Text is visible from the
+              first paint (only a slide, no fade) so it counts as the page's main content straight away. */}
+          <h1 id="hero-title">
+            <span className="eyebrow flex items-center gap-3 text-[hsl(209_26%_42%)]">
+              <span className="h-px w-8 bg-primary/40" aria-hidden />
+              Food ingredients &amp; chemicals supplier · India
+            </span>
+            <motion.span
+              initial={reduce ? false : { y: 14 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 block text-[42px] font-extrabold leading-[1.02] tracking-[-0.035em] text-primary sm:text-[58px] lg:text-[72px]"
+            >
+              Trusted ingredients.
+              <br />
+              <span className="font-semibold text-[hsl(209_26%_45%)]">Reliable partners.</span>
+            </motion.span>
+          </h1>
 
-          <motion.h1
-            id="hero-title"
-            initial={reduce ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 text-[42px] font-extrabold leading-[1.02] tracking-[-0.035em] text-primary sm:text-[58px] lg:text-[72px]"
-          >
-            Trusted ingredients.
-            <br />
-            <span className="font-semibold text-[hsl(209_26%_45%)]">Reliable partners.</span>
-          </motion.h1>
-
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80"
-          >
-            Manvanta Essentials supplies dairy and plant proteins, cocoa, gums, starches, flavours and sweeteners from
-            established producers to food manufacturers across India, with documents, clear terms and one point of
-            contact.
-          </motion.p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">
+            Manvanta Essentials is a Delhi-based wholesale supplier of{" "}
+            <Link to="/food-ingredients" className="font-semibold text-primary underline-offset-4 hover:underline">
+              food ingredients
+            </Link>
+            ,{" "}
+            <Link to="/industrial-chemicals" className="font-semibold text-primary underline-offset-4 hover:underline">
+              food chemicals
+            </Link>{" "}
+            and{" "}
+            <Link to="/specialty-materials" className="font-semibold text-primary underline-offset-4 hover:underline">
+              specialty materials
+            </Link>
+            : dairy and plant proteins, cocoa, gums, starches, flavours and sweeteners from established producers to
+            food manufacturers across India, with documents, clear terms and one point of contact.
+          </p>
 
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -147,6 +150,8 @@ export function HomeHero() {
                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
             </AnimatePresence>
             <span className="eyebrow absolute left-3 top-3 rounded-sm bg-white/90 px-2 py-1 text-primary">

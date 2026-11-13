@@ -28,7 +28,7 @@ export default function About() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 lg:grid-cols-[1.25fr_auto_1fr] lg:px-8">
           <motion.div style={{ y: logoY, rotate: logoRotate }} className="mx-auto w-full max-w-[560px]">
             <motion.img
-              src="/images/manvanta-logo.png"
+              src="/images/manvanta-logo-640.webp"
               alt="Manvanta Essentials"
               initial={{ opacity: 0, scale: 0.92, rotateY: -18 }}
               animate={{ opacity: 1, scale: 1, rotateY: 0 }}
@@ -63,7 +63,7 @@ export default function About() {
         </Reveal>
         <Reveal delay={0.1}>
           <img
-            src="/images/about_bowls.png"
+            src="/images/about_bowls.webp"
             alt="Bowls of cocoa powder, starch and protein powder"
             className="w-full rounded-3xl object-cover"
             loading="lazy"

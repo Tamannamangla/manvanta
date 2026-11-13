@@ -50,7 +50,7 @@ export function HomeIntro() {
             </ol>
             <div className="mt-6 flex items-center gap-4">
               <img
-                src="/images/manvanta-seal.png"
+                src="/images/manvanta-seal-400.webp"
                 alt=""
                 aria-hidden
                 className="h-12 w-12 shrink-0 object-contain"

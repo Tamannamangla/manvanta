@@ -6,8 +6,9 @@ import { defineConfig, type Plugin } from "vite";
 
 import { SITE_URL, llmsFullTxt, llmsTxt, prerenderPages, renderHtml } from "./src/data/seoPages";
 
+const SECTORS = ["/food-ingredients", "/industrial-chemicals", "/specialty-materials"];
 const priority = (p: string) =>
-  p === "/" ? "1.0" : p === "/products" ? "0.9" : p.startsWith("/products/") ? "0.8" : p.startsWith("/product/") ? "0.6" : "0.7";
+  p === "/" ? "1.0" : p === "/products" || SECTORS.includes(p) ? "0.9" : p.startsWith("/products/") ? "0.8" : p.startsWith("/product/") ? "0.6" : "0.7";
 
 /**
  * After the build, writes a ready-made HTML file for every public URL (own title,

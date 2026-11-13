@@ -36,7 +36,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
         <Link to="/" aria-label="Manvanta Essentials home" className="shrink-0">
           <img
-            src="/images/manvanta-logo.png"
+            src="/images/manvanta-logo-640.webp"
             alt="Manvanta Essentials"
             className="h-11 w-auto md:h-12"
             width={1280}

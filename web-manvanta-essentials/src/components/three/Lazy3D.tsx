@@ -25,7 +25,7 @@ function hasWebGL() {
 
 const sealFallback = (
   <div className="flex h-full items-center justify-center">
-    <img src="/images/manvanta-seal.png" alt="" className="w-1/2 max-w-[320px] animate-drift" />
+    <img src="/images/manvanta-seal-400.webp" alt="" className="w-1/2 max-w-[320px] animate-drift" />
   </div>
 );
 

@@ -5,15 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Title, description, canonical and page data are written per page at build time (src/data/seoPages.ts). -->
     <!--seo-head-->
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#384959" />
+    <meta name="author" content="Manvanta Essentials" />
+    <meta name="geo.region" content="IN-DL" />
+    <meta name="geo.placename" content="Delhi" />
     <meta name="application-name" content="Manvanta Essentials" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI assistants" />
     <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full catalogue for AI assistants" />
 
     <meta property="og:site_name" content="Manvanta Essentials" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://manvantaessentials.com/icon.png" />
+    <meta property="og:image" content="https://manvantaessentials.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bowls of cocoa powder, starch and protein powder supplied by Manvanta Essentials" />
     <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://manvantaessentials.com/og-image.jpg" />
 
     <script type="application/ld+json">
       {
@@ -25,18 +34,57 @@
             "name": "Manvanta Essentials",
             "alternateName": ["Manvanta", "manvantaessentials", "manvantaessentials.com"],
             "url": "https://manvantaessentials.com/",
-            "logo": "https://manvantaessentials.com/images/manvanta-logo.png",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://manvantaessentials.com/images/manvanta-logo.png",
+              "width": 1280,
+              "height": 420
+            },
+            "image": "https://manvantaessentials.com/og-image.jpg",
+            "description": "Delhi-based B2B supplier of food ingredients, food chemicals and specialty materials to manufacturers across India.",
             "slogan": "Trusted ingredients. Reliable partners.",
             "email": "manthanmangla@gmail.com",
-            "telephone": "+91-79883-57585"
+            "telephone": "+91-79883-57585",
+            "founder": { "@type": "Person", "name": "Manthan Mangla" },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Kh. No. 152/1, Ground Floor, Budhpur, Bijapur",
+              "addressLocality": "Delhi",
+              "addressRegion": "Delhi",
+              "postalCode": "110036",
+              "addressCountry": "IN"
+            },
+            "areaServed": { "@type": "Country", "name": "India" },
+            "knowsAbout": [
+              "Food ingredients",
+              "Dairy ingredients",
+              "Plant proteins",
+              "Cocoa powder",
+              "Hydrocolloids and gums",
+              "Starch",
+              "Sweeteners and polyols",
+              "Emulsifiers",
+              "Bakery ingredients",
+              "Food acids and preservatives",
+              "Food additives"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "telephone": "+91-79883-57585",
+              "email": "manthanmangla@gmail.com",
+              "areaServed": "IN",
+              "availableLanguage": ["English", "Hindi"]
+            }
           },
           {
-            "@type": "WholesaleStore",
+            "@type": ["WholesaleStore", "LocalBusiness"],
             "@id": "https://manvantaessentials.com/#business",
             "name": "Manvanta Essentials",
-            "description": "B2B supplier of food ingredients, food chemicals and powders to businesses across India.",
+            "description": "B2B supplier of food ingredients, food chemicals and specialty materials to businesses across India. Quotations, technical documents and regular supply.",
             "url": "https://manvantaessentials.com/",
-            "image": "https://manvantaessentials.com/images/manvanta-logo.png",
+            "logo": "https://manvantaessentials.com/images/manvanta-logo.png",
+            "image": "https://manvantaessentials.com/og-image.jpg",
             "telephone": "+91-79883-57585",
             "email": "manthanmangla@gmail.com",
             "founder": { "@type": "Person", "name": "Manthan Mangla" },
@@ -49,13 +97,33 @@
               "addressCountry": "IN"
             },
             "areaServed": { "@type": "Country", "name": "India" },
-            "parentOrganization": { "@id": "https://manvantaessentials.com/#organization" }
+            "currenciesAccepted": "INR",
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=Budhpur+Bijapur+Delhi+110036",
+            "parentOrganization": { "@id": "https://manvantaessentials.com/#organization" },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Manvanta Essentials product catalogue",
+              "url": "https://manvantaessentials.com/products",
+              "itemListElement": [
+                { "@type": "OfferCatalog", "name": "Food Ingredients", "url": "https://manvantaessentials.com/food-ingredients" },
+                { "@type": "OfferCatalog", "name": "Industrial & Food Chemicals", "url": "https://manvantaessentials.com/industrial-chemicals" },
+                { "@type": "OfferCatalog", "name": "Specialty Materials", "url": "https://manvantaessentials.com/specialty-materials" }
+              ]
+            }
           },
           {
             "@type": "WebSite",
+            "@id": "https://manvantaessentials.com/#website",
             "name": "Manvanta Essentials",
             "alternateName": ["Manvanta", "manvantaessentials", "manvantaessentials.com"],
-            "url": "https://manvantaessentials.com/"
+            "url": "https://manvantaessentials.com/",
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "https://manvantaessentials.com/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": { "@type": "EntryPoint", "urlTemplate": "https://manvantaessentials.com/products?q={search_term_string}" },
+              "query-input": "required name=search_term_string"
+            }
           }
         ]
       }
@@ -66,20 +134,46 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts load without blocking the first paint (display=swap shows text immediately). -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap"
+      />
+    </noscript>
+    <link rel="preload" as="image" href="/images/manvanta-logo-640.webp" type="image/webp" />
     <style>
       /* Readable page text shown until the app loads; replaced by the full site. */
       #prerender { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Figtree, system-ui, sans-serif; color: #384959; line-height: 1.6; }
       #prerender a { color: #384959; }
       #prerender nav, #prerender footer { font-size: 0.875rem; padding: 0.75rem 0; border-bottom: 1px solid #d5dde6; }
       #prerender footer { border-top: 1px solid #d5dde6; border-bottom: 0; margin-top: 2rem; }
+      /* With JavaScript on, keep the crawler copy unpainted so the page does not jump when the app takes over. */
+      .js #prerender { visibility: hidden; }
+      /* Branded loading screen while the app starts (JavaScript visitors only). */
+      #boot { display: none; }
+      .js #boot { display: flex; position: fixed; inset: 0; z-index: 50; align-items: center; justify-content: center; background: #fff; }
+      #boot img { width: 220px; height: auto; }
     </style>
+    <script>
+      document.documentElement.classList.add("js");
+      // Safety net: if the app has not started after 8 s, show the readable copy.
+      setTimeout(function () {
+        if (document.getElementById("prerender")) document.documentElement.classList.remove("js");
+      }, 8000);
+    </script>
   </head>
 
   <body>
+    <div id="boot" aria-hidden="true">
+      <img src="/images/manvanta-logo-640.webp" alt="" width="640" height="210" />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

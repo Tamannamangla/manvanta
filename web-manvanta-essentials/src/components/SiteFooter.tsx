@@ -5,6 +5,9 @@ import { cn } from "@/lib/utils";
 import { DownloadCatalog } from "./DownloadCatalog";
 
 const COMPANY = [
+  { to: "/food-ingredients", label: "Food ingredients" },
+  { to: "/industrial-chemicals", label: "Industrial & food chemicals" },
+  { to: "/specialty-materials", label: "Specialty materials" },
   { to: "/why-manvanta", label: "Why Manvanta" },
   { to: "/about", label: "About us" },
   { to: "/contact", label: "Contact" },
@@ -56,7 +59,14 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-12 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.8fr_0.8fr_1.2fr] lg:px-8">
         <div className="sm:col-span-2 lg:col-span-1">
           <div className="inline-block rounded-md bg-white px-4 py-3">
-            <img src="/images/manvanta-logo.png" alt="Manvanta Essentials" className="h-11 w-auto" />
+            <img
+              src="/images/manvanta-logo-640.webp"
+              alt="Manvanta Essentials"
+              className="h-11 w-auto"
+              width={640}
+              height={210}
+              loading="lazy"
+            />
           </div>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/75">
             Food ingredients for manufacturers across India: proteins, sweeteners, starches, flavours,

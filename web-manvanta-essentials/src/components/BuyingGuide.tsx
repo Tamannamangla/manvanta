@@ -1,42 +1,11 @@
-import { useEffect } from "react";
 import type { Category } from "@/data/products";
 import { GUIDES } from "@/data/guides";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Reveal } from "@/components/motion";
-import { SITE_URL } from "@/lib/seo";
 
-/** Per-family buying guide: how to choose, applications and FAQs (with FAQ structured data for Google). */
+/** Per-family buying guide: how to choose, applications and FAQs (FAQ data for Google is written at build time). */
 export function BuyingGuide({ category }: { category: Category }) {
   const guide = GUIDES[category.slug];
-
-  useEffect(() => {
-    if (!guide) return;
-    const el = document.createElement("script");
-    el.type = "application/ld+json";
-    el.dataset.seo = "family";
-    el.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "FAQPage",
-          mainEntity: guide.faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        },
-        {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Products", item: `${SITE_URL}/products` },
-            { "@type": "ListItem", position: 2, name: category.name, item: `${SITE_URL}/products/${category.slug}` },
-          ],
-        },
-      ],
-    });
-    document.head.appendChild(el);
-    return () => el.remove();
-  }, [guide, category.name, category.slug]);
 
   if (!guide) return null;
   const noun = category.name.toLowerCase();

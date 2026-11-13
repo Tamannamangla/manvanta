@@ -1,4 +1,26 @@
+# Search engines and AI assistants are welcome to read and cite this site.
 User-agent: *
 Allow: /
 
+# AI assistants and AI search (ChatGPT, Claude, Perplexity, Gemini, Copilot, Apple)
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+Allow: /
+
 Sitemap: https://manvantaessentials.com/sitemap.xml
+
+# Plain-text summaries for AI assistants:
+# https://manvantaessentials.com/llms.txt
+# https://manvantaessentials.com/llms-full.txt

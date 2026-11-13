@@ -1,6 +1,7 @@
 import { useEffect } from "react";
+import { SITE_URL } from "@/data/seoPages";
 
-export const SITE_URL = "https://manvantaessentials.com";
+export { SITE_URL };
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -38,5 +39,9 @@ export function useSeo(seo: { title: string; description: string; path: string; 
     setMeta("property", "og:url", url);
     setMeta("name", "robots", noindex ? "noindex, follow" : "index, follow");
     setCanonical(url);
+    // Page data written at build time belongs to the first page only; drop it after in-app navigation.
+    document.head.querySelectorAll<HTMLScriptElement>("script[data-path]").forEach((s) => {
+      if (s.dataset.path !== path) s.remove();
+    });
   }, [title, description, path, noindex]);
 }

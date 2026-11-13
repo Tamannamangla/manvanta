@@ -3,22 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manvanta Essentials | Food Ingredients Supplier in Delhi, India</title>
-    <meta
-      name="description"
-      content="Manvanta Essentials is a Delhi-based B2B supplier of food ingredients across India: dairy proteins, cocoa powder, gums, starch, sweeteners, polyols, emulsifiers, bakery ingredients and food additives."
-    />
+    <!-- Title, description, canonical and page data are written per page at build time (src/data/seoPages.ts). -->
+    <!--seo-head-->
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://manvantaessentials.com/" />
+    <meta name="application-name" content="Manvanta Essentials" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI assistants" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full catalogue for AI assistants" />
 
     <meta property="og:site_name" content="Manvanta Essentials" />
-    <meta property="og:title" content="Manvanta Essentials | Food Ingredients Supplier in Delhi, India" />
-    <meta
-      property="og:description"
-      content="Trusted ingredients. Reliable partners. B2B food ingredients supplied to businesses across India."
-    />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://manvantaessentials.com/" />
     <meta property="og:image" content="https://manvantaessentials.com/icon.png" />
     <meta property="og:locale" content="en_IN" />
 
@@ -30,6 +23,7 @@
             "@type": "Organization",
             "@id": "https://manvantaessentials.com/#organization",
             "name": "Manvanta Essentials",
+            "alternateName": ["Manvanta", "manvantaessentials", "manvantaessentials.com"],
             "url": "https://manvantaessentials.com/",
             "logo": "https://manvantaessentials.com/images/manvanta-logo.png",
             "slogan": "Trusted ingredients. Reliable partners.",
@@ -60,6 +54,7 @@
           {
             "@type": "WebSite",
             "name": "Manvanta Essentials",
+            "alternateName": ["Manvanta", "manvantaessentials", "manvantaessentials.com"],
             "url": "https://manvantaessentials.com/"
           }
         ]
@@ -75,6 +70,13 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* Readable page text shown until the app loads; replaced by the full site. */
+      #prerender { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Figtree, system-ui, sans-serif; color: #384959; line-height: 1.6; }
+      #prerender a { color: #384959; }
+      #prerender nav, #prerender footer { font-size: 0.875rem; padding: 0.75rem 0; border-bottom: 1px solid #d5dde6; }
+      #prerender footer { border-top: 1px solid #d5dde6; border-bottom: 0; margin-top: 2rem; }
+    </style>
   </head>
 
   <body>

@@ -9,21 +9,14 @@ import { Catalog } from "@/components/Catalog";
 import { Reveal } from "@/components/motion";
 import { BuyingGuide } from "@/components/BuyingGuide";
 import { useSeo } from "@/lib/seo";
+import { familyMeta } from "@/data/seoPages";
 import NotFound from "./NotFound";
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const category = getCategory(slug);
 
-  useSeo(
-    category
-      ? {
-          title: `${category.name} Supplier in India | Manvanta Essentials`,
-          description: `${category.summary} ${category.items.length} grades, supplied to food businesses across India. Request a quotation from Manvanta Essentials.`,
-          path: `/products/${category.slug}`,
-        }
-      : null,
-  );
+  useSeo(category ? familyMeta(category) : null);
 
   if (!category) return isRetired(slug) ? <Navigate to="/products" replace /> : <NotFound />;
 

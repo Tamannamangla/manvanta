@@ -5,6 +5,7 @@ import { CONTACT } from "@/data/products";
 import { FloatingShapes, Reveal, TiltCard } from "@/components/motion";
 import { DownloadCatalog } from "@/components/DownloadCatalog";
 import { useSeo } from "@/lib/seo";
+import { PAGE_META } from "@/data/seoPages";
 
 const VALUES = [
   { icon: ShieldCheck, title: "Purity", text: "Food-grade ingredients with consistent quality you can trust." },
@@ -14,12 +15,7 @@ const VALUES = [
 
 export default function About() {
   const hero = useRef<HTMLElement>(null);
-  useSeo({
-    title: "About Manvanta Essentials | Food Ingredients Supplier, Delhi",
-    description:
-      "Manvanta Essentials is a Delhi-based supplier of food ingredients to businesses across India, built on purity, transparency and reliable supply.",
-    path: "/about",
-  });
+  useSeo(PAGE_META.about);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
   const logoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 80]);

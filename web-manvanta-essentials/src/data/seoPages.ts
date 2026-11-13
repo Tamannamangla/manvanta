@@ -1,0 +1,332 @@
+/**
+ * Search metadata and readable page text for every public URL. Used by the pages
+ * at runtime (useSeo) and by the build, which writes a ready-made HTML file per URL
+ * so Google sees each page's own title, description and content without running JS.
+ * Relative imports only: vite.config.ts loads this file without path aliases.
+ */
+import { ALL_ITEMS, CATEGORIES, CONTACT, itemLabel, type Category, type Item } from "./products";
+import { GUIDES } from "./guides";
+import { getProductDetail, type ProductDetail } from "./productDetails";
+
+export const SITE_URL = "https://manvantaessentials.com";
+
+export interface PageMeta {
+  title: string;
+  description: string;
+  path: string;
+}
+
+const FAMILY_LIST = CATEGORIES.map((c) => c.name.toLowerCase()).join(", ");
+
+export const PAGE_META = {
+  home: {
+    title: "Manvanta Essentials | Food Ingredients Supplier in Delhi, India",
+    description:
+      "Manvanta Essentials (manvantaessentials.com) is a Delhi-based B2B supplier of food ingredients across India: dairy proteins, cocoa powder, gums, starch, sweeteners, polyols, emulsifiers, bakery ingredients and food additives.",
+    path: "/",
+  },
+  products: {
+    title: "Food Ingredients Catalogue | Manvanta Essentials, India",
+    description: `Browse ${ALL_ITEMS.length} food ingredient grades across ${CATEGORIES.length} families: ${FAMILY_LIST}. B2B supply across India.`,
+    path: "/products",
+  },
+  why: {
+    title: "Why Manvanta | Reliable Food Ingredient Supplier in India",
+    description:
+      "Why food businesses choose Manvanta Essentials: purity, transparent pricing, technical documents and timely supply of food ingredients across India.",
+    path: "/why-manvanta",
+  },
+  about: {
+    title: "About Manvanta Essentials | Food Ingredients Supplier, Delhi",
+    description:
+      "Manvanta Essentials is a Delhi-based supplier of food ingredients to businesses across India, built on purity, transparency and reliable supply.",
+    path: "/about",
+  },
+  contact: {
+    title: "Contact & Request a Quotation | Manvanta Essentials",
+    description: `Request a quotation, technical documents or regular supply of food ingredients. Call ${CONTACT.phone} or email ${CONTACT.email}. Delhi, India.`,
+    path: "/contact",
+  },
+  card: {
+    title: `${CONTACT.name} | Visiting Card | Manvanta Essentials`,
+    description: `Contact ${CONTACT.name}, Manvanta Essentials: phone, email, address and website. Save the contact or download the visiting card.`,
+    path: "/visiting-card",
+  },
+} satisfies Record<string, PageMeta>;
+
+export const familyMeta = (c: Category): PageMeta => ({
+  title: `${c.name} Supplier in India | Manvanta Essentials`,
+  description: `${c.summary} ${c.items.length} grades, supplied to food businesses across India. Request a quotation from Manvanta Essentials.`,
+  path: `/products/${c.slug}`,
+});
+
+export const itemMeta = (i: Item & { category: Category }): PageMeta => ({
+  title: `${itemLabel(i)} | ${i.category.name} Supplier in India | Manvanta Essentials`,
+  description: `Buy ${itemLabel(i)} (${(i.grade ?? "Food grade").toLowerCase()}${
+    i.origin ? `, origin ${i.origin}` : ""
+  }) from Manvanta Essentials, a B2B ${i.category.name.toLowerCase()} supplier serving businesses across India. Request a quotation or technical documents.`,
+  path: `/product/${i.id}`,
+});
+
+/* ---------- Pre-built HTML for the build step ---------- */
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const link = (href: string, text: string) => `<a href="${href}">${esc(text)}</a>`;
+
+const NAV = `<nav aria-label="Main">${[
+  link("/", "Home"),
+  link("/products", "Products"),
+  link("/why-manvanta", "Why Manvanta"),
+  link("/about", "About"),
+  link("/contact", "Contact"),
+].join(" · ")}</nav>`;
+
+const FOOTER = `<footer><p><strong>${CONTACT.brand}</strong>, trusted ingredients, reliable partners.</p><p>${esc(
+  CONTACT.address,
+)}</p><p>Phone: ${link(CONTACT.phoneHref, CONTACT.phone)} · Email: ${link(`mailto:${CONTACT.email}`, CONTACT.email)} · ${link(
+  SITE_URL,
+  CONTACT.website,
+)}</p></footer>`;
+
+const familyLinks = () =>
+  `<ul>${CATEGORIES.map((c) => `<li>${link(`/products/${c.slug}`, c.name)}: ${esc(c.summary)}</li>`).join("")}</ul>`;
+
+const crumbs = (items: [string, string][]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name,
+    item: `${SITE_URL}${path}`,
+  })),
+});
+
+export interface PrerenderPage {
+  meta: PageMeta;
+  body: string;
+  jsonLd?: object[];
+}
+
+/** Every public URL with the readable text the build writes into its HTML file. */
+export function prerenderPages(): PrerenderPage[] {
+  const pages: PrerenderPage[] = [
+    {
+      meta: PAGE_META.home,
+      body: `<h1>Manvanta Essentials: food ingredients supplier in India</h1>
+<p>Trusted ingredients. Reliable partners. Manvanta Essentials is a Delhi-based B2B supplier of food ingredients, food chemicals and powders to manufacturers across India, with ${ALL_ITEMS.length} grades in ${CATEGORIES.length} product families.</p>
+<h2>Product families</h2>${familyLinks()}
+<h2>Enquiries</h2><p>Request a quotation, technical documents or regular supply: ${link("/contact", "contact Manvanta Essentials")}.</p>`,
+    },
+    {
+      meta: PAGE_META.products,
+      body: `<h1>Food ingredients catalogue</h1><p>${esc(PAGE_META.products.description)}</p>${CATEGORIES.map(
+        (c) =>
+          `<h2>${link(`/products/${c.slug}`, c.name)}</h2><ul>${c.items
+            .map((i) => `<li>${link(`/product/${i.id}`, itemLabel(i))}${i.origin ? `, origin ${esc(i.origin)}` : ""}</li>`)
+            .join("")}</ul>`,
+      ).join("")}`,
+      jsonLd: [crumbs([["Products", "/products"]])],
+    },
+    {
+      meta: PAGE_META.why,
+      body: `<h1>Why Manvanta Essentials</h1><p>${esc(PAGE_META.why.description)}</p><h2>Product families</h2>${familyLinks()}`,
+    },
+    {
+      meta: PAGE_META.about,
+      body: `<h1>About Manvanta Essentials</h1><p>${esc(PAGE_META.about.description)}</p>
+<h2>Our values</h2><ul><li>Purity: food-grade ingredients with consistent quality.</li><li>Transparency: clear information and honest dealings.</li><li>Reliability: timely supply and dependable prices.</li></ul>
+<p>Founded by ${esc(CONTACT.name)}.</p>`,
+    },
+    {
+      meta: PAGE_META.contact,
+      body: `<h1>Contact Manvanta Essentials</h1><p>${esc(PAGE_META.contact.description)}</p><p>Enquiry types: quotation, technical documents, regular supply. ${esc(CONTACT.reply)}.</p>`,
+    },
+    {
+      meta: PAGE_META.card,
+      body: `<h1>${esc(CONTACT.name)}, Manvanta Essentials</h1><p>${esc(PAGE_META.card.description)}</p>`,
+    },
+  ];
+
+  for (const c of CATEGORIES) {
+    const g = GUIDES[c.slug];
+    pages.push({
+      meta: familyMeta(c),
+      body: `<h1>${esc(c.name)}</h1><p>${esc(c.summary)}</p>
+<h2>All ${esc(c.name.toLowerCase())} grades</h2><ul>${c.items
+        .map((i) => `<li>${link(`/product/${i.id}`, itemLabel(i))}${i.origin ? `, origin ${esc(i.origin)}` : ""}</li>`)
+        .join("")}</ul>${
+        g
+          ? `<h2>Choosing ${esc(c.name.toLowerCase())} for your product</h2><p>${esc(g.intro)}</p><ol>${g.choose
+              .map((x) => `<li><strong>${esc(x.title)}:</strong> ${esc(x.text)}</li>`)
+              .join("")}</ol><h3>Where it is used</h3><p>${esc(g.applications.join(", "))}</p><h3>Common questions</h3>${g.faqs
+              .map((f) => `<h4>${esc(f.q)}</h4><p>${esc(f.a)}</p>`)
+              .join("")}`
+          : ""
+      }<p>${link(`/contact?product=${c.slug}`, `Request a quotation for ${c.name.toLowerCase()}`)}</p>`,
+      jsonLd: [
+        crumbs([
+          ["Products", "/products"],
+          [c.name, `/products/${c.slug}`],
+        ]),
+        ...(g
+          ? [
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: g.faqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              },
+            ]
+          : []),
+      ],
+    });
+  }
+
+  for (const i of ALL_ITEMS) {
+    const m = itemMeta(i);
+    const label = itemLabel(i);
+    pages.push({
+      meta: m,
+      body: `<h1>${esc(label)}</h1><p>${esc(m.description)}</p><ul><li>Product family: ${link(
+        `/products/${i.category.slug}`,
+        i.category.name,
+      )}</li><li>Grade: ${esc(i.grade ?? "Food grade")}</li>${i.origin ? `<li>Origin: ${esc(i.origin)}</li>` : ""}${
+        i.pack ? `<li>Pack: ${esc(i.pack)}</li>` : ""
+      }<li>Applications: ${esc(i.uses.join(", "))}</li></ul>${detailHtml(getProductDetail(i, i.category))}<p>${link(
+        `/contact?product=${i.id}`,
+        `Request a quotation for ${label}`,
+      )}</p>`,
+      jsonLd: [
+        crumbs([
+          ["Products", "/products"],
+          [i.category.name, `/products/${i.category.slug}`],
+          [label, m.path],
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: label,
+          description: m.description,
+          category: i.category.name,
+          url: `${SITE_URL}${m.path}`,
+          brand: { "@type": "Brand", name: "Manvanta Essentials" },
+          ...(i.origin ? { countryOfOrigin: i.origin.split(/,\s*/)[0] } : {}),
+        },
+      ],
+    });
+  }
+
+  return pages.map((p) => ({ ...p, body: `${NAV}<main>${p.body}</main>${FOOTER}` }));
+}
+
+function detailHtml(d: ProductDetail | undefined): string {
+  if (!d) return "";
+  const list = (title: string, xs?: string[]) =>
+    xs?.length ? `<h2>${title}</h2><ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  return `<h2>Overview</h2>${d.overview.map((p) => `<p>${esc(p)}</p>`).join("")}${list("Benefits", d.benefits)}${list(
+    "Typical applications",
+    d.applications,
+  )}${list("Grades and forms", d.grades)}${(d.specs ?? [])
+    .map(
+      (s) =>
+        `<h2>${esc(s.title ?? "Typical specifications")}</h2><table>${s.rows
+          .map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`)
+          .join("")}</table>`,
+    )
+    .join("")}`;
+}
+
+/* ---------- Plain-text files for AI assistants (llms.txt) ---------- */
+
+const md = (s: string) => s.replace(/\s+/g, " ").trim();
+
+const ABOUT_MD = `> ${PAGE_META.home.description}
+
+Manvanta Essentials is a B2B (business-to-business) supplier of food ingredients, food chemicals and powders, based in Delhi and supplying manufacturers across India only (no exports). Tagline: "Trusted ingredients. Reliable partners." It offers ${ALL_ITEMS.length} grades in ${CATEGORIES.length} product families, with the country of origin shown for each grade.
+
+## Contact
+
+- Founder: ${CONTACT.name}
+- Phone / WhatsApp: ${CONTACT.phone}
+- Email: ${CONTACT.email}
+- Address: ${CONTACT.address}, India
+- Website: ${SITE_URL}
+- Enquiry types: quotation, technical documents, regular supply (${CONTACT.reply.toLowerCase()})
+- Enquiry form: ${SITE_URL}/contact`;
+
+/** Short index for AI assistants: who the company is and where everything is. */
+export function llmsTxt(): string {
+  return `# Manvanta Essentials
+
+${ABOUT_MD}
+
+## Pages
+
+- [Home](${SITE_URL}/): overview of the company and product range
+- [Product catalogue](${SITE_URL}/products): all ${ALL_ITEMS.length} grades, searchable by name, application and origin
+- [Why Manvanta](${SITE_URL}/why-manvanta): purity, transparent pricing, technical documents, timely supply
+- [About](${SITE_URL}/about): company values and founder
+- [Contact and quotations](${SITE_URL}/contact): request a quotation, technical documents or regular supply
+
+## Product families
+
+${CATEGORIES.map((c) => `- [${c.name}](${SITE_URL}/products/${c.slug}): ${md(c.summary)} (${c.items.length} grades)`).join("\n")}
+
+## Optional
+
+- [Full catalogue as text](${SITE_URL}/llms-full.txt): every grade with origin, grade, uses and buying guides
+- [Sitemap](${SITE_URL}/sitemap.xml)
+`;
+}
+
+/** Full catalogue in one plain-text file for AI assistants. */
+export function llmsFullTxt(): string {
+  const fams = CATEGORIES.map((c) => {
+    const g = GUIDES[c.slug];
+    const items = c.items
+      .map((i) => {
+        const d = getProductDetail(i, c);
+        const facts = [
+          `grade: ${i.grade ?? "Food grade"}`,
+          i.origin ? `origin: ${i.origin}` : "",
+          i.pack ? `pack: ${i.pack}` : "",
+          `uses: ${i.uses.join(", ")}`,
+        ]
+          .filter(Boolean)
+          .join("; ");
+        const about = d?.overview[0] ? `\n  ${md(d.overview[0])}` : "";
+        return `- [${itemLabel(i)}](${SITE_URL}/product/${i.id}): ${facts}${about}`;
+      })
+      .join("\n");
+    const guide = g
+      ? `\n\n### Buying guide\n\n${md(g.intro)}\n\n${g.choose.map((x) => `- **${x.title}:** ${md(x.text)}`).join("\n")}\n\nUsed in: ${g.applications.join(", ")}.\n\n${g.faqs
+          .map((f) => `**Q: ${f.q}**\nA: ${md(f.a)}`)
+          .join("\n\n")}`
+      : "";
+    return `## ${c.name}\n\n${md(c.summary)}\nPage: ${SITE_URL}/products/${c.slug}\n\n### Grades\n\n${items}${guide}`;
+  }).join("\n\n");
+  return `# Manvanta Essentials: full product catalogue\n\n${ABOUT_MD}\n\nAll grades are food grade unless stated. Specifications and documents are shared on request. Prices are given by quotation only.\n\n${fams}\n`;
+}
+
+/** Writes the page's own head tags and readable body into the built index.html. */
+export function renderHtml(template: string, page: PrerenderPage): string {
+  const url = `${SITE_URL}${page.meta.path === "/" ? "/" : page.meta.path}`;
+  const head = [
+    `<title>${esc(page.meta.title)}</title>`,
+    `<meta name="description" content="${esc(page.meta.description)}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:title" content="${esc(page.meta.title)}" />`,
+    `<meta property="og:description" content="${esc(page.meta.description)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    ...(page.jsonLd ?? []).map((j) => `<script type="application/ld+json" data-path="${page.meta.path}">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`),
+  ].join("\n    ");
+  return template
+    .replace("<!--seo-head-->", head)
+    .replace('<div id="root"></div>', `<div id="root"><div id="prerender">${page.body}</div></div>`);
+}

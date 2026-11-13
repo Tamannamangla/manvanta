@@ -5,15 +5,12 @@ import { CONTACT, getCategory, getItem, itemLabel } from "@/data/products";
 import { FullQuoteForm, type QuoteLine } from "@/components/QuoteForm";
 import { FloatingShapes, Reveal } from "@/components/motion";
 import { useSeo } from "@/lib/seo";
+import { PAGE_META } from "@/data/seoPages";
 
 export default function Contact() {
   const [params] = useSearchParams();
   const initial = params.get("product");
-  useSeo({
-    title: "Contact & Request a Quotation | Manvanta Essentials",
-    description: `Request a quotation, technical documents or regular supply of food ingredients. Call ${CONTACT.phone} or email ${CONTACT.email}. Delhi, India.`,
-    path: "/contact",
-  });
+  useSeo(PAGE_META.contact);
   const [lines, setLines] = useState<QuoteLine[]>([
     { slug: getItem(initial)?.id ?? getCategory(initial ?? undefined)?.items[0]?.id ?? "", qty: "" },
   ]);

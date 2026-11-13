@@ -29,6 +29,7 @@ import { Reveal } from "@/components/motion";
 import { MiniCard } from "@/components/ProductMiniCard";
 import { cn } from "@/lib/utils";
 import { useSeo } from "@/lib/seo";
+import { itemMeta } from "@/data/seoPages";
 import NotFound from "./NotFound";
 
 type Row = Item & { category: Category };
@@ -44,17 +45,7 @@ export default function ProductPage() {
   const prev = idx > 0 ? siblings[idx - 1] : undefined;
   const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
 
-  useSeo(
-    item
-      ? {
-          title: `${itemLabel(item)} | ${item.category.name} Supplier in India | Manvanta Essentials`,
-          description: `Buy ${itemLabel(item)} (${(item.grade ?? "Food grade").toLowerCase()}${
-            item.origin ? `, origin ${item.origin}` : ""
-          }) from Manvanta Essentials, a B2B ${item.category.name.toLowerCase()} supplier serving businesses across India. Request a quotation or technical documents.`,
-          path: `/product/${item.id}`,
-        }
-      : null,
-  );
+  useSeo(item ? itemMeta(item) : null);
 
   useEffect(() => {
     if (!item) return;

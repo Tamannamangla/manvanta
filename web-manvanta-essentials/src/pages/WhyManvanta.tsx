@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { useSeo } from "@/lib/seo";
+import { PAGE_META } from "@/data/seoPages";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -442,12 +443,7 @@ function SourcingNetwork() {
 }
 
 export default function WhyManvanta() {
-  useSeo({
-    title: "Why Manvanta | Reliable Food Ingredient Supplier in India",
-    description:
-      "Why food businesses choose Manvanta Essentials: purity, transparent pricing, technical documents and timely supply of food ingredients across India.",
-    path: "/why-manvanta",
-  });
+  useSeo(PAGE_META.why);
 
   return (
     <>

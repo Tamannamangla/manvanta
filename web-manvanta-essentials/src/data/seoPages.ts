@@ -10,6 +10,8 @@ import { getProductDetail, type ProductDetail } from "./productDetails";
 import { INDUSTRIES, LANDINGS, LOCATIONS, SECTORS, type Landing } from "./landings";
 import { BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./keywords";
 import { HERO_ITEMS, imageOf } from "./home";
+import { SITE, withSeo } from "./cms";
+import { mediaUrl } from "./productImages";
 
 export const SITE_URL = "https://manvantaessentials.com";
 
@@ -19,6 +21,7 @@ export interface PageMeta {
   path: string;
   /** Search phrases this page should be found for. */
   keywords?: string;
+  noindex?: boolean;
 }
 
 const FAMILY_LIST = CATEGORIES.map((c) => c.name.toLowerCase()).join(", ");
@@ -586,25 +589,59 @@ export function llmsFullTxt(): string {
  * (hydrates) when its JavaScript arrives. Without it, the plain crawler copy is used.
  */
 export function renderHtml(template: string, page: PrerenderPage, appHtml?: string): string {
-  const url = `${SITE_URL}${page.meta.path === "/" ? "/" : page.meta.path}`;
+    const m = withSeo(page.meta);
+  const url = `${SITE_URL}${m.path === "/" ? "/" : m.path}`;
+  const canonical = m.canonical ? (m.canonical.startsWith("/") ? `${SITE_URL}${m.canonical}` : m.canonical) : url;
+  const ga = gaSnippet();
   const head = [
-    `<title>${esc(page.meta.title)}</title>`,
-    `<meta name="description" content="${esc(page.meta.description)}" />`,
-    ...(page.meta.keywords ? [`<meta name="keywords" content="${esc(page.meta.keywords)}" />`] : []),
-    `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:title" content="${esc(page.meta.title)}" />`,
-    `<meta property="og:description" content="${esc(page.meta.description)}" />`,
+    `<title>${esc(m.title)}</title>`,
+    `<meta name="description" content="${esc(m.description)}" />`,
+    ...(m.keywords ? [`<meta name="keywords" content="${esc(m.keywords)}" />`] : []),
+    `<link rel="canonical" href="${esc(canonical)}" />`,
+    `<meta property="og:title" content="${esc(m.ogTitle || m.title)}" />`,
+    `<meta property="og:description" content="${esc(m.ogDescription || m.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
+    // Lets the browser app check that this ready-made page belongs to the address being opened.
+    `<meta name="prerender-path" content="${esc(m.path)}" />`,
+    ...(ga ? [ga] : []),
     // The homepage hero photo is the largest element; let the browser fetch it before the app starts.
     ...(page.meta.path === "/" && HERO_ITEMS[0]
       ? [`<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="${imageOf(HERO_ITEMS[0])}" />`]
       : []),
     ...(page.jsonLd ?? []).map((j) => `<script type="application/ld+json" data-path="${page.meta.path}">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`),
   ].join("\n    ");
-  return template
+  let html = template;
+  if (m.noindex) html = html.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />');
+  if (m.ogImage) {
+    const img = esc(/^https?:/.test(mediaUrl(m.ogImage)) ? mediaUrl(m.ogImage) : `${SITE_URL}${m.ogImage}`);
+    html = html
+      .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${img}" />`)
+      .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${img}" />`);
+  }
+  html = applyContactToTemplate(html);
+  return html
     .replace("<!--seo-head-->", head)
     .replace(
       '<div id="root"></div>',
       () => (appHtml ? `<div id="root">${appHtml}</div>` : `<div id="root"><div id="prerender">${page.body}</div></div>`),
     );
+}
+
+/**
+ * Google Analytics 4, from the admin's Settings. Public pages only: the tag never loads on /admin.
+ * It loads once the page has finished loading so it never slows the first paint.
+ */
+export function gaSnippet(): string {
+  const id = SITE.settings.ga4?.trim();
+  if (!id || !/^G-[A-Z0-9]{4,}$/.test(id)) return "";
+  return `<script>if(location.pathname.indexOf("/admin")!==0&&location.pathname.indexOf("/auth/")!==0){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${id}");addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
+}
+
+/** Business details edited in Settings also update the structured data in the page template. */
+function applyContactToTemplate(html: string): string {
+  const c = SITE.settings.contact;
+  if (!c) return html;
+  if (c.email) html = html.split("manthanmangla@gmail.com").join(esc(c.email));
+  if (c.phone) html = html.split("+91-79883-57585").join(esc(c.phone.trim().replace(/\s+/g, "-")));
+  return html;
 }

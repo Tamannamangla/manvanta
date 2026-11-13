@@ -1,10 +1,11 @@
-import { lazy, type ReactNode } from "react";
+import { lazy, useSyncExternalStore, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Layout } from "@/components/Layout";
+import { getCmsVersion, subscribeCms } from "@/lib/cmsLive";
 
 import Home from "./pages/Home";
 
@@ -19,6 +20,9 @@ const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const VisitingCard = lazy(() => import("./pages/VisitingCard"));
+// The private admin panel (and its sign-in return page) never loads for visitors.
+const AdminApp = lazy(() => import("./admin/AdminApp"));
+const AuthCallback = lazy(() => import("./admin/AuthCallback"));
 
 const queryClient = new QueryClient();
 
@@ -32,8 +36,13 @@ export const AppProviders = ({ children }: { children: ReactNode }) => (
   </QueryClientProvider>
 );
 
-export const AppRoutes = () => (
+export const AppRoutes = () => {
+  // Admin edits that arrive after load redraw every page with the new content (see src/lib/cmsLive.ts).
+  useSyncExternalStore(subscribeCms, getCmsVersion, () => 0);
+  return (
   <Routes>
+    <Route path="/admin/*" element={<AdminApp />} />
+    <Route path="/auth/callback" element={<AuthCallback />} />
     <Route element={<Layout />}>
       <Route path="/" element={<Home />} />
       <Route path="/products" element={<Products />} />
@@ -53,7 +62,8 @@ export const AppRoutes = () => (
       <Route path="*" element={<NotFound />} />
     </Route>
   </Routes>
-);
+  );
+};
 
 const App = () => (
   <AppProviders>

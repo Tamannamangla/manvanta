@@ -5,5 +5,8 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260505.1",
     "wrangler": "^4.154.0"
+  },
+  "dependencies": {
+    "jose": "^6.2.17"
   }
 }

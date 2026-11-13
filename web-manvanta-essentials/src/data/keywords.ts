@@ -97,71 +97,9 @@ export const FAMILY_SEO: Record<string, FamilySeo> = {
  * INS numbers (Codex International Numbering System), matched on group + name.
  * Only single-substance grades with a certain number; blends and premixes are left out.
  */
-const INS: [RegExp, string][] = [
-  [/^Gellan Gum/, "418"],
-  [/^Gum Acacia/, "414"],
-  [/^Locust Bean Gum/, "410"],
-  [/^Guar Gum/, "412"],
-  [/^Agar Agar/, "406"],
-  [/^Pectin /, "440"],
-  [/^Sodium CMC /, "466"],
-  [/^Xanthan Gum /, "415"],
-  [/^Cellulose Ethers Methylcellulose A4/, "461"],
-  [/^Cellulose Ethers HPMC/, "464"],
-  [/^Isomalt$/, "953"],
-  [/^Sucralose$/, "955"],
-  [/^Stevia Tasteprint Reb A$/, "960"],
-  [/^Erythritol$/, "968"],
-  [/^Maltitol$/, "965"],
-  [/^Xylitol$/, "967"],
-  [/^Sorbitol$/, "420"],
-  [/\(DMG\)$/, "471"],
-  [/\(PGMS\)$/, "477"],
-  [/^GMS 40$/, "471"],
-  [/^Soya Lecithin$/, "322"],
-  [/^DATEM$/, "472e"],
-  [/\(SSL\)$/, "481(i)"],
-  [/^PGPR$/, "476"],
-  [/\(SMS\)$/, "491"],
-  [/\(MSG\)$/, "621"],
-  [/^I \+ G$/, "635"],
-  [/^Leavening Sodium Bicarbonate$/, "500(ii)"],
-  [/^Leavening Ammonium Bicarbonate$/, "503(ii)"],
-  [/^Leavening Ammonium Chloride$/, "510"],
-  [/^Leavening SAPP/, "450(i)"],
-  [/\(MCP\)$/, "341(i)"],
-  [/\(SALP\)$/, "541"],
-  [/^Flour Treatment Benzoyl Peroxide/, "928"],
-  [/^Acids Acetic Acid$/, "260"],
-  [/^Acids Lactic Acid$/, "270"],
-  [/^Acids Citric Acid$/, "330"],
-  [/^Acids Malic Acid$/, "296"],
-  [/^Acids Ascorbic Acid$/, "300"],
-  [/^Preservatives Calcium Propionate$/, "282"],
-  [/^Preservatives Sodium Propionate$/, "281"],
-  [/^Preservatives Sorbic Acid$/, "200"],
-  [/^Preservatives Potassium Sorbate$/, "202"],
-  [/^Preservatives Sodium Benzoate$/, "211"],
-  [/\(SMBS\)$/, "223"],
-  [/^Antioxidants TBHQ \/ BHA$/, "319 / 320"],
-  [/\(STPP\)$/, "451(i)"],
-  [/\(TCP\)$/, "341(iii)"],
-  [/\(DCP\)$/, "341(ii)"],
-  [/^Phosphates & Minerals Calcium Carbonate$/, "170(i)"],
-  [/^Phosphates & Minerals Calcium Sulphate$/, "516"],
-  [/^Processing Aids Silica Powder$/, "551"],
-  [/^Processing Aids Glycerine$/, "422"],
-  [/^Processing Aids Propylene Glycol$/, "1520"],
-  [/^Processing Aids Potassium Carbonate$/, "501(i)"],
-  [/^Colours Annatto Colour$/, "160b"],
-  [/^Colours Beta Carotene$/, "160a"],
-];
+/** INS number for a grade, e.g. "415", or undefined when not certain. Set per product in the admin. */
+export const insOf = (i: Pick<Item, "ins">): string | undefined => i.ins || undefined;
 
-/** INS number for a grade, e.g. "415", or undefined when not certain. */
-export const insOf = (i: Pick<Item, "group" | "name">): string | undefined => {
-  const key = `${i.group ? `${i.group} ` : ""}${i.name}`;
-  return INS.find(([re]) => re.test(key))?.[1];
-};
 
 /** "Xanthan Gum 80 & 200 mesh (INS 415), …" for a family, or "" when none. */
 export const familyInsLine = (c: Category): string => {

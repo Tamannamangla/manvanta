@@ -1,9 +1,13 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
+import { cmsRedirectFor } from "@/data/cms";
 import { useSeo } from "@/lib/seo";
 
 const NotFound = () => {
-  const { pathname } = useLocation();
-  useSeo({ title: "Page not found | Manvanta Essentials", description: "This page doesn't exist.", path: pathname, noindex: true });
+  const { pathname, search } = useLocation();
+  // Addresses changed in the admin forward straight away; the next publish makes them true 301s.
+  const moved = cmsRedirectFor(pathname.replace(/\/$/, "") || "/");
+  useSeo(moved ? null : { title: "Page not found | Manvanta Essentials", description: "This page doesn't exist.", path: pathname, noindex: true });
+  if (moved) return <Navigate to={`${moved}${search}`} replace />;
   return (
   <section className="hero-wash flex min-h-[60vh] items-center justify-center px-5">
     <div className="text-center">

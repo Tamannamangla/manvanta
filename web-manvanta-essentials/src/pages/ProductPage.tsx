@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Download,
   ChevronLeft,
   ChevronRight,
   Factory,
@@ -23,7 +24,7 @@ import {
 } from "lucide-react";
 import { CONTACT, getItem, isRetired, itemLabel, type Category, type Item } from "@/data/products";
 import { getProductDetail, type ProductDetail } from "@/data/productDetails";
-import { getProductImage } from "@/data/productImages";
+import { getProductImage, mediaUrl } from "@/data/productImages";
 import { insOf } from "@/data/keywords";
 import { USE_ICONS } from "@/components/UseFilter";
 import { QuickQuote } from "@/components/QuoteForm";
@@ -125,7 +126,7 @@ export default function ProductPage() {
             animate={{ scale: 1 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            <ZoomPhoto src={image} alt={`${itemLabel(item)} in use`} />
+            <Gallery item={item} main={image} />
           </motion.div>
 
           <motion.div
@@ -176,6 +177,26 @@ export default function ProductPage() {
                 })}
               </ul>
             </div>
+
+            {!!item.downloads?.length && (
+              <div className="mt-6">
+                <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Downloads</p>
+                <ul className="flex flex-wrap gap-2">
+                  {item.downloads.map((f) => (
+                    <li key={f.src}>
+                      <a
+                        href={mediaUrl(f.src)}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-2 text-sm font-semibold text-primary transition hover:-translate-y-0.5 hover:border-leaf hover:shadow-md active:scale-95"
+                      >
+                        <Download className="h-4 w-4 text-leaf" aria-hidden /> {f.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="mt-7 flex flex-wrap gap-3">
               <button
@@ -230,6 +251,36 @@ export default function ProductPage() {
 }
 
 /* ------------------------------------------------------------------ */
+
+/** Main photo, plus thumbnails when the admin added more photos. */
+function Gallery({ item, main }: { item: Row; main: string }) {
+  const photos = [{ src: main, alt: `${itemLabel(item)} in use` }, ...(item.images ?? []).map((p) => ({ src: mediaUrl(p.src), alt: p.alt }))];
+  const [shown, setShown] = useState(0);
+  const cur = photos[shown] ?? photos[0];
+  if (photos.length === 1) return <ZoomPhoto src={main} alt={`${itemLabel(item)} in use`} />;
+  return (
+    <div>
+      <ZoomPhoto src={cur.src} alt={cur.alt} />
+      <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+        {photos.map((p, n) => (
+          <button
+            key={p.src}
+            type="button"
+            onClick={() => setShown(n)}
+            aria-label={`Show photo ${n + 1}: ${p.alt}`}
+            aria-pressed={n === shown}
+            className={cn(
+              "h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-white transition active:scale-95",
+              n === shown ? "border-accent" : "border-transparent opacity-75 hover:opacity-100",
+            )}
+          >
+            <img src={p.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function ZoomPhoto({ src, alt }: { src: string; alt: string }) {
   const reduce = useReducedMotion();

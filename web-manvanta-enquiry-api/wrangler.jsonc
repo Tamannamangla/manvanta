@@ -4,5 +4,10 @@
   "compatibility_date": "2026-04-29",
   "compatibility_flags": [
     "nodejs_compat"
-  ]
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "CMS", "class_name": "CmsDb" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CmsDb"] }],
+  "kv_namespaces": [{ "binding": "CACHE" }]
 }

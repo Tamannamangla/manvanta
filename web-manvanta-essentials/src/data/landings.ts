@@ -7,6 +7,7 @@
 import { ALL_ITEMS } from "./products";
 import { COMMON_FAQS, COMMON_POINTS, fam, section, type Landing } from "./landingKit";
 import { INDUSTRIES } from "./industries";
+import { SITE, onCmsUpdate, type LandingOverride } from "./cms";
 import { LOCATIONS } from "./locations";
 
 export type { Landing, LandingSection, LandingKind } from "./landingKit";
@@ -155,3 +156,26 @@ export { INDUSTRIES, LOCATIONS };
 export const LANDINGS: Landing[] = [...SECTORS, ...INDUSTRIES, ...LOCATIONS];
 
 export const getLanding = (slug: string | undefined) => LANDINGS.find((l) => l.slug === slug);
+
+/* Text edited in the admin (headline, intro, FAQs) replaces the written defaults. */
+type Editable = Pick<Landing, "eyebrow" | "h1" | "lead" | "intro" | "faqs">;
+const DEFAULTS = new Map<string, Editable>(
+  LANDINGS.map((l) => [l.slug, { eyebrow: l.eyebrow, h1: l.h1, lead: l.lead, intro: [...l.intro], faqs: [...l.faqs] }]),
+);
+
+/** The written defaults for a landing page, before admin edits (shown in the admin). */
+export const landingDefaults = (slug: string) => DEFAULTS.get(slug);
+
+function applyOverrides() {
+  for (const l of LANDINGS) {
+    const base = DEFAULTS.get(l.slug)!;
+    const o: LandingOverride = SITE.landings[`/${l.slug}`] ?? {};
+    l.eyebrow = o.eyebrow || base.eyebrow;
+    l.h1 = o.h1 || base.h1;
+    l.lead = o.lead || base.lead;
+    l.intro = o.intro?.length ? o.intro : base.intro;
+    l.faqs = o.faqs?.length ? o.faqs : base.faqs;
+  }
+}
+applyOverrides();
+onCmsUpdate(applyOverrides);

@@ -1,6 +1,8 @@
 # Search engines and AI assistants are welcome to read and cite this site.
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /auth/
 
 # AI assistants and AI search (ChatGPT, Claude, Perplexity, Gemini, Copilot, Apple)
 User-agent: GPTBot
@@ -18,6 +20,8 @@ User-agent: Bingbot
 User-agent: CCBot
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /admin
+Disallow: /auth/
 
 Sitemap: https://manvantaessentials.com/sitemap.xml
 

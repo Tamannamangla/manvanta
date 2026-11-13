@@ -24,3 +24,9 @@ export async function render(url: string): Promise<string> {
   // The page head already preloads what matters (logo, homepage hero photo).
   return html.replace(/<link rel="preload" as="image"[^>]*\/?>/g, "");
 }
+
+// The build step (vite.config.ts) takes the page list, SEO and redirects from this same bundle, so
+// they always match the content snapshot the pages were rendered from.
+export { prerenderPages, renderHtml, llmsTxt, llmsFullTxt, SITE_URL } from "./data/seoPages";
+export { redirectRules } from "./data/products";
+export { withSeo } from "./data/cms";

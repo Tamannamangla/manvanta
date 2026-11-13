@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { CATEGORIES, CONTACT, INDIAN_CITIES, getItem, itemLabel, type Category } from "@/data/products";
 import { BACKEND_URL } from "@/lib/backend";
+import { visitSource } from "@/lib/source";
 import { cn } from "@/lib/utils";
 
 export interface QuoteLine {
@@ -31,6 +32,17 @@ export async function sendQuote(
   fields: Record<string, string>,
   lines: QuoteLine[],
   opts: { files?: File[]; unit?: string } = {},
+) {
+  await deliverQuote(fields, lines, opts);
+  // Google Analytics 4 conversion (only when the tag is installed: public pages).
+  const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+  gtag?.("event", "generate_lead", { form: fields.subject || "Quote request", page_path: location.pathname });
+}
+
+async function deliverQuote(
+  fields: Record<string, string>,
+  lines: QuoteLine[],
+  opts: { files?: File[]; unit?: string },
 ) {
   const unit = opts.unit ?? "kg";
   const resolved = lines
@@ -90,7 +102,16 @@ async function sendViaServer(
   unit: string,
   files?: File[],
 ) {
-  const body = { ...fields, page: window.location.href, unit };
+  const src = visitSource();
+  const body: Record<string, string> = {
+    ...fields,
+    page: window.location.href,
+    unit,
+    // How the visitor arrived, shown with the enquiry in the admin panel.
+    landing: src?.landing ?? "",
+    referrer: src?.referrer ?? "",
+    utm: src && Object.keys(src.utm).length ? JSON.stringify(src.utm) : "",
+  };
   let init: RequestInit;
   if (files?.length) {
     const form = new FormData();

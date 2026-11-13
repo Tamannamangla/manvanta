@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { SITE_URL } from "@/data/seoPages";
+import { withSeo } from "@/data/cms";
+import { mediaUrl } from "@/data/productImages";
 
 export { SITE_URL };
 
@@ -30,7 +32,8 @@ function setCanonical(href: string) {
 export function useSeo(
   seo: { title: string; description: string; path: string; keywords?: string; noindex?: boolean } | null,
 ) {
-  const { title, description, path, keywords, noindex } = seo ?? {};
+  const m = seo ? withSeo(seo) : null;
+  const { title, description, path, keywords, noindex, canonical, ogTitle, ogDescription, ogImage } = m ?? {};
   useEffect(() => {
     if (!title || !description || path === undefined) return;
     const url = `${SITE_URL}${path === "/" ? "/" : path}`;
@@ -41,14 +44,18 @@ export function useSeo(
     } else {
       document.head.querySelector<HTMLMetaElement>('meta[name="keywords"]')?.remove();
     }
-    setMeta("property", "og:title", title);
-    setMeta("property", "og:description", description);
+    setMeta("property", "og:title", ogTitle || title);
+    setMeta("property", "og:description", ogDescription || description);
     setMeta("property", "og:url", url);
+    if (ogImage) {
+      const img = mediaUrl(ogImage);
+      setMeta("property", "og:image", /^https?:/.test(img) ? img : `${SITE_URL}${img}`);
+    }
     setMeta("name", "robots", noindex ? "noindex, follow" : "index, follow");
-    setCanonical(url);
+    setCanonical(canonical ? (canonical.startsWith("/") ? `${SITE_URL}${canonical}` : canonical) : url);
     // Page data written at build time belongs to the first page only; drop it after in-app navigation.
     document.head.querySelectorAll<HTMLScriptElement>("script[data-path]").forEach((s) => {
       if (s.dataset.path !== path) s.remove();
     });
-  }, [title, description, path, keywords, noindex]);
+  }, [title, description, path, keywords, noindex, canonical, ogTitle, ogDescription, ogImage]);
 }

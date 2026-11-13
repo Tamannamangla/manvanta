@@ -1,12 +1,32 @@
 /**
- * Manvanta enquiry relay.
+ * Manvanta private server: enquiry relay and admin panel API.
  *
- * The website sends only product ids, quantities and the visitor's form fields. This server
- * adds the confidential supplier for each product (SUPPLIERS never leaves the server) and
- * forwards the enquiry to the owner's inbox through FormSubmit. Responses carry no supplier
- * data: only { ok: true } or { error }.
+ * Enquiries: the website sends only product ids, quantities and the visitor's form fields. Each
+ * enquiry is saved in the admin database first, then this server adds the confidential supplier
+ * for each product and forwards it to the owner's inbox through FormSubmit. Responses carry no
+ * supplier data: only { ok: true } or { error }.
+ *
+ * Admin: /admin/* needs a signed-in Google account on the admin list (Rork Auth). /cms/* and
+ * /media/* are public and never include supplier data.
  */
-import { SUPPLIERS } from "./suppliers";
+import { createRemoteJWKSet, decodeJwt, jwtVerify } from "jose";
+import type { CmsDb, EnquiryInput } from "./cms";
+
+export { CmsDb } from "./cms";
+
+interface Env {
+  CMS: DurableObjectNamespace<CmsDb>;
+  CACHE: KVNamespace;
+  /** Local development only: acts as this admin on localhost. Ignored everywhere else. */
+  DEV_AUTH_EMAIL?: string;
+  /** Local development only: "1" skips the email step on localhost. */
+  DEV_SKIP_EMAIL?: string;
+}
+
+// The project's id (EXPO_PUBLIC_PROJECT_ID): the audience of its sign-in tokens.
+const PROJECT_ID = "i9a5mvzrdkc2tsqpoq1m2";
+const JWKS = createRemoteJWKSet(new URL("https://api.rork.com/.well-known/jwks.json"));
+const MAX_MEDIA_BYTES = 20 * 1024 * 1024;
 
 const INBOX = "manthanmangla@gmail.com";
 const SITE = "https://manvantaessentials.com";
@@ -14,7 +34,7 @@ const MAX_FILES_BYTES = 10 * 1024 * 1024;
 const MAX_FILES = 10;
 const MAX_LINES = 60;
 
-const FIELDS = ["company", "name", "email", "phone", "city", "notes", "subject", "page"] as const;
+const FIELDS = ["company", "name", "email", "phone", "city", "notes", "subject", "page", "landing", "referrer", "utm"] as const;
 type Field = (typeof FIELDS)[number];
 const FIELD_LIMITS: Record<Field, number> = {
   company: 160,
@@ -25,6 +45,9 @@ const FIELD_LIMITS: Record<Field, number> = {
   notes: 4000,
   subject: 120,
   page: 300,
+  landing: 300,
+  referrer: 300,
+  utm: 600,
 };
 
 interface Line {
@@ -58,8 +81,8 @@ function corsHeaders(origin: string | null): Record<string, string> {
   const ok = allowedOrigin(origin);
   return {
     ...(ok ? { "Access-Control-Allow-Origin": ok } : {}),
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
     "Cache-Control": "no-store",
@@ -82,17 +105,32 @@ function parseLines(raw: unknown): Line[] {
 }
 
 /** "Category: Product (Supplier) · Origin: Country — 500 kg". The supplier is looked up here, never sent by the browser. */
-function productText(lines: Line[], unit: string): string {
+function productText(lines: Line[], unit: string, suppliers: Record<string, string>): string {
   return lines
     .map((l) => {
-      const supplier = SUPPLIERS[l.id];
+      const supplier = suppliers[l.id];
       const name = l.label || l.id;
       return `${name}${supplier ? ` (${supplier})` : ""}${l.origin ? ` · Origin: ${l.origin}` : ""} — ${l.qty || "?"} ${unit}`;
     })
     .join("\n");
 }
 
-function buildPayload(f: Record<Field, string>, lines: Line[], unit: string): Record<string, string> {
+function sourceText(f: Record<Field, string>): string {
+  const parts: string[] = [];
+  if (f.referrer) parts.push(`From ${f.referrer}`);
+  else parts.push("Direct or unknown");
+  if (f.landing) parts.push(`landed on ${f.landing}`);
+  try {
+    const utm = f.utm ? (JSON.parse(f.utm) as Record<string, string>) : {};
+    const tags = Object.entries(utm).map(([k, v]) => `${k}=${v}`);
+    if (tags.length) parts.push(tags.join(", "));
+  } catch {
+    /* ignore */
+  }
+  return parts.join(" · ");
+}
+
+function buildPayload(f: Record<Field, string>, lines: Line[], unit: string, suppliers: Record<string, string>, savedId?: number): Record<string, string> {
   const payload: Record<string, string> = {
     _subject: `${f.subject || "Quote request"} — ${f.company || f.name || "New enquiry"}${f.email ? ` (${f.email})` : ""}`,
     _template: "table",
@@ -103,9 +141,11 @@ function buildPayload(f: Record<Field, string>, lines: Line[], unit: string): Re
     email: f.email,
     Phone: f.phone,
     "Delivery city": f.city,
-    Products: productText(lines, unit),
+    Products: productText(lines, unit, suppliers),
     Notes: f.notes,
     Page: f.page,
+    Source: sourceText(f),
+    "Admin panel": savedId ? `https://manvanta-essentials.rork.app/admin/enquiries/${savedId}` : "",
   };
   if (f.email) payload._replyto = f.email;
   for (const k of Object.keys(payload)) if (!payload[k]) delete payload[k];
@@ -139,7 +179,7 @@ async function forwardWithFiles(payload: Record<string, string>, files: File[]):
   if (res.status >= 400) throw new Error(`FormSubmit ${res.status}`);
 }
 
-async function handleEnquiry(request: Request, cors: Record<string, string>): Promise<Response> {
+async function handleEnquiry(request: Request, cors: Record<string, string>, env: Env, ctx: ExecutionContext): Promise<Response> {
   const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
 
   const length = Number(request.headers.get("Content-Length") || 0);
@@ -170,7 +210,7 @@ async function handleEnquiry(request: Request, cors: Record<string, string>): Pr
 
   const f = Object.fromEntries(FIELDS.map((k) => [k, clean(raw[k], FIELD_LIMITS[k])])) as Record<Field, string>;
   const lines = parseLines(raw.lines);
-  const unit = clean(raw.unit, 10) || "kg";
+  const unit = clean(raw.unit, 20) || "kg";
   const dryRun = raw.dryRun === true || raw.dryRun === "true";
 
   files = files.filter((file) => file.size > 0).slice(0, MAX_FILES);
@@ -181,25 +221,227 @@ async function handleEnquiry(request: Request, cors: Record<string, string>): Pr
   if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return reply({ error: "invalid_email" }, 400);
   if (!lines.length && !f.notes && !files.length) return reply({ error: "empty" }, 400);
 
-  const payload = buildPayload(f, lines, unit);
-  // Dry run validates without sending email. It reveals nothing beyond what the visitor sent.
+  // Dry run validates without saving or sending email. It reveals nothing beyond what the visitor sent.
   if (dryRun) return reply({ ok: true, dryRun: true, lines: lines.length, files: files.length });
 
+  const db = env.CMS.getByName("main");
+
+  // 1. Save it, so it is never lost even if the email fails.
+  let savedId: number | undefined;
+  try {
+    const input: EnquiryInput = { fields: f, lines, unit, files: files.map((x) => ({ name: x.name.slice(0, 160), size: x.size, type: x.type })) };
+    savedId = await db.addEnquiry(input);
+    for (const [n, file] of files.entries())
+      await env.CACHE.put(`enqfile:${savedId}:${n}`, await file.arrayBuffer(), { metadata: { type: file.type, name: file.name } });
+  } catch (err) {
+    console.error("enquiry save failed", err instanceof Error ? err.message : String(err));
+  }
+
+  // 2. Email it to the owner, with the private supplier names.
+  let suppliers: Record<string, string> = {};
+  try {
+    suppliers = await db.suppliersFor(lines.map((l) => l.id).filter(Boolean));
+  } catch {
+    /* send without suppliers */
+  }
+  const payload = buildPayload(f, lines, unit, suppliers, savedId);
+  const local = ["localhost", "127.0.0.1"].includes(new URL(request.url).hostname);
+  if (local && env.DEV_SKIP_EMAIL === "1") return reply({ ok: true, saved: !!savedId, emailSkipped: true });
   try {
     if (files.length) await forwardWithFiles(payload, files);
     else await forwardJson(payload);
+    if (savedId) ctx.waitUntil(db.setEmailStatus(savedId, true));
   } catch (err) {
-    console.error("enquiry forward failed", err instanceof Error ? err.message : String(err));
-    return reply({ error: "send_failed" }, 502);
+    const message = err instanceof Error ? err.message : String(err);
+    console.error("enquiry forward failed", message);
+    if (!savedId) return reply({ error: "send_failed" }, 502);
+    ctx.waitUntil(db.setEmailStatus(savedId, false, message));
   }
   return reply({ ok: true });
 }
 
+// ---------- admin ----------
+
+interface Identity {
+  email: string;
+  name?: string;
+}
+
+/** The signed-in Google account, verified by the platform (or by checking the token here). */
+async function identify(request: Request, env: Env, url: URL): Promise<Identity | null> {
+  if (env.DEV_AUTH_EMAIL && (url.hostname === "localhost" || url.hostname === "127.0.0.1")) return { email: env.DEV_AUTH_EMAIL };
+  const header = request.headers.get("X-Rork-User-Email");
+  if (header) return { email: header, name: request.headers.get("X-Rork-User-Name") ?? undefined };
+  const auth = request.headers.get("Authorization");
+  const token = auth?.startsWith("Bearer ") ? auth.slice(7) : null;
+  if (!token) return null;
+  try {
+    const { payload } = await jwtVerify(token, JWKS, { issuer: "https://api.rork.com", audience: PROJECT_ID, algorithms: ["RS256"] });
+    const email = typeof payload.email === "string" ? payload.email : "";
+    return email ? { email, name: typeof payload.name === "string" ? payload.name : undefined } : null;
+  } catch {
+    // Expired or not for this app: decodeJwt is only used to log which.
+    try {
+      const p = decodeJwt(token);
+      console.warn("admin token rejected", p.exp && p.exp * 1000 < Date.now() ? "expired" : "invalid");
+    } catch {
+      /* not a token */
+    }
+    return null;
+  }
+}
+
+const randomId = () => {
+  const b = new Uint8Array(8);
+  crypto.getRandomValues(b);
+  return Array.from(b, (x) => x.toString(36).padStart(2, "0")).join("").slice(0, 12);
+};
+const safeName = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9.]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80) || "file";
+
+const csvCell = (v: unknown) => {
+  const s = String(v ?? "");
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+const xmlCell = (v: unknown) =>
+  String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/\n/g, "&#10;");
+
+type Enq = Record<string, unknown> & { lines: { label: string; id: string; origin: string; qty: string }[]; utm: Record<string, string> };
+const EXPORT_COLUMNS: [string, (e: Enq) => unknown][] = [
+  ["ID", (e) => e.id],
+  ["Date", (e) => new Date(Number(e.created_at)).toISOString().replace("T", " ").slice(0, 16)],
+  ["Type", (e) => e.type],
+  ["Status", (e) => e.status],
+  ["Company", (e) => e.company],
+  ["Contact person", (e) => e.name],
+  ["Email", (e) => e.email],
+  ["Phone", (e) => e.phone],
+  ["City", (e) => e.city],
+  ["Products", (e) => e.lines.map((l) => `${l.label || l.id}${l.origin ? ` (${l.origin})` : ""} — ${l.qty || "?"} ${e.unit}`).join("; ")],
+  ["Message", (e) => e.notes],
+  ["Page", (e) => e.page],
+  ["Landing page", (e) => e.landing],
+  ["Referrer", (e) => e.referrer],
+  ["Campaign", (e) => Object.entries(e.utm || {}).map(([k, v]) => `${k}=${v}`).join(", ")],
+  ["Email sent", (e) => e.email_status],
+];
+
+async function handleAdmin(request: Request, env: Env, url: URL, cors: Record<string, string>): Promise<Response> {
+  const json = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
+  const who = await identify(request, env, url);
+  if (!who) return json({ error: "sign_in_required" }, 401);
+  const db = env.CMS.getByName("main");
+  const role = await db.roleOf(who.email);
+  if (!role) return json({ error: "not_authorised", email: who.email }, 403);
+  const path = url.pathname;
+  const query = Object.fromEntries(url.searchParams);
+  const method = request.method;
+  const canWrite = role !== "viewer";
+
+  // Enquiry export: CSV (opens in Excel) or an Excel workbook.
+  const exp = path.match(/^\/admin\/enquiries\/export\.(csv|xls)$/);
+  if (exp && method === "GET") {
+    const rows = (await db.enquiryExport(query)) as Enq[];
+    const stamp = new Date().toISOString().slice(0, 10);
+    if (exp[1] === "csv") {
+      const text = [EXPORT_COLUMNS.map((c) => c[0]).join(","), ...rows.map((r) => EXPORT_COLUMNS.map(([, f]) => csvCell(f(r))).join(","))].join("\r\n");
+      return new Response(`\uFEFF${text}`, {
+        headers: { ...cors, "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="manvanta-enquiries-${stamp}.csv"` },
+      });
+    }
+    const row = (cells: unknown[]) => `<Row>${cells.map((c) => `<Cell><Data ss:Type="String">${xmlCell(c)}</Data></Cell>`).join("")}</Row>`;
+    const xml = `<?xml version="1.0"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Enquiries"><Table>${row(EXPORT_COLUMNS.map((c) => c[0]))}${rows.map((r) => row(EXPORT_COLUMNS.map(([, f]) => f(r)))).join("")}</Table></Worksheet></Workbook>`;
+    return new Response(xml, {
+      headers: { ...cors, "Content-Type": "application/vnd.ms-excel", "Content-Disposition": `attachment; filename="manvanta-enquiries-${stamp}.xls"` },
+    });
+  }
+
+  // An enquiry's attached file (admins only).
+  const att = path.match(/^\/admin\/enquiries\/(\d+)\/files\/(\d+)$/);
+  if (att && method === "GET") {
+    const files = await db.enquiryFiles(Number(att[1]));
+    const meta = files?.[Number(att[2])];
+    const data = meta && (await env.CACHE.get(`enqfile:${att[1]}:${att[2]}`, "arrayBuffer"));
+    if (!meta || !data) return json({ error: "File not found" }, 404);
+    return new Response(data, {
+      headers: {
+        ...cors,
+        "Content-Type": meta.type || "application/octet-stream",
+        "Content-Disposition": `attachment; filename="${safeName(meta.name)}"`,
+      },
+    });
+  }
+
+  // Upload a new file, or replace one in place (same address).
+  const up = path.match(/^\/admin\/media(?:\/([a-z0-9]+)\/replace)?$/);
+  if (up && method === "POST") {
+    if (!canWrite) return json({ error: "Your role is view-only." }, 403);
+    let form: FormData;
+    try {
+      form = await request.formData();
+    } catch {
+      return json({ error: "Upload a file" }, 400);
+    }
+    const file = form.get("file");
+    if (!file || typeof file === "string") return json({ error: "Upload a file" }, 400);
+    const f = file as File;
+    const type = f.type;
+    if (!["image/webp", "image/jpeg", "image/png", "image/avif", "application/pdf", "image/svg+xml"].includes(type))
+      return json({ error: "Upload a WebP, JPEG, PNG or AVIF image, or a PDF" }, 415);
+    if (f.size > MAX_MEDIA_BYTES) return json({ error: "Files can be up to 20 MB" }, 413);
+    const width = Number(form.get("width")) || 0;
+    const height = Number(form.get("height")) || 0;
+    const data = await f.arrayBuffer();
+    if (up[1]) {
+      const info = await db.mediaInfo(up[1]);
+      if (!info) return json({ error: "File not found" }, 404);
+      await env.CACHE.put(`media:${info.id}`, data, { metadata: { type } });
+      await db.replaceMedia(who.email, info.id, { type, size: f.size, width, height });
+      return json({ id: info.id, src: `/media/${info.id}/${info.name}` });
+    }
+    const alt = clean(form.get("alt"), 200);
+    const ext = type === "application/pdf" ? "pdf" : type.split("/")[1]!.replace("svg+xml", "svg").replace("jpeg", "jpg");
+    const base = safeName(String(form.get("name") || f.name).replace(/\.[a-z0-9]+$/i, ""));
+    const id = randomId();
+    const name = `${base}.${ext}`;
+    await env.CACHE.put(`media:${id}`, data, { metadata: { type } });
+    await db.recordMedia(who.email, { id, name, type, size: f.size, alt, width, height });
+    return json({ id, src: `/media/${id}/${name}`, name });
+  }
+
+  let body: unknown = null;
+  if (method !== "GET" && method !== "DELETE") {
+    try {
+      const text = await request.text();
+      body = text ? JSON.parse(text) : {};
+    } catch {
+      return json({ error: "bad_request" }, 400);
+    }
+  }
+  const res = await db.admin({ email: who.email, name: who.name }, method, path, query, body);
+  // A deleted media file also leaves file storage.
+  if (res.status === 200 && method === "DELETE" && path.startsWith("/admin/media/")) {
+    const r = JSON.parse(res.json) as { deleted?: string };
+    if (r.deleted) await env.CACHE.delete(`media:${r.deleted}`);
+  }
+  return new Response(res.json, { status: res.status, headers: { ...cors, "Content-Type": "application/json" } });
+}
+
 export default {
-  async fetch(request: Request): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const origin = request.headers.get("Origin");
     const cors = corsHeaders(origin);
     const url = new URL(request.url);
+    const publicHeaders = { "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" };
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (url.pathname === "/ping") return Response.json({ ok: true }, { headers: cors });
@@ -207,8 +449,38 @@ export default {
     if (url.pathname === "/enquiry") {
       if (request.method !== "POST") return Response.json({ error: "method_not_allowed" }, { status: 405, headers: cors });
       if (!allowedOrigin(origin)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
-      return handleEnquiry(request, cors);
+      return handleEnquiry(request, cors, env, ctx);
+    }
+
+    // Public: the website's content version and content. Never includes supplier data.
+    if (url.pathname === "/cms/version" && request.method === "GET") {
+      const version = await env.CMS.getByName("main").version();
+      return Response.json({ version }, { headers: { ...publicHeaders, "Cache-Control": "public, max-age=20" } });
+    }
+    if (url.pathname === "/cms/public" && request.method === "GET") {
+      const body = await env.CMS.getByName("main").publicSnapshot();
+      if (!body) return Response.json({ error: "not_set_up" }, { status: 404, headers: { ...publicHeaders, "Cache-Control": "no-store" } });
+      return new Response(body, { headers: { ...publicHeaders, "Content-Type": "application/json", "Cache-Control": "public, max-age=20" } });
+    }
+
+    // Public: images and PDFs from the media library.
+    const media = url.pathname.match(/^\/media\/([a-z0-9]+)\/[^/]+$/);
+    if (media && request.method === "GET") {
+      const { value, metadata } = await env.CACHE.getWithMetadata<{ type?: string }>(`media:${media[1]}`, "arrayBuffer");
+      if (!value) return new Response("Not found", { status: 404, headers: publicHeaders });
+      return new Response(value, {
+        headers: {
+          ...publicHeaders,
+          "Content-Type": metadata?.type || "application/octet-stream",
+          "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+        },
+      });
+    }
+
+    if (url.pathname.startsWith("/admin/") || url.pathname === "/admin") {
+      if (origin && !allowedOrigin(origin)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
+      return handleAdmin(request, env, url, cors);
     }
     return Response.json({ error: "not_found" }, { status: 404, headers: cors });
   },
-} satisfies ExportedHandler;
+} satisfies ExportedHandler<Env>;

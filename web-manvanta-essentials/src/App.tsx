@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -21,30 +21,41 @@ const VisitingCard = lazy(() => import("./pages/VisitingCard"));
 
 const queryClient = new QueryClient();
 
-const App = () => (
+/** Shared by the browser app and the build-time renderer (src/entry-server.tsx). */
+export const AppProviders = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/products/:slug" element={<ProductDetail />} />
-            <Route path="/product/:id" element={<ProductPage />} />
-            <Route path="/food-ingredients" element={<Landing />} />
-            <Route path="/industrial-chemicals" element={<Landing />} />
-            <Route path="/specialty-materials" element={<Landing />} />
-            <Route path="/why-manvanta" element={<WhyManvanta />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/visiting-card" element={<VisitingCard />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      {children}
     </TooltipProvider>
   </QueryClientProvider>
+);
+
+export const AppRoutes = () => (
+  <Routes>
+    <Route element={<Layout />}>
+      <Route path="/" element={<Home />} />
+      <Route path="/products" element={<Products />} />
+      <Route path="/products/:slug" element={<ProductDetail />} />
+      <Route path="/product/:id" element={<ProductPage />} />
+      <Route path="/food-ingredients" element={<Landing />} />
+      <Route path="/industrial-chemicals" element={<Landing />} />
+      <Route path="/specialty-materials" element={<Landing />} />
+      <Route path="/why-manvanta" element={<WhyManvanta />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/visiting-card" element={<VisitingCard />} />
+      <Route path="*" element={<NotFound />} />
+    </Route>
+  </Routes>
+);
+
+const App = () => (
+  <AppProviders>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <AppRoutes />
+    </BrowserRouter>
+  </AppProviders>
 );
 
 export default App;

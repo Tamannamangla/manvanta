@@ -24,8 +24,8 @@ export default function Products() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 pb-10 pt-12 lg:grid-cols-[1.05fr_1fr] lg:px-8 lg:pb-14 lg:pt-16">
           <div>
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 24 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="text-[44px] font-extrabold leading-[1.02] text-primary sm:text-6xl lg:text-[68px]"
             >
@@ -34,16 +34,16 @@ export default function Products() {
               Reliable supply.
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.8, delay: 0.12 }}
               className="mt-5 text-lg text-foreground/85 md:text-xl"
             >
               Trusted by food businesses across India
             </motion.p>
             <motion.form
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.8, delay: 0.22 }}
               role="search"
               onSubmit={(e) => {
@@ -77,8 +77,8 @@ export default function Products() {
               </button>
             </motion.form>
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.8, delay: 0.32 }}
               className="mt-5"
             >

@@ -21,7 +21,7 @@ export default function Contact() {
       <section className="hero-wash relative overflow-hidden">
         <FloatingShapes />
         <div className="relative mx-auto max-w-7xl px-5 py-12 lg:px-8">
-          <Reveal>
+          <Reveal eager>
             <h1 className="text-[42px] font-extrabold leading-tight text-primary sm:text-[56px]">Request a quote</h1>
             <p className="mt-3 max-w-xl text-lg text-foreground/85">
               Tell us what you need and where to deliver in India — we'll get back with clear, fair pricing.

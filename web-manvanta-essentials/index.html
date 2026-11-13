@@ -132,48 +132,18 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/icon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fonts load without blocking the first paint (display=swap shows text immediately). -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap"
-      />
-    </noscript>
+    <!-- Fonts are self-hosted: see the @font-face rules at the top of src/index.css. -->
     <link rel="preload" as="image" href="/images/manvanta-logo-640.webp" type="image/webp" />
     <style>
-      /* Readable page text shown until the app loads; replaced by the full site. */
+      /* Plain fallback copy, only used if a page could not be rendered at build time. */
       #prerender { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Figtree, system-ui, sans-serif; color: #384959; line-height: 1.6; }
       #prerender a { color: #384959; }
       #prerender nav, #prerender footer { font-size: 0.875rem; padding: 0.75rem 0; border-bottom: 1px solid #d5dde6; }
       #prerender footer { border-top: 1px solid #d5dde6; border-bottom: 0; margin-top: 2rem; }
-      /* With JavaScript on, keep the crawler copy unpainted so the page does not jump when the app takes over. */
-      .js #prerender { visibility: hidden; }
-      /* Branded loading screen while the app starts (JavaScript visitors only). */
-      #boot { display: none; }
-      .js #boot { display: flex; position: fixed; inset: 0; z-index: 50; align-items: center; justify-content: center; background: #fff; }
-      #boot img { width: 220px; height: auto; }
     </style>
-    <script>
-      document.documentElement.classList.add("js");
-      // Safety net: if the app has not started after 8 s, show the readable copy.
-      setTimeout(function () {
-        if (document.getElementById("prerender")) document.documentElement.classList.remove("js");
-      }, 8000);
-    </script>
   </head>
 
   <body>
-    <div id="boot" aria-hidden="true">
-      <img src="/images/manvanta-logo-640.webp" alt="" width="640" height="210" />
-    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

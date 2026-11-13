@@ -119,8 +119,8 @@ export default function ProductPage() {
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-8 lg:py-12">
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ scale: 0.97 }}
+            animate={{ scale: 1 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <ZoomPhoto src={image} alt={`${itemLabel(item)} in use`} />
@@ -128,8 +128,8 @@ export default function ProductPage() {
 
           <motion.div
             key={`${item.id}-info`}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col"
           >
@@ -548,7 +548,7 @@ function Related({ item }: { item: Row }) {
         </Reveal>
         <ul
           ref={rail}
-          className="-mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:none] lg:-mx-8 lg:px-8"
+          className="-mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] lg:-mx-8 lg:px-8"
         >
           {sorted.map((r) => (
             <li key={r.id} className="w-[72%] shrink-0 snap-start sm:w-[300px]">

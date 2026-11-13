@@ -49,7 +49,7 @@ export default function ProductDetail() {
             />
           </div>
 
-          <Reveal className="order-1 lg:order-2">
+          <Reveal eager className="order-1 lg:order-2">
             <h1 className="text-4xl font-extrabold leading-tight text-primary md:text-5xl">{category.name}</h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/85">{category.summary}</p>
             <div className="mt-6 flex flex-wrap gap-3">

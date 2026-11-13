@@ -15,9 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Figtree", "system-ui", "sans-serif"],
-        display: ["Montserrat", "Figtree", "system-ui", "sans-serif"],
-        mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["Figtree", "Figtree Fallback", "system-ui", "sans-serif"],
+        display: ["Montserrat", "Montserrat Fallback", "Figtree", "system-ui", "sans-serif"],
+        mono: ["IBM Plex Mono", "IBM Plex Mono Fallback", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
         leaf: "hsl(var(--leaf))",

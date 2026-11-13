@@ -14,16 +14,19 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  eager = false,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
+  /** Top-of-page content: visible from the first paint (built into the HTML), only slides into place. */
+  eager?: boolean;
 }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 28 }}
+      initial={reduce ? false : eager ? { y: 16 } : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}

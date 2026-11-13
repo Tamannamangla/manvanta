@@ -100,7 +100,7 @@ export default function Landing() {
       {/* Intro */}
       <section aria-labelledby="overview-title" className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHead index="01" label="Overview" id="overview-title" title={`About our ${landing.name.toLowerCase()}`} />
-        <Reveal>
+        <Reveal eager>
           <div className="mt-8 grid gap-6 md:ml-[200px] md:grid-cols-2 lg:ml-[240px]">
             {landing.intro.map((p) => (
               <p key={p.slice(0, 24)} className="text-[17px] leading-relaxed text-foreground/85">

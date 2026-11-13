@@ -82,8 +82,8 @@ export function HomeHero() {
           </p>
 
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduce ? false : { y: 12 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: 0.18 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
@@ -103,8 +103,8 @@ export function HomeHero() {
           </motion.div>
 
           <motion.form
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={reduce ? false : { y: 8 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: 0.26 }}
             role="search"
             onSubmit={search}

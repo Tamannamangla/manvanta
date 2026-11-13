@@ -30,14 +30,14 @@ export default function About() {
             <motion.img
               src="/images/manvanta-logo-640.webp"
               alt="Manvanta Essentials"
-              initial={{ opacity: 0, scale: 0.92, rotateY: -18 }}
-              animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+              initial={{ scale: 0.92, rotateY: -18 }}
+              animate={{ scale: 1, rotateY: 0 }}
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
               className="w-full drop-shadow-[0_24px_30px_hsl(210_23%_28%/0.25)]"
             />
           </motion.div>
           <div className="hidden h-40 w-px bg-primary/20 lg:block" aria-hidden />
-          <Reveal>
+          <Reveal eager>
             <h1 className="text-[42px] font-extrabold leading-[1.05] text-primary sm:text-[54px]">
               Trusted ingredients.
               <br />

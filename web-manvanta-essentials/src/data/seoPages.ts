@@ -455,8 +455,12 @@ export function llmsFullTxt(): string {
   return `# Manvanta Essentials: full product catalogue\n\n${ABOUT_MD}\n\nAll grades are food grade unless stated. Specifications and documents are shared on request. Prices are given by quotation only.\n\n${fams}\n`;
 }
 
-/** Writes the page's own head tags and readable body into the built index.html. */
-export function renderHtml(template: string, page: PrerenderPage): string {
+/**
+ * Writes the page's own head tags and body into the built index.html. `appHtml` is the real page,
+ * rendered by React at build time; the browser shows it straight away and the app takes it over
+ * (hydrates) when its JavaScript arrives. Without it, the plain crawler copy is used.
+ */
+export function renderHtml(template: string, page: PrerenderPage, appHtml?: string): string {
   const url = `${SITE_URL}${page.meta.path === "/" ? "/" : page.meta.path}`;
   const head = [
     `<title>${esc(page.meta.title)}</title>`,
@@ -474,5 +478,8 @@ export function renderHtml(template: string, page: PrerenderPage): string {
   ].join("\n    ");
   return template
     .replace("<!--seo-head-->", head)
-    .replace('<div id="root"></div>', `<div id="root"><div id="prerender">${page.body}</div></div>`);
+    .replace(
+      '<div id="root"></div>',
+      () => (appHtml ? `<div id="root">${appHtml}</div>` : `<div id="root"><div id="prerender">${page.body}</div></div>`),
+    );
 }

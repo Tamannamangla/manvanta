@@ -37,7 +37,12 @@ export async function sendQuote(
     .filter((l) => l.slug)
     .map((l) => {
       const it = getItem(l.slug);
-      return { id: it?.id ?? l.slug, label: it ? `${it.category.name}: ${itemLabel(it)}` : l.slug, qty: l.qty };
+      return {
+        id: it?.id ?? l.slug,
+        label: it ? `${it.category.name}: ${itemLabel(it)}` : l.slug,
+        origin: it?.origin ?? "",
+        qty: l.qty,
+      };
     });
 
   try {
@@ -48,7 +53,9 @@ export async function sendQuote(
     // Server unreachable: fall through to the direct route.
   }
 
-  const products = resolved.map((l) => `${l.label} — ${l.qty || "?"} ${unit}`).join("\n");
+  const products = resolved
+    .map((l) => `${l.label}${l.origin ? ` · Origin: ${l.origin}` : ""} — ${l.qty || "?"} ${unit}`)
+    .join("\n");
   const payload: Record<string, string> = {
     _subject: `${fields.subject || "Quote request"} — ${fields.company || fields.name || "New enquiry"}${fields.email ? ` (${fields.email})` : ""}`,
     _template: "table",
@@ -79,7 +86,7 @@ export async function sendQuote(
 
 async function sendViaServer(
   fields: Record<string, string>,
-  lines: { id: string; label: string; qty: string }[],
+  lines: { id: string; label: string; origin: string; qty: string }[],
   unit: string,
   files?: File[],
 ) {

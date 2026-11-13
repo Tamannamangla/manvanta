@@ -5,6 +5,7 @@ import { pathToFileURL } from "url";
 import react from "@vitejs/plugin-react";
 import { build, defineConfig, type Plugin } from "vite";
 
+import { redirectRules } from "./src/data/products";
 import { SITE_URL, llmsFullTxt, llmsTxt, prerenderPages, renderHtml } from "./src/data/seoPages";
 
 const SECTORS = ["/food-ingredients", "/industrial-chemicals", "/specialty-materials"];
@@ -59,8 +60,33 @@ function seo(): Plugin {
       );
       fs.writeFileSync(path.join(outDir, "llms.txt"), llmsTxt());
       fs.writeFileSync(path.join(outDir, "llms-full.txt"), llmsFullTxt());
+      writeRedirects(outDir, new Set(pages.map((p) => p.meta.path)));
     },
   };
+}
+
+/**
+ * Writes `_redirects`: a permanent 301 from every old product / family URL to its current page,
+ * served by the host before any page loads (so Google transfers indexing to the new URL).
+ * Fails the build if a redirect would point to a missing page or hide a live one.
+ */
+function writeRedirects(outDir: string, live: Set<string>) {
+  const rules = redirectRules();
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  for (const [from, to] of rules) {
+    if (seen.has(from)) errors.push(`duplicate redirect for ${from}`);
+    seen.add(from);
+    if (!live.has(to)) errors.push(`${from} -> ${to}: target is not a page`);
+    if (live.has(from)) errors.push(`${from} is still a live page; it can't also redirect`);
+    if (from.endsWith("*") && [...live].some((p) => p.startsWith(from.slice(0, -1)))) errors.push(`${from} would hide live pages`);
+  }
+  if (errors.length) throw new Error(`[redirects] ${errors.join("; ")}`);
+  // Exact rules first, wildcard rules last.
+  const ordered = [...rules].sort((a, b) => Number(a[0].includes("*")) - Number(b[0].includes("*")));
+  const body = ordered.map(([from, to]) => `${from} ${to} 301`).join("\n");
+  fs.writeFileSync(path.join(outDir, "_redirects"), `# Generated at build time from src/data/products.ts. Do not edit.\n${body}\n`);
+  console.log(`[redirects] ${rules.length} permanent redirects written`);
 }
 
 /**

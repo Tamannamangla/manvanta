@@ -30,6 +30,8 @@ const FIELD_LIMITS: Record<Field, number> = {
 interface Line {
   id: string;
   label: string;
+  /** Public country of origin, shown on the website too */
+  origin: string;
   qty: string;
 }
 
@@ -74,18 +76,18 @@ function parseLines(raw: unknown): Line[] {
     .slice(0, MAX_LINES)
     .map((l) => {
       const o = (l ?? {}) as Record<string, unknown>;
-      return { id: clean(o.id, 160), label: clean(o.label, 240), qty: clean(o.qty, 40) };
+      return { id: clean(o.id, 160), label: clean(o.label, 240), origin: clean(o.origin, 160), qty: clean(o.qty, 40) };
     })
     .filter((l) => l.id || l.label);
 }
 
-/** "Category: Product (Supplier) — 500 kg". The supplier is looked up here, never sent by the browser. */
+/** "Category: Product (Supplier) · Origin: Country — 500 kg". The supplier is looked up here, never sent by the browser. */
 function productText(lines: Line[], unit: string): string {
   return lines
     .map((l) => {
       const supplier = SUPPLIERS[l.id];
       const name = l.label || l.id;
-      return `${name}${supplier ? ` (${supplier})` : ""} — ${l.qty || "?"} ${unit}`;
+      return `${name}${supplier ? ` (${supplier})` : ""}${l.origin ? ` · Origin: ${l.origin}` : ""} — ${l.qty || "?"} ${unit}`;
     })
     .join("\n");
 }

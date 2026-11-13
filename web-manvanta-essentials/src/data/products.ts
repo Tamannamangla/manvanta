@@ -453,12 +453,53 @@ const MERGED: [oldId: string, family: string, name: string][] = [
   ["polyols--sorbitol-70-solution", "polyols", "Sorbitol"],
 ];
 
-export const getItem = (id: string | null | undefined) => {
-  const hit = ALL_ITEMS.find((i) => i.id === id);
-  if (hit || !id) return hit;
+/**
+ * Product URLs that were renamed: old id → new id. HOW TO RENAME A PRODUCT URL:
+ * change the row's name/purpose (which changes its id), then add `"old-id": "new-id"` here.
+ * The build then writes a permanent 301 redirect for the old URL, and the sitemap,
+ * canonical tags and every internal link use the new id automatically. The build fails if
+ * a target doesn't exist or an old id is still a live page. Never remove entries: Google
+ * and old quote links may still use them. Chains (a → b, then b → c) are resolved.
+ */
+const RENAMED: Record<string, string> = {};
+
+const findMerged = (id: string) => {
   const m = MERGED.find(([old]) => old === id);
   return m ? ALL_ITEMS.find((i) => i.category.slug === m[1] && i.name === m[2]) : undefined;
 };
+
+export const getItem = (id: string | null | undefined) => {
+  if (!id) return undefined;
+  const seen = new Set<string>();
+  let cur = id;
+  while (!seen.has(cur)) {
+    seen.add(cur);
+    const hit = ALL_ITEMS.find((i) => i.id === cur) ?? findMerged(cur);
+    if (hit) return hit;
+    if (!RENAMED[cur]) return undefined;
+    cur = RENAMED[cur];
+  }
+  return undefined;
+};
+
+/**
+ * Every old URL and where it now lives, used to write permanent (301) redirects at build time.
+ * Targets are always the final, current URL (no redirect chains).
+ */
+export function redirectRules(): [from: string, to: string][] {
+  const rules: [string, string][] = [];
+  for (const [old, slug] of Object.entries(LEGACY)) rules.push([`/products/${old}`, `/products/${slug}`]);
+  for (const r of RETIRED) {
+    rules.push([`/products/${r}`, "/products"]);
+    rules.push([`/product/${r}--*`, "/products"]);
+  }
+  for (const old of [...MERGED.map(([o]) => o), ...Object.keys(RENAMED)]) {
+    const item = getItem(old);
+    if (!item) throw new Error(`Redirect for old product id "${old}" points to a product that no longer exists`);
+    if (item.id !== old) rules.push([`/product/${old}`, `/product/${item.id}`]);
+  }
+  return rules;
+}
 
 /** Full display name, e.g. "Carrageenan Ricogel 83209 (Water jelly)". */
 export const itemLabel = (i: Item) =>

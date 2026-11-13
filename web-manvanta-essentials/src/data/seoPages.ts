@@ -14,58 +14,124 @@ export interface PageMeta {
   title: string;
   description: string;
   path: string;
+  /** Search phrases this page should be found for. */
+  keywords?: string;
 }
 
 const FAMILY_LIST = CATEGORIES.map((c) => c.name.toLowerCase()).join(", ");
+
+const BASE_KEYWORDS = [
+  "Manvanta Essentials",
+  "food ingredients supplier India",
+  "food ingredients supplier Delhi",
+  "wholesale food ingredients",
+  "B2B food ingredients supplier",
+  "food chemicals supplier India",
+  "food grade ingredients",
+  "food ingredient distributor",
+  "bulk food ingredients India",
+];
 
 export const PAGE_META = {
   home: {
     title: "Manvanta Essentials | Food Ingredients Supplier in Delhi, India",
     description:
-      "Manvanta Essentials (manvantaessentials.com) is a Delhi-based B2B supplier of food ingredients across India: dairy proteins, cocoa powder, gums, starch, sweeteners, polyols, emulsifiers, bakery ingredients and food additives.",
+      "Manvanta Essentials (manvantaessentials.com) is a Delhi-based wholesale B2B supplier of food ingredients, food chemicals and powders across India: dairy proteins, cocoa powder, gums and stabilisers, starch, sweeteners, polyols, emulsifiers, bakery ingredients and food additives.",
     path: "/",
+    keywords: [
+      ...BASE_KEYWORDS,
+      "dairy ingredients supplier India",
+      "cocoa powder wholesale supplier",
+      "gums and stabilisers supplier",
+      "sweeteners and polyols supplier",
+      "emulsifiers supplier India",
+      "bakery ingredients supplier Delhi",
+      "food additives supplier India",
+      "maltodextrin supplier India",
+      "milk powder supplier Delhi",
+      "food ingredients quotation",
+    ].join(", "),
   },
   products: {
     title: "Food Ingredients Catalogue | Manvanta Essentials, India",
-    description: `Browse ${ALL_ITEMS.length} food ingredient grades across ${CATEGORIES.length} families: ${FAMILY_LIST}. B2B supply across India.`,
+    description: `Browse ${ALL_ITEMS.length} wholesale food ingredient grades across ${CATEGORIES.length} families: ${FAMILY_LIST}. B2B supply across India with technical documents on request and quotation-based pricing.`,
     path: "/products",
+    keywords: [
+      ...BASE_KEYWORDS,
+      "food ingredients catalogue",
+      "food ingredients list",
+      FAMILY_LIST,
+      "food ingredient price list India",
+    ].join(", "),
   },
   why: {
     title: "Why Manvanta | Reliable Food Ingredient Supplier in India",
     description:
-      "Why food businesses choose Manvanta Essentials: purity, transparent pricing, technical documents and timely supply of food ingredients across India.",
+      "Why food businesses choose Manvanta Essentials: pure food-grade ingredients, transparent quotation-based pricing, technical documents on request and timely wholesale supply across India.",
     path: "/why-manvanta",
+    keywords: [
+      ...BASE_KEYWORDS,
+      "reliable food ingredient supplier",
+      "pure food grade ingredients",
+      "transparent pricing food ingredients",
+      "food ingredient technical documents",
+    ].join(", "),
   },
   about: {
     title: "About Manvanta Essentials | Food Ingredients Supplier, Delhi",
     description:
-      "Manvanta Essentials is a Delhi-based supplier of food ingredients to businesses across India, built on purity, transparency and reliable supply.",
+      "Manvanta Essentials is a Delhi-based wholesale supplier of food ingredients, food chemicals and powders to businesses across India, built on purity, transparency and reliable supply.",
     path: "/about",
+    keywords: [...BASE_KEYWORDS, "about Manvanta Essentials", "Manthan Mangla", "food ingredient company Delhi"].join(", "),
   },
   contact: {
     title: "Contact & Request a Quotation | Manvanta Essentials",
-    description: `Request a quotation, technical documents or regular supply of food ingredients. Call ${CONTACT.phone} or email ${CONTACT.email}. Delhi, India.`,
+    description: `Request a quotation, technical documents or regular supply of food ingredients. Call ${CONTACT.phone} or email ${CONTACT.email}. Delhi, India. We reply within 24 hours.`,
     path: "/contact",
+    keywords: [
+      ...BASE_KEYWORDS,
+      "food ingredients quotation",
+      "request quotation food ingredients",
+      "bulk order food ingredients",
+      "food ingredient supplier contact number",
+    ].join(", "),
   },
   card: {
     title: `${CONTACT.name} | Visiting Card | Manvanta Essentials`,
     description: `Contact ${CONTACT.name}, Manvanta Essentials: phone, email, address and website. Save the contact or download the visiting card.`,
     path: "/visiting-card",
+    keywords: ["Manvanta Essentials contact", CONTACT.name, "food ingredients supplier contact", "visiting card"].join(", "),
   },
 } satisfies Record<string, PageMeta>;
 
 export const familyMeta = (c: Category): PageMeta => ({
   title: `${c.name} Supplier in India | Manvanta Essentials`,
-  description: `${c.summary} ${c.items.length} grades, supplied to food businesses across India. Request a quotation from Manvanta Essentials.`,
+  description: `${c.summary} ${c.items.length} food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.`,
   path: `/products/${c.slug}`,
+  keywords: [
+    ...BASE_KEYWORDS,
+    `${c.name} supplier in India`,
+    `${c.name} wholesale price`,
+    `buy ${c.name.toLowerCase()} India`,
+    `food grade ${c.name.toLowerCase()}`,
+    `${c.name} for food manufacturing`,
+  ].join(", "),
 });
 
 export const itemMeta = (i: Item & { category: Category }): PageMeta => ({
   title: `${itemLabel(i)} | ${i.category.name} Supplier in India | Manvanta Essentials`,
   description: `Buy ${itemLabel(i)} (${(i.grade ?? "Food grade").toLowerCase()}${
     i.origin ? `, origin ${i.origin}` : ""
-  }) from Manvanta Essentials, a B2B ${i.category.name.toLowerCase()} supplier serving businesses across India. Request a quotation or technical documents.`,
+  }) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of ${i.category.name.toLowerCase()} serving manufacturers across India. Quotation, technical documents and regular supply.`,
   path: `/product/${i.id}`,
+  keywords: [
+    `${itemLabel(i)} supplier India`,
+    `${itemLabel(i)} price`,
+    `buy ${itemLabel(i)} wholesale`,
+    `${itemLabel(i)} food grade`,
+    `${i.category.name} supplier India`,
+    ...BASE_KEYWORDS.slice(0, 3),
+  ].join(", "),
 });
 
 /* ---------- Pre-built HTML for the build step ---------- */
@@ -116,7 +182,8 @@ export function prerenderPages(): PrerenderPage[] {
     {
       meta: PAGE_META.home,
       body: `<h1>Manvanta Essentials: food ingredients supplier in India</h1>
-<p>Trusted ingredients. Reliable partners. Manvanta Essentials is a Delhi-based B2B supplier of food ingredients, food chemicals and powders to manufacturers across India, with ${ALL_ITEMS.length} grades in ${CATEGORIES.length} product families.</p>
+<p>Trusted ingredients. Reliable partners. Manvanta Essentials is a Delhi-based wholesale B2B supplier of food ingredients, food chemicals and powders to manufacturers across India, with ${ALL_ITEMS.length} grades in ${CATEGORIES.length} product families.</p>
+<h2>Industries we supply</h2><p>Food-grade ingredients for bakery and confectionery, dairy and ice cream, beverages, sauces and seasonings, snacks, nutrition and plant-based products, and pharmaceutical and industrial applications.</p>
 <h2>Product families</h2>${familyLinks()}
 <h2>Enquiries</h2><p>Request a quotation, technical documents or regular supply: ${link("/contact", "contact Manvanta Essentials")}.</p>`,
     },
@@ -320,6 +387,7 @@ export function renderHtml(template: string, page: PrerenderPage): string {
   const head = [
     `<title>${esc(page.meta.title)}</title>`,
     `<meta name="description" content="${esc(page.meta.description)}" />`,
+    ...(page.meta.keywords ? [`<meta name="keywords" content="${esc(page.meta.keywords)}" />`] : []),
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:title" content="${esc(page.meta.title)}" />`,
     `<meta property="og:description" content="${esc(page.meta.description)}" />`,

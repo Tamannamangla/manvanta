@@ -215,6 +215,9 @@ export const CONTACT = {
   /** The official website, used on the catalogue, visiting card, QR codes and banner. */
   website: "manvantaessentials.com",
   websiteHref: "https://manvantaessentials.com",
+  /** The public LinkedIn company page, shown in the footer and contact page. */
+  linkedinLabel: "LinkedIn",
+  linkedinHref: "https://www.linkedin.com/company/manvantaessentials/",
   reply: "We reply within 24 hours",
 };
 

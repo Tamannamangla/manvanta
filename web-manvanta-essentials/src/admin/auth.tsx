@@ -263,7 +263,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // top-level redirect navigates away and back.
       localStorage.setItem(CODE_VERIFIER_KEY, verifier);
 
-      const isPreview = window.parent !== window;
+      // Preview = inside Rork's iframe, or the preview address opened in its own tab. A production
+      // redirect from the preview would land on the published site instead of this build.
+      const isPreview = window.parent !== window || location.hostname.endsWith(".rork.live");
       const body: Record<string, unknown> = {
         app_key: APP_KEY,
         provider,
@@ -271,7 +273,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         target: "web",
         env: isPreview ? "preview" : "production",
       };
-      if (isPreview) body.app_path = "web";
+      // Must be this app's folder: it picks the preview address (<project>-<folder>.rork.live) that
+      // receives the sign-in. "web" pointed at an address that does not exist (page not found).
+      if (isPreview) body.app_path = "web-manvanta-essentials";
 
       const response = await fetch(`${AUTH_URL}/oauth/initiate`, {
         method: "POST",

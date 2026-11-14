@@ -3,7 +3,7 @@
  * INS (food additive) numbers for grades where the number is certain.
  * Relative imports only (loaded by vite.config.ts through seoPages.ts).
  */
-import type { Category, Item } from "./products";
+import { CONTACT, type Category, type Item } from "./products";
 
 /** Ways people type the brand name. */
 export const BRAND_KEYWORDS = [
@@ -13,6 +13,36 @@ export const BRAND_KEYWORDS = [
   "manvantaessentials.com",
   "Manvanta Essentials India",
   "Manvanta Essentials Delhi",
+  "Manvanta Essential",
+  "manvantaessential",
+  "manvantaessentials",
+];
+
+/**
+ * Visible brand questions on the About page (with FAQPage schema). This is the one honest,
+ * visible place the common misspellings appear, so Google can tie them to the company.
+ */
+export const BRAND_FAQS = [
+  {
+    q: "Is Manvanta Essential the same as Manvanta Essentials?",
+    a: "Yes. Manvanta Essentials, at manvantaessentials.com, is often typed as Manvanta Essential, manvantaessential, manvantaessentials or simply Manvanta. Spellings such as Manvantha Essentials or Manwanta Essentials refer to the same Delhi-based company.",
+  },
+  {
+    q: "What does Manvanta Essentials do?",
+    a: "Manvanta Essentials is a B2B food ingredient supplier, wholesaler and food chemical dealer. It supplies proteins, cocoa, gums, starch, sweeteners, food acids, preservatives and other food-grade chemicals to manufacturers across India, in bulk or regular lots.",
+  },
+  {
+    q: "Is Manvanta Essentials a manufacturer, wholesaler or dealer?",
+    a: "Manvanta Essentials is a supplier, wholesaler and dealer, not a manufacturer. It sources each grade from producers in India and abroad, and the country of origin is shown on every grade in the catalogue.",
+  },
+  {
+    q: "Where is Manvanta Essentials based?",
+    a: `In ${CONTACT.address}. It supplies businesses across India only and does not export.`,
+  },
+  {
+    q: "How do I contact Manvanta Essentials?",
+    a: `Call or WhatsApp ${CONTACT.phone}, email ${CONTACT.email}, or use the enquiry form at manvantaessentials.com/contact. The founder, ${CONTACT.name}, handles quotations, technical documents and regular supply.`,
+  },
 ];
 
 export interface FamilySeo {

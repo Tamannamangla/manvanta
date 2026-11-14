@@ -9,7 +9,7 @@ import { GUIDES } from "./guides";
 import { BUYER_GUIDES, GUIDES_AUTHOR, GUIDES_UPDATED, guideGrades, relatedGuides, type BuyerGuide } from "./buyerGuides";
 import { getProductDetail, type ProductDetail } from "./productDetails";
 import { INDUSTRIES, LANDINGS, LOCATIONS, SECTORS, type Landing } from "./landings";
-import { BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./keywords";
+import { BRAND_FAQS, BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./keywords";
 import { HERO_ITEMS, imageOf } from "./home";
 import { SITE, withSeo } from "./cms";
 import { mediaUrl } from "./productImages";
@@ -45,7 +45,7 @@ export const PAGE_META = {
   home: {
     title: "Manvanta Essentials | Food Ingredients & Chemical Supplier in Delhi, India",
     description:
-      "Manvanta Essentials is a Delhi-based B2B supplier of food ingredients, food chemicals and specialty materials across India: proteins, cocoa, gums, starch and sweeteners.",
+      "Manvanta Essentials is a Delhi-based food ingredient supplier, wholesaler and food chemical dealer for businesses across India: proteins, cocoa, gums, starch, sweeteners.",
     path: "/",
     keywords: [
       ...BRAND_KEYWORDS,
@@ -327,7 +327,26 @@ export function prerenderPages(): PrerenderPage[] {
 <h2>What we supply</h2><ul>${SECTORS.map((l) => `<li>${link(`/${l.slug}`, l.name)}</li>`).join("")}</ul>
 <h2>Industries</h2><ul>${INDUSTRIES.map((l) => `<li>${link(`/${l.slug}`, l.name)}</li>`).join("")}</ul>
 <h2>Our values</h2><ul><li>Purity: food-grade ingredients with consistent quality.</li><li>Transparency: clear information and honest dealings.</li><li>Reliability: timely supply and dependable prices.</li></ul>
-<p>Founded by ${esc(CONTACT.name)}.</p>`,
+<p>Founded by ${esc(CONTACT.name)}.</p>
+<h2>About the name</h2>${BRAND_FAQS.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: PAGE_META.about.title,
+          url: `${SITE_URL}/about`,
+          mainEntity: { "@id": `${SITE_URL}/#organization` },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: BRAND_FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
     },
     {
       meta: PAGE_META.contact,
@@ -630,7 +649,9 @@ const md = (s: string) => s.replace(/\s+/g, " ").trim();
 
 const ABOUT_MD = `> ${PAGE_META.home.description}
 
-Manvanta Essentials is a B2B (business-to-business) supplier of food ingredients, food chemicals and powders, based in Delhi and supplying manufacturers across India only (no exports). Tagline: "Trusted ingredients. Reliable partners." It offers ${ALL_ITEMS.length} grades in ${CATEGORIES.length} product families, with the country of origin shown for each grade.
+Manvanta Essentials is a B2B (business-to-business) supplier of food ingredients, food chemicals and powders, based in Delhi and supplying manufacturers across India only (no exports). Tagline: "Trusted ingredients. Reliable partners." It offers ${ALL_ITEMS.length} grades in ${CATEGORIES.length} product families, with the country of origin shown for each grade. It works as a food ingredient supplier, wholesaler and food chemical dealer, not a manufacturer.
+
+Also written as: Manvanta Essential, manvantaessential, manvantaessentials, ManvantaEssentials or Manvanta. Misspellings such as Manvantha Essentials or Manwanta Essentials refer to the same company.
 
 ## Contact
 

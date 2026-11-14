@@ -69,6 +69,8 @@ const city = (c: CityInput): Landing => {
       `food raw material supplier ${c.name}`,
       `food grade chemicals ${c.name}`,
       `wholesale food ingredients ${c.name}`,
+      `food ingredients wholesaler ${c.name}`,
+      `chemical dealer ${c.name}`,
       ...industries.slice(0, 3).map((i) => `${i.name.split(/ [&,]/)[0].toLowerCase()} ingredients supplier ${c.name}`),
       ...(c.keywords ?? []),
       "Manvanta Essentials",

@@ -19,13 +19,13 @@ export const SECTORS: Landing[] = [
     slug: "food-ingredients",
     name: "Food Ingredients",
     eyebrow: "Sector · Food ingredients",
-    h1: "Food ingredients supplier in India",
+    h1: "Food ingredients supplier and wholesaler in India",
     lead: "Dairy and plant proteins, cocoa, starches, sweeteners, flavours, bakery ingredients and fats for food manufacturers, from one Delhi-based B2B supplier.",
-    title: "Food Ingredients Supplier in India | Manvanta Essentials",
+    title: "Food Ingredients Supplier & Wholesaler in India | Manvanta Essentials",
     description:
       "Wholesale food ingredients for manufacturers across India: milk powders, whey and plant proteins, cocoa, starch, sweeteners, flavours and bakery ingredients.",
     keywords:
-      "food ingredients supplier India, food ingredients supplier Delhi, food raw material supplier, food ingredients wholesaler, food ingredients distributor, bulk food ingredients supplier, wholesale food ingredients, B2B food ingredients, food processing ingredients supplier, food additives supplier India, food grade ingredients, dairy ingredients supplier, milk powder supplier, whey protein supplier India, cocoa powder supplier, starch supplier India, sweeteners supplier India, Manvanta Essentials",
+      "food ingredients supplier India, food ingredients supplier Delhi, food raw material supplier, food ingredients wholesaler, food ingredient wholesaler India, food ingredients wholesaler Delhi, food ingredient dealer, food ingredients distributor, bulk food ingredients supplier, wholesale food ingredients, B2B food ingredients, food processing ingredients supplier, food additives supplier India, food grade ingredients, dairy ingredients supplier, milk powder supplier, whey protein supplier India, cocoa powder supplier, starch supplier India, sweeteners supplier India, Manvanta Essentials",
     intro: [
       "Manvanta Essentials supplies food-grade ingredients to bakeries, dairies, beverage, confectionery, snack and nutrition manufacturers across India. Every grade in our catalogue shows its country of origin and typical applications, and detailed specifications are available on request.",
       "As a food raw material supplier, wholesaler and distributor for businesses, we handle bulk and regular orders as well as single grades for a trial. Send us your requirement and we will come back with a written quotation and the documents your quality team needs.",
@@ -58,6 +58,10 @@ export const SECTORS: Landing[] = [
         q: "Are your ingredients food grade?",
         a: "Yes. Grades are food grade unless the catalogue states another grade, such as IP, BP or USP for certain sugars and polyols.",
       },
+      {
+        q: "Are you a food ingredient wholesaler or a manufacturer?",
+        a: "Manvanta Essentials is a B2B food ingredient supplier and wholesaler, not a manufacturer. We source each grade from producers in India and abroad, show its country of origin, and supply it in bulk or regular lots.",
+      },
       ...COMMON_FAQS,
     ],
   }),
@@ -65,13 +69,13 @@ export const SECTORS: Landing[] = [
     slug: "industrial-chemicals",
     name: "Industrial & Food Chemicals",
     eyebrow: "Sector · Industrial & food chemicals",
-    h1: "Industrial and food chemicals supplier in India",
+    h1: "Industrial and food chemicals supplier and dealer in India",
     lead: "Food acids, preservatives, antioxidants, phosphates, minerals, processing aids and leavening chemicals for food, pharma and manufacturing businesses.",
-    title: "Industrial & Food Chemicals Supplier India | Manvanta Essentials",
+    title: "Chemical Dealer & Food Chemicals Supplier India | Manvanta Essentials",
     description:
       "Food-grade chemicals for manufacturers across India: citric and lactic acid, preservatives, phosphates, glycerine, propylene glycol and leavening agents.",
     keywords:
-      "industrial chemicals supplier India, food chemicals supplier India, food grade chemicals, chemical supplier Delhi, chemical dealers in Delhi, chemical distributor India, bulk chemical supplier, specialty chemical supplier, industrial raw material supplier, food processing chemicals supplier, citric acid supplier, lactic acid supplier, sodium benzoate supplier, potassium sorbate supplier, calcium propionate supplier, STPP supplier, glycerine supplier, propylene glycol supplier, sodium bicarbonate supplier, Manvanta Essentials",
+      "industrial chemicals supplier India, food chemicals supplier India, food grade chemicals, chemical supplier Delhi, chemical dealer India, chemical dealers in Delhi, food chemical dealer, chemical wholesaler India, chemical wholesaler Delhi, chemical distributor India, bulk chemical supplier, specialty chemical supplier, industrial raw material supplier, food processing chemicals supplier, citric acid supplier, lactic acid supplier, sodium benzoate supplier, potassium sorbate supplier, calcium propionate supplier, STPP supplier, glycerine supplier, propylene glycol supplier, sodium bicarbonate supplier, Manvanta Essentials",
     intro: [
       "Alongside food ingredients, Manvanta Essentials supplies the chemicals that food, pharma and processing plants use every day: acids for flavour and pH control, preservatives and antioxidants for shelf life, phosphates and minerals, processing aids and leavening agents.",
       "From our base in Delhi we work as a chemical dealer and distributor for food and pharma plants, in bulk or regular lots. The grades listed are food grade. Tell us your application and quantity and we will confirm a suitable grade, share its specification and send a quotation.",
@@ -98,6 +102,10 @@ export const SECTORS: Landing[] = [
       {
         q: "Are these chemicals food grade?",
         a: "The grades in our catalogue are food grade. Share your application and we will confirm whether a listed grade suits it.",
+      },
+      {
+        q: "Are you a chemical dealer or a manufacturer?",
+        a: "Manvanta Essentials is a chemical dealer, wholesaler and supplier based in Delhi, not a manufacturer. We source food-grade chemicals from producers in India and abroad, show the country of origin for each grade, and supply in bulk or regular lots across India.",
       },
       ...COMMON_FAQS,
     ],

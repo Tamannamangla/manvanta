@@ -1,11 +1,12 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { Headset, Layers, Mail, MapPin, Phone, ShieldCheck, CalendarCheck } from "lucide-react";
+import { ChevronDown, Headset, Layers, Mail, MapPin, Phone, ShieldCheck, CalendarCheck } from "lucide-react";
 import { CONTACT } from "@/data/products";
 import { FloatingShapes, Reveal, TiltCard } from "@/components/motion";
 import { DownloadCatalog } from "@/components/DownloadCatalog";
 import { useSeo } from "@/lib/seo";
 import { PAGE_META } from "@/data/seoPages";
+import { BRAND_FAQS } from "@/data/keywords";
 
 const VALUES = [
   { icon: ShieldCheck, title: "Purity", text: "Food-grade ingredients with consistent quality you can trust." },
@@ -119,6 +120,28 @@ export default function About() {
               <Headset className="h-6 w-6 text-leaf" aria-hidden /> {CONTACT.reply}
             </li>
           </ul>
+        </Reveal>
+      </section>
+
+      <section aria-labelledby="brand-faq" className="mx-auto max-w-7xl px-5 pb-6 pt-16 lg:px-8">
+        <Reveal>
+          <h2 id="brand-faq" className="text-3xl font-extrabold text-primary md:text-4xl">
+            About the name
+          </h2>
+          <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-foreground/80">
+            Quick answers about who we are, however you spell us.
+          </p>
+          <div className="mt-6 border-t border-primary">
+            {BRAND_FAQS.map((f) => (
+              <details key={f.q} className="group border-b border-rule">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-[18px] font-bold text-primary [&::-webkit-details-marker]:hidden">
+                  <h3>{f.q}</h3>
+                  <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="max-w-3xl pb-5 text-[16px] leading-relaxed text-foreground/80">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </Reveal>
       </section>
     </>

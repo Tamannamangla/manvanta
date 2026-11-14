@@ -64,6 +64,7 @@ function clean(f: Form): Form {
         overview: list(d.detail.overview),
         benefits: list(d.detail.benefits),
         applications: list(d.detail.applications),
+        industries: list(d.detail.industries),
         grades: list(d.detail.grades),
         specs: (d.detail.specs ?? [])
           .map((s) => ({ ...s, title: t(s.title) || undefined, rows: s.rows.filter(([a, b]) => a.trim() || b.trim()) }))
@@ -272,6 +273,9 @@ export default function ProductEdit() {
                   <ListEditor value={form.data.detail.applications ?? []} disabled={disabled} onChange={(v) => setDetail("applications", v)} addLabel="Add application" />
                 </Field>
               </div>
+              <Field label="Industries / buyers" hint="Manufacturers and businesses that buy this grade. Shown in the product page's Industries tab.">
+                <ListEditor value={form.data.detail.industries ?? []} disabled={disabled} onChange={(v) => setDetail("industries", v)} addLabel="Add industry" />
+              </Field>
               <Field label="Available grades and forms">
                 <ListEditor value={form.data.detail.grades ?? []} disabled={disabled} onChange={(v) => setDetail("grades", v)} addLabel="Add grade or form" />
               </Field>

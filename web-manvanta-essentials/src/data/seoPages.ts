@@ -633,7 +633,7 @@ function detailHtml(d: ProductDetail | undefined): string {
   return `<h2>Overview</h2>${d.overview.map((p) => `<p>${esc(p)}</p>`).join("")}${list("Benefits", d.benefits)}${list(
     "Typical applications",
     d.applications,
-  )}${list("Grades and forms", d.grades)}${(d.specs ?? [])
+  )}${list("Industries that use it", d.industries)}${list("Grades and forms", d.grades)}${(d.specs ?? [])
     .map(
       (s) =>
         `<h2>${esc(s.title ?? "Typical specifications")}</h2><table>${s.rows

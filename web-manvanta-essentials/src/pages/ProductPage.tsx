@@ -382,13 +382,34 @@ function StepLink({ to, dir }: { to: Item | undefined; dir: "prev" | "next" }) {
 
 /* ------------------------------------------------------------------ */
 
-type TabId = "overview" | "benefits" | "applications" | "specs";
+type TabId = "overview" | "benefits" | "applications" | "industries" | "specs";
+
+/** Links a buyer type to the matching industry page, when there is one. Order matters. */
+const INDUSTRY_LINKS: [RegExp, string][] = [
+  [/ice cream|kulfi|frozen dessert|frozen yoghurt|soft-serve/i, "ice-cream"],
+  [/sugar-free|diabetic|keto|tabletop sweetener/i, "sugar-free"],
+  [/plant-based|vegan|meat analogue/i, "plant-based"],
+  [/chocolate|cocoa/i, "chocolate"],
+  [/mithai|indian sweets/i, "indian-sweets"],
+  [/pharma|tablet|syrup/i, "pharma"],
+  [/nutrition|nutraceutical|supplement|protein powder|health drink/i, "nutrition"],
+  [/bak|bread|biscuit|cookie|cake|rusk|pastr|\bbun|pav|pizza base/i, "bakery"],
+  [/dairy|yoghurt|dahi|cheese|paneer|milk|lassi|ghee|butter/i, "dairy"],
+  [/confection|candy|toffee|chewing gum|jelly|gumm/i, "confectionery"],
+  [/beverage|drink|juice|squash|sharbat|tea|coffee/i, "beverages"],
+  [/sauce|ketchup|mayonnaise|dressing|soup|snack|namkeen|meat|ready meal|ready-to-eat|seasoning|noodle|frozen food|pickle|jam/i, "food-processing"],
+];
+const industryLink = (s: string) => {
+  const hit = INDUSTRY_LINKS.find(([re]) => re.test(s));
+  return hit ? `/industries/${hit[1]}` : undefined;
+};
 
 function DetailTabs({ item, detail }: { item: Row; detail: ProductDetail | undefined }) {
   const tabs: { id: TabId; label: string }[] = [
     { id: "overview", label: "Overview" },
     ...(detail?.benefits ? [{ id: "benefits" as const, label: "Benefits" }] : []),
     ...(detail?.applications ? [{ id: "applications" as const, label: "Applications" }] : []),
+    ...(detail?.industries?.length ? [{ id: "industries" as const, label: "Industries" }] : []),
     ...(detail?.specs ? [{ id: "specs" as const, label: "Specifications" }] : []),
   ];
   const [tab, setTab] = useState<TabId>("overview");
@@ -525,6 +546,46 @@ function DetailTabs({ item, detail }: { item: Row; detail: ProductDetail | undef
                 </motion.li>
               ))}
             </ul>
+          )}
+
+          {tab === "industries" && detail?.industries && (
+            <div className="space-y-4">
+              <p className="text-[15px] leading-relaxed text-muted-foreground">
+                Manufacturers and businesses that typically buy {item.name}.
+              </p>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {detail.industries.map((s, n) => {
+                  const to = industryLink(s);
+                  const inner = (
+                    <>
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
+                        <Factory className="h-[18px] w-[18px]" aria-hidden />
+                      </span>
+                      <span className="min-w-0 flex-1">{s}</span>
+                      {to && <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5" aria-hidden />}
+                    </>
+                  );
+                  const cls =
+                    "group flex items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-[15px] font-semibold leading-snug text-primary";
+                  return (
+                    <motion.li
+                      key={s}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: n * 0.03 }}
+                    >
+                      {to ? (
+                        <Link to={to} className={cn(cls, "transition hover:border-accent hover:shadow-sm active:scale-[0.99]")}>
+                          {inner}
+                        </Link>
+                      ) : (
+                        <div className={cls}>{inner}</div>
+                      )}
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </div>
           )}
 
           {tab === "specs" && detail?.specs && (

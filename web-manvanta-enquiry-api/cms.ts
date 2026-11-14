@@ -7,6 +7,7 @@
  */
 import { DurableObject } from "cloudflare:workers";
 import { SUPPLIERS } from "./suppliers";
+import { INDUSTRY_BY_KEY, INDUSTRY_LISTS } from "./product-industries";
 
 export type Role = "owner" | "editor" | "viewer";
 export interface Caller {
@@ -166,12 +167,13 @@ function cleanDetail(raw: unknown): Json {
     overview: strList(o.overview, 10, 3000, "Description"),
     benefits: strList(o.benefits, 30, 400, "Benefits"),
     applications: strList(o.applications, 30, 300, "Applications"),
+    industries: strList(o.industries, 30, 300, "Industries"),
     grades: strList(o.grades, 30, 300, "Available grades"),
     specs: specs.filter((s) => (s.rows as unknown[] | undefined)?.length),
   } as Json);
   if (!d.overview) d.overview = [];
   const ordered: Json = {};
-  for (const k of ["overview", "benefits", "applications", "grades", "specs"]) if (k in d) ordered[k] = d[k];
+  for (const k of ["overview", "benefits", "applications", "industries", "grades", "specs"]) if (k in d) ordered[k] = d[k];
   return ordered;
 }
 
@@ -288,6 +290,39 @@ export class CmsDb extends DurableObject<Env> {
         sql.exec("INSERT INTO _migrations (version) VALUES (?)", v + 1);
       });
     }
+    this.fillIndustries();
+  }
+
+  /**
+   * One-time content step: adds the written "Industries" buyer lists to products that have none yet.
+   * Never overwrites lists edited in the admin. Runs again only if the step name changes.
+   */
+  private fillIndustries(): void {
+    const STEP = "fill:industries-v1";
+    if (this.meta(STEP) || !this.imported()) return;
+    this.ctx.storage.transactionSync(() => {
+      let n = 0;
+      for (const r of this.all<{ key: string; data: string }>("SELECT key, data FROM products")) {
+        const list = INDUSTRY_LISTS[INDUSTRY_BY_KEY[r.key] ?? -1];
+        const data = JSON.parse(r.data) as Json;
+        const detail = (data.detail ?? { overview: [] }) as Json;
+        if (!list || (Array.isArray(detail.industries) && detail.industries.length)) continue;
+        const next: Json = {};
+        for (const [k, v] of Object.entries(detail)) {
+          if (k === "grades" || k === "specs") if (!("industries" in next)) next.industries = list;
+          next[k] = v;
+        }
+        if (!("industries" in next)) next.industries = list;
+        data.detail = next;
+        this.sql.exec("UPDATE products SET data = ? WHERE key = ?", JSON.stringify(data), r.key);
+        n++;
+      }
+      this.setMeta(STEP, String(Date.now()));
+      if (n) {
+        this.log("system", "products.industries", "", `Added Industries lists to ${n} products`);
+        this.bump();
+      }
+    });
   }
 
   // ----- helpers -----

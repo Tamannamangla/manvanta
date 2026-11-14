@@ -1,5 +1,5 @@
 /**
- * Product page details (overview, benefits, applications, grades, specifications), managed in the
+ * Product page details (overview, benefits, applications, industries, grades, specifications), managed in the
  * admin panel. src/data/cms-details.json is the snapshot baked into the build; identical details
  * shared by several grades are stored once (`d`) and referenced by product key (`k`).
  * Only product pages load this module, so the text stays out of the homepage download.
@@ -21,6 +21,8 @@ export interface ProductDetail {
   benefits?: string[];
   /** Where it is typically used */
   applications?: string[];
+  /** Manufacturers and businesses that typically buy this grade (shown in the Industries tab) */
+  industries?: string[];
   /** Grades or forms available */
   grades?: string[];
   /** Typical values. Final values always follow the supplier's spec sheet. */

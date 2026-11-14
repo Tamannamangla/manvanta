@@ -28,5 +28,12 @@ export async function render(url: string): Promise<string> {
 // The build step (vite.config.ts) takes the page list, SEO and redirects from this same bundle, so
 // they always match the content snapshot the pages were rendered from.
 export { prerenderPages, renderHtml, llmsTxt, llmsFullTxt, SITE_URL } from "./data/seoPages";
-export { redirectRules } from "./data/products";
+import { redirectRules as productRedirectRules } from "./data/products";
+import { guideAliasRules } from "./data/buyerGuides";
+/** Product / admin redirects plus short guide addresses (all permanent 301s). */
+export const redirectRules = (): [string, string][] => {
+  const rules = productRedirectRules();
+  for (const r of guideAliasRules()) if (!rules.some(([f]) => f === r[0])) rules.push(r);
+  return rules;
+};
 export { withSeo } from "./data/cms";

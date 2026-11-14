@@ -767,3 +767,36 @@ export const relatedGuides = (g: BuyerGuide): BuyerGuide[] =>
   });
 
 export const GUIDE_TOPICS = [...new Set(BUYER_GUIDES.map((g) => g.topic))];
+
+/**
+ * Short or alternative guide addresses people (and tools) guess, sent to the real guide with a
+ * permanent 301 so they never land on the noindexed "Page not found" screen.
+ */
+export const GUIDE_ALIASES: Record<string, string> = {
+  "xanthan-vs-guar-gum": "xanthan-gum-vs-guar-gum",
+  "xanthan-vs-guar": "xanthan-gum-vs-guar-gum",
+  "guar-gum-vs-xanthan-gum": "xanthan-gum-vs-guar-gum",
+  "sodium-benzoate-vs-sorbate": "sodium-benzoate-vs-potassium-sorbate",
+  "benzoate-vs-sorbate": "sodium-benzoate-vs-potassium-sorbate",
+  "potassium-sorbate-vs-sodium-benzoate": "sodium-benzoate-vs-potassium-sorbate",
+  "ip-bp-usp-grade": "ip-vs-bp-vs-usp-grade",
+  "ip-vs-bp-vs-usp": "ip-vs-bp-vs-usp-grade",
+  "natural-vs-alkalised-cocoa-powder": "natural-vs-alkalized-cocoa-powder",
+  "natural-vs-alkalized-cocoa": "natural-vs-alkalized-cocoa-powder",
+  "carrageenan-types": "carrageenan-kappa-iota-lambda",
+  "hm-vs-lm-pectin": "high-vs-low-methoxyl-pectin",
+  "wpc-vs-wpi": "wpc-80-vs-wpi-90",
+  "wpc80-vs-wpi90": "wpc-80-vs-wpi-90",
+  "modified-vs-native-starch": "native-vs-modified-starch",
+  "sorbitol-vs-maltitol": "sorbitol-vs-maltitol-vs-erythritol",
+  "gms-vs-dmg": "gms-vs-dmg-emulsifier",
+  "baking-powder-vs-baking-soda": "baking-soda-vs-baking-powder",
+  "how-to-read-coa": "how-to-read-a-coa",
+  "read-a-coa": "how-to-read-a-coa",
+};
+
+export const guideAliasRules = (): [string, string][] =>
+  Object.entries(GUIDE_ALIASES).map(([from, to]) => {
+    if (!getBuyerGuide(to)) throw new Error(`Guide alias ${from} points to unknown guide ${to}`);
+    return [`/guides/${from}`, `/guides/${to}`];
+  });

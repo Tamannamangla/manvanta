@@ -347,6 +347,33 @@ async function handleAdmin(request: Request, env: Env, url: URL, cors: Record<st
   const method = request.method;
   const canWrite = role !== "viewer";
 
+  // Enquiry email health and a test send through the exact path real enquiries use (owner only).
+  if (path === "/admin/email-status" && method === "GET") {
+    if (role !== "owner") return json({ error: "Only the owner can see this." }, 403);
+    return json({ relay: "FormSubmit", inbox: INBOX, ...(await db.emailStatus()) });
+  }
+  if (path === "/admin/email-test" && method === "POST") {
+    if (role !== "owner") return json({ error: "Only the owner can send a test email." }, 403);
+    const stamp = new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata" });
+    let ok = true;
+    let message = "Delivered to FormSubmit for " + INBOX;
+    try {
+      await forwardJson({
+        _subject: "Test email from the Manvanta admin",
+        _template: "table",
+        _captcha: "false",
+        Note: "Test – please ignore. Real enquiries will arrive like this.",
+        "Sent by": who.email,
+        "Sent at": `${stamp} IST`,
+      });
+    } catch (err) {
+      ok = false;
+      message = err instanceof Error ? err.message : String(err);
+    }
+    await db.recordEmailTest(who.email, ok, message);
+    return json({ ok, message, needsActivation: !ok && /activat/i.test(message) });
+  }
+
   // Enquiry export: CSV (opens in Excel) or an Excel workbook.
   const exp = path.match(/^\/admin\/enquiries\/export\.(csv|xls)$/);
   if (exp && method === "GET") {

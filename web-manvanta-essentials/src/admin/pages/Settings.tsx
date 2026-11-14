@@ -9,6 +9,7 @@ import { CONTACT } from "@/data/products";
 import { api, errorText } from "../api";
 import { useAdmin, useUnsaved } from "../context";
 import { Field, PageHeader, Panel } from "../ui";
+import EmailPanel from "./EmailPanel";
 
 type Form = { ga4: string; phone: string; email: string; addressLine1: string; addressLine2: string; reply: string };
 
@@ -86,6 +87,8 @@ export default function Settings() {
             )}
           </p>
         </Panel>
+
+        {isOwner && <EmailPanel />}
 
         <Panel title="Business details" description="Used in the header, footer, contact page and Google's business information. Empty fields keep the current details.">
           <div className="grid gap-4 sm:grid-cols-2">

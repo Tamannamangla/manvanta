@@ -467,6 +467,27 @@ export class CmsDb extends DurableObject<Env> {
     );
   }
 
+  /** Enquiry email health for Settings: last test, last real send/failure, failures in 30 days. */
+  emailStatus() {
+    const last = (status: string) =>
+      this.first<{ id: number; created_at: number; email_error: string }>(
+        "SELECT id, created_at, email_error FROM enquiries WHERE email_status = ? ORDER BY created_at DESC LIMIT 1",
+        status,
+      ) ?? null;
+    const test = this.meta("email_test");
+    return {
+      lastTest: test ? (JSON.parse(test) as { at: number; ok: boolean; message: string; by: string }) : null,
+      lastSent: last("sent"),
+      lastFailed: last("failed"),
+      failed30d: this.first<{ n: number }>("SELECT COUNT(*) AS n FROM enquiries WHERE email_status = 'failed' AND created_at > ?", Date.now() - 30 * 86_400_000)?.n ?? 0,
+    };
+  }
+
+  recordEmailTest(by: string, ok: boolean, message: string) {
+    this.setMeta("email_test", JSON.stringify({ at: Date.now(), ok, message: message.slice(0, 300), by }));
+    this.log(by, ok ? "sent test email" : "test email not delivered", "", message);
+  }
+
   // ----- admin -----
 
   /** The signed-in person's admin role, or null when they are not on the list. */

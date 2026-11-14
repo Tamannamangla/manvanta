@@ -182,7 +182,12 @@ export function SiteFooter() {
       {/* Bottom row */}
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 font-mono text-[11px] uppercase tracking-[0.12em] text-white/55 md:flex-row md:items-center md:justify-between lg:px-8">
-          <p>© {new Date().getFullYear()} Manvanta Essentials</p>
+          <p>
+            © {new Date().getFullYear()} Manvanta Essentials ·{" "}
+            <a href="https://manvantaessentials.com/" className="normal-case hover:text-white">
+              manvantaessentials.com
+            </a>
+          </p>
           <p>Supplying food businesses across India</p>
           <p>Business-to-business supply only</p>
         </div>

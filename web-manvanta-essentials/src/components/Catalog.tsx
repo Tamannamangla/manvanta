@@ -7,6 +7,7 @@ import { getProductImage } from "@/data/productImages";
 import { USE_ICONS, UseChips, useFromParam } from "./UseFilter";
 import { MiniCard } from "./ProductMiniCard";
 import { cn } from "@/lib/utils";
+import { fuzzyMatch } from "@/lib/fuzzy";
 
 type Row = Item & { category: Category };
 
@@ -40,9 +41,10 @@ export function Catalog({ family }: { family?: Category }) {
   const query = q.trim().toLowerCase();
   const matchesQuery = (i: Row) =>
     !query ||
-    `${i.category.name} ${i.group ?? ""} ${i.name} ${i.purpose ?? ""} ${i.origin ?? ""} ${i.uses.join(" ")}`
-      .toLowerCase()
-      .includes(query);
+    fuzzyMatch(
+      query,
+      `${i.category.name} ${i.group ?? ""} ${i.name} ${i.purpose ?? ""} ${i.origin ?? ""} ${i.ins ?? ""} ${i.uses.join(" ")}`,
+    );
   const matchesUse = (i: Row) => use === "All" || i.uses.includes(use);
   const matchesOrigin = (i: Row) => origin === "all" || originsOf(i).includes(origin);
   const matchesFam = (i: Row) => famParam === "all" || i.category.slug === famParam;

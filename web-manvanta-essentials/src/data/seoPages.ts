@@ -8,6 +8,7 @@ import { ALL_ITEMS, CATEGORIES, CONTACT, itemLabel, type Category, type Item } f
 import { GUIDES } from "./guides";
 import { BUYER_GUIDES, GUIDES_AUTHOR, GUIDES_UPDATED, guideGrades, relatedGuides, type BuyerGuide } from "./buyerGuides";
 import { getProductDetail, type ProductDetail } from "./productDetails";
+import { productFaqs } from "./productFaq";
 import { INDUSTRIES, LANDINGS, LOCATIONS, SECTORS, type Landing } from "./landings";
 import { BRAND_FAQS, BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./keywords";
 import { HERO_ITEMS, imageOf } from "./home";
@@ -230,6 +231,8 @@ export const itemMeta = (i: Item & { category: Category }): PageMeta => {
     `${itemLabel(i)} price`,
     `buy ${itemLabel(i)} wholesale`,
     `${itemLabel(i)} food grade`,
+    `industries using ${itemLabel(i)}`,
+    `${itemLabel(i)} uses`,
     ...(ins ? [`INS ${ins}`, `E${ins.split(" / ")[0].replace(/\(.*\)/, "")} supplier`] : []),
     `${i.category.name} supplier India`,
     ...BASE_KEYWORDS.slice(0, 3),
@@ -592,6 +595,8 @@ export function prerenderPages(): PrerenderPage[] {
   for (const i of ALL_ITEMS) {
     const m = itemMeta(i);
     const label = itemLabel(i);
+    const det = getProductDetail(i, i.category);
+    const faqs = productFaqs(i, det);
     pages.push({
       meta: m,
       body: `<h1>${esc(label)}</h1><p>${esc(m.description)}</p><ul><li>Product family: ${link(
@@ -599,7 +604,11 @@ export function prerenderPages(): PrerenderPage[] {
         i.category.name,
       )}</li>${insOf(i) ? `<li>INS number: ${insOf(i)}</li>` : ""}<li>Grade: ${esc(i.grade ?? "Food grade")}</li>${i.origin ? `<li>Origin: ${esc(i.origin)}</li>` : ""}${
         i.pack ? `<li>Pack: ${esc(i.pack)}</li>` : ""
-      }<li>Applications: ${esc(i.uses.join(", "))}</li></ul>${detailHtml(getProductDetail(i, i.category))}<p>${link(
+      }<li>Applications: ${esc(i.uses.join(", "))}</li></ul>${detailHtml(det)}${
+        faqs.length
+          ? `<h2>Questions buyers ask about ${esc(label)}</h2>${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`
+          : ""
+      }<p>${link(
         `/contact?product=${i.id}`,
         `Request a quotation for ${label}`,
       )}</p>`,
@@ -618,7 +627,23 @@ export function prerenderPages(): PrerenderPage[] {
           url: `${SITE_URL}${m.path}`,
           brand: { "@type": "Brand", name: "Manvanta Essentials" },
           ...(i.origin ? { countryOfOrigin: i.origin.split(/,\s*/)[0] } : {}),
+          ...(det?.industries?.length
+            ? { audience: { "@type": "BusinessAudience", audienceType: det.industries.join(", ") } }
+            : {}),
         },
+        ...(faqs.length
+          ? [
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              },
+            ]
+          : []),
       ],
     });
   }
@@ -717,6 +742,7 @@ export function llmsFullTxt(): string {
           i.origin ? `origin: ${i.origin}` : "",
           i.pack ? `pack: ${i.pack}` : "",
           `uses: ${i.uses.join(", ")}`,
+          d?.industries?.length ? `industries that buy it: ${d.industries.join(", ")}` : "",
         ]
           .filter(Boolean)
           .join("; ");

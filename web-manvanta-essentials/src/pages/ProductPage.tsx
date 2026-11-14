@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import {
   ArrowLeft,
@@ -14,6 +14,7 @@ import {
   FileCheck2,
   Globe2,
   Hash,
+  HelpCircle,
   Layers,
   Link2,
   Maximize2,
@@ -26,6 +27,7 @@ import { CONTACT, getItem, isRetired, itemLabel, type Category, type Item } from
 import { getProductDetail, type ProductDetail } from "@/data/productDetails";
 import { getProductImage, mediaUrl } from "@/data/productImages";
 import { insOf } from "@/data/keywords";
+import { productFaqs } from "@/data/productFaq";
 import { USE_ICONS } from "@/components/UseFilter";
 import { QuickQuote } from "@/components/QuoteForm";
 import { GuideLinks } from "@/components/GuideLinks";
@@ -247,6 +249,8 @@ export default function ProductPage() {
         </div>
       </section>
 
+      <ProductFaqs item={item} detail={d} />
+
       <GuideLinks guides={guidesForItem(item)} title="Choosing a grade? Read the buyer guide" className="pb-12" />
 
       <Related item={item} />
@@ -412,7 +416,12 @@ function DetailTabs({ item, detail }: { item: Row; detail: ProductDetail | undef
     ...(detail?.industries?.length ? [{ id: "industries" as const, label: "Industries" }] : []),
     ...(detail?.specs ? [{ id: "specs" as const, label: "Specifications" }] : []),
   ];
-  const [tab, setTab] = useState<TabId>("overview");
+  const [tab, setTabState] = useState<TabId>("overview");
+  const [touched, setTouched] = useState(false);
+  const setTab = (t: TabId) => {
+    setTouched(true);
+    setTabState(t);
+  };
   const listRef = useRef<HTMLDivElement>(null);
 
   const onKey = (e: ReactKeyboardEvent) => {
@@ -426,6 +435,148 @@ function DetailTabs({ item, detail }: { item: Row; detail: ProductDetail | undef
     setTab(tabs[n].id);
     listRef.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[n]?.focus();
   };
+
+  const panel = (tab: TabId) => (
+    <>
+        {tab === "overview" && (
+          <div className="space-y-6">
+            <div className="space-y-4 text-[17px] leading-relaxed text-foreground/90">
+              {(detail?.overview ?? [item.category.summary]).map((p) => (
+                <p key={p.slice(0, 32)}>{p}</p>
+              ))}
+            </div>
+            {detail?.grades && (
+              <Block title="Grades available">
+                <ul className="flex flex-wrap gap-2">
+                  {detail.grades.map((g) => (
+                    <li
+                      key={g}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3 py-1.5 text-sm font-semibold text-primary"
+                    >
+                      <Layers className="h-4 w-4 text-leaf" aria-hidden /> {g}
+                    </li>
+                  ))}
+                </ul>
+              </Block>
+            )}
+            {tabs.length > 1 && (
+              <div className="flex flex-wrap gap-2">
+                {tabs.slice(1).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setTab(t.id)}
+                    className="inline-flex items-center gap-1 rounded-full bg-secondary px-4 py-2 text-sm font-bold text-primary transition hover:bg-accent active:scale-95"
+                  >
+                    See {t.label.toLowerCase()} <ChevronRight className="h-4 w-4" aria-hidden />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {tab === "benefits" && detail?.benefits && (
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {detail.benefits.map((b, n) => (
+              <motion.li
+                key={b}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: n * 0.04 }}
+                className="card-raised flex gap-3 p-4 text-[15px] leading-snug text-foreground"
+              >
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-leaf" aria-hidden /> {b}
+              </motion.li>
+            ))}
+          </ul>
+        )}
+
+        {tab === "applications" && detail?.applications && (
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {detail.applications.map((a, n) => (
+              <motion.li
+                key={a}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: n * 0.03 }}
+                className="flex items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-[15px] font-semibold text-primary"
+              >
+                <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden /> {a}
+              </motion.li>
+            ))}
+          </ul>
+        )}
+
+        {tab === "industries" && detail?.industries && (
+          <div className="space-y-4">
+            <p className="text-[15px] leading-relaxed text-muted-foreground">
+              Industries, manufacturing units and businesses across India that typically buy and use{" "}
+              {item.name}.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {detail.industries.map((s, n) => {
+                const to = industryLink(s);
+                const inner = (
+                  <>
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
+                      <Factory className="h-[18px] w-[18px]" aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1">{s}</span>
+                    {to && <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5" aria-hidden />}
+                  </>
+                );
+                const cls =
+                  "group flex items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-[15px] font-semibold leading-snug text-primary";
+                return (
+                  <motion.li
+                    key={s}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: n * 0.03 }}
+                  >
+                    {to ? (
+                      <Link to={to} className={cn(cls, "transition hover:border-accent hover:shadow-sm active:scale-[0.99]")}>
+                        {inner}
+                      </Link>
+                    ) : (
+                      <div className={cls}>{inner}</div>
+                    )}
+                  </motion.li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        {tab === "specs" && detail?.specs && (
+          <div className="space-y-4">
+            {detail.specs.map((t, n) => (
+              <div key={t.title ?? n} className="card-raised overflow-hidden">
+                {t.title && (
+                  <p className="bg-secondary/70 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-primary">{t.title}</p>
+                )}
+                <table className="w-full text-[15px]">
+                  <tbody>
+                    {t.rows.map(([k, v]) => (
+                      <tr key={k} className="border-t border-border transition-colors first:border-t-0 hover:bg-secondary/40">
+                        <th scope="row" className="w-1/2 px-5 py-2.5 text-left font-medium text-muted-foreground">
+                          {k}
+                        </th>
+                        <td className="px-5 py-2.5 font-semibold text-foreground">{v}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+            <p className="text-sm text-muted-foreground">
+              Typical values for guidance. We share the full specification sheet and COA with every quote.
+            </p>
+          </div>
+        )}
+    </>
+  );
 
   return (
     <div className="min-w-0">
@@ -466,158 +617,51 @@ function DetailTabs({ item, detail }: { item: Row; detail: ProductDetail | undef
         })}
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={tab}
-          role="tabpanel"
-          id={`panel-${tab}`}
-          aria-labelledby={`tab-${tab}`}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.22 }}
-          className="pt-7"
-        >
-          {tab === "overview" && (
-            <div className="space-y-6">
-              <div className="space-y-4 text-[17px] leading-relaxed text-foreground/90">
-                {(detail?.overview ?? [item.category.summary]).map((p) => (
-                  <p key={p.slice(0, 32)}>{p}</p>
-                ))}
-              </div>
-              {detail?.grades && (
-                <Block title="Grades available">
-                  <ul className="flex flex-wrap gap-2">
-                    {detail.grades.map((g) => (
-                      <li
-                        key={g}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3 py-1.5 text-sm font-semibold text-primary"
-                      >
-                        <Layers className="h-4 w-4 text-leaf" aria-hidden /> {g}
-                      </li>
-                    ))}
-                  </ul>
-                </Block>
-              )}
-              {tabs.length > 1 && (
-                <div className="flex flex-wrap gap-2">
-                  {tabs.slice(1).map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setTab(t.id)}
-                      className="inline-flex items-center gap-1 rounded-full bg-secondary px-4 py-2 text-sm font-bold text-primary transition hover:bg-accent active:scale-95"
-                    >
-                      See {t.label.toLowerCase()} <ChevronRight className="h-4 w-4" aria-hidden />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {tab === "benefits" && detail?.benefits && (
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {detail.benefits.map((b, n) => (
-                <motion.li
-                  key={b}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: n * 0.04 }}
-                  className="card-raised flex gap-3 p-4 text-[15px] leading-snug text-foreground"
-                >
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-leaf" aria-hidden /> {b}
-                </motion.li>
-              ))}
-            </ul>
-          )}
-
-          {tab === "applications" && detail?.applications && (
-            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {detail.applications.map((a, n) => (
-                <motion.li
-                  key={a}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: n * 0.03 }}
-                  className="flex items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-[15px] font-semibold text-primary"
-                >
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden /> {a}
-                </motion.li>
-              ))}
-            </ul>
-          )}
-
-          {tab === "industries" && detail?.industries && (
-            <div className="space-y-4">
-              <p className="text-[15px] leading-relaxed text-muted-foreground">
-                Industries, manufacturing units and businesses across India that typically buy and use{" "}
-                {item.name}.
-              </p>
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {detail.industries.map((s, n) => {
-                  const to = industryLink(s);
-                  const inner = (
-                    <>
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
-                        <Factory className="h-[18px] w-[18px]" aria-hidden />
-                      </span>
-                      <span className="min-w-0 flex-1">{s}</span>
-                      {to && <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5" aria-hidden />}
-                    </>
-                  );
-                  const cls =
-                    "group flex items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-[15px] font-semibold leading-snug text-primary";
-                  return (
-                    <motion.li
-                      key={s}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: n * 0.03 }}
-                    >
-                      {to ? (
-                        <Link to={to} className={cn(cls, "transition hover:border-accent hover:shadow-sm active:scale-[0.99]")}>
-                          {inner}
-                        </Link>
-                      ) : (
-                        <div className={cls}>{inner}</div>
-                      )}
-                    </motion.li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-
-          {tab === "specs" && detail?.specs && (
-            <div className="space-y-4">
-              {detail.specs.map((t, n) => (
-                <div key={t.title ?? n} className="card-raised overflow-hidden">
-                  {t.title && (
-                    <p className="bg-secondary/70 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-primary">{t.title}</p>
-                  )}
-                  <table className="w-full text-[15px]">
-                    <tbody>
-                      {t.rows.map(([k, v]) => (
-                        <tr key={k} className="border-t border-border transition-colors first:border-t-0 hover:bg-secondary/40">
-                          <th scope="row" className="w-1/2 px-5 py-2.5 text-left font-medium text-muted-foreground">
-                            {k}
-                          </th>
-                          <td className="px-5 py-2.5 font-semibold text-foreground">{v}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ))}
-              <p className="text-sm text-muted-foreground">
-                Typical values for guidance. We share the full specification sheet and COA with every quote.
-              </p>
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
+      {/* Every panel stays in the page (inactive ones hidden), so search engines read all of it. */}
+      {tabs.map((t) =>
+        t.id === tab ? (
+          <motion.div
+            key={t.id}
+            role="tabpanel"
+            id={`panel-${t.id}`}
+            aria-labelledby={`tab-${t.id}`}
+            initial={touched ? { opacity: 0, y: 10 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22 }}
+            className="pt-7"
+          >
+            {panel(t.id)}
+          </motion.div>
+        ) : (
+          <div key={t.id} role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden className="pt-7">
+            {panel(t.id)}
+          </div>
+        ),
+      )}
     </div>
+  );
+}
+
+/** Plain-language buyer questions, visible on the page and mirrored in the FAQPage schema. */
+function ProductFaqs({ item, detail }: { item: Row; detail: ProductDetail | undefined }) {
+  const faqs = productFaqs(item, detail);
+  if (!faqs.length) return null;
+  return (
+    <section aria-labelledby="product-faq-title" className="mx-auto max-w-7xl px-5 pb-12 lg:px-8">
+      <h2 id="product-faq-title" className="font-display text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">
+        Questions buyers ask about {itemLabel(item)}
+      </h2>
+      <dl className="mt-6 grid items-start gap-4 md:grid-cols-2">
+        {faqs.map((f) => (
+          <div key={f.q} className="card-raised p-5">
+            <dt className="flex gap-2.5 text-[16px] font-bold leading-snug text-primary">
+              <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden /> {f.q}
+            </dt>
+            <dd className="mt-2 pl-[30px] text-[15px] leading-relaxed text-foreground/85">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 

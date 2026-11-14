@@ -45,6 +45,27 @@ for (const [key, i] of Object.entries(json.products.k)) {
   }
   byKey[key] = seen.get(s);
 }
+// Fingerprints of the first (shorter) lists, so the server can tell an untouched v1 list from one the
+// owner edited in the admin, and only upgrade the untouched ones.
+const v1 = Object.assign(
+  {},
+  ...[0, 1, 2].map((i) =>
+    JSON.parse(readFileSync(join(root, `scripts/data/industries-v1/product-industries-${i}.json`), "utf8")),
+  ),
+);
+const fnv = (s) => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+};
+const v1Hash = {};
+for (const [key, i] of Object.entries(json.products.k)) {
+  const list = v1[String(i)];
+  if (list) v1Hash[key] = fnv(JSON.stringify(list));
+}
 const api = join(root, "../web-manvanta-enquiry-api/product-industries.ts");
 writeFileSync(
   api,
@@ -54,6 +75,19 @@ export const INDUSTRY_LISTS: string[][] = ${JSON.stringify(lists2, null, 1)};
 
 /** Product key → index into INDUSTRY_LISTS */
 export const INDUSTRY_BY_KEY: Record<string, number> = ${JSON.stringify(byKey, null, 1)};
+
+/** Product key → FNV-1a (base 36) of JSON.stringify(first-version list), to detect unedited lists */
+export const INDUSTRY_V1_HASH: Record<string, string> = ${JSON.stringify(v1Hash)};
+
+export function industriesHash(list: unknown): string {
+  const s = JSON.stringify(list);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+}
 `,
 );
 console.log(`admin server seed: ${Object.keys(byKey).length} products, ${lists2.length} lists`);

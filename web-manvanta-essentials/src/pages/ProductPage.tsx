@@ -551,7 +551,8 @@ function DetailTabs({ item, detail }: { item: Row; detail: ProductDetail | undef
           {tab === "industries" && detail?.industries && (
             <div className="space-y-4">
               <p className="text-[15px] leading-relaxed text-muted-foreground">
-                Manufacturers and businesses that typically buy {item.name}.
+                Industries, manufacturing units and businesses across India that typically buy and use{" "}
+                {item.name}.
               </p>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {detail.industries.map((s, n) => {

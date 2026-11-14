@@ -7,7 +7,7 @@
  */
 import { DurableObject } from "cloudflare:workers";
 import { SUPPLIERS } from "./suppliers";
-import { INDUSTRY_BY_KEY, INDUSTRY_LISTS } from "./product-industries";
+import { INDUSTRY_BY_KEY, INDUSTRY_LISTS, INDUSTRY_V1_HASH, industriesHash } from "./product-industries";
 
 export type Role = "owner" | "editor" | "viewer";
 export interface Caller {
@@ -294,11 +294,12 @@ export class CmsDb extends DurableObject<Env> {
   }
 
   /**
-   * One-time content step: adds the written "Industries" buyer lists to products that have none yet.
+   * One-time content step: adds the written "Industries" buyer lists to products that have none yet,
+   * and upgrades lists still exactly equal to the first (v1) version to the longer v2 lists.
    * Never overwrites lists edited in the admin. Runs again only if the step name changes.
    */
   private fillIndustries(): void {
-    const STEP = "fill:industries-v1";
+    const STEP = "fill:industries-v2";
     if (this.meta(STEP) || !this.imported()) return;
     this.ctx.storage.transactionSync(() => {
       let n = 0;
@@ -306,9 +307,18 @@ export class CmsDb extends DurableObject<Env> {
         const list = INDUSTRY_LISTS[INDUSTRY_BY_KEY[r.key] ?? -1];
         const data = JSON.parse(r.data) as Json;
         const detail = (data.detail ?? { overview: [] }) as Json;
-        if (!list || (Array.isArray(detail.industries) && detail.industries.length)) continue;
+        if (!list) continue;
+        const cur = detail.industries;
+        const empty = !Array.isArray(cur) || cur.length === 0;
+        const untouchedV1 = !empty && INDUSTRY_V1_HASH[r.key] === industriesHash(cur);
+        if (!empty && !untouchedV1) continue;
+        if (JSON.stringify(cur) === JSON.stringify(list)) continue;
         const next: Json = {};
         for (const [k, v] of Object.entries(detail)) {
+          if (k === "industries") {
+            next.industries = list;
+            continue;
+          }
           if (k === "grades" || k === "specs") if (!("industries" in next)) next.industries = list;
           next[k] = v;
         }
@@ -319,7 +329,7 @@ export class CmsDb extends DurableObject<Env> {
       }
       this.setMeta(STEP, String(Date.now()));
       if (n) {
-        this.log("system", "products.industries", "", `Added Industries lists to ${n} products`);
+        this.log("system", "products.industries", "", `Added or expanded Industries lists on ${n} products`);
         this.bump();
       }
     });

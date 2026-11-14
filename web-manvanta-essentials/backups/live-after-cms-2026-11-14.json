@@ -1,0 +1,2431 @@
+{
+ "base": "https://manvantaessentials.com",
+ "takenAt": "2026-11-14T04:04:11.905Z",
+ "sitemap": [
+  "/",
+  "/products",
+  "/why-manvanta",
+  "/about",
+  "/contact",
+  "/visiting-card",
+  "/industries",
+  "/locations",
+  "/food-ingredients",
+  "/industrial-chemicals",
+  "/specialty-materials",
+  "/industries/bakery",
+  "/industries/dairy",
+  "/industries/ice-cream",
+  "/industries/beverages",
+  "/industries/confectionery",
+  "/industries/chocolate",
+  "/industries/food-processing",
+  "/industries/pharma",
+  "/locations/delhi",
+  "/locations/gurugram",
+  "/locations/noida",
+  "/locations/ghaziabad",
+  "/locations/faridabad",
+  "/locations/sonipat",
+  "/locations/haryana",
+  "/locations/punjab",
+  "/locations/ludhiana",
+  "/locations/chandigarh",
+  "/locations/baddi",
+  "/locations/haridwar",
+  "/locations/jaipur",
+  "/locations/lucknow",
+  "/locations/kanpur",
+  "/locations/mumbai",
+  "/locations/pune",
+  "/locations/ahmedabad",
+  "/locations/surat",
+  "/locations/indore",
+  "/locations/hyderabad",
+  "/locations/bengaluru",
+  "/locations/chennai",
+  "/locations/kolkata",
+  "/products/dairy-ingredients",
+  "/products/plant-proteins",
+  "/products/cocoa-powder",
+  "/products/flavours",
+  "/products/gums",
+  "/products/starch",
+  "/products/sweeteners",
+  "/products/polyols",
+  "/products/fatty-esters",
+  "/products/emulsifiers",
+  "/products/bakery-ingredients",
+  "/products/acids-preservatives",
+  "/products/food-additives",
+  "/product/dairy-ingredients--acid-casein",
+  "/product/dairy-ingredients--rennet-casein-processed-analogue-cheese",
+  "/product/dairy-ingredients--calcium-caseinate",
+  "/product/dairy-ingredients--lactomin-80-s-hg-wpc-80-high-gelling",
+  "/product/dairy-ingredients--lactobake-80-wpc-80",
+  "/product/dairy-ingredients--lactobar-90-wpi",
+  "/product/dairy-ingredients--milk-protein-concentrate-mp85-uht-stable",
+  "/product/dairy-ingredients--milk-protein-isolate-mpi",
+  "/product/dairy-ingredients--sodium-caseinate",
+  "/product/dairy-ingredients--sweet-whey-powder",
+  "/product/dairy-ingredients--whey-protein-concentrate-wpc-34-35",
+  "/product/dairy-ingredients--whey-protein-concentrate-wpc-80-regular-instant",
+  "/product/dairy-ingredients--whey-protein-concentrate-wpcf-80",
+  "/product/dairy-ingredients--whey-protein-isolate-90-wpi-90-instant",
+  "/product/dairy-ingredients--whey-protein-isolate-90-wpi-90-native",
+  "/product/dairy-ingredients--whey-protein-hydrolysate-whey-protein-hydrolysate-wph",
+  "/product/dairy-ingredients--milk-powders-skimmed-milk-powder-smp",
+  "/product/dairy-ingredients--milk-powders-whole-milk-powder-wmp",
+  "/product/dairy-ingredients--milk-powders-dairy-whitener",
+  "/product/dairy-ingredients--milk-powders-fat-filled-milk-powder-tea-coffee-premixes",
+  "/product/dairy-ingredients--milk-powders-condensed-milk",
+  "/product/dairy-ingredients--milk-powders-milk-mawa-compound-milk-solids-for-sweets-bakery",
+  "/product/dairy-ingredients--milk-fats-anhydrous-milk-fat-amf",
+  "/product/dairy-ingredients--milk-fats-butter-oil",
+  "/product/dairy-ingredients--milk-fats-butter-salted-unsalted",
+  "/product/dairy-ingredients--dairy-cultures-yogurt-cultures",
+  "/product/dairy-ingredients--dairy-cultures-probiotic-yogurt-cultures",
+  "/product/dairy-ingredients--dairy-cultures-cheese-cultures",
+  "/product/dairy-ingredients--dairy-cultures-curd-culture",
+  "/product/plant-proteins--brown-rice-protein",
+  "/product/plant-proteins--isolated-soy-protein",
+  "/product/plant-proteins--soy-protein-concentrate-65-70",
+  "/product/plant-proteins--textured-soy-protein-tvp-nuggets",
+  "/product/plant-proteins--soy-flour-full-fat-soy-flour-enzyme-active",
+  "/product/plant-proteins--soy-flour-defatted-soy-flour-toasted",
+  "/product/plant-proteins--soy-flour-defatted-soy-flour-untoasted",
+  "/product/plant-proteins--pea-protein-hydrolysate",
+  "/product/plant-proteins--pea-protein-isolate",
+  "/product/plant-proteins--vital-wheat-gluten-european-chinese-russian-grades",
+  "/product/plant-proteins--yeast-protein",
+  "/product/cocoa-powder--natural-light-brown",
+  "/product/cocoa-powder--alkalized-brown-s2-s",
+  "/product/cocoa-powder--alkalized-dark-brown-s8-s9",
+  "/product/cocoa-powder--alkalized-reddish-brown-sr8-sr5",
+  "/product/cocoa-powder--alkalized-black-s12-en-90h",
+  "/product/cocoa-powder--alkalized-en-20-en-40",
+  "/product/cocoa-powder--alkalized-ap150",
+  "/product/cocoa-powder--alkalized-ap350",
+  "/product/cocoa-powder--alkalized-ap400",
+  "/product/cocoa-powder--cocoa-butter-natural-cocoa-butter",
+  "/product/flavours--3d-flavours",
+  "/product/flavours--captarome-fatty-mouthfeel",
+  "/product/flavours--durarome-coated-encapsulated",
+  "/product/flavours--thermarome-heat-stable-encapsulated",
+  "/product/flavours--flexarome-heat-stable-encapsulated",
+  "/product/flavours--freezestorm-cooling-without-menthol",
+  "/product/flavours--functional-flavours",
+  "/product/flavours--indian-ethnic-flavours",
+  "/product/flavours--liquid-oil-soluble-powder-flavours-including-encapsulated-powders",
+  "/product/flavours--saltprint-salt-reduction",
+  "/product/flavours--tastegem-30-sugar-reduction",
+  "/product/flavours--vanillin-ethyl-vanillin",
+  "/product/flavours--i-g-flavour-enhancer-disodium-inosinate-guanylate",
+  "/product/flavours--fruit-flavours-orchard-berries-tropical",
+  "/product/flavours--sweet-brown-flavours-caramel-chocolate-coffee",
+  "/product/flavours--savoury-flavours-chicken-beef-cheese",
+  "/product/flavours--cardamom-flavour",
+  "/product/flavours--savoury-enhancers-monosodium-glutamate-msg",
+  "/product/flavours--savoury-enhancers-yeast-extract",
+  "/product/flavours--savoury-enhancers-soy-sauce-powder-spray-dried",
+  "/product/flavours--savoury-enhancers-seasoning-blends",
+  "/product/gums--carrageenan-ricogel-83209-water-jelly",
+  "/product/gums--carrageenan-ricogel-83113-jelly-premix",
+  "/product/gums--carrageenan-ricogel-83172-dessert-jelly",
+  "/product/gums--carrageenan-ricogel-82192-82219-8858-ice-cream",
+  "/product/gums--carrageenan-ricovis-8506-85204-chocolate-milk",
+  "/product/gums--carrageenan-ricovis-86116a-8834-flavoured-milk",
+  "/product/gums--carrageenan-ricovis-86119a-condiments-sauces",
+  "/product/gums--carrageenan-ricovis-86233-cheese-cheese-sauce",
+  "/product/gums--carrageenan-ricogel-86130c-chewy-candy",
+  "/product/gums--carrageenan-ricogel-86175-marshmallow",
+  "/product/gums--carrageenan-ricovis-86235a-cold-glaze",
+  "/product/gums--carrageenan-ricogel-86285-cakes-smoothies",
+  "/product/gums--carrageenan-ricovis-86370-bars-flavour-encapsulation",
+  "/product/gums--carrageenan-ricovis-8835-whipped-cream",
+  "/product/gums--gellan-gum-gellan-gum-low-high-acyl",
+  "/product/gums--acacia-locust-bean-gum-acacia-arabic-gum",
+  "/product/gums--acacia-locust-bean-locust-bean-gum",
+  "/product/gums--guar-agar-guar-gum",
+  "/product/gums--guar-agar-agar-agar-powder",
+  "/product/gums--pectin-high-methoxyl-103-jams",
+  "/product/gums--pectin-high-methoxyl-105-fruit-jelly",
+  "/product/gums--pectin-high-methoxyl-121-123-juices",
+  "/product/gums--pectin-high-methoxyl-151b-buffered-jelly",
+  "/product/gums--pectin-high-methoxyl-182-lassi-buttermilk",
+  "/product/gums--pectin-low-methoxyl-310-crushes-low-sugar",
+  "/product/gums--pectin-low-methoxyl-200-230-cake-glazing-crushes",
+  "/product/gums--sodium-cmc-sodium-cmc-500-50-000-cps",
+  "/product/gums--xanthan-gum-xanthan-gum-80-200-mesh",
+  "/product/gums--xanthan-gum-xanthan-gum-transparent",
+  "/product/gums--cellulose-ethers-methylcellulose-a4c-non-dairy-cream",
+  "/product/gums--cellulose-ethers-methylcellulose-a4m-ice-cream-cheese-whipping-cream",
+  "/product/gums--cellulose-ethers-methylcellulose-a40m-crushes-non-dairy-cream-beverages",
+  "/product/gums--cellulose-ethers-hpmc-f50-non-dairy-cream-cakes-truffles",
+  "/product/gums--cellulose-ethers-hpmc-k4m-non-dairy-cream-truffles",
+  "/product/gums--cellulose-ethers-methylcellulose-mx-meat-binding",
+  "/product/starch--resistant-starch-fybrin-rs",
+  "/product/starch--unmodified-pure-dent-b700-b730-b910-speciality-starch",
+  "/product/starch--wheat-foodstar-dry-baked-goods-fillings-sauces-dressings-confectionery",
+  "/product/starch--wheat-mayofix-vegan-emulsified-sauces-dressings-salad-creams",
+  "/product/starch--wheat-regg-ex-star-ex-100-pound-cakes-muffins-sponge-cakes",
+  "/product/starch--modified-starch-inscosity-b656-b658-b672-cold-water-swelling-starch",
+  "/product/starch--modified-starch-pure-set-b950-b965-thin-boiling-starch",
+  "/product/starch--modified-starch-pure-cote-b790-b792-coating-film-forming-starch",
+  "/product/starch--modified-starch-pure-gel-b990-b992-b994-b996-b980-stabilized-starch",
+  "/product/starch--native-starch-wheat-starch",
+  "/product/starch--native-starch-maize-starch",
+  "/product/starch--native-starch-corn-flour",
+  "/product/starch--native-starch-tapioca-starch",
+  "/product/starch--native-starch-potato-starch-flakes",
+  "/product/starch--maltodextrin",
+  "/product/sweeteners--isomalt",
+  "/product/sweeteners--isomaltulose",
+  "/product/sweeteners--fructose",
+  "/product/sweeteners--sucralose",
+  "/product/sweeteners--stevia-tasteprint-reb-a-sa-5001-6001-8001-9701-9901",
+  "/product/sweeteners--glucose-powder-dextrose",
+  "/product/sweeteners--honey",
+  "/product/sweeteners--syrups-liquid-glucose",
+  "/product/sweeteners--syrups-invert-sugar-syrup",
+  "/product/sweeteners--syrups-malt-extract-liquid",
+  "/product/sweeteners--syrups-burnt-sugar-caramel-colour-flavour",
+  "/product/sweeteners--sugar-sucrose",
+  "/product/sweeteners--sugar-sucrose-special-particle-size",
+  "/product/sweeteners--sugar-castor-grade-sugar",
+  "/product/sweeteners--sugar-confectionery-icing-sugar",
+  "/product/sweeteners--sugar-pulverized-sugar",
+  "/product/sweeteners--sugar-brown-demerara-sugar",
+  "/product/sweeteners--sugar-sugar-cubes-sachets-white-brown",
+  "/product/polyols--erythritol",
+  "/product/polyols--maltitol",
+  "/product/polyols--xylitol",
+  "/product/polyols--sorbitol-powder-70-solution",
+  "/product/fatty-esters--mct-oil",
+  "/product/fatty-esters--bakery-shortenings-puff-cookie-multipurpose-trans-fat-free",
+  "/product/fatty-esters--cake-puff-margarines",
+  "/product/emulsifiers--myverol-18-04-dmg-distilled-monoglycerides",
+  "/product/emulsifiers--myverol-p-06-pgms-propylene-glycol-monostearate",
+  "/product/emulsifiers--admul-emulsifier-sponge-5306-cake-gel-for-sponges",
+  "/product/emulsifiers--gms-40-flakes-powder",
+  "/product/emulsifiers--soya-lecithin-powder-liquid",
+  "/product/emulsifiers--datem-powder-liquid",
+  "/product/emulsifiers--sodium-stearoyl-lactylate-ssl",
+  "/product/emulsifiers--pgpr-chocolate-viscosity",
+  "/product/emulsifiers--sorbitan-monostearate-sms",
+  "/product/emulsifiers--ice-cream-stabiliser-emulsifier-systems",
+  "/product/bakery-ingredients--yeast-instant-dry-yeast",
+  "/product/bakery-ingredients--yeast-compressed-yeast",
+  "/product/bakery-ingredients--yeast-inactive-dry-yeast",
+  "/product/bakery-ingredients--leavening-baking-powder",
+  "/product/bakery-ingredients--leavening-sodium-bicarbonate",
+  "/product/bakery-ingredients--leavening-ammonium-bicarbonate",
+  "/product/bakery-ingredients--leavening-ammonium-chloride",
+  "/product/bakery-ingredients--leavening-sapp-28-sapp-40-sodium-acid-pyrophosphate",
+  "/product/bakery-ingredients--leavening-monocalcium-phosphate-mcp",
+  "/product/bakery-ingredients--leavening-sodium-aluminium-phosphate-salp",
+  "/product/bakery-ingredients--flour-treatment-benzoyl-peroxide-powder-flour-bleaching",
+  "/product/bakery-ingredients--fibres-wheat-fibre",
+  "/product/bakery-ingredients--fibres-soy-fibre",
+  "/product/bakery-ingredients--multigrain-seed-mix-up-to-19-grains",
+  "/product/bakery-ingredients--inclusions-mixes-tutti-frutti",
+  "/product/bakery-ingredients--inclusions-mixes-custard-powder",
+  "/product/bakery-ingredients--inclusions-mixes-egg-powder",
+  "/product/bakery-ingredients--inclusions-mixes-coconut-powder",
+  "/product/acids-preservatives--acids-acetic-acid",
+  "/product/acids-preservatives--acids-lactic-acid",
+  "/product/acids-preservatives--acids-citric-acid",
+  "/product/acids-preservatives--acids-malic-acid",
+  "/product/acids-preservatives--acids-ascorbic-acid",
+  "/product/acids-preservatives--preservatives-calcium-propionate",
+  "/product/acids-preservatives--preservatives-sodium-propionate",
+  "/product/acids-preservatives--preservatives-sorbic-acid",
+  "/product/acids-preservatives--preservatives-potassium-sorbate",
+  "/product/acids-preservatives--preservatives-sodium-benzoate",
+  "/product/acids-preservatives--preservatives-sodium-metabisulphite-smbs",
+  "/product/acids-preservatives--antioxidants-tbhq-bha",
+  "/product/food-additives--phosphates-minerals-sodium-tripolyphosphate-stpp",
+  "/product/food-additives--phosphates-minerals-tricalcium-phosphate-tcp",
+  "/product/food-additives--phosphates-minerals-dicalcium-phosphate-dcp",
+  "/product/food-additives--phosphates-minerals-calcium-carbonate",
+  "/product/food-additives--phosphates-minerals-calcium-sulphate",
+  "/product/food-additives--processing-aids-silica-powder-anti-caking",
+  "/product/food-additives--processing-aids-glycerine",
+  "/product/food-additives--processing-aids-propylene-glycol",
+  "/product/food-additives--processing-aids-potassium-carbonate",
+  "/product/food-additives--colours-annatto-colour",
+  "/product/food-additives--colours-beta-carotene",
+  "/product/food-additives--vitamins-vitamin-d-powder",
+  "/product/food-additives--vitamins-vitamin-premix",
+  "/product/food-additives--non-dairy-creamer-36-75-fat-powder"
+ ],
+ "robots": "# Search engines and AI assistants are welcome to read and cite this site.\nUser-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /auth/\n\n# AI assistants and AI search (ChatGPT, Claude, Perplexity, Gemini, Copilot, Apple)\nUser-agent: GPTBot\nUser-agent: ChatGPT-User\nUser-agent: OAI-SearchBot\nUser-agent: ClaudeBot\nUser-agent: Claude-User\nUser-agent: Claude-SearchBot\nUser-agent: anthropic-ai\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: Bingbot\nUser-agent: CCBot\nUser-agent: Meta-ExternalAgent\nAllow: /\nDisallow: /admin\nDisallow: /auth/\n\nSitemap: https://manvantaessentials.com/sitemap.xml\n\n# Plain-text summaries for AI assistants:\n# https://manvantaessentials.com/llms.txt\n# https://manvantaessentials.com/llms-full.txt\n",
+ "pages": {
+  "/": {
+   "status": 200,
+   "title": "Manvanta Essentials | Food Ingredients &amp; Chemical Supplier in Delhi, India",
+   "description": "Manvanta Essentials is a Delhi-based B2B supplier of food ingredients, food chemicals and specialty materials across India: proteins, cocoa, gums, starch and sweeteners.",
+   "canonical": "https://manvantaessentials.com/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients &amp; chemicals supplier · IndiaTrusted ingredients.Reliable partners."
+  },
+  "/visiting-card": {
+   "status": 200,
+   "title": "Manthan Mangla | Visiting Card | Manvanta Essentials",
+   "description": "Contact Manthan Mangla, Manvanta Essentials: phone, email, address and website. Save the contact or download the visiting card.",
+   "canonical": "https://manvantaessentials.com/visiting-card",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Let&#x27;s stay in touch."
+  },
+  "/products": {
+   "status": 200,
+   "title": "Food Ingredients Catalogue | Manvanta Essentials, India",
+   "description": "Browse 200 wholesale food ingredient grades in 13 families, from dairy proteins and cocoa to gums, emulsifiers and food additives. B2B supply across India.",
+   "canonical": "https://manvantaessentials.com/products",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pure ingredients.Reliable supply."
+  },
+  "/locations": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier Across India | Locations",
+   "description": "Manvanta Essentials supplies food ingredients and food-grade chemicals from Delhi to manufacturers across India: Delhi NCR, Haryana, Punjab, Mumbai, Ahmedabad, Hyderabad and more.",
+   "canonical": "https://manvantaessentials.com/locations",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Where we supply: food ingredients and chemicals across India"
+  },
+  "/why-manvanta": {
+   "status": 200,
+   "title": "Why Manvanta | Reliable Food Ingredient Supplier in India",
+   "description": "Why manufacturers choose Manvanta Essentials: food-grade ingredients, clear quotation-based pricing, technical documents on request and timely supply across India.",
+   "canonical": "https://manvantaessentials.com/why-manvanta",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Built on trust,delivered on time."
+  },
+  "/specialty-materials": {
+   "status": 200,
+   "title": "Specialty Materials Supplier in India | Manvanta Essentials",
+   "description": "Gums, emulsifiers and polyols for manufacturers across India: carrageenan, xanthan, guar, pectin, CMC, GMS, lecithin, sorbitol and IP/BP/USP grades.",
+   "canonical": "https://manvantaessentials.com/specialty-materials",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Specialty materials: hydrocolloids, emulsifiers and polyols"
+  },
+  "/food-ingredients": {
+   "status": 200,
+   "title": "Food Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Wholesale food ingredients for manufacturers across India: milk powders, whey and plant proteins, cocoa, starch, sweeteners, flavours and bakery ingredients.",
+   "canonical": "https://manvantaessentials.com/food-ingredients",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients supplier in India"
+  },
+  "/industrial-chemicals": {
+   "status": 200,
+   "title": "Industrial &amp; Food Chemicals Supplier India | Manvanta Essentials",
+   "description": "Food-grade chemicals for manufacturers across India: citric and lactic acid, preservatives, phosphates, glycerine, propylene glycol and leavening agents.",
+   "canonical": "https://manvantaessentials.com/industrial-chemicals",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Industrial and food chemicals supplier in India"
+  },
+  "/industries/dairy": {
+   "status": 200,
+   "title": "Dairy Processing Ingredients Supplier India | Cultures &amp; Stabilisers",
+   "description": "Ingredients for dairy plants across India: yoghurt, curd and cheese cultures, carrageenan and pectin stabilisers, milk powders, AMF, caseins and whey proteins.",
+   "canonical": "https://manvantaessentials.com/industries/dairy",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Dairy processing ingredients: cultures, stabilisers and milk solids"
+  },
+  "/about": {
+   "status": 200,
+   "title": "About Us | Manvanta Essentials, Food Ingredients Supplier Delhi",
+   "description": "About Manvanta Essentials: a Delhi-based wholesale supplier of food ingredients, food chemicals and powders to businesses across India, founded by Manthan Mangla.",
+   "canonical": "https://manvantaessentials.com/about",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Trusted ingredients.Reliable partners."
+  },
+  "/industries/ice-cream": {
+   "status": 200,
+   "title": "Ice Cream Ingredients Supplier in India | Stabilisers &amp; Milk Solids",
+   "description": "Ice cream raw materials across India: stabiliser and emulsifier systems, carrageenan, locust bean gum, GMS, milk powders, AMF, liquid glucose, cocoa and flavours.",
+   "canonical": "https://manvantaessentials.com/industries/ice-cream",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ice cream ingredients supplier in India"
+  },
+  "/industries/bakery": {
+   "status": 200,
+   "title": "Bakery Ingredients Supplier in India | Bread, Cake &amp; Biscuit",
+   "description": "Bakery raw materials for bread, cake, biscuit and rusk makers across India: emulsifiers, cake gel, yeast, baking powder, calcium propionate, shortening and cocoa.",
+   "canonical": "https://manvantaessentials.com/industries/bakery",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Bakery ingredients supplier in India"
+  },
+  "/industries": {
+   "status": 200,
+   "title": "Industries We Supply | Food Ingredients for Bakery, Dairy &amp; More",
+   "description": "Food ingredients and food-grade chemicals by industry: bakery, dairy, ice cream, beverages, confectionery, chocolate, food processing and pharma, from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/industries",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Industries we supply"
+  },
+  "/contact": {
+   "status": 200,
+   "title": "Contact Us &amp; Request a Quotation | Manvanta Essentials",
+   "description": "Contact Manvanta Essentials for a quotation, technical documents or regular supply. Call +91 79883 57585 or email manthanmangla@gmail.com. Reply within 24 hours.",
+   "canonical": "https://manvantaessentials.com/contact",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Request a quote"
+  },
+  "/industries/beverages": {
+   "status": 200,
+   "title": "Beverage Ingredients Supplier in India | Acids, Sweeteners &amp; Stabilisers",
+   "description": "Beverage raw materials across India: citric and malic acid, sodium benzoate, sucralose, stevia, pectin, gellan, whey and plant proteins, flavours and vitamin premixes.",
+   "canonical": "https://manvantaessentials.com/industries/beverages",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Beverage ingredients supplier in India"
+  },
+  "/industries/chocolate": {
+   "status": 200,
+   "title": "Cocoa &amp; Chocolate Ingredients Supplier in India | Manvanta",
+   "description": "Chocolate raw materials across India: natural and alkalized cocoa powder, black cocoa, cocoa butter, PGPR, soya lecithin, milk powders, icing sugar and maltitol.",
+   "canonical": "https://manvantaessentials.com/industries/chocolate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Cocoa and chocolate ingredients supplier"
+  },
+  "/locations/gurugram": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Gurugram | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for beverages, bakery &amp; biscuits and dairy products manufacturers in Gurugram: Udyog Vihar, IMT Manesar and Sector 37. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/gurugram",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Gurugram"
+  },
+  "/industries/food-processing": {
+   "status": 200,
+   "title": "Food Processing Ingredients &amp; Chemicals Supplier in India",
+   "description": "Food processing raw materials across India: MSG, I+G, yeast extract, seasonings, modified starch, xanthan, soy protein, TVP, STPP, silica and food preservatives.",
+   "canonical": "https://manvantaessentials.com/industries/food-processing",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food processing ingredients and chemicals supplier"
+  },
+  "/locations/delhi": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Delhi NCR | Manvanta Essentials",
+   "description": "Food ingredients, food chemicals and additives for bakery &amp; biscuits, food processing, snacks &amp; sauces and confectionery manufacturers in Delhi: Narela, Bawana and Okhla. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/delhi",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Delhi NCR"
+  },
+  "/locations/ghaziabad": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Ghaziabad | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for bakery &amp; biscuits, confectionery and food processing, snacks &amp; sauces manufacturers in Ghaziabad: Sahibabad, Loni and Meerut Road Industrial Area. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/ghaziabad",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Ghaziabad"
+  },
+  "/locations/noida": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Noida &amp; Greater Noida | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for bakery &amp; biscuits, dairy products and food processing, snacks &amp; sauces manufacturers in Noida &amp; Greater Noida: Noida Phase I, II and III, Sector 63 and Sector 80. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/noida",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Noida &amp; Greater Noida"
+  },
+  "/industries/pharma": {
+   "status": 200,
+   "title": "Pharma Raw Material Supplier India | IP, BP &amp; USP Grade Sugars",
+   "description": "Raw materials for pharma and nutraceutical makers across India: IP/BP/USP sugars, USP sucralose, IP sorbitol, maltodextrin, DCP, calcium carbonate and proteins.",
+   "canonical": "https://manvantaessentials.com/industries/pharma",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pharmaceutical and nutraceutical raw materials"
+  },
+  "/locations/faridabad": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Faridabad | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for beverages, food processing, snacks &amp; sauces and pharma &amp; nutraceuticals manufacturers in Faridabad: Sector 24, Sector 25 and Sector 27. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/faridabad",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Faridabad"
+  },
+  "/locations/punjab": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Punjab | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for dairy products, bakery &amp; biscuits and food processing, snacks &amp; sauces manufacturers in Punjab: Ludhiana, Mohali and Jalandhar. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/punjab",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Punjab"
+  },
+  "/industries/confectionery": {
+   "status": 200,
+   "title": "Confectionery Raw Material Supplier in India | Jelly, Candy &amp; Toffee",
+   "description": "Confectionery ingredients across India: carrageenan, pectin, agar, gellan, liquid glucose, icing sugar, maltitol, citric and malic acid, flavours and milk solids.",
+   "canonical": "https://manvantaessentials.com/industries/confectionery",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Confectionery raw material supplier in India"
+  },
+  "/locations/sonipat": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Sonipat &amp; Kundli | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for food processing, snacks &amp; sauces, dairy products and bakery &amp; biscuits manufacturers in Sonipat &amp; Kundli: Kundli, Rai and Barhi. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/sonipat",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Sonipat &amp; Kundli"
+  },
+  "/locations/haryana": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Haryana | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for dairy products, bakery &amp; biscuits and food processing, snacks &amp; sauces manufacturers in Haryana: Panipat, Karnal and Kundli and Rai. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/haryana",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Haryana"
+  },
+  "/locations/ludhiana": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Ludhiana | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for dairy products, bakery &amp; biscuits and food processing, snacks &amp; sauces manufacturers in Ludhiana: Focal Point, Industrial Area A and B and Dhandari Kalan. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/ludhiana",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Ludhiana"
+  },
+  "/locations/chandigarh": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Chandigarh Tricity | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for pharma &amp; nutraceuticals, beverages and bakery &amp; biscuits manufacturers in Chandigarh Tricity: Industrial Area Phase I and II, Mohali Phases 7 to 9 and Panchkula Industrial Area. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/chandigarh",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Chandigarh Tricity"
+  },
+  "/locations/baddi": {
+   "status": 200,
+   "title": "Pharma &amp; Food Raw Material Supplier in Baddi | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for pharma &amp; nutraceuticals, beverages and confectionery manufacturers in Baddi: Baddi, Barotiwala and Nalagarh. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/baddi",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pharma and food raw material supplier in Baddi"
+  },
+  "/locations/haridwar": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Haridwar &amp; Uttarakhand | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for food processing, snacks &amp; sauces, pharma &amp; nutraceuticals and beverages manufacturers in Haridwar &amp; Uttarakhand: SIDCUL Haridwar, Roorkee and Bhagwanpur. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/haridwar",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Haridwar &amp; Uttarakhand"
+  },
+  "/locations/lucknow": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Lucknow | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for bakery &amp; biscuits, dairy products and confectionery manufacturers in Lucknow: Chinhat, Amausi and Talkatora. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/lucknow",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Lucknow"
+  },
+  "/locations/mumbai": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Mumbai | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for beverages, confectionery and dairy products manufacturers in Mumbai: Andheri MIDC, TTC MIDC Navi Mumbai and Thane. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/mumbai",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Mumbai"
+  },
+  "/locations/kanpur": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Kanpur | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for food processing, snacks &amp; sauces, bakery &amp; biscuits and confectionery manufacturers in Kanpur: Panki, Dada Nagar and Fazalganj. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/kanpur",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Kanpur"
+  },
+  "/locations/jaipur": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Jaipur | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for confectionery, food processing, snacks &amp; sauces and bakery &amp; biscuits manufacturers in Jaipur: Sitapura, Vishwakarma Industrial Area (VKI) and Bagru. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/jaipur",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Jaipur"
+  },
+  "/locations/pune": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Pune | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for dairy products, bakery &amp; biscuits and beverages manufacturers in Pune: Chakan, Bhosari and Pimpri-Chinchwad. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/pune",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Pune"
+  },
+  "/locations/bengaluru": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Bengaluru | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for bakery &amp; biscuits, beverages and dairy products manufacturers in Bengaluru: Peenya, Bommasandra and Jigani. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/bengaluru",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Bengaluru"
+  },
+  "/locations/indore": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Indore | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for food processing, snacks &amp; sauces, pharma &amp; nutraceuticals and bakery &amp; biscuits manufacturers in Indore: Pithampur, Sanwer Road and Palda. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/indore",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Indore"
+  },
+  "/locations/chennai": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Chennai | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for beverages, confectionery and pharma &amp; nutraceuticals manufacturers in Chennai: Ambattur, Guindy and Sriperumbudur. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/chennai",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Chennai"
+  },
+  "/locations/hyderabad": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Hyderabad | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for pharma &amp; nutraceuticals, beverages and bakery &amp; biscuits manufacturers in Hyderabad: Jeedimetla, Patancheru and Genome Valley. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/hyderabad",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Hyderabad"
+  },
+  "/locations/ahmedabad": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Ahmedabad | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for food processing, snacks &amp; sauces, dairy products and pharma &amp; nutraceuticals manufacturers in Ahmedabad: Changodar, Sanand and Vatva GIDC. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/ahmedabad",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Ahmedabad"
+  },
+  "/locations/surat": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Surat | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for food processing, snacks &amp; sauces, confectionery and bakery &amp; biscuits manufacturers in Surat: Sachin GIDC, Pandesara GIDC and Hazira. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/surat",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Surat"
+  },
+  "/locations/kolkata": {
+   "status": 200,
+   "title": "Food Ingredients &amp; Chemical Supplier in Kolkata | Manvanta",
+   "description": "Food ingredients, food chemicals and additives for confectionery, bakery &amp; biscuits and food processing, snacks &amp; sauces manufacturers in Kolkata: Howrah, Dankuni and Kalyani. Origin on every grade, quotation usually within 24 hours.",
+   "canonical": "https://manvantaessentials.com/locations/kolkata",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food ingredients and chemical supplier in Kolkata"
+  },
+  "/products/dairy-ingredients": {
+   "status": 200,
+   "title": "Dairy Ingredients Supplier in India | Milk Powder, Whey &amp; Casein | Manvanta Essentials",
+   "description": "Milk powders, caseins, whey and milk proteins, milk fats and dairy cultures for nutrition, bakery, beverages and dairy products. 29 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/dairy-ingredients",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Dairy Ingredients"
+  },
+  "/products/cocoa-powder": {
+   "status": 200,
+   "title": "Cocoa Powder Supplier in Delhi &amp; India | Natural &amp; Alkalized | Manvanta Essentials",
+   "description": "Natural and alkalized cocoa powders, from light brown to deep black, plus natural cocoa butter, for colour and rich chocolate flavour. 10 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/cocoa-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Cocoa Powder &amp; Butter"
+  },
+  "/products/flavours": {
+   "status": 200,
+   "title": "Food Flavours Supplier in India | Flavouring Ingredients &amp; MSG | Manvanta Essentials",
+   "description": "Flavour systems and savoury enhancers: heat-stable and encapsulated flavours, Indian ethnic, fruit, sweet brown and savoury profiles, MSG, yeast extract and seasonings. 21 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/flavours",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Flavours"
+  },
+  "/products/plant-proteins": {
+   "status": 200,
+   "title": "Plant Protein Supplier in India | Soy, Pea, Rice &amp; Wheat Protein | Manvanta Essentials",
+   "description": "Rice, soy, pea, wheat and yeast proteins, soy flours and textured soy for plant-based, high-protein and clean-label recipes. 11 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/plant-proteins",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Plant Proteins"
+  },
+  "/products/fatty-esters": {
+   "status": 200,
+   "title": "Bakery Fats &amp; MCT Oil Supplier India | Shortening &amp; Margarine | Manvanta Essentials",
+   "description": "MCT oil from Malaysia, plus bakery shortenings and margarines for puff, cookies and cakes. 3 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/fatty-esters",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Oils &amp; Fats"
+  },
+  "/products/sweeteners": {
+   "status": 200,
+   "title": "Sweetener Supplier in India | Sugar, Syrups, Sucralose &amp; Stevia | Manvanta Essentials",
+   "description": "Isomalt, isomaltulose, fructose, sucralose, stevia, glucose, syrups, honey and IP/BP/USP, brown and speciality sugars for sweetness, body and sugar reduction across bakery, beverages, dairy and pharma. 18 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/sweeteners",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sweeteners"
+  },
+  "/products/gums": {
+   "status": 200,
+   "title": "Gums &amp; Stabilisers Supplier India | Xanthan, Guar, Carrageenan | Manvanta Essentials",
+   "description": "Carrageenan, gellan, acacia, locust bean, guar, agar, pectin, CMC, xanthan and cellulose ethers for gelling, thickening and stabilising every kind of recipe. 35 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/gums",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Gums"
+  },
+  "/products/starch": {
+   "status": 200,
+   "title": "Starch Supplier in India | Native &amp; Modified Starch Dealer | Manvanta Essentials",
+   "description": "Native, resistant, speciality, wheat and modified starches, plus maltodextrin, for texture, stability and clean-label baking, sauces and dressings. 15 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/starch",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Starch"
+  },
+  "/products/polyols": {
+   "status": 200,
+   "title": "Polyols Supplier in India | Sorbitol, Maltitol, Xylitol, Erythritol | Manvanta Essentials",
+   "description": "Erythritol, maltitol, xylitol and sorbitol (powder and 70% solution) for sugar-free and reduced-sugar confectionery, bakery, beverages and pharma. 4 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/polyols",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Polyols"
+  },
+  "/products/bakery-ingredients": {
+   "status": 200,
+   "title": "Yeast, Leavening &amp; Bakery Additives Supplier in India | Manvanta Essentials",
+   "description": "Yeast, leavening agents, flour treatment, fibres, multigrain mixes, inclusions and dry mixes for bread, cakes, biscuits and rusk. 18 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/bakery-ingredients",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Bakery Ingredients"
+  },
+  "/products/emulsifiers": {
+   "status": 200,
+   "title": "Food Emulsifier Supplier in India | GMS, DMG, Lecithin, SSL | Manvanta Essentials",
+   "description": "Distilled monoglycerides, GMS, PGMS, lecithin, DATEM, SSL, PGPR, SMS, cake gel and ice cream systems for softer crumb, better aeration and stable emulsions. 10 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/emulsifiers",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Emulsifiers"
+  },
+  "/products/acids-preservatives": {
+   "status": 200,
+   "title": "Food Preservatives &amp; Acids Supplier India | Citric, Benzoate | Manvanta Essentials",
+   "description": "Food acids, preservatives and antioxidants for acidity, flavour and longer shelf life in bakery, beverages, dairy and savoury products. 12 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/acids-preservatives",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Acids &amp; Preservatives"
+  },
+  "/products/food-additives": {
+   "status": 200,
+   "title": "Food Additives Supplier in India | Phosphates, Minerals, Colours | Manvanta Essentials",
+   "description": "Phosphates, minerals, processing aids, natural colours, vitamins and non-dairy creamers for everyday food production. 14 food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.",
+   "canonical": "https://manvantaessentials.com/products/food-additives",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Food Additives"
+  },
+  "/product/dairy-ingredients--acid-casein": {
+   "status": 200,
+   "title": "Acid Casein | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Acid Casein (food grade, origin Argentina) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--acid-casein",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Acid Casein"
+  },
+  "/product/dairy-ingredients--calcium-caseinate": {
+   "status": 200,
+   "title": "Calcium Caseinate | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Calcium Caseinate (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--calcium-caseinate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Calcium Caseinate"
+  },
+  "/product/dairy-ingredients--lactobake-80-wpc-80": {
+   "status": 200,
+   "title": "Lactobake 80 (WPC 80%) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Lactobake 80 (WPC 80%) (food grade, origin Germany) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--lactobake-80-wpc-80",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Lactobake 80 (WPC 80%)"
+  },
+  "/product/dairy-ingredients--milk-protein-concentrate-mp85-uht-stable": {
+   "status": 200,
+   "title": "Milk Protein Concentrate MP85 (UHT stable) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Milk Protein Concentrate MP85 (UHT stable) (food grade, origin Spain) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-protein-concentrate-mp85-uht-stable",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Milk Protein Concentrate MP85"
+  },
+  "/product/dairy-ingredients--lactomin-80-s-hg-wpc-80-high-gelling": {
+   "status": 200,
+   "title": "Lactomin 80-S HG (WPC 80%) (High gelling) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Lactomin 80-S HG (WPC 80%) (High gelling) (food grade, origin Germany) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--lactomin-80-s-hg-wpc-80-high-gelling",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Lactomin 80-S HG (WPC 80%)"
+  },
+  "/product/dairy-ingredients--milk-protein-isolate-mpi": {
+   "status": 200,
+   "title": "Milk Protein Isolate (MPI) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Milk Protein Isolate (MPI) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-protein-isolate-mpi",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Milk Protein Isolate (MPI)"
+  },
+  "/product/dairy-ingredients--sodium-caseinate": {
+   "status": 200,
+   "title": "Sodium Caseinate | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Sodium Caseinate (food grade, origin Germany) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--sodium-caseinate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sodium Caseinate"
+  },
+  "/product/dairy-ingredients--sweet-whey-powder": {
+   "status": 200,
+   "title": "Sweet Whey Powder | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Sweet Whey Powder (food grade, origin Germany) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--sweet-whey-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sweet Whey Powder"
+  },
+  "/product/dairy-ingredients--whey-protein-concentrate-wpc-80-regular-instant": {
+   "status": 200,
+   "title": "Whey Protein Concentrate WPC 80% (Regular &amp; Instant) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Whey Protein Concentrate WPC 80% (Regular &amp; Instant) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--whey-protein-concentrate-wpc-80-regular-instant",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "WPC 80%"
+  },
+  "/product/dairy-ingredients--lactobar-90-wpi": {
+   "status": 200,
+   "title": "Lactobar 90 (WPI) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Lactobar 90 (WPI) (food grade, origin Germany) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--lactobar-90-wpi",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Lactobar 90 (WPI)"
+  },
+  "/product/dairy-ingredients--whey-protein-concentrate-wpc-34-35": {
+   "status": 200,
+   "title": "Whey Protein Concentrate WPC 34 / 35% | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Whey Protein Concentrate WPC 34 / 35% (food grade, origin Argentina, USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--whey-protein-concentrate-wpc-34-35",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "WPC 34 / 35%"
+  },
+  "/product/dairy-ingredients--whey-protein-isolate-90-wpi-90-instant": {
+   "status": 200,
+   "title": "Whey Protein Isolate 90% WPI 90% Instant | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Whey Protein Isolate 90% WPI 90% Instant (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--whey-protein-isolate-90-wpi-90-instant",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "WPI 90% Instant"
+  },
+  "/product/dairy-ingredients--rennet-casein-processed-analogue-cheese": {
+   "status": 200,
+   "title": "Rennet Casein (Processed &amp; analogue cheese) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Rennet Casein (Processed &amp; analogue cheese) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--rennet-casein-processed-analogue-cheese",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Rennet Casein"
+  },
+  "/product/dairy-ingredients--whey-protein-concentrate-wpcf-80": {
+   "status": 200,
+   "title": "Whey Protein Concentrate WPCF 80% | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Whey Protein Concentrate WPCF 80% (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--whey-protein-concentrate-wpcf-80",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "WPCF 80%"
+  },
+  "/product/dairy-ingredients--milk-powders-skimmed-milk-powder-smp": {
+   "status": 200,
+   "title": "Skimmed Milk Powder (SMP) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Skimmed Milk Powder (SMP) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-powders-skimmed-milk-powder-smp",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Skimmed Milk Powder (SMP)"
+  },
+  "/product/dairy-ingredients--milk-powders-whole-milk-powder-wmp": {
+   "status": 200,
+   "title": "Whole Milk Powder (WMP) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Whole Milk Powder (WMP) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-powders-whole-milk-powder-wmp",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Whole Milk Powder (WMP)"
+  },
+  "/product/dairy-ingredients--whey-protein-isolate-90-wpi-90-native": {
+   "status": 200,
+   "title": "Whey Protein Isolate 90% WPI 90% Native | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Whey Protein Isolate 90% WPI 90% Native (food grade, origin Spain) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--whey-protein-isolate-90-wpi-90-native",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "WPI 90% Native"
+  },
+  "/product/dairy-ingredients--milk-powders-dairy-whitener": {
+   "status": 200,
+   "title": "Milk Powders Dairy Whitener | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Milk Powders Dairy Whitener (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-powders-dairy-whitener",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Dairy Whitener"
+  },
+  "/product/dairy-ingredients--milk-powders-milk-mawa-compound-milk-solids-for-sweets-bakery": {
+   "status": 200,
+   "title": "Milk &amp; Mawa Compound (Milk solids for sweets &amp; bakery) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Milk &amp; Mawa Compound (Milk solids for sweets &amp; bakery) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-powders-milk-mawa-compound-milk-solids-for-sweets-bakery",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Milk &amp; Mawa Compound"
+  },
+  "/product/dairy-ingredients--milk-powders-fat-filled-milk-powder-tea-coffee-premixes": {
+   "status": 200,
+   "title": "Fat-Filled Milk Powder (Tea &amp; coffee premixes) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Fat-Filled Milk Powder (Tea &amp; coffee premixes) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-powders-fat-filled-milk-powder-tea-coffee-premixes",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Fat-Filled Milk Powder"
+  },
+  "/product/dairy-ingredients--whey-protein-hydrolysate-whey-protein-hydrolysate-wph": {
+   "status": 200,
+   "title": "Whey Protein Hydrolysate (WPH) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Whey Protein Hydrolysate (WPH) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--whey-protein-hydrolysate-whey-protein-hydrolysate-wph",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Whey Protein Hydrolysate (WPH)"
+  },
+  "/product/dairy-ingredients--milk-powders-condensed-milk": {
+   "status": 200,
+   "title": "Condensed Milk | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Condensed Milk (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-powders-condensed-milk",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Condensed Milk"
+  },
+  "/product/dairy-ingredients--milk-fats-anhydrous-milk-fat-amf": {
+   "status": 200,
+   "title": "Anhydrous Milk Fat (AMF) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Anhydrous Milk Fat (AMF) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-fats-anhydrous-milk-fat-amf",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Anhydrous Milk Fat (AMF)"
+  },
+  "/product/dairy-ingredients--milk-fats-butter-oil": {
+   "status": 200,
+   "title": "Milk Fats Butter Oil | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Milk Fats Butter Oil (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-fats-butter-oil",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Butter Oil"
+  },
+  "/product/dairy-ingredients--milk-fats-butter-salted-unsalted": {
+   "status": 200,
+   "title": "Milk Fats Butter (Salted / Unsalted) | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Milk Fats Butter (Salted / Unsalted) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--milk-fats-butter-salted-unsalted",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Butter (Salted / Unsalted)"
+  },
+  "/product/dairy-ingredients--dairy-cultures-yogurt-cultures": {
+   "status": 200,
+   "title": "Dairy Cultures Yogurt Cultures | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Dairy Cultures Yogurt Cultures (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--dairy-cultures-yogurt-cultures",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Yogurt Cultures"
+  },
+  "/product/dairy-ingredients--dairy-cultures-cheese-cultures": {
+   "status": 200,
+   "title": "Dairy Cultures Cheese Cultures | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Dairy Cultures Cheese Cultures (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--dairy-cultures-cheese-cultures",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Cheese Cultures"
+  },
+  "/product/dairy-ingredients--dairy-cultures-curd-culture": {
+   "status": 200,
+   "title": "Dairy Cultures Curd Culture | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Dairy Cultures Curd Culture (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--dairy-cultures-curd-culture",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Curd Culture"
+  },
+  "/product/dairy-ingredients--dairy-cultures-probiotic-yogurt-cultures": {
+   "status": 200,
+   "title": "Dairy Cultures Probiotic Yogurt Cultures | Dairy Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Dairy Cultures Probiotic Yogurt Cultures (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of dairy ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/dairy-ingredients--dairy-cultures-probiotic-yogurt-cultures",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Probiotic Yogurt Cultures"
+  },
+  "/product/plant-proteins--brown-rice-protein": {
+   "status": 200,
+   "title": "Brown Rice Protein | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Brown Rice Protein (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--brown-rice-protein",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Brown Rice Protein"
+  },
+  "/product/plant-proteins--isolated-soy-protein": {
+   "status": 200,
+   "title": "Isolated Soy Protein | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Isolated Soy Protein (food grade, origin China, India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--isolated-soy-protein",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Isolated Soy Protein"
+  },
+  "/product/plant-proteins--soy-protein-concentrate-65-70": {
+   "status": 200,
+   "title": "Soy Protein Concentrate (65 – 70%) | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Soy Protein Concentrate (65 – 70%) (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--soy-protein-concentrate-65-70",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Soy Protein Concentrate (65 – 70%)"
+  },
+  "/product/plant-proteins--textured-soy-protein-tvp-nuggets": {
+   "status": 200,
+   "title": "Textured Soy Protein (TVP &amp; Nuggets) | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Textured Soy Protein (TVP &amp; Nuggets) (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--textured-soy-protein-tvp-nuggets",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Textured Soy Protein (TVP &amp; Nuggets)"
+  },
+  "/product/plant-proteins--soy-flour-defatted-soy-flour-toasted": {
+   "status": 200,
+   "title": "Defatted Soy Flour (Toasted) | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Defatted Soy Flour (Toasted) (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--soy-flour-defatted-soy-flour-toasted",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Defatted Soy Flour (Toasted)"
+  },
+  "/product/plant-proteins--soy-flour-full-fat-soy-flour-enzyme-active": {
+   "status": 200,
+   "title": "Full-Fat Soy Flour (Enzyme Active) | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Full-Fat Soy Flour (Enzyme Active) (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--soy-flour-full-fat-soy-flour-enzyme-active",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Full-Fat Soy Flour (Enzyme Active)"
+  },
+  "/product/plant-proteins--soy-flour-defatted-soy-flour-untoasted": {
+   "status": 200,
+   "title": "Defatted Soy Flour (Untoasted) | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Defatted Soy Flour (Untoasted) (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--soy-flour-defatted-soy-flour-untoasted",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Defatted Soy Flour (Untoasted)"
+  },
+  "/product/plant-proteins--pea-protein-isolate": {
+   "status": 200,
+   "title": "Pea Protein Isolate | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Pea Protein Isolate (food grade, origin Belgium) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--pea-protein-isolate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pea Protein Isolate"
+  },
+  "/product/plant-proteins--pea-protein-hydrolysate": {
+   "status": 200,
+   "title": "Pea Protein Hydrolysate | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Pea Protein Hydrolysate (food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--pea-protein-hydrolysate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pea Protein Hydrolysate"
+  },
+  "/product/plant-proteins--vital-wheat-gluten-european-chinese-russian-grades": {
+   "status": 200,
+   "title": "Vital Wheat Gluten (European, Chinese &amp; Russian grades) | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Vital Wheat Gluten (European, Chinese &amp; Russian grades) (food grade, origin China, Russia) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--vital-wheat-gluten-european-chinese-russian-grades",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Vital Wheat Gluten"
+  },
+  "/product/plant-proteins--yeast-protein": {
+   "status": 200,
+   "title": "Yeast Protein | Plant Proteins Supplier in India | Manvanta Essentials",
+   "description": "Buy Yeast Protein (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of plant proteins serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/plant-proteins--yeast-protein",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Yeast Protein"
+  },
+  "/product/cocoa-powder--natural-light-brown": {
+   "status": 200,
+   "title": "Natural Light Brown | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Natural Light Brown (food grade, origin Turkey, USA, Malaysia, Indonesia) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--natural-light-brown",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Natural Light Brown"
+  },
+  "/product/cocoa-powder--alkalized-reddish-brown-sr8-sr5": {
+   "status": 200,
+   "title": "Alkalized Reddish Brown SR8/SR5 | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Alkalized Reddish Brown SR8/SR5 (food grade, origin Turkey) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--alkalized-reddish-brown-sr8-sr5",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Reddish Brown SR8/SR5"
+  },
+  "/product/cocoa-powder--alkalized-brown-s2-s": {
+   "status": 200,
+   "title": "Alkalized Brown S2/S | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Alkalized Brown S2/S (food grade, origin Turkey) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--alkalized-brown-s2-s",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Brown S2/S"
+  },
+  "/product/cocoa-powder--alkalized-ap150": {
+   "status": 200,
+   "title": "Alkalized AP150 | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Alkalized AP150 (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--alkalized-ap150",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "AP150"
+  },
+  "/product/cocoa-powder--alkalized-en-20-en-40": {
+   "status": 200,
+   "title": "Alkalized EN 20 / EN 40 | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Alkalized EN 20 / EN 40 (food grade, origin Malaysia, Indonesia) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--alkalized-en-20-en-40",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "EN 20 / EN 40"
+  },
+  "/product/cocoa-powder--alkalized-ap350": {
+   "status": 200,
+   "title": "Alkalized AP350 | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Alkalized AP350 (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--alkalized-ap350",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "AP350"
+  },
+  "/product/cocoa-powder--alkalized-dark-brown-s8-s9": {
+   "status": 200,
+   "title": "Alkalized Dark Brown S8/S9 | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Alkalized Dark Brown S8/S9 (food grade, origin Turkey) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--alkalized-dark-brown-s8-s9",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Dark Brown S8/S9"
+  },
+  "/product/cocoa-powder--alkalized-ap400": {
+   "status": 200,
+   "title": "Alkalized AP400 | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Alkalized AP400 (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--alkalized-ap400",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "AP400"
+  },
+  "/product/cocoa-powder--alkalized-black-s12-en-90h": {
+   "status": 200,
+   "title": "Alkalized Black S12 / EN 90H | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Alkalized Black S12 / EN 90H (food grade, origin Turkey, Malaysia, Indonesia) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--alkalized-black-s12-en-90h",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Black S12 / EN 90H"
+  },
+  "/product/cocoa-powder--cocoa-butter-natural-cocoa-butter": {
+   "status": 200,
+   "title": "Natural Cocoa Butter | Cocoa Powder &amp; Butter Supplier in India | Manvanta Essentials",
+   "description": "Buy Natural Cocoa Butter (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of cocoa powder &amp; butter serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/cocoa-powder--cocoa-butter-natural-cocoa-butter",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Natural Cocoa Butter"
+  },
+  "/product/flavours--durarome-coated-encapsulated": {
+   "status": 200,
+   "title": "Durarome (Coated, encapsulated) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Durarome (Coated, encapsulated) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--durarome-coated-encapsulated",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Durarome"
+  },
+  "/product/flavours--3d-flavours": {
+   "status": 200,
+   "title": "3D Flavours | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy 3D Flavours (food grade, origin Switzerland) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--3d-flavours",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "3D Flavours"
+  },
+  "/product/flavours--captarome-fatty-mouthfeel": {
+   "status": 200,
+   "title": "Captarome (Fatty mouthfeel) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Captarome (Fatty mouthfeel) (food grade, origin Switzerland) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--captarome-fatty-mouthfeel",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Captarome"
+  },
+  "/product/flavours--flexarome-heat-stable-encapsulated": {
+   "status": 200,
+   "title": "Flexarome (Heat stable, encapsulated) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Flexarome (Heat stable, encapsulated) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--flexarome-heat-stable-encapsulated",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Flexarome"
+  },
+  "/product/flavours--indian-ethnic-flavours": {
+   "status": 200,
+   "title": "Indian Ethnic Flavours | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Indian Ethnic Flavours (food grade, origin Switzerland) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--indian-ethnic-flavours",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Indian Ethnic Flavours"
+  },
+  "/product/flavours--liquid-oil-soluble-powder-flavours-including-encapsulated-powders": {
+   "status": 200,
+   "title": "Liquid, Oil-soluble &amp; Powder Flavours (Including encapsulated powders) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Liquid, Oil-soluble &amp; Powder Flavours (Including encapsulated powders) (food grade, origin Switzerland) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--liquid-oil-soluble-powder-flavours-including-encapsulated-powders",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Liquid, Oil-soluble &amp; Powder Flavours"
+  },
+  "/product/flavours--freezestorm-cooling-without-menthol": {
+   "status": 200,
+   "title": "Freezestorm (Cooling without menthol) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Freezestorm (Cooling without menthol) (food grade, origin Switzerland) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--freezestorm-cooling-without-menthol",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Freezestorm"
+  },
+  "/product/flavours--functional-flavours": {
+   "status": 200,
+   "title": "Functional Flavours | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Functional Flavours (food grade, origin Switzerland) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--functional-flavours",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Functional Flavours"
+  },
+  "/product/flavours--thermarome-heat-stable-encapsulated": {
+   "status": 200,
+   "title": "Thermarome (Heat stable, encapsulated) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Thermarome (Heat stable, encapsulated) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--thermarome-heat-stable-encapsulated",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Thermarome"
+  },
+  "/product/flavours--saltprint-salt-reduction": {
+   "status": 200,
+   "title": "Saltprint (Salt reduction) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Saltprint (Salt reduction) (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--saltprint-salt-reduction",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Saltprint"
+  },
+  "/product/flavours--i-g-flavour-enhancer-disodium-inosinate-guanylate": {
+   "status": 200,
+   "title": "I + G (Flavour enhancer (disodium inosinate + guanylate)) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy I + G (Flavour enhancer (disodium inosinate + guanylate)) (INS 635, food grade, origin Indonesia) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--i-g-flavour-enhancer-disodium-inosinate-guanylate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "I + G"
+  },
+  "/product/flavours--vanillin-ethyl-vanillin": {
+   "status": 200,
+   "title": "Vanillin / Ethyl Vanillin | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Vanillin / Ethyl Vanillin (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--vanillin-ethyl-vanillin",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Vanillin / Ethyl Vanillin"
+  },
+  "/product/flavours--savoury-flavours-chicken-beef-cheese": {
+   "status": 200,
+   "title": "Savoury Flavours (Chicken, beef, cheese) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Savoury Flavours (Chicken, beef, cheese) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--savoury-flavours-chicken-beef-cheese",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Savoury Flavours"
+  },
+  "/product/flavours--cardamom-flavour": {
+   "status": 200,
+   "title": "Cardamom Flavour | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Cardamom Flavour (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--cardamom-flavour",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Cardamom Flavour"
+  },
+  "/product/flavours--savoury-enhancers-soy-sauce-powder-spray-dried": {
+   "status": 200,
+   "title": "Savoury Enhancers Soy Sauce Powder (Spray-dried) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Savoury Enhancers Soy Sauce Powder (Spray-dried) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--savoury-enhancers-soy-sauce-powder-spray-dried",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Soy Sauce Powder"
+  },
+  "/product/flavours--sweet-brown-flavours-caramel-chocolate-coffee": {
+   "status": 200,
+   "title": "Sweet Brown Flavours (Caramel, chocolate, coffee) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Sweet Brown Flavours (Caramel, chocolate, coffee) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--sweet-brown-flavours-caramel-chocolate-coffee",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sweet Brown Flavours"
+  },
+  "/product/flavours--savoury-enhancers-yeast-extract": {
+   "status": 200,
+   "title": "Savoury Enhancers Yeast Extract | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Savoury Enhancers Yeast Extract (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--savoury-enhancers-yeast-extract",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Yeast Extract"
+  },
+  "/product/flavours--savoury-enhancers-monosodium-glutamate-msg": {
+   "status": 200,
+   "title": "Savoury Enhancers Monosodium Glutamate (MSG) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Savoury Enhancers Monosodium Glutamate (MSG) (INS 621, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--savoury-enhancers-monosodium-glutamate-msg",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Monosodium Glutamate (MSG)"
+  },
+  "/product/flavours--tastegem-30-sugar-reduction": {
+   "status": 200,
+   "title": "TasteGem (30% sugar reduction) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy TasteGem (30% sugar reduction) (food grade, origin Switzerland) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--tastegem-30-sugar-reduction",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "TasteGem"
+  },
+  "/product/flavours--fruit-flavours-orchard-berries-tropical": {
+   "status": 200,
+   "title": "Fruit Flavours (Orchard, berries, tropical) | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Fruit Flavours (Orchard, berries, tropical) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--fruit-flavours-orchard-berries-tropical",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Fruit Flavours"
+  },
+  "/product/gums--carrageenan-ricogel-83209-water-jelly": {
+   "status": 200,
+   "title": "Carrageenan Ricogel 83209 (Water jelly) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricogel 83209 (Water jelly) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricogel-83209-water-jelly",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricogel 83209"
+  },
+  "/product/flavours--savoury-enhancers-seasoning-blends": {
+   "status": 200,
+   "title": "Savoury Enhancers Seasoning Blends | Flavours Supplier in India | Manvanta Essentials",
+   "description": "Buy Savoury Enhancers Seasoning Blends (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of flavours serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/flavours--savoury-enhancers-seasoning-blends",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Seasoning Blends"
+  },
+  "/product/gums--carrageenan-ricogel-83113-jelly-premix": {
+   "status": 200,
+   "title": "Carrageenan Ricogel 83113 (Jelly premix) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricogel 83113 (Jelly premix) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricogel-83113-jelly-premix",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricogel 83113"
+  },
+  "/product/gums--carrageenan-ricogel-82192-82219-8858-ice-cream": {
+   "status": 200,
+   "title": "Carrageenan Ricogel 82192 / 82219 / 8858 (Ice cream) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricogel 82192 / 82219 / 8858 (Ice cream) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricogel-82192-82219-8858-ice-cream",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricogel 82192 / 82219 / 8858"
+  },
+  "/product/gums--carrageenan-ricogel-83172-dessert-jelly": {
+   "status": 200,
+   "title": "Carrageenan Ricogel 83172 (Dessert jelly) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricogel 83172 (Dessert jelly) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricogel-83172-dessert-jelly",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricogel 83172"
+  },
+  "/product/gums--carrageenan-ricovis-86233-cheese-cheese-sauce": {
+   "status": 200,
+   "title": "Carrageenan Ricovis 86233 (Cheese &amp; cheese sauce) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricovis 86233 (Cheese &amp; cheese sauce) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricovis-86233-cheese-cheese-sauce",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricovis 86233"
+  },
+  "/product/gums--carrageenan-ricovis-8506-85204-chocolate-milk": {
+   "status": 200,
+   "title": "Carrageenan Ricovis 8506 / 85204 (Chocolate milk) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricovis 8506 / 85204 (Chocolate milk) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricovis-8506-85204-chocolate-milk",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricovis 8506 / 85204"
+  },
+  "/product/gums--carrageenan-ricovis-86119a-condiments-sauces": {
+   "status": 200,
+   "title": "Carrageenan Ricovis 86119A (Condiments &amp; sauces) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricovis 86119A (Condiments &amp; sauces) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricovis-86119a-condiments-sauces",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricovis 86119A"
+  },
+  "/product/gums--carrageenan-ricovis-86116a-8834-flavoured-milk": {
+   "status": 200,
+   "title": "Carrageenan Ricovis 86116A / 8834 (Flavoured milk) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricovis 86116A / 8834 (Flavoured milk) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricovis-86116a-8834-flavoured-milk",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricovis 86116A / 8834"
+  },
+  "/product/gums--carrageenan-ricogel-86175-marshmallow": {
+   "status": 200,
+   "title": "Carrageenan Ricogel 86175 (Marshmallow) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricogel 86175 (Marshmallow) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricogel-86175-marshmallow",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricogel 86175"
+  },
+  "/product/gums--carrageenan-ricovis-86235a-cold-glaze": {
+   "status": 200,
+   "title": "Carrageenan Ricovis 86235A (Cold glaze) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricovis 86235A (Cold glaze) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricovis-86235a-cold-glaze",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricovis 86235A"
+  },
+  "/product/gums--carrageenan-ricogel-86285-cakes-smoothies": {
+   "status": 200,
+   "title": "Carrageenan Ricogel 86285 (Cakes, smoothies) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricogel 86285 (Cakes, smoothies) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricogel-86285-cakes-smoothies",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricogel 86285"
+  },
+  "/product/gums--carrageenan-ricovis-8835-whipped-cream": {
+   "status": 200,
+   "title": "Carrageenan Ricovis 8835 (Whipped cream) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricovis 8835 (Whipped cream) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricovis-8835-whipped-cream",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricovis 8835"
+  },
+  "/product/gums--carrageenan-ricovis-86370-bars-flavour-encapsulation": {
+   "status": 200,
+   "title": "Carrageenan Ricovis 86370 (Bars, flavour encapsulation) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricovis 86370 (Bars, flavour encapsulation) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricovis-86370-bars-flavour-encapsulation",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricovis 86370"
+  },
+  "/product/gums--gellan-gum-gellan-gum-low-high-acyl": {
+   "status": 200,
+   "title": "Gellan Gum (Low / High Acyl) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Gellan Gum (Low / High Acyl) (INS 418, food grade, origin China, Austria) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--gellan-gum-gellan-gum-low-high-acyl",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Gellan Gum (Low / High Acyl)"
+  },
+  "/product/gums--carrageenan-ricogel-86130c-chewy-candy": {
+   "status": 200,
+   "title": "Carrageenan Ricogel 86130C (Chewy candy) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Carrageenan Ricogel 86130C (Chewy candy) (food grade, origin Philippines) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--carrageenan-ricogel-86130c-chewy-candy",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ricogel 86130C"
+  },
+  "/product/gums--guar-agar-guar-gum": {
+   "status": 200,
+   "title": "Guar Gum | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Guar Gum (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--guar-agar-guar-gum",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Guar Gum"
+  },
+  "/product/gums--pectin-high-methoxyl-105-fruit-jelly": {
+   "status": 200,
+   "title": "Pectin High Methoxyl 105 (Fruit jelly) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Pectin High Methoxyl 105 (Fruit jelly) (INS 440, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--pectin-high-methoxyl-105-fruit-jelly",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "High Methoxyl 105"
+  },
+  "/product/gums--acacia-locust-bean-locust-bean-gum": {
+   "status": 200,
+   "title": "Acacia &amp; Locust Bean Locust Bean Gum | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Acacia &amp; Locust Bean Locust Bean Gum (food grade, origin Switzerland) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--acacia-locust-bean-locust-bean-gum",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Locust Bean Gum"
+  },
+  "/product/gums--pectin-high-methoxyl-103-jams": {
+   "status": 200,
+   "title": "Pectin High Methoxyl 103 (Jams) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Pectin High Methoxyl 103 (Jams) (INS 440, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--pectin-high-methoxyl-103-jams",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "High Methoxyl 103"
+  },
+  "/product/gums--pectin-high-methoxyl-121-123-juices": {
+   "status": 200,
+   "title": "Pectin High Methoxyl 121 &amp; 123 (Juices) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Pectin High Methoxyl 121 &amp; 123 (Juices) (INS 440, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--pectin-high-methoxyl-121-123-juices",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "High Methoxyl 121 &amp; 123"
+  },
+  "/product/gums--guar-agar-agar-agar-powder": {
+   "status": 200,
+   "title": "Guar &amp; Agar Agar Agar Powder | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Guar &amp; Agar Agar Agar Powder (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--guar-agar-agar-agar-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Agar Agar Powder"
+  },
+  "/product/gums--pectin-high-methoxyl-151b-buffered-jelly": {
+   "status": 200,
+   "title": "Pectin High Methoxyl 151B (Buffered) (Jelly) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Pectin High Methoxyl 151B (Buffered) (Jelly) (INS 440, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--pectin-high-methoxyl-151b-buffered-jelly",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "High Methoxyl 151B (Buffered)"
+  },
+  "/product/gums--acacia-locust-bean-gum-acacia-arabic-gum": {
+   "status": 200,
+   "title": "Gum Acacia / Arabic Gum | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Gum Acacia / Arabic Gum (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--acacia-locust-bean-gum-acacia-arabic-gum",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Gum Acacia / Arabic Gum"
+  },
+  "/product/gums--pectin-low-methoxyl-310-crushes-low-sugar": {
+   "status": 200,
+   "title": "Pectin Low Methoxyl 310 (Crushes, low sugar) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Pectin Low Methoxyl 310 (Crushes, low sugar) (INS 440, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--pectin-low-methoxyl-310-crushes-low-sugar",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Low Methoxyl 310"
+  },
+  "/product/gums--pectin-high-methoxyl-182-lassi-buttermilk": {
+   "status": 200,
+   "title": "Pectin High Methoxyl 182 (Lassi / buttermilk) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Pectin High Methoxyl 182 (Lassi / buttermilk) (INS 440, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--pectin-high-methoxyl-182-lassi-buttermilk",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "High Methoxyl 182"
+  },
+  "/product/gums--xanthan-gum-xanthan-gum-80-200-mesh": {
+   "status": 200,
+   "title": "Xanthan Gum 80 &amp; 200 mesh | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Xanthan Gum 80 &amp; 200 mesh (INS 415, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--xanthan-gum-xanthan-gum-80-200-mesh",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Xanthan Gum 80 &amp; 200 mesh"
+  },
+  "/product/gums--pectin-low-methoxyl-200-230-cake-glazing-crushes": {
+   "status": 200,
+   "title": "Pectin Low Methoxyl 200 / 230 (Cake glazing &amp; crushes) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Pectin Low Methoxyl 200 / 230 (Cake glazing &amp; crushes) (INS 440, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--pectin-low-methoxyl-200-230-cake-glazing-crushes",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Low Methoxyl 200 / 230"
+  },
+  "/product/gums--sodium-cmc-sodium-cmc-500-50-000-cps": {
+   "status": 200,
+   "title": "Sodium CMC 500 – 50,000 CPS | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Sodium CMC 500 – 50,000 CPS (INS 466, food grade, origin Turkey) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--sodium-cmc-sodium-cmc-500-50-000-cps",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sodium CMC 500 – 50,000 CPS"
+  },
+  "/product/gums--cellulose-ethers-methylcellulose-a4c-non-dairy-cream": {
+   "status": 200,
+   "title": "Methylcellulose A4C (Non-dairy cream) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Methylcellulose A4C (Non-dairy cream) (INS 461, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--cellulose-ethers-methylcellulose-a4c-non-dairy-cream",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Methylcellulose A4C"
+  },
+  "/product/gums--xanthan-gum-xanthan-gum-transparent": {
+   "status": 200,
+   "title": "Xanthan Gum Transparent | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Xanthan Gum Transparent (INS 415, food grade, origin Austria) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--xanthan-gum-xanthan-gum-transparent",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Xanthan Gum Transparent"
+  },
+  "/product/gums--cellulose-ethers-hpmc-f50-non-dairy-cream-cakes-truffles": {
+   "status": 200,
+   "title": "Cellulose Ethers HPMC F50 (Non-dairy cream, cakes &amp; truffles) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Cellulose Ethers HPMC F50 (Non-dairy cream, cakes &amp; truffles) (INS 464, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--cellulose-ethers-hpmc-f50-non-dairy-cream-cakes-truffles",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "HPMC F50"
+  },
+  "/product/gums--cellulose-ethers-methylcellulose-a4m-ice-cream-cheese-whipping-cream": {
+   "status": 200,
+   "title": "Methylcellulose A4M (Ice cream, cheese &amp; whipping cream) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Methylcellulose A4M (Ice cream, cheese &amp; whipping cream) (INS 461, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--cellulose-ethers-methylcellulose-a4m-ice-cream-cheese-whipping-cream",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Methylcellulose A4M"
+  },
+  "/product/gums--cellulose-ethers-methylcellulose-a40m-crushes-non-dairy-cream-beverages": {
+   "status": 200,
+   "title": "Methylcellulose A40M (Crushes, non-dairy cream &amp; beverages) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Methylcellulose A40M (Crushes, non-dairy cream &amp; beverages) (INS 461, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--cellulose-ethers-methylcellulose-a40m-crushes-non-dairy-cream-beverages",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Methylcellulose A40M"
+  },
+  "/product/starch--resistant-starch-fybrin-rs": {
+   "status": 200,
+   "title": "Resistant Starch Fybrin RS | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Resistant Starch Fybrin RS (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--resistant-starch-fybrin-rs",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Fybrin RS"
+  },
+  "/product/gums--cellulose-ethers-methylcellulose-mx-meat-binding": {
+   "status": 200,
+   "title": "Methylcellulose MX (Meat binding) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Methylcellulose MX (Meat binding) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--cellulose-ethers-methylcellulose-mx-meat-binding",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Methylcellulose MX"
+  },
+  "/product/starch--unmodified-pure-dent-b700-b730-b910-speciality-starch": {
+   "status": 200,
+   "title": "Unmodified Pure Dent B700 / B730 / B910 (Speciality starch) | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Unmodified Pure Dent B700 / B730 / B910 (Speciality starch) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--unmodified-pure-dent-b700-b730-b910-speciality-starch",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pure Dent B700 / B730 / B910"
+  },
+  "/product/starch--wheat-regg-ex-star-ex-100-pound-cakes-muffins-sponge-cakes": {
+   "status": 200,
+   "title": "Wheat Regg Ex-Star / Ex-100 (Pound cakes, muffins &amp; sponge cakes) | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Wheat Regg Ex-Star / Ex-100 (Pound cakes, muffins &amp; sponge cakes) (food grade, origin Germany) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--wheat-regg-ex-star-ex-100-pound-cakes-muffins-sponge-cakes",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Regg Ex-Star / Ex-100"
+  },
+  "/product/starch--wheat-mayofix-vegan-emulsified-sauces-dressings-salad-creams": {
+   "status": 200,
+   "title": "Wheat Mayofix Vegan (Emulsified sauces, dressings, salad creams) | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Wheat Mayofix Vegan (Emulsified sauces, dressings, salad creams) (food grade, origin Germany) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--wheat-mayofix-vegan-emulsified-sauces-dressings-salad-creams",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Mayofix Vegan"
+  },
+  "/product/gums--cellulose-ethers-hpmc-k4m-non-dairy-cream-truffles": {
+   "status": 200,
+   "title": "Cellulose Ethers HPMC K4M (Non-dairy cream &amp; truffles) | Gums Supplier in India | Manvanta Essentials",
+   "description": "Buy Cellulose Ethers HPMC K4M (Non-dairy cream &amp; truffles) (INS 464, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of gums serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/gums--cellulose-ethers-hpmc-k4m-non-dairy-cream-truffles",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "HPMC K4M"
+  },
+  "/product/starch--modified-starch-pure-set-b950-b965-thin-boiling-starch": {
+   "status": 200,
+   "title": "Modified Starch Pure Set B950 / B965 (Thin boiling starch) | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Modified Starch Pure Set B950 / B965 (Thin boiling starch) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--modified-starch-pure-set-b950-b965-thin-boiling-starch",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pure Set B950 / B965"
+  },
+  "/product/starch--modified-starch-pure-cote-b790-b792-coating-film-forming-starch": {
+   "status": 200,
+   "title": "Modified Starch Pure Cote B790 / B792 (Coating &amp; film-forming starch) | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Modified Starch Pure Cote B790 / B792 (Coating &amp; film-forming starch) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--modified-starch-pure-cote-b790-b792-coating-film-forming-starch",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pure Cote B790 / B792"
+  },
+  "/product/starch--modified-starch-inscosity-b656-b658-b672-cold-water-swelling-starch": {
+   "status": 200,
+   "title": "Modified Starch Inscosity B656 / B658 / B672 (Cold water swelling starch) | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Modified Starch Inscosity B656 / B658 / B672 (Cold water swelling starch) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--modified-starch-inscosity-b656-b658-b672-cold-water-swelling-starch",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Inscosity B656 / B658 / B672"
+  },
+  "/product/starch--native-starch-wheat-starch": {
+   "status": 200,
+   "title": "Native Starch Wheat Starch | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Native Starch Wheat Starch (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--native-starch-wheat-starch",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Wheat Starch"
+  },
+  "/product/starch--modified-starch-pure-gel-b990-b992-b994-b996-b980-stabilized-starch": {
+   "status": 200,
+   "title": "Modified Starch Pure Gel B990 / B992 / B994 / B996 / B980 (Stabilized starch) | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Modified Starch Pure Gel B990 / B992 / B994 / B996 / B980 (Stabilized starch) (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--modified-starch-pure-gel-b990-b992-b994-b996-b980-stabilized-starch",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pure Gel B990 / B992 / B994 / B996 / B980"
+  },
+  "/product/starch--wheat-foodstar-dry-baked-goods-fillings-sauces-dressings-confectionery": {
+   "status": 200,
+   "title": "Wheat FOODSTAR (Dry baked goods, fillings, sauces, dressings, confectionery) | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Wheat FOODSTAR (Dry baked goods, fillings, sauces, dressings, confectionery) (food grade, origin Germany) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--wheat-foodstar-dry-baked-goods-fillings-sauces-dressings-confectionery",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "FOODSTAR"
+  },
+  "/product/starch--native-starch-corn-flour": {
+   "status": 200,
+   "title": "Native Starch Corn Flour | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Native Starch Corn Flour (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--native-starch-corn-flour",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Corn Flour"
+  },
+  "/product/starch--maltodextrin": {
+   "status": 200,
+   "title": "Maltodextrin | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Maltodextrin (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--maltodextrin",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Maltodextrin"
+  },
+  "/product/starch--native-starch-tapioca-starch": {
+   "status": 200,
+   "title": "Native Starch Tapioca Starch | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Native Starch Tapioca Starch (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--native-starch-tapioca-starch",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Tapioca Starch"
+  },
+  "/product/sweeteners--isomalt": {
+   "status": 200,
+   "title": "Isomalt | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Isomalt (INS 953, food grade, origin Thailand) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--isomalt",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Isomalt"
+  },
+  "/product/sweeteners--isomaltulose": {
+   "status": 200,
+   "title": "Isomaltulose | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Isomaltulose (food grade, origin Thailand) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--isomaltulose",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Isomaltulose"
+  },
+  "/product/starch--native-starch-potato-starch-flakes": {
+   "status": 200,
+   "title": "Native Starch Potato Starch &amp; Flakes | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Native Starch Potato Starch &amp; Flakes (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--native-starch-potato-starch-flakes",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Potato Starch &amp; Flakes"
+  },
+  "/product/sweeteners--fructose": {
+   "status": 200,
+   "title": "Fructose | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Fructose (food grade, origin USA) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--fructose",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Fructose"
+  },
+  "/product/sweeteners--sucralose": {
+   "status": 200,
+   "title": "Sucralose | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Sucralose (INS 955, food grade / usp 36, origin USA, China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--sucralose",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sucralose"
+  },
+  "/product/sweeteners--stevia-tasteprint-reb-a-sa-5001-6001-8001-9701-9901": {
+   "status": 200,
+   "title": "Stevia Tasteprint Reb A (SA 5001, 6001, 8001, 9701, 9901) | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Stevia Tasteprint Reb A (SA 5001, 6001, 8001, 9701, 9901) (INS 960, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--stevia-tasteprint-reb-a-sa-5001-6001-8001-9701-9901",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Stevia Tasteprint Reb A"
+  },
+  "/product/sweeteners--honey": {
+   "status": 200,
+   "title": "Honey | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Honey (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--honey",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Honey"
+  },
+  "/product/sweeteners--syrups-liquid-glucose": {
+   "status": 200,
+   "title": "Syrups Liquid Glucose | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Syrups Liquid Glucose (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--syrups-liquid-glucose",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Liquid Glucose"
+  },
+  "/product/sweeteners--syrups-invert-sugar-syrup": {
+   "status": 200,
+   "title": "Syrups Invert Sugar Syrup | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Syrups Invert Sugar Syrup (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--syrups-invert-sugar-syrup",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Invert Sugar Syrup"
+  },
+  "/product/sweeteners--syrups-malt-extract-liquid": {
+   "status": 200,
+   "title": "Syrups Malt Extract (Liquid) | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Syrups Malt Extract (Liquid) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--syrups-malt-extract-liquid",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Malt Extract (Liquid)"
+  },
+  "/product/sweeteners--sugar-sucrose": {
+   "status": 200,
+   "title": "Sugar Sucrose | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Sugar Sucrose (ip / bp / usp, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--sugar-sucrose",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sucrose"
+  },
+  "/product/sweeteners--syrups-burnt-sugar-caramel-colour-flavour": {
+   "status": 200,
+   "title": "Syrups Burnt Sugar (Caramel) (Colour &amp; flavour) | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Syrups Burnt Sugar (Caramel) (Colour &amp; flavour) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--syrups-burnt-sugar-caramel-colour-flavour",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Burnt Sugar (Caramel)"
+  },
+  "/product/sweeteners--sugar-castor-grade-sugar": {
+   "status": 200,
+   "title": "Castor Grade Sugar | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Castor Grade Sugar (ip / bp / usp, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--sugar-castor-grade-sugar",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Castor Grade Sugar"
+  },
+  "/product/starch--native-starch-maize-starch": {
+   "status": 200,
+   "title": "Native Starch Maize Starch | Starch Supplier in India | Manvanta Essentials",
+   "description": "Buy Native Starch Maize Starch (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of starch serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/starch--native-starch-maize-starch",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Maize Starch"
+  },
+  "/product/sweeteners--sugar-sucrose-special-particle-size": {
+   "status": 200,
+   "title": "Sugar Sucrose Special Particle Size | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Sugar Sucrose Special Particle Size (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--sugar-sucrose-special-particle-size",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sucrose Special Particle Size"
+  },
+  "/product/sweeteners--sugar-pulverized-sugar": {
+   "status": 200,
+   "title": "Pulverized Sugar | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Pulverized Sugar (ip / bp / usp, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--sugar-pulverized-sugar",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Pulverized Sugar"
+  },
+  "/product/sweeteners--sugar-confectionery-icing-sugar": {
+   "status": 200,
+   "title": "Confectionery / Icing Sugar | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Confectionery / Icing Sugar (ip / bp / usp, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--sugar-confectionery-icing-sugar",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Confectionery / Icing Sugar"
+  },
+  "/product/sweeteners--glucose-powder-dextrose": {
+   "status": 200,
+   "title": "Glucose Powder (Dextrose) | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Glucose Powder (Dextrose) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--glucose-powder-dextrose",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Glucose Powder (Dextrose)"
+  },
+  "/product/sweeteners--sugar-brown-demerara-sugar": {
+   "status": 200,
+   "title": "Brown &amp; Demerara Sugar | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Brown &amp; Demerara Sugar (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--sugar-brown-demerara-sugar",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Brown &amp; Demerara Sugar"
+  },
+  "/product/polyols--erythritol": {
+   "status": 200,
+   "title": "Erythritol | Polyols Supplier in India | Manvanta Essentials",
+   "description": "Buy Erythritol (INS 968, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of polyols serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/polyols--erythritol",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Erythritol"
+  },
+  "/product/polyols--xylitol": {
+   "status": 200,
+   "title": "Xylitol | Polyols Supplier in India | Manvanta Essentials",
+   "description": "Buy Xylitol (INS 967, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of polyols serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/polyols--xylitol",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Xylitol"
+  },
+  "/product/polyols--sorbitol-powder-70-solution": {
+   "status": 200,
+   "title": "Sorbitol (Powder &amp; 70% solution) | Polyols Supplier in India | Manvanta Essentials",
+   "description": "Buy Sorbitol (Powder &amp; 70% solution) (INS 420, food grade / ip, origin China, India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of polyols serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/polyols--sorbitol-powder-70-solution",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "SorbitolNew"
+  },
+  "/product/sweeteners--sugar-sugar-cubes-sachets-white-brown": {
+   "status": 200,
+   "title": "Sugar Cubes &amp; Sachets (White &amp; brown) | Sweeteners Supplier in India | Manvanta Essentials",
+   "description": "Buy Sugar Cubes &amp; Sachets (White &amp; brown) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of sweeteners serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/sweeteners--sugar-sugar-cubes-sachets-white-brown",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sugar Cubes &amp; Sachets"
+  },
+  "/product/fatty-esters--cake-puff-margarines": {
+   "status": 200,
+   "title": "Cake &amp; Puff Margarines | Oils &amp; Fats Supplier in India | Manvanta Essentials",
+   "description": "Buy Cake &amp; Puff Margarines (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of oils &amp; fats serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/fatty-esters--cake-puff-margarines",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Cake &amp; Puff Margarines"
+  },
+  "/product/fatty-esters--mct-oil": {
+   "status": 200,
+   "title": "MCT Oil | Oils &amp; Fats Supplier in India | Manvanta Essentials",
+   "description": "Buy MCT Oil (food grade, origin Malaysia) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of oils &amp; fats serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/fatty-esters--mct-oil",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "MCT Oil"
+  },
+  "/product/fatty-esters--bakery-shortenings-puff-cookie-multipurpose-trans-fat-free": {
+   "status": 200,
+   "title": "Bakery Shortenings (Puff, cookie &amp; multipurpose, trans-fat free) | Oils &amp; Fats Supplier in India | Manvanta Essentials",
+   "description": "Buy Bakery Shortenings (Puff, cookie &amp; multipurpose, trans-fat free) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of oils &amp; fats serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/fatty-esters--bakery-shortenings-puff-cookie-multipurpose-trans-fat-free",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Bakery Shortenings"
+  },
+  "/product/emulsifiers--myverol-p-06-pgms-propylene-glycol-monostearate": {
+   "status": 200,
+   "title": "Myverol P-06 (PGMS) (Propylene glycol monostearate) | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy Myverol P-06 (PGMS) (Propylene glycol monostearate) (INS 477, food grade, origin Malaysia) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--myverol-p-06-pgms-propylene-glycol-monostearate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Myverol P-06 (PGMS)"
+  },
+  "/product/emulsifiers--myverol-18-04-dmg-distilled-monoglycerides": {
+   "status": 200,
+   "title": "Myverol 18-04 (DMG) (Distilled monoglycerides) | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy Myverol 18-04 (DMG) (Distilled monoglycerides) (INS 471, food grade, origin Malaysia) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--myverol-18-04-dmg-distilled-monoglycerides",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Myverol 18-04 (DMG)"
+  },
+  "/product/emulsifiers--gms-40-flakes-powder": {
+   "status": 200,
+   "title": "GMS 40 (Flakes &amp; powder) | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy GMS 40 (Flakes &amp; powder) (INS 471, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--gms-40-flakes-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "GMS 40"
+  },
+  "/product/emulsifiers--admul-emulsifier-sponge-5306-cake-gel-for-sponges": {
+   "status": 200,
+   "title": "Admul Emulsifier Sponge 5306 (Cake gel for sponges) | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy Admul Emulsifier Sponge 5306 (Cake gel for sponges) (food grade, origin Malaysia) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--admul-emulsifier-sponge-5306-cake-gel-for-sponges",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Admul Emulsifier Sponge 5306"
+  },
+  "/product/polyols--maltitol": {
+   "status": 200,
+   "title": "Maltitol | Polyols Supplier in India | Manvanta Essentials",
+   "description": "Buy Maltitol (INS 965, food grade, origin China) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of polyols serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/polyols--maltitol",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Maltitol"
+  },
+  "/product/emulsifiers--datem-powder-liquid": {
+   "status": 200,
+   "title": "DATEM (Powder &amp; liquid) | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy DATEM (Powder &amp; liquid) (INS 472e, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--datem-powder-liquid",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "DATEM"
+  },
+  "/product/emulsifiers--ice-cream-stabiliser-emulsifier-systems": {
+   "status": 200,
+   "title": "Ice Cream Stabiliser &amp; Emulsifier Systems | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy Ice Cream Stabiliser &amp; Emulsifier Systems (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--ice-cream-stabiliser-emulsifier-systems",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ice Cream Stabiliser &amp; Emulsifier Systems"
+  },
+  "/product/emulsifiers--soya-lecithin-powder-liquid": {
+   "status": 200,
+   "title": "Soya Lecithin (Powder &amp; liquid) | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy Soya Lecithin (Powder &amp; liquid) (INS 322, food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--soya-lecithin-powder-liquid",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Soya Lecithin"
+  },
+  "/product/emulsifiers--pgpr-chocolate-viscosity": {
+   "status": 200,
+   "title": "PGPR (Chocolate viscosity) | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy PGPR (Chocolate viscosity) (INS 476, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--pgpr-chocolate-viscosity",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "PGPR"
+  },
+  "/product/emulsifiers--sorbitan-monostearate-sms": {
+   "status": 200,
+   "title": "Sorbitan Monostearate (SMS) | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy Sorbitan Monostearate (SMS) (INS 491, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--sorbitan-monostearate-sms",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sorbitan Monostearate (SMS)"
+  },
+  "/product/emulsifiers--sodium-stearoyl-lactylate-ssl": {
+   "status": 200,
+   "title": "Sodium Stearoyl Lactylate (SSL) | Emulsifiers Supplier in India | Manvanta Essentials",
+   "description": "Buy Sodium Stearoyl Lactylate (SSL) (INS 481(i), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of emulsifiers serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/emulsifiers--sodium-stearoyl-lactylate-ssl",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sodium Stearoyl Lactylate (SSL)"
+  },
+  "/product/bakery-ingredients--yeast-inactive-dry-yeast": {
+   "status": 200,
+   "title": "Inactive Dry Yeast | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Inactive Dry Yeast (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--yeast-inactive-dry-yeast",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Inactive Dry Yeast"
+  },
+  "/product/bakery-ingredients--yeast-instant-dry-yeast": {
+   "status": 200,
+   "title": "Instant Dry Yeast | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Instant Dry Yeast (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--yeast-instant-dry-yeast",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Instant Dry Yeast"
+  },
+  "/product/bakery-ingredients--leavening-baking-powder": {
+   "status": 200,
+   "title": "Leavening Baking Powder | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Leavening Baking Powder (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--leavening-baking-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Baking Powder"
+  },
+  "/product/bakery-ingredients--leavening-ammonium-chloride": {
+   "status": 200,
+   "title": "Leavening Ammonium Chloride | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Leavening Ammonium Chloride (INS 510, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--leavening-ammonium-chloride",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ammonium Chloride"
+  },
+  "/product/bakery-ingredients--leavening-ammonium-bicarbonate": {
+   "status": 200,
+   "title": "Leavening Ammonium Bicarbonate | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Leavening Ammonium Bicarbonate (INS 503(ii), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--leavening-ammonium-bicarbonate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ammonium Bicarbonate"
+  },
+  "/product/bakery-ingredients--yeast-compressed-yeast": {
+   "status": 200,
+   "title": "Compressed Yeast | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Compressed Yeast (food grade, origin India) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--yeast-compressed-yeast",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Compressed Yeast"
+  },
+  "/product/bakery-ingredients--leavening-sodium-bicarbonate": {
+   "status": 200,
+   "title": "Leavening Sodium Bicarbonate | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Leavening Sodium Bicarbonate (INS 500(ii), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--leavening-sodium-bicarbonate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sodium Bicarbonate"
+  },
+  "/product/bakery-ingredients--fibres-wheat-fibre": {
+   "status": 200,
+   "title": "Fibres Wheat Fibre | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Fibres Wheat Fibre (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--fibres-wheat-fibre",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Wheat Fibre"
+  },
+  "/product/bakery-ingredients--flour-treatment-benzoyl-peroxide-powder-flour-bleaching": {
+   "status": 200,
+   "title": "Flour Treatment Benzoyl Peroxide Powder (Flour bleaching) | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Flour Treatment Benzoyl Peroxide Powder (Flour bleaching) (INS 928, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--flour-treatment-benzoyl-peroxide-powder-flour-bleaching",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Benzoyl Peroxide Powder"
+  },
+  "/product/bakery-ingredients--leavening-sodium-aluminium-phosphate-salp": {
+   "status": 200,
+   "title": "Leavening Sodium Aluminium Phosphate (SALP) | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Leavening Sodium Aluminium Phosphate (SALP) (INS 541, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--leavening-sodium-aluminium-phosphate-salp",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sodium Aluminium Phosphate (SALP)"
+  },
+  "/product/bakery-ingredients--fibres-soy-fibre": {
+   "status": 200,
+   "title": "Fibres Soy Fibre | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Fibres Soy Fibre (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--fibres-soy-fibre",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Soy Fibre"
+  },
+  "/product/bakery-ingredients--leavening-monocalcium-phosphate-mcp": {
+   "status": 200,
+   "title": "Leavening Monocalcium Phosphate (MCP) | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Leavening Monocalcium Phosphate (MCP) (INS 341(i), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--leavening-monocalcium-phosphate-mcp",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Monocalcium Phosphate (MCP)"
+  },
+  "/product/bakery-ingredients--multigrain-seed-mix-up-to-19-grains": {
+   "status": 200,
+   "title": "Multigrain Seed Mix (Up to 19 grains) | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Multigrain Seed Mix (Up to 19 grains) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--multigrain-seed-mix-up-to-19-grains",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Multigrain Seed Mix"
+  },
+  "/product/bakery-ingredients--leavening-sapp-28-sapp-40-sodium-acid-pyrophosphate": {
+   "status": 200,
+   "title": "Leavening SAPP 28 / SAPP 40 (Sodium acid pyrophosphate) | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Leavening SAPP 28 / SAPP 40 (Sodium acid pyrophosphate) (INS 450(i), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--leavening-sapp-28-sapp-40-sodium-acid-pyrophosphate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "SAPP 28 / SAPP 40"
+  },
+  "/product/bakery-ingredients--inclusions-mixes-tutti-frutti": {
+   "status": 200,
+   "title": "Inclusions &amp; Mixes Tutti Frutti | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Inclusions &amp; Mixes Tutti Frutti (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--inclusions-mixes-tutti-frutti",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Tutti Frutti"
+  },
+  "/product/bakery-ingredients--inclusions-mixes-egg-powder": {
+   "status": 200,
+   "title": "Inclusions &amp; Mixes Egg Powder | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Inclusions &amp; Mixes Egg Powder (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--inclusions-mixes-egg-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Egg Powder"
+  },
+  "/product/bakery-ingredients--inclusions-mixes-coconut-powder": {
+   "status": 200,
+   "title": "Inclusions &amp; Mixes Coconut Powder | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Inclusions &amp; Mixes Coconut Powder (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--inclusions-mixes-coconut-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Coconut Powder"
+  },
+  "/product/acids-preservatives--acids-acetic-acid": {
+   "status": 200,
+   "title": "Acids Acetic Acid | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Acids Acetic Acid (INS 260, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--acids-acetic-acid",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Acetic Acid"
+  },
+  "/product/acids-preservatives--acids-citric-acid": {
+   "status": 200,
+   "title": "Acids Citric Acid | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Acids Citric Acid (INS 330, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--acids-citric-acid",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Citric Acid"
+  },
+  "/product/acids-preservatives--acids-lactic-acid": {
+   "status": 200,
+   "title": "Acids Lactic Acid | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Acids Lactic Acid (INS 270, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--acids-lactic-acid",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Lactic Acid"
+  },
+  "/product/acids-preservatives--acids-ascorbic-acid": {
+   "status": 200,
+   "title": "Acids Ascorbic Acid | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Acids Ascorbic Acid (INS 300, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--acids-ascorbic-acid",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Ascorbic Acid"
+  },
+  "/product/acids-preservatives--preservatives-sorbic-acid": {
+   "status": 200,
+   "title": "Preservatives Sorbic Acid | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Preservatives Sorbic Acid (INS 200, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--preservatives-sorbic-acid",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sorbic Acid"
+  },
+  "/product/acids-preservatives--preservatives-sodium-propionate": {
+   "status": 200,
+   "title": "Preservatives Sodium Propionate | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Preservatives Sodium Propionate (INS 281, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--preservatives-sodium-propionate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sodium Propionate"
+  },
+  "/product/acids-preservatives--preservatives-calcium-propionate": {
+   "status": 200,
+   "title": "Preservatives Calcium Propionate | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Preservatives Calcium Propionate (INS 282, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--preservatives-calcium-propionate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Calcium Propionate"
+  },
+  "/product/acids-preservatives--preservatives-potassium-sorbate": {
+   "status": 200,
+   "title": "Preservatives Potassium Sorbate | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Preservatives Potassium Sorbate (INS 202, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--preservatives-potassium-sorbate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Potassium Sorbate"
+  },
+  "/product/acids-preservatives--acids-malic-acid": {
+   "status": 200,
+   "title": "Acids Malic Acid | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Acids Malic Acid (INS 296, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--acids-malic-acid",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Malic Acid"
+  },
+  "/product/bakery-ingredients--inclusions-mixes-custard-powder": {
+   "status": 200,
+   "title": "Inclusions &amp; Mixes Custard Powder | Bakery Ingredients Supplier in India | Manvanta Essentials",
+   "description": "Buy Inclusions &amp; Mixes Custard Powder (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of bakery ingredients serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/bakery-ingredients--inclusions-mixes-custard-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Custard Powder"
+  },
+  "/product/acids-preservatives--preservatives-sodium-benzoate": {
+   "status": 200,
+   "title": "Preservatives Sodium Benzoate | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Preservatives Sodium Benzoate (INS 211, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--preservatives-sodium-benzoate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sodium Benzoate"
+  },
+  "/product/acids-preservatives--preservatives-sodium-metabisulphite-smbs": {
+   "status": 200,
+   "title": "Preservatives Sodium Metabisulphite (SMBS) | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Preservatives Sodium Metabisulphite (SMBS) (INS 223, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--preservatives-sodium-metabisulphite-smbs",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sodium Metabisulphite (SMBS)"
+  },
+  "/product/food-additives--phosphates-minerals-tricalcium-phosphate-tcp": {
+   "status": 200,
+   "title": "Phosphates &amp; Minerals Tricalcium Phosphate (TCP) | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Phosphates &amp; Minerals Tricalcium Phosphate (TCP) (INS 341(iii), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--phosphates-minerals-tricalcium-phosphate-tcp",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Tricalcium Phosphate (TCP)"
+  },
+  "/product/acids-preservatives--antioxidants-tbhq-bha": {
+   "status": 200,
+   "title": "Antioxidants TBHQ / BHA | Acids &amp; Preservatives Supplier in India | Manvanta Essentials",
+   "description": "Buy Antioxidants TBHQ / BHA (INS 319 / 320, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of acids &amp; preservatives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/acids-preservatives--antioxidants-tbhq-bha",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "TBHQ / BHA"
+  },
+  "/product/food-additives--phosphates-minerals-dicalcium-phosphate-dcp": {
+   "status": 200,
+   "title": "Phosphates &amp; Minerals Dicalcium Phosphate (DCP) | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Phosphates &amp; Minerals Dicalcium Phosphate (DCP) (INS 341(ii), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--phosphates-minerals-dicalcium-phosphate-dcp",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Dicalcium Phosphate (DCP)"
+  },
+  "/product/food-additives--phosphates-minerals-sodium-tripolyphosphate-stpp": {
+   "status": 200,
+   "title": "Phosphates &amp; Minerals Sodium Tripolyphosphate (STPP) | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Phosphates &amp; Minerals Sodium Tripolyphosphate (STPP) (INS 451(i), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--phosphates-minerals-sodium-tripolyphosphate-stpp",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Sodium Tripolyphosphate (STPP)"
+  },
+  "/product/food-additives--processing-aids-silica-powder-anti-caking": {
+   "status": 200,
+   "title": "Processing Aids Silica Powder (Anti-caking) | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Processing Aids Silica Powder (Anti-caking) (INS 551, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--processing-aids-silica-powder-anti-caking",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Silica Powder"
+  },
+  "/product/food-additives--phosphates-minerals-calcium-sulphate": {
+   "status": 200,
+   "title": "Phosphates &amp; Minerals Calcium Sulphate | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Phosphates &amp; Minerals Calcium Sulphate (INS 516, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--phosphates-minerals-calcium-sulphate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Calcium Sulphate"
+  },
+  "/product/food-additives--phosphates-minerals-calcium-carbonate": {
+   "status": 200,
+   "title": "Phosphates &amp; Minerals Calcium Carbonate | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Phosphates &amp; Minerals Calcium Carbonate (INS 170(i), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--phosphates-minerals-calcium-carbonate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Calcium Carbonate"
+  },
+  "/product/food-additives--processing-aids-propylene-glycol": {
+   "status": 200,
+   "title": "Processing Aids Propylene Glycol | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Processing Aids Propylene Glycol (INS 1520, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--processing-aids-propylene-glycol",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Propylene Glycol"
+  },
+  "/product/food-additives--processing-aids-potassium-carbonate": {
+   "status": 200,
+   "title": "Processing Aids Potassium Carbonate | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Processing Aids Potassium Carbonate (INS 501(i), food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--processing-aids-potassium-carbonate",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Potassium Carbonate"
+  },
+  "/product/food-additives--colours-annatto-colour": {
+   "status": 200,
+   "title": "Colours Annatto Colour | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Colours Annatto Colour (INS 160b, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--colours-annatto-colour",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Annatto Colour"
+  },
+  "/product/food-additives--processing-aids-glycerine": {
+   "status": 200,
+   "title": "Processing Aids Glycerine | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Processing Aids Glycerine (INS 422, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--processing-aids-glycerine",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Glycerine"
+  },
+  "/product/food-additives--colours-beta-carotene": {
+   "status": 200,
+   "title": "Colours Beta Carotene | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Colours Beta Carotene (INS 160a, food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--colours-beta-carotene",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Beta Carotene"
+  },
+  "/product/food-additives--vitamins-vitamin-d-powder": {
+   "status": 200,
+   "title": "Vitamins Vitamin D Powder | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Vitamins Vitamin D Powder (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--vitamins-vitamin-d-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Vitamin D Powder"
+  },
+  "/product/food-additives--non-dairy-creamer-36-75-fat-powder": {
+   "status": 200,
+   "title": "Non-Dairy Creamer 36% / 75% (Fat powder) | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Non-Dairy Creamer 36% / 75% (Fat powder) (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--non-dairy-creamer-36-75-fat-powder",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Non-Dairy Creamer 36% / 75%"
+  },
+  "/product/food-additives--vitamins-vitamin-premix": {
+   "status": 200,
+   "title": "Vitamins Vitamin Premix | Food Additives Supplier in India | Manvanta Essentials",
+   "description": "Buy Vitamins Vitamin Premix (food grade) from Manvanta Essentials, a Delhi-based wholesale B2B supplier of food additives serving manufacturers across India. Quotation, technical documents and regular supply.",
+   "canonical": "https://manvantaessentials.com/product/food-additives--vitamins-vitamin-premix",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+   "h1": "Vitamin Premix"
+  }
+ },
+ "redirects": {
+  "/products/allulose": {
+   "status": 301,
+   "location": "/products"
+  },
+  "/products/carrageenan": {
+   "status": 301,
+   "location": "/products/gums"
+  },
+  "/products/pharma-excipients": {
+   "status": 301,
+   "location": "/products"
+  },
+  "/products/adsorbent-resin": {
+   "status": 301,
+   "location": "/products"
+  },
+  "/products/speciality": {
+   "status": 301,
+   "location": "/products"
+  },
+  "/products/alkalized-cocoa-powder": {
+   "status": 301,
+   "location": "/products/cocoa-powder"
+  },
+  "/products/acid-casein": {
+   "status": 301,
+   "location": "/products/dairy-ingredients"
+  },
+  "/products/whey-protein-concentrate": {
+   "status": 301,
+   "location": "/products/dairy-ingredients"
+  },
+  "/products/citrocoat-ep": {
+   "status": 301,
+   "location": "/products"
+  },
+  "/product/dairy-ingredients--whey-protein-concentrate-wpc-35": {
+   "status": 301,
+   "location": "/product/dairy-ingredients--whey-protein-concentrate-wpc-34-35"
+  },
+  "/product/dairy-ingredients--whey-protein-concentrate-wpc-34": {
+   "status": 301,
+   "location": "/product/dairy-ingredients--whey-protein-concentrate-wpc-34-35"
+  },
+  "/product/dairy-ingredients--whey-protein-concentrate-iwpc-80-instant": {
+   "status": 301,
+   "location": "/product/dairy-ingredients--whey-protein-concentrate-wpc-80-regular-instant"
+  },
+  "/product/plant-proteins--isolated-soy-protein-90d": {
+   "status": 301,
+   "location": "/product/plant-proteins--isolated-soy-protein"
+  },
+  "/product/plant-proteins--isolated-soy-protein-90g": {
+   "status": 301,
+   "location": "/product/plant-proteins--isolated-soy-protein"
+  },
+  "/product/plant-proteins--vital-wheat-gluten": {
+   "status": 301,
+   "location": "/product/plant-proteins--vital-wheat-gluten-european-chinese-russian-grades"
+  },
+  "/product/gums--gellan-gum-tayagel": {
+   "status": 301,
+   "location": "/product/gums--gellan-gum-gellan-gum-low-high-acyl"
+  },
+  "/product/cocoa-powder--natural-cocoa-powder": {
+   "status": 301,
+   "location": "/product/cocoa-powder--natural-light-brown"
+  },
+  "/product/cocoa-powder--alkalized-black-s12": {
+   "status": 301,
+   "location": "/product/cocoa-powder--alkalized-black-s12-en-90h"
+  },
+  "/product/gums--sodium-cmc-sodium-cmc-500-8000-cps": {
+   "status": 301,
+   "location": "/product/gums--sodium-cmc-sodium-cmc-500-50-000-cps"
+  },
+  "/product/sweeteners--sugar-confectionery-sugar": {
+   "status": 301,
+   "location": "/product/sweeteners--sugar-confectionery-icing-sugar"
+  },
+  "/product/polyols--sorbitol": {
+   "status": 301,
+   "location": "/product/polyols--sorbitol-powder-70-solution"
+  },
+  "/product/polyols--sorbitol-70-solution": {
+   "status": 301,
+   "location": "/product/polyols--sorbitol-powder-70-solution"
+  },
+  "/product/speciality--sample-old-grade": {
+   "status": 301,
+   "location": "/products"
+  },
+  "/product/allulose--sample-old-grade": {
+   "status": 301,
+   "location": "/products"
+  },
+  "/product/adsorbent-resin--sample-old-grade": {
+   "status": 301,
+   "location": "/products"
+  },
+  "/product/gums--xanthan-gum-xanthan-gum-200-mesh": {
+   "status": 301,
+   "location": "/product/gums--xanthan-gum-xanthan-gum-80-200-mesh"
+  },
+  "/product/pharma-excipients--sample-old-grade": {
+   "status": 301,
+   "location": "/products"
+  },
+  "/product/sweeteners--sucralose-usp36": {
+   "status": 301,
+   "location": "/product/sweeteners--sucralose"
+  },
+  "/product/citrocoat-ep--sample-old-grade": {
+   "status": 301,
+   "location": "/products"
+  }
+ }
+}

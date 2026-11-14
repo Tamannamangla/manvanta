@@ -692,6 +692,8 @@ export class CmsDb extends DurableObject<Env> {
       this.log(by, "imported catalogue", `${items.length} products`, `${cats.length} categories`);
     });
     this.snapshotCache = null;
+    // First production backup a few seconds after the catalogue lands; alarm() then repeats daily.
+    void this.ctx.storage.setAlarm(Date.now() + 5000);
     return { ok: true, products: items.length, categories: cats.length };
   }
 

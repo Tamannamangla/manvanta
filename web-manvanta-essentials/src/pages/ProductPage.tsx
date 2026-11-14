@@ -28,6 +28,8 @@ import { getProductImage, mediaUrl } from "@/data/productImages";
 import { insOf } from "@/data/keywords";
 import { USE_ICONS } from "@/components/UseFilter";
 import { QuickQuote } from "@/components/QuoteForm";
+import { GuideLinks } from "@/components/GuideLinks";
+import { guidesForItem } from "@/data/buyerGuides";
 import { Reveal } from "@/components/motion";
 import { MiniCard } from "@/components/ProductMiniCard";
 import { cn } from "@/lib/utils";
@@ -244,6 +246,8 @@ export default function ProductPage() {
           </p>
         </div>
       </section>
+
+      <GuideLinks guides={guidesForItem(item)} title="Choosing a grade? Read the buyer guide" className="pb-12" />
 
       <Related item={item} />
     </>

@@ -7,6 +7,8 @@ import { getProductImage } from "@/data/productImages";
 import { landingMeta, relatedOf } from "@/data/seoPages";
 import { Reveal } from "@/components/motion";
 import { SectionHead, LineLink } from "@/components/home/SectionHead";
+import { GuideLinks } from "@/components/GuideLinks";
+import { guidesForFamilies } from "@/data/buyerGuides";
 import { useSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import NotFound from "./NotFound";
@@ -280,6 +282,14 @@ export default function Landing() {
           </div>
         </Reveal>
       </section>
+
+      {landing.kind !== "location" && (
+        <GuideLinks
+          guides={guidesForFamilies(landing.sections.map((s) => s.family.slug))}
+          title={`Buyer guides for ${landing.name.toLowerCase()}`}
+          className="pt-20"
+        />
+      )}
 
       {/* Other sectors */}
       <section aria-labelledby="more-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">

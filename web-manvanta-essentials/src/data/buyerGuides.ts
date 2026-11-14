@@ -723,7 +723,13 @@ export const BUYER_GUIDES: BuyerGuide[] = [
         ],
       },
     ],
-    grades: [],
+    // Grades whose COA buyers most often check: acidulants and preservatives (assay, heavy metals),
+    // pharmacopoeia-grade additives (IP/BP/USP limits) and proteins (protein and microbiology).
+    grades: [
+      ["acids-preservatives", /Citric|Benzoate|Sorbate/],
+      ["food-additives", /Dicalcium|Glycerine|Propylene/],
+      ["dairy-ingredients", /WPC|WPI/],
+    ],
     faqs: [
       {
         q: "What is the difference between a COA and a specification?",
@@ -757,6 +763,27 @@ export const guideGrades = (g: BuyerGuide): CatItem[] => {
     }
   }
   return out;
+};
+
+/** Product families a guide covers (from its grade patterns). */
+export const guideFamilies = (g: BuyerGuide) => new Set(g.grades.map(([fam]) => fam));
+
+/** Guides covering any of these families, best overlap first (internal links on family, industry pages). */
+export const guidesForFamilies = (families: Iterable<string>, limit = 4): BuyerGuide[] => {
+  const want = new Set(families);
+  return BUYER_GUIDES.map((g) => ({ g, score: [...guideFamilies(g)].filter((f) => want.has(f)).length }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.g);
+};
+
+/** Guides that discuss this exact grade first, then guides for its family (product pages). */
+export const guidesForItem = (i: { name: string; group?: string; category: { slug: string } }, limit = 3): BuyerGuide[] => {
+  const text = `${i.group ?? ""} ${i.name}`;
+  const exact = BUYER_GUIDES.filter((g) => g.grades.some(([fam, re]) => fam === i.category.slug && re.test(text)));
+  const rest = guidesForFamilies([i.category.slug], limit).filter((g) => !exact.includes(g));
+  return [...exact, ...rest].slice(0, limit);
 };
 
 export const relatedGuides = (g: BuyerGuide): BuyerGuide[] =>

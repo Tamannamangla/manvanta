@@ -8,6 +8,8 @@ import { ProductCard } from "@/components/ProductCard";
 import { Catalog } from "@/components/Catalog";
 import { Reveal } from "@/components/motion";
 import { BuyingGuide } from "@/components/BuyingGuide";
+import { GuideLinks } from "@/components/GuideLinks";
+import { guidesForFamilies } from "@/data/buyerGuides";
 import { useSeo } from "@/lib/seo";
 import { familyMeta } from "@/data/seoPages";
 import { FAMILY_SEO, familyInsLine } from "@/data/keywords";
@@ -90,6 +92,8 @@ export default function ProductDetail() {
       <div className="mt-14">
         <BuyingGuide category={category} />
       </div>
+
+      <GuideLinks guides={guidesForFamilies([category.slug])} title={`${category.name}: buyer guides`} className="pt-12" />
 
       <section aria-label="Request a quote" className="mx-auto max-w-3xl px-5 py-14 lg:px-8">
         <QuickQuote category={category} />

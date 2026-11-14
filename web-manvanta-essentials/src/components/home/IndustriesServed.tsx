@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { INDUSTRIES } from "@/data/home";
+import { LANDINGS } from "@/data/landings";
 import { SectionHead } from "./SectionHead";
 
 export function IndustriesServed() {
@@ -44,6 +45,30 @@ export function IndustriesServed() {
           </li>
         ))}
       </ul>
+
+      <nav aria-label="Industry pages" className="mt-12 border-t border-rule pt-6">
+        <p className="eyebrow text-[hsl(209_26%_42%)]">Ingredient guides by industry</p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {LANDINGS.filter((l) => l.kind === "industry").map((l) => (
+            <li key={l.slug}>
+              <Link
+                to={`/${l.slug}`}
+                className="inline-flex items-center rounded-full border border-rule bg-white px-4 py-2 text-[14px] font-semibold text-primary transition-colors hover:border-primary hover:bg-paper"
+              >
+                {l.name}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              to="/industries"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[14px] font-bold text-white transition-colors hover:bg-[hsl(210_23%_22%)]"
+            >
+              All industries <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </li>
+        </ul>
+      </nav>
     </section>
   );
 }

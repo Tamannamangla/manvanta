@@ -1,7 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { CONTACT, itemLabel } from "@/data/products";
-import { GUIDES_AUTHOR, GUIDES_UPDATED, getBuyerGuide, guideGrades, relatedGuides } from "@/data/buyerGuides";
+import { GUIDES_AUTHOR, GUIDES_UPDATED, getBuyerGuide, guideFamilies, guideGrades, relatedGuides } from "@/data/buyerGuides";
+import { LANDINGS } from "@/data/landings";
+import { PageLinks } from "@/components/GuideLinks";
 import { guideMeta } from "@/data/seoPages";
 import { Reveal } from "@/components/motion";
 import { SectionHead } from "@/components/home/SectionHead";
@@ -23,6 +25,14 @@ export default function GuidePage() {
 
   const grades = guideGrades(guide);
   const more = relatedGuides(guide);
+  // Industry pages that stock this guide's families, best overlap first.
+  const fams = guideFamilies(guide);
+  const industries = LANDINGS.filter((l) => l.kind === "industry")
+    .map((l) => ({ l, score: l.sections.filter((s) => fams.has(s.family.slug)).length }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map(({ l }) => ({ to: `/${l.slug}`, eyebrow: "Industry", name: l.name }));
   let idx = 1;
   const n = () => String(++idx).padStart(2, "0");
 
@@ -215,6 +225,8 @@ export default function GuidePage() {
           </div>
         </div>
       </section>
+
+      <PageLinks title="Industries that use these grades" links={industries} className="pt-16" />
 
       {/* More guides */}
       <section aria-labelledby="more-title" className="mx-auto max-w-7xl px-5 pt-16 lg:px-8">

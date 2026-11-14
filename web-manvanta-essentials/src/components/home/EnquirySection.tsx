@@ -110,7 +110,7 @@ export function EnquirySection() {
     <section id="enquiry" aria-labelledby="enquiry-title" className="mt-20 scroll-mt-20 bg-paper lg:mt-28">
       <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
         <SectionHead
-          index="07"
+          index="08"
           label="Enquiry"
           id="enquiry-title"
           title="Tell us what you're making"

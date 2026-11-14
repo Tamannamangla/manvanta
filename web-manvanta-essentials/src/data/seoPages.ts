@@ -6,6 +6,7 @@
  */
 import { ALL_ITEMS, CATEGORIES, CONTACT, itemLabel, type Category, type Item } from "./products";
 import { GUIDES } from "./guides";
+import { BUYER_GUIDES, GUIDES_AUTHOR, GUIDES_UPDATED, guideGrades, relatedGuides, type BuyerGuide } from "./buyerGuides";
 import { getProductDetail, type ProductDetail } from "./productDetails";
 import { INDUSTRIES, LANDINGS, LOCATIONS, SECTORS, type Landing } from "./landings";
 import { BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./keywords";
@@ -36,6 +37,8 @@ const BASE_KEYWORDS = [
   "food grade ingredients",
   "food ingredient distributor",
   "bulk food ingredients India",
+  "food raw material supplier India",
+  "food additives wholesaler",
 ];
 
 export const PAGE_META = {
@@ -64,6 +67,15 @@ export const PAGE_META = {
       "food ingredients quotation",
       "industrial chemicals supplier India",
       "specialty materials supplier India",
+      "food ingredients manufacturer supplier Delhi NCR",
+      "stabilisers and emulsifiers supplier",
+      "whey protein supplier India",
+      "preservatives supplier India",
+      "food grade chemicals wholesale",
+      "snacks and namkeen ingredients",
+      "sauce and ketchup ingredients",
+      "protein powder raw material",
+      "plant based food ingredients",
     ].join(", "),
   },
   products: {
@@ -101,7 +113,7 @@ export const PAGE_META = {
   industries: {
     title: "Industries We Supply | Food Ingredients for Bakery, Dairy & More",
     description:
-      "Food ingredients and food-grade chemicals by industry: bakery, dairy, ice cream, beverages, confectionery, chocolate, food processing and pharma, from Manvanta Essentials.",
+      "Food ingredients and food-grade chemicals by industry: bakery, dairy, ice cream, beverages, confectionery, snacks, sauces, nutrition, plant-based foods and pharma.",
     path: "/industries",
     keywords: [
       "food ingredients by industry",
@@ -113,6 +125,28 @@ export const PAGE_META = {
       "chocolate ingredients supplier",
       "food processing chemicals supplier",
       "pharmaceutical raw material supplier",
+      "namkeen and snacks ingredients supplier",
+      "sauce and dressing ingredients supplier",
+      "protein and nutrition ingredients supplier",
+      "plant-based food ingredients supplier",
+      "Manvanta Essentials",
+    ].join(", "),
+  },
+  guides: {
+    title: "Food Ingredient Buyer Guides | Comparisons & Answers | Manvanta",
+    description:
+      "Practical answers for food manufacturers: sodium benzoate vs potassium sorbate, xanthan vs guar, WPC vs WPI, IP vs BP vs USP, native vs modified starch and more.",
+    path: "/guides",
+    keywords: [
+      "food ingredient buyer guide",
+      "food ingredients comparison",
+      "food additive guide India",
+      "sodium benzoate vs potassium sorbate",
+      "xanthan gum vs guar gum",
+      "WPC 80 vs WPI",
+      "IP vs BP vs USP",
+      "native vs modified starch",
+      "how to read a COA",
       "Manvanta Essentials",
     ].join(", "),
   },
@@ -159,6 +193,13 @@ export const landingMeta = (l: Landing): PageMeta => ({
   description: l.description,
   path: `/${l.slug}`,
   keywords: l.keywords,
+});
+
+export const guideMeta = (g: BuyerGuide): PageMeta => ({
+  title: g.title,
+  description: g.description,
+  path: `/guides/${g.slug}`,
+  keywords: g.keywords,
 });
 
 export const familyMeta = (c: Category): PageMeta => ({
@@ -209,6 +250,7 @@ const NAV = `<nav aria-label="Main">${[
   ...SECTORS.map((l) => link(`/${l.slug}`, l.name)),
   link("/industries", "Industries"),
   link("/locations", "Locations"),
+  link("/guides", "Buyer guides"),
   link("/why-manvanta", "Why Manvanta"),
   link("/about", "About"),
   link("/contact", "Contact"),
@@ -262,6 +304,7 @@ export function prerenderPages(): PrerenderPage[] {
 <h2>Industries we supply</h2><ul>${INDUSTRIES.map((l) => `<li>${link(`/${l.slug}`, l.name)}</li>`).join("")}</ul>
 <h2>Where we supply</h2><p>From Delhi to manufacturers across India: ${LOCATIONS.map((l) => link(`/${l.slug}`, l.name)).join(", ")}.</p>
 <h2>Product families</h2>${familyLinks()}
+<h2>Buyer guides</h2><ul>${BUYER_GUIDES.map((g) => `<li>${link(`/guides/${g.slug}`, g.name)}</li>`).join("")}</ul>
 <h2>Enquiries</h2><p>Request a quotation, technical documents or regular supply: ${link("/contact", "contact Manvanta Essentials")}.</p>`,
     },
     {
@@ -330,6 +373,88 @@ export function prerenderPages(): PrerenderPage[] {
             numberOfItems: kind.length,
             itemListElement: kind.map((l, k) => ({ "@type": "ListItem", position: k + 1, url: `${SITE_URL}/${l.slug}`, name: l.name })),
           },
+        },
+      ],
+    });
+  }
+
+  pages.push({
+    meta: PAGE_META.guides,
+    body: `<h1>Food ingredient buyer guides</h1><p>${esc(PAGE_META.guides.description)}</p><ul>${BUYER_GUIDES.map(
+      (g) => `<li>${link(`/guides/${g.slug}`, g.name)}: ${esc(g.lead)}</li>`,
+    ).join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
+    jsonLd: [
+      crumbs([["Buyer guides", "/guides"]]),
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Food ingredient buyer guides",
+        description: PAGE_META.guides.description,
+        url: `${SITE_URL}/guides`,
+        about: { "@id": `${SITE_URL}/#business` },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: BUYER_GUIDES.length,
+          itemListElement: BUYER_GUIDES.map((g, k) => ({
+            "@type": "ListItem",
+            position: k + 1,
+            url: `${SITE_URL}/guides/${g.slug}`,
+            name: g.name,
+          })),
+        },
+      },
+    ],
+  });
+
+  for (const g of BUYER_GUIDES) {
+    const m = guideMeta(g);
+    const grades = guideGrades(g);
+    pages.push({
+      meta: m,
+      body: `<article><h1>${esc(g.h1)}</h1><p>${esc(g.lead)}</p><p>By ${esc(GUIDES_AUTHOR)}, Manvanta Essentials. Updated ${GUIDES_UPDATED}.</p>
+<h2>Quick answer</h2><p>${esc(g.answer)}</p>
+<h2>${esc(g.table.caption)}</h2><table><thead><tr>${g.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${g.table.rows
+        .map((r) => `<tr>${r.map((c, k) => (k ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join("")}</tr>`)
+        .join("")}</tbody></table>${g.sections
+        .map((s) => `<h2>${esc(s.title)}</h2>${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}`)
+        .join("")}${
+        grades.length
+          ? `<h2>Related grades from our catalogue</h2><ul>${grades
+              .map((i) => `<li>${link(`/product/${i.id}`, itemLabel(i))}${i.origin ? `, origin ${esc(i.origin)}` : ""}</li>`)
+              .join("")}</ul>`
+          : ""
+      }<h2>Frequently asked questions</h2>${g.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</article>
+<h2>More buyer guides</h2><ul>${relatedGuides(g)
+        .map((r) => `<li>${link(`/guides/${r.slug}`, r.name)}</li>`)
+        .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
+      jsonLd: [
+        crumbs([
+          ["Buyer guides", "/guides"],
+          [g.name, m.path],
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: g.h1,
+          description: g.description,
+          url: `${SITE_URL}${m.path}`,
+          mainEntityOfPage: `${SITE_URL}${m.path}`,
+          datePublished: GUIDES_UPDATED,
+          dateModified: GUIDES_UPDATED,
+          inLanguage: "en-IN",
+          author: { "@type": "Person", name: GUIDES_AUTHOR, url: `${SITE_URL}/about` },
+          publisher: { "@id": `${SITE_URL}/#organization` },
+          about: g.topic,
+          abstract: g.answer,
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: g.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         },
       ],
     });
@@ -530,6 +655,7 @@ ${ABOUT_MD}
 ${SECTORS.map((l) => `- [${l.name}](${SITE_URL}/${l.slug}): ${md(l.lead)}`).join("\n")}
 - [Industries](${SITE_URL}/industries): ingredients grouped by industry
 - [Locations](${SITE_URL}/locations): cities and states supplied from Delhi
+- [Buyer guides](${SITE_URL}/guides): short answers and comparisons for choosing ingredient grades
 - [Why Manvanta](${SITE_URL}/why-manvanta): purity, transparent pricing, technical documents, timely supply
 - [About](${SITE_URL}/about): company values and founder
 - [Contact and quotations](${SITE_URL}/contact): request a quotation, technical documents or regular supply
@@ -541,6 +667,10 @@ ${CATEGORIES.map((c) => `- [${c.name}](${SITE_URL}/products/${c.slug}): ${md(c.s
 ## Industries
 
 ${INDUSTRIES.map((l) => `- [${l.name}](${SITE_URL}/${l.slug}): ${md(l.lead)}`).join("\n")}
+
+## Buyer guides
+
+${BUYER_GUIDES.map((g) => `- [${g.name}](${SITE_URL}/guides/${g.slug}): ${md(g.answer)}`).join("\n")}
 
 ## Locations supplied (dispatched from Delhi; India only)
 
@@ -580,7 +710,15 @@ export function llmsFullTxt(): string {
       : "";
     return `## ${c.name}\n\n${md(c.summary)}\nPage: ${SITE_URL}/products/${c.slug}\n\n### Grades\n\n${items}${guide}`;
   }).join("\n\n");
-  return `# Manvanta Essentials: full product catalogue\n\n${ABOUT_MD}\n\nAll grades are food grade unless stated. Specifications and documents are shared on request. Prices are given by quotation only.\n\n${fams}\n`;
+  const guides = BUYER_GUIDES.map(
+    (g) =>
+      `## ${g.h1}\n\nPage: ${SITE_URL}/guides/${g.slug}\n\n**Quick answer:** ${md(g.answer)}\n\n${[g.table.head, ...g.table.rows]
+        .map((r, k) => `| ${r.join(" | ")} |${k === 0 ? `\n|${r.map(() => " --- |").join("")}` : ""}`)
+        .join("\n")}\n\n${g.sections.map((s) => `### ${s.title}\n\n${s.paras.map(md).join("\n\n")}`).join("\n\n")}\n\n${g.faqs
+        .map((f) => `**Q: ${f.q}**\nA: ${md(f.a)}`)
+        .join("\n\n")}`,
+  ).join("\n\n");
+  return `# Manvanta Essentials: full product catalogue\n\n${ABOUT_MD}\n\nAll grades are food grade unless stated. Specifications and documents are shared on request. Prices are given by quotation only.\n\n${fams}\n\n# Buyer guides\n\n${guides}\n`;
 }
 
 /**

@@ -7,6 +7,7 @@ import { SourcingSupply } from "@/components/home/SourcingSupply";
 import { IndustriesServed } from "@/components/home/IndustriesServed";
 import { Differentiators } from "@/components/home/Differentiators";
 import { EnquirySection } from "@/components/home/EnquirySection";
+import { HomeGuides } from "@/components/home/HomeGuides";
 import { useSeo } from "@/lib/seo";
 import { PAGE_META } from "@/data/seoPages";
 
@@ -29,6 +30,7 @@ export default function Home() {
       <SourcingSupply />
       <IndustriesServed />
       <Differentiators />
+      <HomeGuides />
       <EnquirySection />
     </>
   );

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 
 const LINKS = [
   { to: "/products", label: "Products", match: (p: string) => p.startsWith("/products") || p.startsWith("/product/") },
+  { to: "/guides", label: "Guides", match: (p: string) => p.startsWith("/guides") },
   { to: "/why-manvanta", label: "Why Manvanta", match: (p: string) => p.startsWith("/why") },
   { to: "/about", label: "About", match: (p: string) => p.startsWith("/about") },
   { to: "/contact", label: "Contact", match: (p: string) => p.startsWith("/contact") },

@@ -9,6 +9,7 @@ const COMPANY = [
   { to: "/food-ingredients", label: "Food ingredients" },
   { to: "/industrial-chemicals", label: "Industrial & food chemicals" },
   { to: "/specialty-materials", label: "Specialty materials" },
+  { to: "/guides", label: "Buyer guides" },
   { to: "/why-manvanta", label: "Why Manvanta" },
   { to: "/about", label: "About us" },
   { to: "/contact", label: "Contact" },

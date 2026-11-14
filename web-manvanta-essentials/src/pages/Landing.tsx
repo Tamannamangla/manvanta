@@ -316,7 +316,7 @@ export default function Landing() {
                   {landing.kind === "location"
                     ? "Every city and state we supply from Delhi."
                     : landing.kind === "industry"
-                      ? "Ingredients for bakery, dairy, beverages, confectionery, food processing and pharma."
+                      ? "Ingredients for bakery, dairy, beverages, sweets, nutrition, plant-based foods, food processing and pharma."
                       : "Search every grade by name, application and origin."}
                 </span>
               </span>

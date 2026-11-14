@@ -306,6 +306,189 @@ export const INDUSTRIES: Landing[] = [
   }),
 
   industry({
+    slug: "industries/indian-sweets",
+    name: "Indian Sweets & Mithai",
+    eyebrow: "Industry · Indian sweets and mithai",
+    h1: "Mithai and Indian sweets ingredients supplier",
+    lead: "Milk and mawa compound, milk powders, condensed milk, butter oil, sugars, cardamom and Indian flavours, colours and preservatives for sweet shops and mithai manufacturers.",
+    title: "Mithai & Indian Sweets Ingredients Supplier in India | Manvanta",
+    description:
+      "Raw materials for mithai makers and sweet shops across India: mawa compound, skimmed milk powder, condensed milk, butter oil, sugars, cardamom flavour and colours.",
+    keywords:
+      "mithai ingredients supplier, Indian sweets raw material supplier, sweet shop raw material Delhi, mawa compound supplier, milk powder for sweets, condensed milk supplier India, butter oil supplier, cardamom flavour supplier, Indian ethnic flavours, sugar free mithai ingredients, food colour for sweets, Manvanta Essentials",
+    overviewTitle: "Ingredients for sweet shops and mithai makers",
+    intro: [
+      "Manvanta Essentials supplies the dairy solids, sugars, flavours and colours that sweet shops and packaged mithai manufacturers buy in bulk: milk and mawa compound, skimmed and whole milk powder, condensed milk, butter oil and anhydrous milk fat.",
+      "For packaged sweets with a longer shelf life, we also supply preservatives, food acids and polyols for sugar-free ranges. Every grade shows its country of origin and specifications are shared before you order.",
+    ],
+    sections: [
+      pick("Milk solids and milk fats", "Milk and mawa compound, skimmed and whole milk powder, condensed milk, butter oil and AMF.", "dairy-ingredients", { name: /Mawa|Skimmed|Whole Milk|Condensed|Butter Oil|Anhydrous/ }),
+      pick("Sugars and syrups", "Sucrose, icing, pulverized and castor sugar, dextrose, liquid glucose and invert syrup.", "sweeteners", { name: /Sugar Sucrose|Icing|Pulverized|Castor|Dextrose|Liquid Glucose|Invert/, not: /Particle|Cubes/ }),
+      pick("Flavours", "Cardamom, Indian ethnic, vanillin and fruit flavours.", "flavours", { name: /Cardamom|Indian Ethnic|Vanillin|Fruit/ }),
+      pick("Coconut, custard and inclusions", "Coconut powder, tutti frutti and custard powder.", "bakery-ingredients", { name: /Coconut|Tutti|Custard/ }),
+      pick("Polyols for sugar-free sweets", "Maltitol, sorbitol, erythritol and xylitol.", "polyols", { use: "Confectionery" }),
+      pick("Preservatives and acids", "Potassium sorbate, sorbic acid and citric acid.", "acids-preservatives", { name: /Sorbate|Sorbic|Citric/ }),
+      pick("Colours", "Annatto and beta carotene.", "food-additives", { groups: ["Colours"] }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Milk sweets", text: "Mawa compound, milk powders, condensed milk and sugars for barfi, peda and kalakand." },
+      { name: "Ghee-based sweets", text: "Butter oil and anhydrous milk fat with sugars and cardamom flavour." },
+      { name: "Sugar-free mithai", text: "Maltitol, sorbitol and erythritol, with sucralose and stevia.", to: "/industries/sugar-free" },
+      { name: "Packaged sweets", text: "Preservatives and acids for longer shelf life, within FSSAI limits." },
+    ],
+    faqs: [
+      {
+        q: "Do you supply mawa compound for sweets?",
+        a: "Yes. A milk and mawa compound (milk solids for sweets and bakery) is listed, along with skimmed and whole milk powder and condensed milk.",
+      },
+      {
+        q: "Which sweeteners do you supply for sugar-free mithai?",
+        a: "Maltitol, sorbitol, erythritol and xylitol, plus sucralose and stevia. Sugar-free claims must follow FSSAI labelling rules.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/dairy", "industries/confectionery", "industries/sugar-free"],
+  }),
+
+  industry({
+    slug: "industries/nutrition",
+    name: "Protein & Nutrition Products",
+    eyebrow: "Industry · Protein and nutrition",
+    h1: "Protein powder and nutrition ingredients supplier",
+    lead: "Whey and milk proteins, plant proteins, sugar-free sweeteners, maltodextrin, resistant starch, MCT oil, vitamins and minerals for protein powders, bars and health drinks.",
+    title: "Protein Powder & Nutrition Ingredients Supplier in India",
+    description:
+      "Raw materials for protein powders, bars and health drinks across India: WPC 80, WPI 90, milk protein, pea and soy protein, sucralose, stevia, MCT oil and vitamins.",
+    keywords:
+      "protein powder raw material supplier, nutrition ingredients supplier India, whey protein bulk supplier, WPC 80 supplier India, WPI 90 supplier, pea protein isolate supplier, soy protein isolate supplier, protein bar ingredients, health drink ingredients, MCT oil supplier India, vitamin premix supplier, maltodextrin for sports nutrition, Manvanta Essentials",
+    overviewTitle: "Ingredients for protein and nutrition brands",
+    intro: [
+      "Manvanta Essentials supplies the proteins, carbohydrates, sweeteners, fats and micronutrients that protein powder, protein bar and health drink manufacturers build their formulas on: whey protein concentrates, isolates and hydrolysate, milk proteins, and pea, soy, rice and yeast proteins.",
+      "Sugar-free sweeteners, maltodextrin, resistant starch, MCT oil, vitamin premixes and calcium salts complete the formula. Specifications are shared before ordering so your R&D team can check protein content and solubility.",
+    ],
+    sections: [
+      pick("Dairy proteins", "WPC 80, WPI 90 (instant and native), whey protein hydrolysate, milk protein concentrate and isolate, and caseinates.", "dairy-ingredients", { name: /WPC|WPI|Whey Protein|Hydrolysate|Milk Protein|Caseinate/ }),
+      pick("Plant proteins", "Pea protein isolate and hydrolysate, isolated soy protein, brown rice protein and yeast protein.", "plant-proteins", { name: /Pea|Isolated Soy|Brown Rice|Yeast Protein/ }),
+      pick("Sweeteners", "Sucralose, stevia, isomaltulose and fructose.", "sweeteners", { name: /Sucralose|Stevia|Isomaltulose|Fructose/ }),
+      pick("Polyols", "Erythritol, xylitol and maltitol for sugar-free bars and drinks.", "polyols", { name: /Erythritol|Xylitol|Maltitol/ }),
+      pick("Carbohydrates and fibre", "Maltodextrin and resistant starch.", "starch", { name: /Maltodextrin|Resistant/ }),
+      pick("Fats", "MCT oil.", "fatty-esters", { name: /MCT/ }),
+      pick("Vitamins and minerals", "Vitamin premix, vitamin D powder, calcium carbonate and calcium phosphates.", "food-additives", { name: /Vitamin|Tricalcium|Dicalcium|Calcium Carbonate/ }),
+      pick("Flavours", "Sweet brown, fruit, vanillin and sugar-reduction flavours.", "flavours", { name: /Sweet Brown|Fruit|Vanillin|TasteGem/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Protein powders", text: "WPC 80, WPI 90, plant proteins, sweeteners and flavours." },
+      { name: "Protein bars", text: "Milk and whey proteins, polyols, glucose syrup and fibres." },
+      { name: "Health and malt drinks", text: "Milk powders, maltodextrin, malt extract, vitamins and minerals.", to: "/industries/beverages" },
+      { name: "Nutraceuticals", text: "Pharmacopoeia-grade sugars and sorbitol, calcium salts and proteins.", to: "/industries/pharma" },
+    ],
+    faqs: [
+      {
+        q: "Which whey proteins do you supply?",
+        a: "WPC 34/35, WPC 80 (regular and instant), WPCF 80, WPI 90 (instant and native), whey protein hydrolysate, milk protein concentrate and milk protein isolate.",
+      },
+      {
+        q: "Do you supply plant proteins for vegan protein powders?",
+        a: "Yes: pea protein isolate and hydrolysate, isolated soy protein, brown rice protein and yeast protein. Please confirm vegan suitability from each grade's documents.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/plant-based", "industries/sugar-free", "industries/pharma"],
+  }),
+
+  industry({
+    slug: "industries/plant-based",
+    name: "Plant-Based Foods",
+    eyebrow: "Industry · Plant-based foods",
+    h1: "Plant-based food ingredients supplier",
+    lead: "Soy, pea, wheat, rice and yeast proteins, textured soy, methylcellulose binders, gums, starches and lecithin for plant-based meat, dairy alternatives and vegan foods.",
+    title: "Plant-Based Food Ingredients Supplier in India | Manvanta",
+    description:
+      "Ingredients for plant-based meat, dairy alternatives and vegan foods across India: soy and pea protein, textured soy (TVP), wheat gluten, methylcellulose and gums.",
+    keywords:
+      "plant based food ingredients supplier, plant based meat ingredients India, vegan food ingredients supplier, textured soy protein supplier, TVP supplier India, pea protein supplier India, soy protein isolate supplier, vital wheat gluten supplier, methylcellulose for plant based meat, dairy alternative ingredients, Manvanta Essentials",
+    overviewTitle: "Ingredients for plant-based and vegan foods",
+    intro: [
+      "Plant-based meat and dairy alternatives depend on protein, binding and texture. Manvanta Essentials supplies soy, pea, rice, wheat and yeast proteins, textured soy protein (TVP and nuggets), methylcellulose for binding, and gums and starches that build bite and creaminess.",
+      "Lecithin, MCT oil, savoury enhancers and calcium and vitamin fortification complete most formulas. Please confirm vegan suitability for each grade from its documents.",
+    ],
+    sections: [
+      pick("Plant proteins", "Soy protein isolate and concentrate, textured soy, soy flours, pea protein, vital wheat gluten, brown rice and yeast protein.", "plant-proteins"),
+      pick("Binders and gums", "Methylcellulose (including a meat-binding grade), HPMC, gellan and xanthan gum.", "gums", { name: /Methylcellulose|HPMC|Gellan|Xanthan/ }),
+      pick("Starches", "Modified starches, tapioca and potato starch, and a vegan emulsified-sauce starch.", "starch", { name: /Mayofix|Tapioca|Potato|Modified Starch/ }),
+      pick("Emulsifiers", "Soya lecithin.", "emulsifiers", { name: /Lecithin/ }),
+      pick("Savoury taste", "Yeast extract and soy sauce powder.", "flavours", { name: /Yeast Extract|Soy Sauce/ }),
+      pick("Fortification", "Vitamin premix, vitamin D and calcium salts.", "food-additives", { name: /Vitamin|Tricalcium|Calcium Carbonate/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Plant-based meat", text: "Textured soy, soy and pea protein, wheat gluten and methylcellulose binder." },
+      { name: "Dairy alternatives", text: "Pea and soy protein, gellan, HPMC, lecithin and calcium fortification." },
+      { name: "Vegan sauces and spreads", text: "Emulsified-sauce starch, xanthan gum and savoury enhancers." },
+      { name: "Protein products", text: "Plant proteins for powders, bars and drinks.", to: "/industries/nutrition" },
+    ],
+    faqs: [
+      {
+        q: "Do you supply textured soy protein (TVP)?",
+        a: "Yes. Textured soy protein is listed as TVP and nuggets, with isolated soy protein, soy protein concentrate and soy flours.",
+      },
+      {
+        q: "What binds plant-based burgers and nuggets?",
+        a: "Methylcellulose is widely used as a binder in plant-based meat. We list a methylcellulose grade for binding, alongside gums and starches.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/nutrition", "industries/food-processing", "industries/dairy"],
+  }),
+
+  industry({
+    slug: "industries/sugar-free",
+    name: "Sugar-Free & Reduced-Sugar",
+    eyebrow: "Industry · Sugar-free and reduced-sugar foods",
+    h1: "Sugar-free and reduced-sugar ingredients supplier",
+    lead: "Polyols, sucralose, stevia, isomalt and isomaltulose, sugar-reduction flavours, fibres and gums for sugar-free sweets, drinks, bakery and dairy.",
+    title: "Sugar-Free Ingredients Supplier India | Polyols, Sucralose & Stevia",
+    description:
+      "Ingredients for sugar-free and reduced-sugar foods across India: erythritol, maltitol, xylitol, sorbitol, isomalt, sucralose, stevia, fibres and sugar-reduction flavours.",
+    keywords:
+      "sugar free ingredients supplier India, sugar reduction ingredients, polyols supplier India, erythritol supplier, maltitol supplier, sucralose supplier India, stevia supplier India, isomalt supplier, sugar free sweetener for bakery, low sugar beverage ingredients, diabetic friendly ingredients supplier, Manvanta Essentials",
+    overviewTitle: "Ingredients for sugar-free and reduced-sugar ranges",
+    intro: [
+      "Taking sugar out of a product removes sweetness, bulk and texture together. Manvanta Essentials supplies polyols to replace bulk, high-intensity sweeteners such as sucralose and stevia to restore sweetness, and fibres, resistant starch and gums to rebuild body.",
+      "Sugar-reduction flavours help close the remaining taste gap. Sugar-free and low-sugar claims must follow FSSAI labelling and claims regulations.",
+    ],
+    sections: [
+      pick("Polyols", "Erythritol, maltitol, xylitol and sorbitol.", "polyols"),
+      pick("Sweeteners", "Sucralose, stevia, isomalt and isomaltulose.", "sweeteners", { name: /Sucralose|Stevia|Isomalt/ }),
+      pick("Sugar-reduction flavours", "Flavours designed to help reduce sugar.", "flavours", { name: /TasteGem/ }),
+      pick("Fibres and resistant starch", "Resistant starch for body and fibre content.", "starch", { name: /Resistant/ }),
+      pick("Bakery fibres", "Wheat and soy fibre.", "bakery-ingredients", { name: /Fibres/ }),
+      pick("Gums for body", "Gum acacia, xanthan and CMC.", "gums", { name: /Acacia|Xanthan|CMC/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Sugar-free sweets and chocolate", text: "Maltitol, isomalt and erythritol.", to: "/industries/confectionery" },
+      { name: "Reduced-sugar drinks", text: "Sucralose, stevia, erythritol and gums.", to: "/industries/beverages" },
+      { name: "Sugar-free bakery", text: "Polyols, sucralose, fibres and resistant starch.", to: "/industries/bakery" },
+      { name: "Sugar-free mithai", text: "Maltitol and sorbitol with sucralose.", to: "/industries/indian-sweets" },
+    ],
+    faqs: [
+      {
+        q: "Which polyol should I use?",
+        a: "It depends on the product. Our buyer guide compares sorbitol, maltitol, erythritol, xylitol and isomalt by sweetness and typical use.",
+      },
+      {
+        q: "Do you supply sucralose and stevia?",
+        a: "Yes. Sucralose (including USP grade) and stevia Reb A grades are listed, with their origin shown.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/confectionery", "industries/beverages", "industries/nutrition"],
+  }),
+
+  industry({
     slug: "industries/food-processing",
     name: "Food Processing, Snacks & Sauces",
     eyebrow: "Industry · Food processing",

@@ -168,7 +168,7 @@ export function Catalog({ family }: { family?: Category }) {
             <p className="mb-3 hidden font-display text-xs font-bold uppercase tracking-widest text-muted-foreground lg:block">
               Products
             </p>
-            <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+            <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 lg:mx-0 lg:max-h-[calc(100vh-11.5rem)] lg:flex-col lg:gap-1 lg:overflow-y-auto lg:overflow-x-hidden lg:px-0 lg:[scrollbar-width:thin] xl:max-h-[calc(100vh-8.5rem)]">
               {[{ slug: "all", name: "All products", image: "" }, ...CATEGORIES].map((c) => {
                 const active = famParam === c.slug;
                 const n = c.slug === "all" ? ALL_ITEMS.filter((i) => matchesUse(i) && matchesQuery(i) && matchesOrigin(i)).length : famCount(c.slug);

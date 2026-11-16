@@ -746,6 +746,86 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     ],
     related: ["ip-vs-bp-vs-usp-grade", "sodium-benzoate-vs-potassium-sorbate", "wpc-80-vs-wpi-90"],
   },
+
+  {
+    slug: "how-to-choose-a-reliable-chemical-supplier",
+    name: "How to choose a reliable chemical supplier",
+    topic: "Buying chemicals",
+    h1: "How to choose a reliable chemical supplier in India: manufacturer, trader or distributor?",
+    lead: "A practical checklist for purchase and quality teams buying food-grade and industrial chemicals, and how manufacturers, traders, dealers and distributors differ.",
+    title: "How to Choose a Reliable Chemical Supplier in India | Checklist",
+    description:
+      "How to choose a reliable chemical supplier, trader or distributor in India: documents to ask for, checks before approval, and manufacturer vs trader vs distributor compared.",
+    keywords:
+      "reliable chemical supplier, reliable chemical suppliers India, best chemical supplier in India, how to choose a chemical supplier, trusted chemical supplier Delhi, chemical manufacturer vs trader, chemical trader vs distributor, chemical trader India, chemical trading company Delhi, chemical traders in Delhi, chemical distributor India, chemical dealer India, food grade chemical supplier, chemical supplier checklist, chemical supplier approval, chemical brand India, Manvanta Essentials",
+    answer:
+      "A reliable chemical supplier shares a specification before you order, sends a certificate of analysis (COA) with every batch, states the grade and country of origin, gives written quotations and delivers consistent batches on agreed dates. Manufacturers make the chemical; traders, dealers and distributors source it from producers and add stock, smaller lots and local service.",
+    table: {
+      caption: "Chemical manufacturer, trader and distributor compared",
+      head: ["", "Manufacturer", "Trader or dealer", "Distributor"],
+      rows: [
+        ["What they do", "Produce the chemical", "Buy from producers and resell", "Hold stock and supply a region or brand"],
+        ["Typical order size", "Large, often full loads", "Bulk or regular smaller lots", "Bulk or regular lots"],
+        ["Range", "Their own products", "Many products from several producers", "Usually set brands or product lines"],
+        ["Best for", "Very high, steady volumes", "Several grades from one contact", "Steady supply of specific brands"],
+        ["Documents", "Specification and COA", "Specification and COA from the producer", "Specification and COA from the producer"],
+      ],
+    },
+    sections: [
+      {
+        title: "Checklist: signs of a reliable chemical supplier",
+        paras: [
+          "Documents first: a specification sheet before you approve a grade, a certificate of analysis (COA) with every batch, and a safety data sheet (SDS) for your stores and safety team.",
+          "Clear identity of the material: the exact grade (food grade, IP, BP or USP where relevant), the country of origin and batch numbers that match the COA.",
+          "Business details you can verify: a registered business with GST details on its invoices and, for food-grade material, the licences required for food supply. Ask for these during supplier approval.",
+          "Written quotations that state the grade, pack size, price basis and delivery terms, and honest answers when a grade is not available.",
+          "Consistency over time: the same grade, from the same source, batch after batch, with advance notice if the source ever changes.",
+        ],
+      },
+      {
+        title: "Manufacturer or trader: which should you buy from?",
+        paras: [
+          "Buying directly from a manufacturer makes sense when you need very large, steady volumes of one chemical. Most food, pharma and processing businesses buy many different grades in smaller lots, and a trader, dealer or distributor lets them buy those from one contact with one set of documents.",
+          "What matters most is not the label but traceability: whoever you buy from should tell you where the material is made and pass on the producer's specification and COA for each batch.",
+        ],
+      },
+      {
+        title: "How Manvanta Essentials works",
+        paras: [
+          "Manvanta Essentials is a Delhi-based B2B chemical and food ingredient supplier, trader and dealer, not a manufacturer. We source food-grade chemicals and ingredients from producers in India and abroad, show the country of origin on every grade, share specifications and COAs on request, and give written quotations, usually within 24 hours. We supply businesses across India only.",
+        ],
+      },
+    ],
+    grades: [
+      ["acids-preservatives", /Citric|Lactic|Benzoate|Sorbate|Propionate/],
+      ["food-additives", /Glycerine|Propylene|STPP|Tricalcium|Dicalcium/],
+      ["bakery-ingredients", /Bicarbonate|SAPP/],
+    ],
+    faqs: [
+      {
+        q: "How do I find a reliable chemical supplier in India?",
+        a: "Ask for a specification before ordering and a COA with every batch, check the grade and country of origin, confirm the supplier's registered business details, and start with a trial order. A reliable supplier answers all of these in writing.",
+      },
+      {
+        q: "What is the difference between a chemical manufacturer and a chemical trader?",
+        a: "A manufacturer produces the chemical. A trader or dealer buys from manufacturers and resells, usually offering many products, smaller lots and one point of contact.",
+      },
+      {
+        q: "Is Manvanta Essentials a chemical manufacturer or trader?",
+        a: "Manvanta Essentials is a chemical and food ingredient supplier, trader and dealer based in Delhi, not a manufacturer. It sources from producers in India and abroad and shows the country of origin on every grade.",
+      },
+      {
+        q: "Is Manvanta Essentials a chemist or pharmacy?",
+        a: "No. Manvanta Essentials does not run a chemist shop or sell medicines. It supplies food-grade chemicals and food ingredients in bulk to businesses such as food, pharma and processing manufacturers across India.",
+      },
+      {
+        q: "Which documents should a chemical supplier provide?",
+        a: "A specification sheet, a certificate of analysis for each batch, and a safety data sheet. Food-grade and pharmacopoeia-grade (IP, BP, USP) material should also state its grade clearly on the documents.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["how-to-read-a-coa", "ip-vs-bp-vs-usp-grade", "sodium-benzoate-vs-potassium-sorbate"],
+  },
 ];
 
 export const getBuyerGuide = (slug: string) => BUYER_GUIDES.find((g) => g.slug === slug);
@@ -820,6 +900,9 @@ export const GUIDE_ALIASES: Record<string, string> = {
   "baking-powder-vs-baking-soda": "baking-soda-vs-baking-powder",
   "how-to-read-coa": "how-to-read-a-coa",
   "read-a-coa": "how-to-read-a-coa",
+  "reliable-chemical-supplier": "how-to-choose-a-reliable-chemical-supplier",
+  "chemical-supplier-checklist": "how-to-choose-a-reliable-chemical-supplier",
+  "chemical-manufacturer-vs-trader": "how-to-choose-a-reliable-chemical-supplier",
 };
 
 export const guideAliasRules = (): [string, string][] =>

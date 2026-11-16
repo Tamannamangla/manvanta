@@ -75,7 +75,7 @@ export const SECTORS: Landing[] = [
     description:
       "Food-grade chemicals for manufacturers across India: citric and lactic acid, preservatives, phosphates, glycerine, propylene glycol and leavening agents.",
     keywords:
-      "industrial chemicals supplier India, food chemicals supplier India, food grade chemicals, chemical supplier Delhi, chemical dealer India, chemical dealers in Delhi, food chemical dealer, chemical wholesaler India, chemical wholesaler Delhi, chemical distributor India, bulk chemical supplier, specialty chemical supplier, industrial raw material supplier, food processing chemicals supplier, citric acid supplier, lactic acid supplier, sodium benzoate supplier, potassium sorbate supplier, calcium propionate supplier, STPP supplier, glycerine supplier, propylene glycol supplier, sodium bicarbonate supplier, Manvanta Essentials",
+      "industrial chemicals supplier India, food chemicals supplier India, food grade chemicals, chemical supplier Delhi, chemical dealer India, chemical dealers in Delhi, food chemical dealer, chemical wholesaler India, chemical wholesaler Delhi, chemical distributor India, chemical trader India, chemical traders in Delhi, chemical trading company Delhi, reliable chemical supplier, reliable chemical suppliers India, trusted chemical supplier, chemical supplier near me, chemical brand India, bulk chemical supplier, specialty chemical supplier, industrial raw material supplier, food processing chemicals supplier, citric acid supplier, lactic acid supplier, sodium benzoate supplier, potassium sorbate supplier, calcium propionate supplier, STPP supplier, glycerine supplier, propylene glycol supplier, sodium bicarbonate supplier, Manvanta Essentials",
     intro: [
       "Alongside food ingredients, Manvanta Essentials supplies the chemicals that food, pharma and processing plants use every day: acids for flavour and pH control, preservatives and antioxidants for shelf life, phosphates and minerals, processing aids and leavening agents.",
       "From our base in Delhi we work as a chemical dealer and distributor for food and pharma plants, in bulk or regular lots. The grades listed are food grade. Tell us your application and quantity and we will confirm a suitable grade, share its specification and send a quotation.",
@@ -106,6 +106,14 @@ export const SECTORS: Landing[] = [
       {
         q: "Are you a chemical dealer or a manufacturer?",
         a: "Manvanta Essentials is a chemical dealer, wholesaler and supplier based in Delhi, not a manufacturer. We source food-grade chemicals from producers in India and abroad, show the country of origin for each grade, and supply in bulk or regular lots across India.",
+      },
+      {
+        q: "What makes Manvanta Essentials a reliable chemical supplier?",
+        a: "Every grade shows its country of origin, specifications and certificates of analysis are shared on request, prices are given by written quotation, usually within 24 hours, and one contact handles quotations, documents and regular supply. Our buyer guide 'How to choose a reliable chemical supplier' lists what to check with any supplier.",
+      },
+      {
+        q: "Do you work as a chemical trader for small and regular orders?",
+        a: "Yes. As a chemical trader and dealer we supply bulk orders and regular smaller lots, so businesses can buy several food-grade chemicals from one supplier. Tell us the grades and quantities and we will quote.",
       },
       ...COMMON_FAQS,
     ],

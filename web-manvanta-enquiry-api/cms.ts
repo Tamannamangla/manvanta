@@ -291,6 +291,40 @@ export class CmsDb extends DurableObject<Env> {
       });
     }
     this.fillIndustries();
+    this.fillIns();
+  }
+
+  /**
+   * One-time content step: adds verified INS numbers to products that have none yet.
+   * Only single-substance products whose INS is certain; never overwrites a value set in the admin.
+   */
+  private fillIns(): void {
+    const STEP = "fill:ins-v1";
+    if (this.meta(STEP) || !this.imported()) return;
+    const INS: Record<string, string> = {
+      "gums--acacia-locust-bean-gum-acacia-arabic-gum": "414",
+      "gums--acacia-locust-bean-locust-bean-gum": "410",
+      "gums--guar-agar-guar-gum": "412",
+      "gums--guar-agar-agar-agar-powder": "406",
+      "gums--cellulose-ethers-methylcellulose-mx-meat-binding": "461",
+    };
+    this.ctx.storage.transactionSync(() => {
+      let n = 0;
+      for (const r of this.all<{ key: string; data: string }>("SELECT key, data FROM products")) {
+        const ins = INS[r.key];
+        if (!ins) continue;
+        const data = JSON.parse(r.data) as Json;
+        if (typeof data.ins === "string" && data.ins.trim()) continue;
+        data.ins = ins;
+        this.sql.exec("UPDATE products SET data = ? WHERE key = ?", JSON.stringify(data), r.key);
+        n++;
+      }
+      this.setMeta(STEP, String(Date.now()));
+      if (n) {
+        this.log("system", "products.ins", "", `Added verified INS numbers on ${n} products`);
+        this.bump();
+      }
+    });
   }
 
   /**

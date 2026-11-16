@@ -346,7 +346,7 @@ export const LOCATIONS: Landing[] = [
     areas: ["Chakan", "Bhosari", "Pimpri-Chinchwad", "Ranjangaon", "Hadapsar", "Talegaon"],
     focus: ["dairy", "bakery", "beverages", "food-processing"],
     families: ["dairy-ingredients", "emulsifiers", "starch", "flavours", "acids-preservatives"],
-    near: ["mumbai", "hyderabad", "indore"],
+    near: ["mumbai", "hyderabad", "indore", "nashik", "nagpur"],
   }),
   city({
     slug: "ahmedabad",
@@ -358,7 +358,7 @@ export const LOCATIONS: Landing[] = [
     areas: ["Changodar", "Sanand", "Vatva GIDC", "Naroda GIDC", "Odhav", "Kathwada", "Bavla"],
     focus: ["food-processing", "dairy", "pharma", "confectionery"],
     families: ["starch", "gums", "flavours", "acids-preservatives", "sweeteners", "food-additives"],
-    near: ["surat", "mumbai", "jaipur", "indore"],
+    near: ["surat", "mumbai", "jaipur", "indore", "vadodara"],
     keywords: ["food ingredients supplier Gujarat", "chemical supplier Ahmedabad"],
   }),
   city({
@@ -371,7 +371,7 @@ export const LOCATIONS: Landing[] = [
     areas: ["Sachin GIDC", "Pandesara GIDC", "Hazira", "Palsana", "Kim"],
     focus: ["food-processing", "confectionery", "bakery"],
     families: ["flavours", "sweeteners", "starch", "emulsifiers", "acids-preservatives"],
-    near: ["ahmedabad", "mumbai"],
+    near: ["ahmedabad", "mumbai", "ankleshwar-bharuch", "vadodara"],
   }),
   city({
     slug: "indore",
@@ -383,7 +383,7 @@ export const LOCATIONS: Landing[] = [
     areas: ["Pithampur", "Sanwer Road", "Palda", "Rau", "Dewas"],
     focus: ["food-processing", "pharma", "bakery"],
     families: ["flavours", "starch", "acids-preservatives", "food-additives", "sweeteners"],
-    near: ["ahmedabad", "pune", "jaipur"],
+    near: ["ahmedabad", "pune", "jaipur", "bhopal"],
     keywords: ["namkeen ingredients supplier Indore", "food ingredients supplier Madhya Pradesh"],
   }),
   city({
@@ -409,7 +409,7 @@ export const LOCATIONS: Landing[] = [
     areas: ["Peenya", "Bommasandra", "Jigani", "Whitefield", "Doddaballapur", "Hoskote", "Nelamangala"],
     focus: ["bakery", "beverages", "dairy", "chocolate"],
     families: ["dairy-ingredients", "plant-proteins", "cocoa-powder", "emulsifiers", "sweeteners", "flavours"],
-    near: ["chennai", "hyderabad"],
+    near: ["chennai", "hyderabad", "kochi"],
     keywords: ["food ingredients supplier Bangalore", "chemical supplier Bangalore"],
   }),
   city({
@@ -434,7 +434,124 @@ export const LOCATIONS: Landing[] = [
     areas: ["Howrah", "Dankuni", "Kalyani", "Taratala", "Uluberia", "Falta"],
     focus: ["confectionery", "bakery", "food-processing", "dairy"],
     families: ["dairy-ingredients", "sweeteners", "bakery-ingredients", "flavours", "acids-preservatives"],
-    near: ["lucknow", "kanpur", "delhi"],
+    near: ["lucknow", "kanpur", "delhi", "patna"],
     keywords: ["food ingredients supplier West Bengal"],
+  }),
+  city({
+    slug: "vadodara",
+    name: "Vadodara",
+    state: "Gujarat",
+    group: INDIA,
+    about:
+      "Vadodara combines dairy and food processing with a large pharma and chemical base in its GIDC estates, from Makarpura and Nandesari to Savli and Waghodia. Typical needs here are pharmacopoeia-grade sugars and polyols, calcium salts, food acids and preservatives.",
+    areas: ["Makarpura GIDC", "Nandesari GIDC", "Savli GIDC", "Waghodia GIDC", "Por", "Manjusar", "Halol"],
+    focus: ["pharma", "dairy", "food-processing"],
+    families: ["sweeteners", "polyols", "food-additives", "acids-preservatives", "dairy-ingredients"],
+    near: ["ankleshwar-bharuch", "ahmedabad", "surat"],
+    keywords: ["chemical supplier Vadodara", "chemical supplier Baroda", "pharma excipient supplier Vadodara", "chemical trader Vadodara"],
+    faqs: [
+      {
+        q: "Do you supply IP/BP grades to pharma units in Vadodara?",
+        a: "Yes, where the catalogue lists a pharmacopoeia grade, for example sucrose and pulverised or icing sugar (IP/BP/USP), sorbitol (IP) and sucralose (USP). Each grade page shows its grade and country of origin, and a certificate of analysis is shared with the quotation.",
+      },
+    ],
+  }),
+  city({
+    slug: "ankleshwar-bharuch",
+    name: "Ankleshwar & Bharuch",
+    state: "Gujarat",
+    group: INDIA,
+    h1: "Food-grade chemical supplier in Ankleshwar and Bharuch",
+    title: "Food-Grade Chemical Supplier in Ankleshwar & Bharuch | Manvanta",
+    about:
+      "Ankleshwar, Panoli, Jhagadia and Dahej form one of India's best-known chemical and pharma corridors. Our role here is narrow and clear: we are a trader of food-grade and pharmacopoeia-grade materials, such as sugars, polyols, phosphates, food acids and preservatives, not of bulk industrial or speciality process chemicals.",
+    areas: ["Ankleshwar GIDC", "Panoli GIDC", "Jhagadia GIDC", "Dahej", "Bharuch"],
+    focus: ["pharma", "food-processing"],
+    families: ["polyols", "sweeteners", "food-additives", "acids-preservatives", "starch"],
+    near: ["vadodara", "surat", "ahmedabad"],
+    keywords: ["chemical supplier Ankleshwar", "chemical supplier Bharuch", "chemical trader Ankleshwar", "food grade chemicals Dahej"],
+    faqs: [
+      {
+        q: "Do you supply industrial process chemicals in Ankleshwar?",
+        a: "No. We trade food-grade and pharmacopoeia-grade materials listed in our catalogue, such as polyols, sugars, phosphates, food acids and preservatives. For solvents or bulk industrial chemicals, a specialist industrial distributor is a better fit.",
+      },
+    ],
+  }),
+  city({
+    slug: "nagpur",
+    name: "Nagpur",
+    state: "Maharashtra",
+    group: INDIA,
+    about:
+      "Nagpur sits at the centre of India, with food processing, snack, bakery and confectionery plants at MIDC Butibori and MIDC Hingna and smaller units towards Kalmeshwar and Wadi. We supply starches, flavours and seasonings, sweeteners, bakery ingredients and preservatives.",
+    areas: ["MIDC Butibori", "MIDC Hingna", "Kalmeshwar", "Wadi", "Kamptee"],
+    focus: ["food-processing", "bakery", "confectionery"],
+    families: ["starch", "flavours", "sweeteners", "bakery-ingredients", "acids-preservatives"],
+    near: ["bhopal", "pune", "hyderabad", "nashik"],
+    keywords: ["chemical supplier Nagpur", "food ingredients supplier Vidarbha", "namkeen ingredients supplier Nagpur"],
+  }),
+  city({
+    slug: "nashik",
+    name: "Nashik",
+    state: "Maharashtra",
+    group: INDIA,
+    about:
+      "Nashik is known for grapes, wine and fruit processing, with food, beverage and pharma units in MIDC Satpur, Ambad and Sinnar. Beverage and fruit processors here typically buy food acids, preservatives, sweeteners and stabilisers.",
+    areas: ["MIDC Satpur", "MIDC Ambad", "Sinnar", "Dindori", "Gonde", "Igatpuri"],
+    focus: ["beverages", "food-processing", "pharma"],
+    families: ["acids-preservatives", "sweeteners", "gums", "flavours", "food-additives"],
+    near: ["mumbai", "pune", "nagpur"],
+    keywords: ["chemical supplier Nashik", "citric acid supplier Nashik", "fruit processing ingredients Nashik"],
+    faqs: [
+      {
+        q: "Which ingredients do fruit and beverage processors in Nashik buy from you?",
+        a: "Mostly food acids (citric, malic, ascorbic), preservatives such as potassium sorbate, sodium benzoate and sodium metabisulphite, sugars and syrups, and gums for body. Each grade shows its INS number and country of origin.",
+      },
+    ],
+  }),
+  city({
+    slug: "bhopal",
+    name: "Bhopal",
+    state: "Madhya Pradesh",
+    group: INDIA,
+    about:
+      "Bhopal's main manufacturing base is Mandideep, alongside Govindpura and Bagroda, with food, dairy, beverage and pharma units. We supply dairy and plant proteins, sweeteners, starches, food acids and pharmacopoeia-grade sugars.",
+    areas: ["Mandideep", "Govindpura", "Bagroda", "Bhopal city", "Raisen"],
+    focus: ["food-processing", "dairy", "pharma", "beverages"],
+    families: ["dairy-ingredients", "sweeteners", "starch", "acids-preservatives", "food-additives"],
+    near: ["indore", "nagpur", "jaipur"],
+    keywords: ["chemical supplier Bhopal", "food ingredients supplier Mandideep"],
+  }),
+  city({
+    slug: "patna",
+    name: "Patna",
+    state: "Bihar",
+    group: INDIA,
+    about:
+      "Patna, Hajipur, Fatuha and Bihta are Bihar's main food manufacturing belts, with bakeries, biscuit units, sweet makers, dairies and namkeen producers. We supply them with bakery ingredients, milk solids, sugars and syrups, flavours and preservatives.",
+    areas: ["Patliputra Industrial Area", "Hajipur", "Fatuha", "Bihta", "Danapur"],
+    focus: ["bakery", "confectionery", "dairy", "food-processing"],
+    families: ["bakery-ingredients", "dairy-ingredients", "sweeteners", "flavours", "acids-preservatives"],
+    near: ["kolkata", "lucknow", "kanpur"],
+    keywords: ["chemical supplier Patna", "food ingredients supplier Bihar", "bakery raw material Patna"],
+  }),
+  city({
+    slug: "kochi",
+    name: "Kochi",
+    state: "Kerala",
+    group: INDIA,
+    about:
+      "Kochi is Kerala's food export and processing centre, with seafood, spice, coconut and bakery units around Kakkanad, Kalamassery, Edayar, Aroor and Angamaly. We supply these units within India with phosphates, preservatives, starches, gums and bakery ingredients.",
+    areas: ["Kakkanad", "Kalamassery", "Edayar", "Aroor", "Angamaly"],
+    focus: ["food-processing", "bakery", "beverages"],
+    families: ["food-additives", "acids-preservatives", "starch", "gums", "bakery-ingredients"],
+    near: ["bengaluru", "chennai"],
+    keywords: ["chemical supplier Kochi", "chemical supplier Kerala", "STPP supplier Kerala", "food ingredients supplier Kerala"],
+    faqs: [
+      {
+        q: "Do you supply STPP to processors in Kerala?",
+        a: "Yes. Sodium tripolyphosphate (STPP, INS 451(i)) is in our catalogue as a food-grade phosphate. We sell to businesses in India only; usage levels must follow FSSAI rules for your product.",
+      },
+    ],
   }),
 ];

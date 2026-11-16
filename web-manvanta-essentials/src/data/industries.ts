@@ -514,8 +514,8 @@ export const INDUSTRIES: Landing[] = [
     ],
     industriesTitle: "Products we supply for",
     industries: [
-      { name: "Snacks and namkeen", text: "Seasonings, MSG, I+G, starches, antioxidants and anti-caking silica." },
-      { name: "Sauces, ketchups and dressings", text: "Modified starch, xanthan, acetic and citric acid and sodium benzoate." },
+      { name: "Snacks and namkeen", text: "Seasonings, MSG, I+G, starches, antioxidants and anti-caking silica.", to: "/industries/snacks-namkeen" },
+      { name: "Sauces, ketchups and dressings", text: "Modified starch, xanthan, acetic and citric acid and sodium benzoate.", to: "/industries/sauces-condiments" },
       { name: "Soups and ready meals", text: "Yeast extract, savoury flavours, starches and thickeners." },
       { name: "Meat and plant-based products", text: "STPP, methylcellulose, soy protein and TVP." },
       { name: "Pickles and chutneys", text: "Acetic and citric acid and sodium benzoate." },
@@ -531,7 +531,105 @@ export const INDUSTRIES: Landing[] = [
       },
       ...COMMON_FAQS,
     ],
-    related: ["industries/beverages", "industries/bakery", "industries/pharma"],
+    related: ["industries/snacks-namkeen", "industries/sauces-condiments", "industries/plant-based"],
+  }),
+
+  industry({
+    slug: "industries/snacks-namkeen",
+    name: "Snacks & Namkeen",
+    eyebrow: "Industry · Snacks and namkeen",
+    h1: "Namkeen and snack ingredients supplier in India",
+    lead: "Seasonings, flavour enhancers, starches, antioxidants for frying oil, anti-caking agents and colours for namkeen, chips, extruded snack and bhujia makers.",
+    title: "Namkeen & Snack Ingredients Supplier in India | Seasonings, TBHQ",
+    description:
+      "Raw materials for namkeen and snack makers across India: seasoning blends, MSG, I+G, yeast extract, potato and tapioca starch, TBHQ/BHA, silica, citric acid and annatto.",
+    keywords:
+      "namkeen ingredients supplier, snack ingredients supplier India, namkeen raw material supplier Delhi, snack seasoning supplier, chips seasoning supplier, MSG supplier for snacks, I+G supplier, TBHQ supplier India, antioxidant for frying oil, potato starch for snacks, tapioca starch for extruded snacks, anti-caking agent for seasoning, silica anti-caking, bhujia ingredients, Manvanta Essentials",
+    overviewTitle: "Ingredients for namkeen and snack makers",
+    intro: [
+      "Namkeen and snack lines run on a few critical inputs: a seasoning that tastes the same in every pack, starches that give crunch and expansion, an antioxidant that keeps frying oil and finished snacks from going rancid, and an anti-caking agent that keeps seasoning free-flowing.",
+      "Manvanta Essentials supplies these together, from seasoning blends and flavour enhancers to TBHQ/BHA, silica, food acids and colours, with the country of origin on every grade and specifications shared before you order.",
+    ],
+    sections: [
+      pick("Seasonings and flavour enhancers", "Seasoning blends, MSG, I+G, yeast extract, soy sauce powder and savoury and Indian ethnic flavours.", "flavours", { use: "Savoury" }),
+      pick("Starches for crunch and expansion", "Potato, tapioca, maize and wheat starches and corn flour for chips, extruded snacks, coatings and batters.", "starch", { name: /Potato|Tapioca|Maize|Corn Flour|Wheat Starch/ }),
+      pick("Antioxidants and acids", "TBHQ/BHA to slow rancidity in frying oils and fats, with citric and acetic acid for tangy seasonings.", "acids-preservatives", { name: /TBHQ|Citric|Acetic/ }),
+      pick("Anti-caking agents and colours", "Silica powder and tricalcium phosphate to keep seasonings free-flowing, and annatto colour.", "food-additives", { name: /Silica|Tricalcium|Annatto/ }),
+      pick("Proteins for snacks", "Textured soy protein, soy protein and defatted soy flour for protein snacks and coatings.", "plant-proteins", { use: "Savoury" }),
+    ],
+    industriesTitle: "Snacks we supply for",
+    industries: [
+      { name: "Namkeen and bhujia", text: "Seasonings, Indian ethnic flavours, antioxidants for frying oil and citric acid." },
+      { name: "Potato chips and wafers", text: "Seasoning blends, MSG, I+G, yeast extract and anti-caking silica." },
+      { name: "Extruded and puffed snacks", text: "Tapioca, maize and potato starches with seasonings and colours." },
+      { name: "Coated nuts and peanuts", text: "Starches and corn flour for coatings, seasonings and TBHQ/BHA." },
+      { name: "Protein snacks", text: "Textured soy protein and soy flour.", to: "/industries/plant-based" },
+    ],
+    faqs: [
+      {
+        q: "Which antioxidant is used for namkeen frying oil?",
+        a: "TBHQ and BHA are the common antioxidants for frying oils and fats in snacks. Our catalogue lists a TBHQ/BHA grade (INS 319/320); permitted use and levels are set by FSSAI.",
+      },
+      {
+        q: "Do you supply seasoning for chips and namkeen?",
+        a: "Yes. Seasoning blends, MSG, I+G, yeast extract, soy sauce powder and savoury and Indian ethnic flavours are in the catalogue. Share your product and target taste and we will suggest grades to sample.",
+      },
+      {
+        q: "How do I stop seasoning from caking?",
+        a: "Anti-caking agents such as silica powder (INS 551) or tricalcium phosphate (INS 341(iii)) help seasonings and salt stay free-flowing. Storage humidity and packaging matter too.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/food-processing", "industries/sauces-condiments", "industries/indian-sweets"],
+  }),
+
+  industry({
+    slug: "industries/sauces-condiments",
+    name: "Sauces, Ketchup & Pickles",
+    eyebrow: "Industry · Sauces and condiments",
+    h1: "Sauce, ketchup and pickle ingredients supplier in India",
+    lead: "Thickeners, modified and native starches, food acids, preservatives, flavour enhancers and caramel colour for sauce, ketchup, chutney, mayonnaise-style dressing and pickle makers.",
+    title: "Sauce & Ketchup Ingredients Supplier India | Xanthan, Acids",
+    description:
+      "Raw materials for sauces, ketchups, chutneys and pickles across India: xanthan and guar gum, modified starch, acetic and citric acid, sodium benzoate, MSG and caramel.",
+    keywords:
+      "sauce ingredients supplier, ketchup ingredients supplier India, ketchup raw material, sauce thickener supplier, xanthan gum for sauces, modified starch for ketchup, acetic acid supplier, citric acid for sauces, sodium benzoate for ketchup, pickle preservative supplier, chutney ingredients, mayonnaise stabiliser, condiments ingredients supplier Delhi, Manvanta Essentials",
+    overviewTitle: "Ingredients for sauce, ketchup and pickle makers",
+    intro: [
+      "Sauces and condiments depend on three things staying constant: viscosity that holds through filling and shelf life, an acidity that sets taste and safety, and preservation suited to that pH. Thickening gums and starches, food acids and preservatives do most of that work.",
+      "Manvanta Essentials supplies the thickeners, acids, preservatives and flavour enhancers condiment makers buy, with origin shown on every grade and specifications shared on request.",
+    ],
+    sections: [
+      pick("Thickeners and stabilisers", "Xanthan gum, guar gum and sodium CMC for body, cling and stability.", "gums", { name: /Xanthan|Guar|CMC/ }),
+      pick("Starches", "Native and modified starches for ketchups, sauces, dressings and fillings.", "starch", { use: ["Savoury", "Spreads"], not: /Maltodextrin|FOODSTAR|Pure Cote/ }),
+      pick("Acids and preservatives", "Acetic, citric and lactic acid for acidity, and sodium benzoate and potassium sorbate for acidic products.", "acids-preservatives", { use: ["Savoury", "Spreads"] }),
+      pick("Flavour enhancers", "MSG, I+G, yeast extract, soy sauce powder and savoury flavours.", "flavours", { name: /Monosodium|I \+ G|Yeast Extract|Soy Sauce|Savoury Flavours/ }),
+      pick("Sweeteners and colour", "Burnt sugar (caramel) for colour and sugars and syrups for sweet sauces.", "sweeteners", { name: /Burnt Sugar|Liquid Glucose|Invert/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Tomato ketchup and sauces", text: "Modified starch, xanthan, acetic and citric acid and sodium benzoate." },
+      { name: "Chutneys and dips", text: "Xanthan, guar, citric acid and preservatives." },
+      { name: "Pickles", text: "Acetic, citric and lactic acid and sodium benzoate." },
+      { name: "Soy, chilli and Chinese sauces", text: "Caramel colour, MSG, soy sauce powder, starches and xanthan." },
+      { name: "Mayonnaise-style dressings", text: "Xanthan and guar gum with food acids and sorbates." },
+    ],
+    faqs: [
+      {
+        q: "Which preservative is used in ketchup and sauces?",
+        a: "Sodium benzoate (INS 211) is the usual choice for acidic sauces and ketchup, sometimes with potassium sorbate (INS 202). Permitted use and levels are set by FSSAI for each product.",
+      },
+      {
+        q: "Which thickener is best for sauces?",
+        a: "Xanthan gum is widely used because it keeps viscosity across heat, acid and salt; modified starches add body and a glossy texture. Many sauces use both. Ask for samples to test in your recipe.",
+      },
+      {
+        q: "Do you supply acetic acid for pickles and sauces?",
+        a: "Yes. Food-grade acetic acid (INS 260) is in the catalogue, along with citric and lactic acid.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/food-processing", "industries/snacks-namkeen", "industries/beverages"],
   }),
 
   industry({

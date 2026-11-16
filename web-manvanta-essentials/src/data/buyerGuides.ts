@@ -824,7 +824,290 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
       DOCS_FAQ,
     ],
-    related: ["how-to-read-a-coa", "ip-vs-bp-vs-usp-grade", "sodium-benzoate-vs-potassium-sorbate"],
+    related: ["how-to-read-a-coa", "ip-vs-bp-vs-usp-grade", "food-grade-vs-industrial-grade-chemicals"],
+  },
+
+  {
+    slug: "food-grade-vs-industrial-grade-chemicals",
+    name: "Food grade vs industrial grade chemicals",
+    topic: "Buying chemicals",
+    h1: "Food grade vs industrial grade chemicals: what is the difference?",
+    lead: "Why the same chemical name can come in very different grades, and how to make sure you buy the one that is fit for food or pharma use.",
+    title: "Food Grade vs Industrial Grade Chemicals | Buyer Guide India",
+    description:
+      "Food grade vs industrial grade vs pharma (IP/BP/USP) chemicals: purity, impurity limits, documents and when each grade is allowed, explained for buyers in India.",
+    keywords:
+      "food grade vs industrial grade, food grade chemicals, difference between food grade and industrial grade, food grade chemical supplier India, food grade chemicals supplier Delhi, technical grade vs food grade, pharma grade chemicals, food chemicals supplier, chemical supplier for food industry, Manvanta Essentials",
+    answer:
+      "A food-grade chemical is made and tested to meet a food standard, with limits on heavy metals and other impurities, so it can be added to food under FSSAI rules. Industrial or technical grade is made for non-food uses and may carry impurities that are not acceptable in food. Pharma grades (IP, BP, USP) follow a pharmacopoeia monograph.",
+    table: {
+      caption: "Chemical grades compared",
+      head: ["", "Food grade", "Pharma grade (IP / BP / USP)", "Industrial or technical grade"],
+      rows: [
+        ["Made for", "Food and beverages", "Medicines, supplements and excipients", "Non-food processes and products"],
+        ["Standard", "Food additive specifications (FSSAI, JECFA, FCC)", "Indian, British or US pharmacopoeia monograph", "Supplier or industry specification"],
+        ["Impurity limits", "Set for heavy metals and other contaminants", "Set by the monograph", "Not designed for food safety"],
+        ["Can go into food?", "Yes, within FSSAI rules", "Where the grade also meets the food standard", "No"],
+        ["Documents", "Specification and COA stating food grade", "Specification and COA stating the pharmacopoeia", "Specification and SDS"],
+      ],
+    },
+    sections: [
+      {
+        title: "Same name, different material",
+        paras: [
+          "Many chemicals, such as citric acid, phosphates, glycerine or propylene glycol, are produced in more than one grade. The molecule is the same, but the raw materials, process, testing and impurity limits are not. Only a grade made and certified for food or pharma use should go into those products.",
+          "A lower price for an unnamed or industrial grade is a common warning sign. Always confirm the grade on the quotation, the label and the certificate of analysis.",
+        ],
+      },
+      {
+        title: "What to check before you approve a grade",
+        paras: [
+          "The specification states the grade (for example food grade, or IP / BP / USP) and the standard it meets.",
+          "The certificate of analysis for each batch reports the tested values against that specification, including the impurity tests the standard requires.",
+          "The label, batch number and country of origin on the bag match the COA and the invoice.",
+        ],
+      },
+      {
+        title: "What Manvanta Essentials supplies",
+        paras: [
+          "Manvanta Essentials is a trader and supplier of food-grade and, where listed, pharmacopoeia-grade materials. We do not sell industrial or technical grades for food use. Each grade page in the catalogue shows its grade and country of origin, and specifications and COAs are shared on request.",
+        ],
+      },
+    ],
+    grades: [
+      ["acids-preservatives", /Acids/],
+      ["food-additives", /Phosphates|Glycerine|Propylene|Silica/],
+      ["polyols", /Sorbitol/],
+    ],
+    faqs: [
+      {
+        q: "Can industrial grade chemicals be used in food?",
+        a: "No. Only food-grade material that meets the applicable food standard may be used in food, within the limits FSSAI sets for each additive and product.",
+      },
+      {
+        q: "Is pharma grade the same as food grade?",
+        a: "Not automatically. Pharma grades meet a pharmacopoeia monograph (IP, BP or USP). Many also meet food specifications, but confirm this on the specification sheet before using one in food.",
+      },
+      {
+        q: "How do I know a chemical is food grade?",
+        a: "The specification, the label and the certificate of analysis should all state food grade and the standard it meets, with matching batch numbers.",
+      },
+      {
+        q: "Does Manvanta Essentials sell industrial grade chemicals?",
+        a: "Our catalogue is food-grade and, where listed, pharmacopoeia-grade materials and food ingredients. We do not supply industrial or technical grades for food use.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["ip-vs-bp-vs-usp-grade", "how-to-read-a-coa", "how-to-choose-a-reliable-chemical-supplier"],
+  },
+
+  {
+    slug: "food-preservatives-list-ins-numbers",
+    name: "Food preservatives and antioxidants list",
+    topic: "Preservatives",
+    h1: "Food preservatives and antioxidants: list with INS numbers and uses",
+    lead: "The preservatives and antioxidants most used by Indian food manufacturers, with their INS numbers, how they work and the products they usually go into.",
+    title: "Food Preservatives List with INS Numbers | Uses & Supplier India",
+    description:
+      "List of common food preservatives and antioxidants with INS numbers: sorbates, benzoate, propionates, SMBS, TBHQ, BHA and ascorbic acid, with typical uses and grades supplied in India.",
+    keywords:
+      "food preservatives list, list of preservatives with INS number, food preservatives INS numbers, preservatives used in food industry, food antioxidants list, INS 202, INS 211, INS 282, INS 223, INS 319, food preservative supplier India, preservative supplier Delhi, food chemicals supplier",
+    answer:
+      "The common food preservatives in India are sorbic acid (INS 200) and potassium sorbate (INS 202) against moulds and yeasts, sodium benzoate (INS 211) for acidic foods, calcium and sodium propionate (INS 282, 281) for bread, and sodium metabisulphite (INS 223). TBHQ (INS 319) and BHA (INS 320) slow fat rancidity; ascorbic acid (INS 300) is an antioxidant.",
+    table: {
+      caption: "Common preservatives and antioxidants with INS numbers",
+      head: ["Additive", "INS", "Type", "Typical products"],
+      rows: [
+        ["Sorbic acid", "200", "Preservative (moulds, yeasts)", "Cheese, bakery, spreads"],
+        ["Potassium sorbate", "202", "Preservative (moulds, yeasts)", "Beverages, jams, cakes, fillings, cheese"],
+        ["Sodium benzoate", "211", "Preservative for acidic foods", "Soft drinks, squashes, sauces, pickles"],
+        ["Sodium propionate", "281", "Preservative (moulds)", "Bread and bakery"],
+        ["Calcium propionate", "282", "Preservative (moulds, rope)", "Bread, buns, pav"],
+        ["Sodium metabisulphite (SMBS)", "223", "Preservative, antioxidant and dough conditioner", "Biscuits, fruit products, beverages"],
+        ["TBHQ", "319", "Antioxidant for fats and oils", "Oils, fried snacks, namkeen"],
+        ["BHA", "320", "Antioxidant for fats and oils", "Fats, bakery, snacks"],
+        ["Ascorbic acid", "300", "Antioxidant and flour treatment agent", "Beverages, bread"],
+      ],
+    },
+    sections: [
+      {
+        title: "Preservatives vs antioxidants",
+        paras: [
+          "Preservatives slow the growth of moulds, yeasts and bacteria. Antioxidants slow the oxidation of fats and oils that causes rancid smells and flavours. Many products need both: a namkeen may need an antioxidant for its frying oil, a beverage a preservative against yeasts.",
+        ],
+      },
+      {
+        title: "Choosing the right preservative",
+        paras: [
+          "pH matters most. Benzoates need strongly acidic products, sorbates work at a somewhat higher pH, and propionates are preferred in yeast-raised bread because they affect baker's yeast less than sorbates.",
+          "Water activity, packaging and storage also change how much protection a product needs. Validate any choice with shelf-life trials.",
+        ],
+      },
+      {
+        title: "Regulations in India",
+        paras: [
+          "Which preservatives and antioxidants are permitted, in which foods and up to what level, is set by FSSAI. INS numbers identify each additive and are used on Indian food labels. Check the current FSSAI schedule for your product category before finalising a formulation.",
+        ],
+      },
+    ],
+    grades: [
+      ["acids-preservatives", /Preservatives|Antioxidants|Ascorbic/],
+    ],
+    faqs: [
+      {
+        q: "What is the INS number of potassium sorbate?",
+        a: "Potassium sorbate is INS 202. Sorbic acid is INS 200.",
+      },
+      {
+        q: "Which preservative is used in bread?",
+        a: "Calcium propionate (INS 282) is the usual choice for yeast-raised bread and buns; sodium propionate (INS 281) is also used.",
+      },
+      {
+        q: "Which antioxidant is used in namkeen and fried snacks?",
+        a: "TBHQ (INS 319) and BHA (INS 320) are common antioxidants for frying oils and fats. Permitted use and levels are set by FSSAI.",
+      },
+      {
+        q: "Do you supply all of these preservatives?",
+        a: "Yes, each additive in the table is in our catalogue as a food grade, with its country of origin on the grade page.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["sodium-benzoate-vs-potassium-sorbate", "food-acids-compared", "food-grade-vs-industrial-grade-chemicals"],
+  },
+
+  {
+    slug: "food-acids-compared",
+    name: "Citric vs malic vs lactic acid",
+    topic: "Acids",
+    h1: "Citric, malic, lactic, acetic and ascorbic acid: which food acid should you use?",
+    lead: "The five most used food acids compared by taste, form and typical products, with their INS numbers.",
+    title: "Citric vs Malic vs Lactic Acid | Food Acids Compared",
+    description:
+      "Citric acid (INS 330) vs malic (296), lactic (270), acetic (260) and ascorbic acid (300): taste, form and uses in beverages, confectionery, dairy, sauces and bakery.",
+    keywords:
+      "citric acid vs malic acid, citric acid vs lactic acid, food acids, acidity regulator, acidulant, INS 330, INS 296, INS 270, INS 260, INS 300, citric acid supplier India, malic acid supplier, lactic acid supplier, food acid supplier Delhi",
+    answer:
+      "Citric acid (INS 330) gives a sharp, clean sourness and is the default acidulant for beverages and sweets. Malic acid (INS 296) tastes smoother and longer-lasting, suiting sour candy and fruit drinks. Lactic acid (INS 270) is mild and suits dairy and brines; acetic acid (INS 260) gives vinegar notes to pickles and sauces; ascorbic acid (INS 300) is vitamin C and an antioxidant.",
+    table: {
+      caption: "Common food acids compared",
+      head: ["", "INS", "Taste", "Typical products"],
+      rows: [
+        ["Citric acid", "330", "Sharp, quick, fruity sourness", "Soft drinks, squashes, jams, sweets, sauces"],
+        ["Malic acid", "296", "Smooth, lingering sourness", "Sour candy, fruit drinks, chewing gum"],
+        ["Lactic acid", "270", "Mild, rounded sourness", "Dairy products, brines, bakery, confectionery"],
+        ["Acetic acid", "260", "Pungent, vinegar-like", "Pickles, sauces, ketchup, savoury"],
+        ["Ascorbic acid", "300", "Light sourness; mainly used for function", "Beverages (vitamin C, antioxidant), bread dough"],
+      ],
+    },
+    sections: [
+      {
+        title: "Taste profile decides most choices",
+        paras: [
+          "Citric acid's sourness peaks quickly, which suits citrus flavours and refreshing drinks. Malic acid builds more slowly and lasts longer, which is why it is popular in sour sweets and apple or mixed-fruit drinks. Many formulations blend the two.",
+          "Lactic acid is softer and less sharp, so it fits dairy, cheese-style and savoury products where a harsh acid note would stand out.",
+        ],
+      },
+      {
+        title: "Function beyond sourness",
+        paras: [
+          "Food acids also set pH, which helps preservatives such as sodium benzoate and potassium sorbate work. Ascorbic acid is used for its vitamin C activity, to slow browning and as a flour treatment agent in bread.",
+        ],
+      },
+      {
+        title: "Forms and handling",
+        paras: [
+          "Citric, malic and ascorbic acid are usually supplied as crystals or powder. Lactic acid is commonly supplied as a liquid solution and acetic acid as a liquid, so storage and dosing equipment differ. Check the form and strength on the specification before ordering.",
+        ],
+      },
+    ],
+    grades: [
+      ["acids-preservatives", /Acids/],
+    ],
+    faqs: [
+      {
+        q: "What is the difference between citric acid and malic acid?",
+        a: "Both are fruit acids. Citric acid (INS 330) gives a sharp sourness that fades quickly; malic acid (INS 296) gives a smoother sourness that lasts longer. They are often used together.",
+      },
+      {
+        q: "Is lactic acid the same as citric acid?",
+        a: "No. Lactic acid (INS 270) has a milder taste and suits dairy and savoury products; citric acid (INS 330) is sharper and suits beverages and sweets.",
+      },
+      {
+        q: "Is ascorbic acid a preservative?",
+        a: "Ascorbic acid (INS 300) is vitamin C and is used mainly as an antioxidant and flour treatment agent rather than as an antimicrobial preservative.",
+      },
+      {
+        q: "Do you supply food acids in bulk across India?",
+        a: "Yes. Citric, malic, lactic, acetic and ascorbic acid are in our catalogue as food grades, with the country of origin on each grade page. We supply businesses across India only.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["sodium-benzoate-vs-potassium-sorbate", "food-preservatives-list-ins-numbers", "how-to-read-a-coa"],
+  },
+
+  {
+    slug: "stpp-vs-tcp-vs-dcp",
+    name: "STPP vs TCP vs DCP",
+    topic: "Phosphates and minerals",
+    h1: "STPP vs TCP vs DCP: food phosphates and calcium salts compared",
+    lead: "What sodium tripolyphosphate, tricalcium phosphate, dicalcium phosphate, calcium carbonate and calcium sulphate each do, and where they are used.",
+    title: "STPP vs TCP vs DCP | Food Phosphates & Calcium Salts Guide",
+    description:
+      "STPP (INS 451(i)) vs TCP (341(iii)) vs DCP (341(ii)), calcium carbonate (170(i)) and calcium sulphate (516): functions, typical uses and food grades supplied across India.",
+    keywords:
+      "STPP vs TCP, TCP vs DCP, sodium tripolyphosphate uses, tricalcium phosphate uses, dicalcium phosphate uses, food grade phosphates, food phosphate supplier India, STPP supplier India, TCP supplier Delhi, calcium carbonate food grade supplier, calcium sulphate food grade",
+    answer:
+      "STPP (INS 451(i)) is a sodium phosphate that helps seafood and processed foods hold moisture. TCP (INS 341(iii)) is mainly an anti-caking agent and calcium source in powders. DCP (INS 341(ii)) adds calcium and is used in bakery and tablets. Calcium carbonate (INS 170(i)) and calcium sulphate (INS 516) are other common calcium sources.",
+    table: {
+      caption: "Food phosphates and calcium salts compared",
+      head: ["", "INS", "Main functions", "Typical products"],
+      rows: [
+        ["Sodium tripolyphosphate (STPP)", "451(i)", "Moisture retention, texture", "Seafood, processed foods, savoury"],
+        ["Tricalcium phosphate (TCP)", "341(iii)", "Anti-caking, calcium source", "Beverage and dairy powders, salt, seasonings"],
+        ["Dicalcium phosphate (DCP)", "341(ii)", "Calcium source, tablet filler", "Bakery, tablets and supplements"],
+        ["Calcium carbonate", "170(i)", "Calcium source, filler", "Fortified foods, bakery, tablets"],
+        ["Calcium sulphate", "516", "Calcium source, coagulant, dough conditioner", "Bakery, tofu"],
+      ],
+    },
+    sections: [
+      {
+        title: "Sodium phosphates vs calcium salts",
+        paras: [
+          "STPP is a sodium phosphate: its job is functional, mainly binding water and improving texture. TCP, DCP, calcium carbonate and calcium sulphate are calcium salts: they add calcium and help powders flow or tablets bind, and add little taste.",
+        ],
+      },
+      {
+        title: "Food grade, pharma use and documents",
+        paras: [
+          "Phosphates and calcium salts are also made in feed and industrial grades. For food and supplements, ask for a food-grade specification with heavy-metal limits, and a certificate of analysis for each batch.",
+        ],
+      },
+      {
+        title: "Regulations in India",
+        paras: [
+          "FSSAI sets which phosphates may be used in which foods and up to what level, often as a combined phosphate limit. Check the current schedule for your product category.",
+        ],
+      },
+    ],
+    grades: [
+      ["food-additives", /Phosphates/],
+    ],
+    faqs: [
+      {
+        q: "What is STPP used for in food?",
+        a: "Sodium tripolyphosphate (INS 451(i)) is used mainly to help seafood and processed foods retain moisture and keep their texture, within FSSAI limits.",
+      },
+      {
+        q: "What is the difference between TCP and DCP?",
+        a: "Both are calcium phosphates. TCP (INS 341(iii)) is used mainly as an anti-caking agent and calcium source in powders; DCP (INS 341(ii)) is used as a calcium source in bakery and as a filler in tablets.",
+      },
+      {
+        q: "Is calcium carbonate a food additive?",
+        a: "Yes. Food-grade calcium carbonate is INS 170(i) and is used as a calcium source and filler in foods and tablets.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["food-grade-vs-industrial-grade-chemicals", "how-to-read-a-coa", "food-acids-compared"],
   },
 ];
 
@@ -903,6 +1186,16 @@ export const GUIDE_ALIASES: Record<string, string> = {
   "reliable-chemical-supplier": "how-to-choose-a-reliable-chemical-supplier",
   "chemical-supplier-checklist": "how-to-choose-a-reliable-chemical-supplier",
   "chemical-manufacturer-vs-trader": "how-to-choose-a-reliable-chemical-supplier",
+  "food-grade-vs-industrial-grade": "food-grade-vs-industrial-grade-chemicals",
+  "food-grade-chemicals": "food-grade-vs-industrial-grade-chemicals",
+  "industrial-grade-vs-food-grade": "food-grade-vs-industrial-grade-chemicals",
+  "food-preservatives-list": "food-preservatives-list-ins-numbers",
+  "preservatives-ins-numbers": "food-preservatives-list-ins-numbers",
+  "citric-acid-vs-malic-acid": "food-acids-compared",
+  "citric-vs-malic-vs-lactic-acid": "food-acids-compared",
+  "citric-acid-vs-lactic-acid": "food-acids-compared",
+  "tcp-vs-dcp": "stpp-vs-tcp-vs-dcp",
+  "food-phosphates": "stpp-vs-tcp-vs-dcp",
 };
 
 export const guideAliasRules = (): [string, string][] =>

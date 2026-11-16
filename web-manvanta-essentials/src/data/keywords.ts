@@ -16,6 +16,11 @@ export const BRAND_KEYWORDS = [
   "Manvanta Essential",
   "manvantaessential",
   "manvantaessentials",
+  "Manvanta chemicals",
+  "Manvanta chemical supplier",
+  "Manvanta food ingredients",
+  "Manvanta Delhi",
+  "Manvanta India",
 ];
 
 /**
@@ -25,7 +30,11 @@ export const BRAND_KEYWORDS = [
 export const BRAND_FAQS = [
   {
     q: "Is Manvanta Essential the same as Manvanta Essentials?",
-    a: "Yes. Manvanta Essentials, at manvantaessentials.com, is often typed as Manvanta Essential, manvantaessential, manvantaessentials or simply Manvanta. Spellings such as Manvantha Essentials or Manwanta Essentials refer to the same Delhi-based company.",
+    a: "Yes. Manvanta Essentials, at manvantaessentials.com, is often typed as Manvanta Essential, manvantaessential, manvantaessentials or simply Manvanta. Spellings such as Manvantha, Manwanta, Manavanta, Menvanta or Manvantaa Essentials, and Manvanta Esentials, refer to the same Delhi-based company.",
+  },
+  {
+    q: "I searched for Manvanta chemicals or Manvanta food ingredients. Is this the right company?",
+    a: "If you are looking for the Delhi-based B2B supplier of food ingredients and food-grade chemicals, yes: that is Manvanta Essentials at manvantaessentials.com. People also search for it as Manvanta chemical supplier, Manvanta Delhi or Manvanta India. It is a supplier, trader and dealer, not a manufacturer.",
   },
   {
     q: "What does Manvanta Essentials do?",

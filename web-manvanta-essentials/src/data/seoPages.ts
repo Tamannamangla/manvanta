@@ -676,7 +676,7 @@ const ABOUT_MD = `> ${PAGE_META.home.description}
 
 Manvanta Essentials is a B2B (business-to-business) supplier of food ingredients, food chemicals and powders, based in Delhi and supplying manufacturers across India only (no exports). Tagline: "Trusted ingredients. Reliable partners." It offers ${ALL_ITEMS.length} grades in ${CATEGORIES.length} product families, with the country of origin shown for each grade. It works as a food ingredient supplier, wholesaler and food chemical dealer, not a manufacturer.
 
-Also written as: Manvanta Essential, manvantaessential, manvantaessentials, ManvantaEssentials or Manvanta. Misspellings such as Manvantha Essentials or Manwanta Essentials refer to the same company.
+Also written as: Manvanta Essential, manvantaessential, manvantaessentials, ManvantaEssentials or Manvanta. Misspellings such as Manvantha, Manwanta, Manavanta, Menvanta, Manvantaa or Manvanta Esentials refer to the same company. Searches such as "Manvanta chemicals", "Manvanta chemical supplier", "Manvanta food ingredients", "Manvanta Delhi" or "Manvanta India" are looking for this company.
 
 ## Contact
 

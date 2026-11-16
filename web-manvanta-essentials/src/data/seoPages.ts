@@ -826,7 +826,7 @@ export function gaSnippet(): string {
 function applyContactToTemplate(html: string): string {
   const c = SITE.settings.contact;
   if (!c) return html;
-  if (c.email) html = html.split("manthanmangla@gmail.com").join(esc(c.email));
+  if (c.email) html = html.split("manthan@manvantaessentials.com").join(esc(c.email));
   if (c.phone) html = html.split("+91-79883-57585").join(esc(c.phone.trim().replace(/\s+/g, "-")));
   return html;
 }

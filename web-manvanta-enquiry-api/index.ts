@@ -28,7 +28,7 @@ const PROJECT_ID = "i9a5mvzrdkc2tsqpoq1m2";
 const JWKS = createRemoteJWKSet(new URL("https://api.rork.com/.well-known/jwks.json"));
 const MAX_MEDIA_BYTES = 20 * 1024 * 1024;
 
-const INBOX = "manthanmangla@gmail.com";
+const INBOX = "manthan@manvantaessentials.com";
 const SITE = "https://manvantaessentials.com";
 const MAX_FILES_BYTES = 10 * 1024 * 1024;
 const MAX_FILES = 10;

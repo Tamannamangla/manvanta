@@ -50,7 +50,7 @@ export default function EmailPanel() {
       title="Enquiry email"
       description={
         <>
-          Every enquiry is saved here first, then emailed to <span className="font-medium text-[#384959]">{status?.inbox ?? "manthanmangla@gmail.com"}</span> through FormSubmit, a free email relay.
+          Every enquiry is saved here first, then emailed to <span className="font-medium text-[#384959]">{status?.inbox ?? "manthan@manvantaessentials.com"}</span> through FormSubmit, a free email relay.
         </>
       }
       actions={activated ? <Pill tone="ok">Working</Pill> : waiting ? <Pill tone="warn">Needs activation</Pill> : <Pill tone="muted">Not tested yet</Pill>}

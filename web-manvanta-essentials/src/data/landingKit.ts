@@ -105,7 +105,7 @@ export const COMMON_FAQS = [
   },
   {
     q: "How do I get a price?",
-    a: "Prices are given by quotation. Send the grades and quantities you need through the enquiry form, by email to manthanmangla@gmail.com or by phone on +91 79883 57585, and we reply within 24 hours.",
+    a: "Prices are given by quotation. Send the grades and quantities you need through the enquiry form, by email to manthan@manvantaessentials.com or by phone on +91 79883 57585, and we reply within 24 hours.",
   },
   {
     q: "Can I get specifications and a COA before ordering?",

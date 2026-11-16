@@ -203,7 +203,7 @@ export const itemLabel = (i: Item) =>
 export const CONTACT = {
   name: "Manthan Mangla",
   brand: "Manvanta Essentials",
-  email: "manthanmangla@gmail.com",
+  email: "manthan@manvantaessentials.com",
   phone: "+91 79883 57585",
   phoneHref: "tel:+917988357585",
   address: "Kh. No. 152/1, Ground Floor, Budhpur, Bijapur, Delhi 110036",

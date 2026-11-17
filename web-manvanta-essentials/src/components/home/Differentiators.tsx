@@ -11,7 +11,7 @@ export function Differentiators() {
         index="06"
         label="Why Manvanta"
         id="why-title"
-        title="Seven commitments behind every order"
+        title="Ten commitments behind every order"
         intro="This is how we work with every customer, whether it is the first trial order or the fiftieth repeat."
         action={
           <Link to="/why-manvanta" className="group inline-flex">

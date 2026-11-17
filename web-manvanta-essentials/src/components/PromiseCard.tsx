@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Plus, type LucideIcon } from "lucide-react";
-import type { Commitment } from "@/data/promises";
+import type { Promise10 } from "@/data/promises";
 
 /** Wraps the promise's key phrases in <strong>. */
 function emphasise(text: string, phrases: string[]): ReactNode[] {
@@ -25,7 +25,7 @@ export function PromiseCard({
   open,
   onToggle,
 }: {
-  promise: Commitment;
+  promise: Promise10;
   index: number;
   icon: LucideIcon;
   open: boolean;

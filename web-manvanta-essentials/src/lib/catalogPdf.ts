@@ -35,7 +35,7 @@ export const MISSION =
 export const VISION =
   "To be the ingredient partner India's food makers trust first, known for consistent quality, transparency and service that keeps every production line moving.";
 
-/** The seven commitments from the Why Manvanta page. */
+/** The ten promises from the Why Manvanta page. */
 export const STRENGTHS = PROMISES.map(({ title, text, feature }) => ({ title, text, feature: !!feature }));
 
 const USE_SHORT: Record<string, string> = {
@@ -291,7 +291,7 @@ export function buildCatalog(
   spaced("WHY MANVANTA", M, y, 1.2);
   font("bold", 15);
   color(SLATE);
-  doc.text("Our strengths: seven commitments behind every order", M, y + 7.5);
+  doc.text("Our strengths: ten promises behind every order", M, y + 7.5);
   y += 12.5;
 
   const gapX = 4;

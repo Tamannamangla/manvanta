@@ -5,19 +5,16 @@ import { PAGE_META } from "@/data/seoPages";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  BadgeCheck,
-  CalendarCheck,
   ClipboardList,
-  Coins,
   FileCheck2,
   FileSearch,
   FileText,
   Handshake,
   Headset,
   MapPin,
-  Microscope,
   Package,
   Scale,
+  Truck,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
@@ -29,16 +26,16 @@ import { ALL_ITEMS } from "@/data/products";
 import { cn } from "@/lib/utils";
 
 const ICONS: LucideIcon[] = [
-  BadgeCheck,
-  Workflow,
-  Coins,
   FileSearch,
-  CalendarCheck,
+  FileCheck2,
+  FileText,
   Headset,
-  ClipboardList,
+  MapPin,
+  Truck,
   Scale,
+  Package,
+  Workflow,
   Handshake,
-  Microscope,
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");

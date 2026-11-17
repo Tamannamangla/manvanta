@@ -54,3 +54,8 @@ Logo, signboard or office front, real product packs, loading or storage area (on
 
 - Ask real customers for reviews after a completed order, with the review link from the profile. Reply to every review.
 - Add the profile link to the website footer later (tell me once it is live).
+
+## Links (2026-11-17)
+
+- Direct review link (opens the star-rating form; send it to served customers on WhatsApp): https://g.page/r/CWLE3wAOG5dEECE/review
+- Maps listing: https://maps.app.goo.gl/rkP7yaSC8MLHv6mt7

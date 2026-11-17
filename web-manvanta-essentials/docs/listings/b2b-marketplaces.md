@@ -87,3 +87,10 @@ All URLs start with https://manvantaessentials.com.
 - **TradeIndia:** same structure; keep titles identical to IndiaMART for consistency.
 - **ExportersIndia:** domestic supplier listing only for now.
 - **JustDial:** local search in Delhi; add the exact address pin and hours. Decline paid "verified" badges unless you understand what they verify.
+
+## Live links (2026-11-17)
+
+- IndiaMART seller page: https://www.indiamart.com/manvanta-essentials/
+  Self-check: Nature of business = Supplier/Trader (never Manufacturer); website link manvantaessentials.com; GST verified; product names carry keywords; description matches 00-shared-business-details.md; reply fast (response rate is public).
+- LinkedIn job posting (Marketing Intern, ~31 applicants): https://www.linkedin.com/jobs/view/marketing-intern-at-manvanta-essentials-4489821362/
+  Note: description mentions "pharmaceutical applications" — keep future postings to food and industrial positioning. Company page should exist and link to manvantaessentials.com.

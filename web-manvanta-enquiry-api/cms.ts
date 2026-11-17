@@ -263,7 +263,13 @@ function cleanSettings(raw: unknown): Json {
 }
 
 const typeFromSubject = (subject: string) =>
-  /regular supply/i.test(subject) ? "Regular supply" : /technical/i.test(subject) ? "Technical documents" : "Quotation";
+  /whatsapp/i.test(subject)
+    ? "WhatsApp"
+    : /regular supply/i.test(subject)
+      ? "Regular supply"
+      : /technical/i.test(subject)
+        ? "Technical documents"
+        : "Quotation";
 
 export interface EnquiryInput {
   fields: Record<string, string>;
@@ -550,6 +556,11 @@ export class CmsDb extends DurableObject<Env> {
       ok ? "emailed" : "email failed",
       ok ? "" : error.slice(0, 300),
     );
+  }
+
+  /** WhatsApp enquiries are not emailed: the customer's message arrives in WhatsApp. */
+  markNotEmailed(id: number) {
+    this.sql.exec("UPDATE enquiries SET email_status = 'whatsapp' WHERE id = ?", id);
   }
 
   /** Enquiry email health for Settings: last test, last real send/failure, failures in 30 days. */

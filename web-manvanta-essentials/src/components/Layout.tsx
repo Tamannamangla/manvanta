@@ -2,6 +2,7 @@ import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import { WhatsAppPicker } from "./WhatsAppPicker";
 
 export function Layout() {
   const { pathname, hash } = useLocation();
@@ -30,6 +31,7 @@ export function Layout() {
         </Suspense>
       </main>
       <SiteFooter />
+      <WhatsAppPicker />
     </div>
   );
 }

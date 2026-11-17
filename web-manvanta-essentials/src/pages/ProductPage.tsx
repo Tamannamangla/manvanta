@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { CONTACT, getItem, isRetired, itemLabel, type Category, type Item } from "@/data/products";
+import { WhatsAppButton } from "@/components/WhatsAppPicker";
 import { getProductDetail, type ProductDetail } from "@/data/productDetails";
 import { getProductImage, mediaUrl } from "@/data/productImages";
 import { insOf } from "@/data/keywords";
@@ -212,6 +213,7 @@ export default function ProductPage() {
               >
                 Get a quote <ArrowRight className="h-5 w-5" aria-hidden />
               </button>
+              <WhatsAppButton preselect={[item.id]} />
               <a
                 href={CONTACT.phoneHref}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/20 bg-white px-5 py-3.5 text-sm font-bold text-primary transition hover:border-primary active:scale-[0.98]"

@@ -21,6 +21,12 @@ interface Env {
   DEV_AUTH_EMAIL?: string;
   /** Local development only: "1" skips the email step on localhost. */
   DEV_SKIP_EMAIL?: string;
+  /** Resend API key (project env). When set, enquiry emails go through Resend; FormSubmit is the backup. */
+  RESEND_API_KEY?: string;
+  /** Optional sender once a domain is verified in Resend, e.g. "Manvanta Website <enquiries@manvantaessentials.com>". */
+  EMAIL_FROM?: string;
+  /** Optional inbox for Resend emails. Without a verified domain, Resend only delivers to the Resend account's own email. */
+  ENQUIRY_EMAIL_TO?: string;
 }
 
 // The project's id (EXPO_PUBLIC_PROJECT_ID): the audience of its sign-in tokens.
@@ -29,6 +35,9 @@ const JWKS = createRemoteJWKSet(new URL("https://api.rork.com/.well-known/jwks.j
 const MAX_MEDIA_BYTES = 20 * 1024 * 1024;
 
 const INBOX = "manthan@manvantaessentials.com";
+/** Resend's shared test sender works without any DNS setup, delivering to the Resend account owner. */
+const RESEND_DEFAULT_FROM = "Manvanta Website <onboarding@resend.dev>";
+const RESEND_DEFAULT_TO = "manthanmangla@gmail.com";
 const SITE = "https://manvantaessentials.com";
 const MAX_FILES_BYTES = 10 * 1024 * 1024;
 const MAX_FILES = 10;
@@ -179,6 +188,106 @@ async function forwardWithFiles(payload: Record<string, string>, files: File[]):
   if (res.status >= 400) throw new Error(`FormSubmit ${res.status}`);
 }
 
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function toBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+/** The same fields FormSubmit gets, as a clean HTML table (slate header, one row per field). */
+function emailBody(payload: Record<string, string>): { html: string; text: string } {
+  const rows = Object.entries(payload).filter(([k]) => !k.startsWith("_"));
+  const label = (k: string) => (k === "email" ? "Email" : k);
+  const cell = (k: string, v: string) =>
+    /^https?:\/\//.test(v) && !v.includes(" ") ? `<a href="${esc(v)}" style="color:#384959">${esc(v)}</a>` : k === "email" ? `<a href="mailto:${esc(v)}" style="color:#384959">${esc(v)}</a>` : esc(v).replace(/\n/g, "<br>");
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#384959;max-width:680px">
+<h2 style="margin:0 0 12px;font-size:18px">${esc(payload._subject || "New enquiry")}</h2>
+<table cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px">
+${rows
+  .map(([k, v]) => `<tr><th align="left" valign="top" style="background:#f6f9fc;border:1px solid #dbe6f1;width:150px">${esc(label(k))}</th><td style="border:1px solid #dbe6f1">${cell(k, v)}</td></tr>`)
+  .join("\n")}
+</table>
+<p style="font-size:12px;color:#6A89A7;margin-top:12px">Sent by the Manvanta Essentials website. Reply to this email to answer the customer directly.</p>
+</div>`;
+  const text = rows.map(([k, v]) => `${label(k)}: ${v}`).join("\n");
+  return { html, text };
+}
+
+async function sendResend(env: Env, payload: Record<string, string>, files: File[]): Promise<void> {
+  const { html, text } = emailBody(payload);
+  const attachments = await Promise.all(files.map(async (f) => ({ filename: f.name, content: toBase64(await f.arrayBuffer()) })));
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: env.EMAIL_FROM?.trim() || RESEND_DEFAULT_FROM,
+      to: (env.ENQUIRY_EMAIL_TO?.trim() || RESEND_DEFAULT_TO).split(/\s*,\s*/),
+      subject: payload._subject || "New enquiry",
+      html,
+      text,
+      ...(payload._replyto ? { reply_to: payload._replyto } : {}),
+      ...(attachments.length ? { attachments } : {}),
+    }),
+  });
+  if (!res.ok) {
+    const d = (await res.json().catch(() => ({}))) as { message?: string };
+    throw new Error(`Resend: ${d.message || res.status}`);
+  }
+}
+
+const emailRelay = (env: Env) => (env.RESEND_API_KEY ? "Resend" : "FormSubmit");
+const emailInbox = (env: Env) => (env.RESEND_API_KEY ? env.ENQUIRY_EMAIL_TO?.trim() || RESEND_DEFAULT_TO : INBOX);
+
+/** Resend first when its key is set; FormSubmit otherwise, and as the backup if Resend fails. */
+async function sendEmail(env: Env, payload: Record<string, string>, files: File[] = []): Promise<string> {
+  const viaFormSubmit = () => (files.length ? forwardWithFiles(payload, files) : forwardJson(payload));
+  if (env.RESEND_API_KEY) {
+    try {
+      await sendResend(env, payload, files);
+      return "Resend";
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error("resend failed", message);
+      try {
+        await viaFormSubmit();
+        return "FormSubmit (backup)";
+      } catch {
+        throw new Error(message);
+      }
+    }
+  }
+  await viaFormSubmit();
+  return "FormSubmit";
+}
+
+/**
+ * A visitor opened WhatsApp with a prefilled product list. Saved as a "WhatsApp" enquiry so it shows
+ * in the admin with its source; not emailed, because the message itself arrives in WhatsApp.
+ * Sent as text/plain so the browser needs no preflight.
+ */
+async function handleWhatsApp(request: Request, cors: Record<string, string>, env: Env): Promise<Response> {
+  const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
+  if (Number(request.headers.get("Content-Length") || 0) > 64 * 1024) return reply({ error: "too_large" }, 413);
+  let raw: Record<string, unknown>;
+  try {
+    raw = JSON.parse(await request.text()) as Record<string, unknown>;
+  } catch {
+    return reply({ error: "bad_request" }, 400);
+  }
+  const lines = parseLines(raw.lines);
+  const f = Object.fromEntries(FIELDS.map((k) => [k, clean(raw[k], FIELD_LIMITS[k])])) as Record<Field, string>;
+  if (!lines.length && !f.notes) return reply({ error: "empty" }, 400);
+  f.subject = "WhatsApp enquiry";
+  f.name = f.name || "WhatsApp visitor";
+  const db = env.CMS.getByName("main");
+  const id = await db.addEnquiry({ fields: f, lines, unit: clean(raw.unit, 20) || "kg", files: [] });
+  await db.markNotEmailed(id);
+  return reply({ ok: true });
+}
+
 async function handleEnquiry(request: Request, cors: Record<string, string>, env: Env, ctx: ExecutionContext): Promise<Response> {
   const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
 
@@ -248,8 +357,7 @@ async function handleEnquiry(request: Request, cors: Record<string, string>, env
   const local = ["localhost", "127.0.0.1"].includes(new URL(request.url).hostname);
   if (local && env.DEV_SKIP_EMAIL === "1") return reply({ ok: true, saved: !!savedId, emailSkipped: true });
   try {
-    if (files.length) await forwardWithFiles(payload, files);
-    else await forwardJson(payload);
+    await sendEmail(env, payload, files);
     if (savedId) ctx.waitUntil(db.setEmailStatus(savedId, true));
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
@@ -350,15 +458,15 @@ async function handleAdmin(request: Request, env: Env, url: URL, cors: Record<st
   // Enquiry email health and a test send through the exact path real enquiries use (owner only).
   if (path === "/admin/email-status" && method === "GET") {
     if (role !== "owner") return json({ error: "Only the owner can see this." }, 403);
-    return json({ relay: "FormSubmit", inbox: INBOX, ...(await db.emailStatus()) });
+    return json({ relay: emailRelay(env), inbox: emailInbox(env), ...(await db.emailStatus()) });
   }
   if (path === "/admin/email-test" && method === "POST") {
     if (role !== "owner") return json({ error: "Only the owner can send a test email." }, 403);
     const stamp = new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata" });
     let ok = true;
-    let message = "Delivered to FormSubmit for " + INBOX;
+    let message = "";
     try {
-      await forwardJson({
+      const via = await sendEmail(env, {
         _subject: "Test email from the Manvanta admin",
         _template: "table",
         _captcha: "false",
@@ -366,6 +474,7 @@ async function handleAdmin(request: Request, env: Env, url: URL, cors: Record<st
         "Sent by": who.email,
         "Sent at": `${stamp} IST`,
       });
+      message = `Sent through ${via} to ${via.startsWith("Resend") ? emailInbox(env) : INBOX}`;
     } catch (err) {
       ok = false;
       message = err instanceof Error ? err.message : String(err);
@@ -477,6 +586,11 @@ export default {
       if (request.method !== "POST") return Response.json({ error: "method_not_allowed" }, { status: 405, headers: cors });
       if (!allowedOrigin(origin)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
       return handleEnquiry(request, cors, env, ctx);
+    }
+    if (url.pathname === "/whatsapp") {
+      if (request.method !== "POST") return Response.json({ error: "method_not_allowed" }, { status: 405, headers: cors });
+      if (!allowedOrigin(origin)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
+      return handleWhatsApp(request, cors, env);
     }
 
     // Public: the website's content version and content. Never includes supplier data.

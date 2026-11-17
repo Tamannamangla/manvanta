@@ -330,6 +330,10 @@ export default function EnquiryDetail() {
                 <p className="mt-1 text-xs">Nothing is lost: everything is saved here. Contact the customer directly.</p>
                 {e.email_error && <p className="mt-1 break-words font-mono text-[11px] text-[#a86a00]">{e.email_error}</p>}
               </div>
+            ) : e.email_status === "whatsapp" ? (
+              <p className="text-sm text-[#4d6175]">
+                Not emailed: the visitor opened WhatsApp with this product list, so their message and number arrive in your WhatsApp.
+              </p>
             ) : (
               <p className="text-sm text-[#6A89A7]">Sending…</p>
             )}

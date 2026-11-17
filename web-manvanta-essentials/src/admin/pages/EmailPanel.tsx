@@ -42,18 +42,30 @@ export default function EmailPanel() {
   };
 
   const test = status?.lastTest;
-  const activated = !!status?.lastSent || !!test?.ok;
-  const waiting = !activated && !!test && /activat/i.test(test.message);
+  const resend = status?.relay === "Resend";
+  const activated = resend ? !!test?.ok && /resend/i.test(test.message) : !!status?.lastSent || !!test?.ok;
+  const waiting = !resend && !activated && !!test && /activat/i.test(test.message);
 
   return (
     <Panel
       title="Enquiry email"
       description={
         <>
-          Every enquiry is saved here first, then emailed to <span className="font-medium text-[#384959]">{status?.inbox ?? "manthan@manvantaessentials.com"}</span> through FormSubmit, a free email relay.
+          Every enquiry is saved here first, then emailed to <span className="font-medium text-[#384959]">{status?.inbox ?? "…"}</span>{" "}
+          {resend ? "through Resend (FormSubmit is the backup)." : "through FormSubmit, a free email relay."}
         </>
       }
-      actions={activated ? <Pill tone="ok">Working</Pill> : waiting ? <Pill tone="warn">Needs activation</Pill> : <Pill tone="muted">Not tested yet</Pill>}
+      actions={
+        activated ? (
+          <Pill tone="ok">Working</Pill>
+        ) : waiting ? (
+          <Pill tone="warn">Needs activation</Pill>
+        ) : resend ? (
+          <Pill tone="muted">Press “Send test email”</Pill>
+        ) : (
+          <Pill tone="muted">Not tested yet</Pill>
+        )
+      }
     >
       {loadError && <p className="mb-3 text-sm text-[#b4232a]">{loadError}</p>}
 
@@ -71,12 +83,12 @@ export default function EmailPanel() {
         {result && (
           <span className={`flex items-center gap-1.5 text-sm ${result.ok ? "text-[#1f7a4d]" : "text-[#b4232a]"}`}>
             {result.ok ? <CheckCircle2 className="h-4 w-4" /> : <TriangleAlert className="h-4 w-4" />}
-            {result.ok ? "Delivered. Check your inbox for “Test email from the Manvanta admin”." : result.needsActivation ? "Activation needed: FormSubmit has emailed you an “Activate Form” link." : result.message}
+            {result.ok ? `${result.message}. Check your inbox for “Test email from the Manvanta admin”.` : result.needsActivation ? "Activation needed: FormSubmit has emailed you an “Activate Form” link." : result.message}
           </span>
         )}
       </div>
 
-      {!activated && (
+      {!activated && !resend && (
         <div className="mt-4 rounded-md border border-[#dbe6f1] bg-[#f6f9fc] p-4 text-sm text-[#384959]">
           <p className="mb-2 flex items-center gap-2 font-medium">
             <Mail className="h-4 w-4 text-[#6A89A7]" /> Turn on email delivery (one time)

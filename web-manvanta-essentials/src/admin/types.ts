@@ -84,7 +84,7 @@ export interface Enquiry {
   lines: { id: string; label: string; origin: string; qty: string }[];
   unit: string;
   files: { name: string; size: number; type: string }[];
-  email_status: "pending" | "sent" | "failed";
+  email_status: "pending" | "sent" | "failed" | "whatsapp";
   email_error: string;
   updated_at: number;
 }

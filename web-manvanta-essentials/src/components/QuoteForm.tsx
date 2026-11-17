@@ -4,6 +4,7 @@ import { CATEGORIES, CONTACT, INDIAN_CITIES, getItem, itemLabel, type Category }
 import { BACKEND_URL } from "@/lib/backend";
 import { visitSource } from "@/lib/source";
 import { cn } from "@/lib/utils";
+import { WhatsAppButton } from "@/components/WhatsAppPicker";
 
 export interface QuoteLine {
   slug: string;
@@ -539,6 +540,11 @@ export function FullQuoteForm({ lines, setLines }: { lines: QuoteLine[]; setLine
           </>
         )}
       </button>
+      <WhatsAppButton
+        preselect={lines.map((l) => l.slug).filter(Boolean)}
+        label="Or send this on WhatsApp"
+        className="ml-0 mt-3 sm:ml-3"
+      />
       {status === "error" && <ErrorNote />}
     </form>
   );

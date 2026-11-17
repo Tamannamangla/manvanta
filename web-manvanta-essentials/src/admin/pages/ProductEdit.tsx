@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import type { Use } from "@/data/products";
 import type { SpecTable } from "@/data/productDetails";
+import { DOCUMENTS, completeness } from "@/data/productFields";
 import { api, errorText, fileUrl } from "../api";
 import { confirmAction, useAdmin, useGuardedNavigate, useUnsaved } from "../context";
 import { ImageField, MediaPicker } from "../media";
@@ -58,6 +59,9 @@ function clean(f: Form): Form {
       pack: t(d.pack) || undefined,
       grade: t(d.grade) || undefined,
       ins: t(d.ins) || undefined,
+      purity: t(d.purity) || undefined,
+      form: t(d.form) || undefined,
+      documents: d.documents?.length ? d.documents : undefined,
       images: (d.images ?? []).filter((m) => m.src),
       downloads: (d.downloads ?? []).filter((m) => m.src),
       detail: {
@@ -247,12 +251,39 @@ export default function ProductEdit() {
               <Field label="Grade" hint="Leave empty for Food grade.">
                 <Input value={form.data.grade ?? ""} disabled={disabled} onChange={(e) => set("grade", e.target.value)} placeholder="Food grade, IP/BP/USP…" />
               </Field>
-              <Field label="Packaging">
+              <Field label="Pack size" hint="Only sizes you actually supply. Several: separate with commas.">
                 <Input value={form.data.pack ?? ""} disabled={disabled} onChange={(e) => set("pack", e.target.value)} placeholder="e.g. 25 kg bag" />
+              </Field>
+              <Field label="Purity / assay" hint="Exactly as the supplier's COA or spec sheet states it.">
+                <Input value={form.data.purity ?? ""} disabled={disabled} onChange={(e) => set("purity", e.target.value)} placeholder="e.g. Min. 99%" />
+              </Field>
+              <Field label="Physical form">
+                <Input value={form.data.form ?? ""} disabled={disabled} onChange={(e) => set("form", e.target.value)} placeholder="Powder, granules, liquid…" />
               </Field>
               <Field label="INS number" hint="Only when certain.">
                 <Input value={form.data.ins ?? ""} disabled={disabled} onChange={(e) => set("ins", e.target.value)} placeholder="e.g. 407" />
               </Field>
+              <div className="space-y-2 sm:col-span-2">
+                <Label>Documents you can send on request</Label>
+                <p className="text-xs text-[#7d8fa0]">Tick only documents you can actually provide for this grade. Shown on the product page as "on request".</p>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {DOCUMENTS.map((doc) => {
+                    const on = !!form.data.documents?.includes(doc);
+                    return (
+                      <label key={doc} className="flex items-center gap-2 text-sm">
+                        <Checkbox
+                          checked={on}
+                          disabled={disabled}
+                          onCheckedChange={() =>
+                            set("documents", on ? form.data.documents!.filter((x) => x !== doc) : DOCUMENTS.filter((x) => x === doc || form.data.documents?.includes(x)))
+                          }
+                        />
+                        {doc}
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
               <label className="flex items-center gap-3 sm:col-span-2">
                 <Switch checked={!!form.data.isNew} disabled={disabled} onCheckedChange={(v) => set("isNew", v || undefined)} />
                 <span className="text-sm">Show a "New" badge</span>
@@ -310,6 +341,8 @@ export default function ProductEdit() {
               <Switch checked={form.published} disabled={disabled} onCheckedChange={(v) => setForm((f) => ({ ...f, published: v }))} />
             </label>
           </Panel>
+
+          <Completeness data={form.data} />
 
           <Panel title="Web address">
             <Field label="Address" hint={addressChanged ? "The old address will redirect here (301)." : "Lower-case letters, numbers and hyphens."}>
@@ -419,6 +452,37 @@ export default function ProductEdit() {
 }
 
 /* ---------- pieces ---------- */
+
+function Completeness({ data }: { data: ProductData }) {
+  const { score, missing } = completeness(data, data.detail);
+  const tone = score >= 80 ? "#3f8f5a" : score >= 50 ? "#c08a00" : "#b4232a";
+  return (
+    <Panel title="Data completeness">
+      <div className="flex items-center gap-3">
+        <span className="font-display text-2xl font-extrabold" style={{ color: tone }}>
+          {score}%
+        </span>
+        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#eef3f8]">
+          <div className="h-full rounded-full transition-all" style={{ width: `${score}%`, background: tone }} />
+        </div>
+      </div>
+      {missing.length ? (
+        <>
+          <p className="mt-3 text-xs text-[#7d8fa0]">Missing (only fill in what you can confirm):</p>
+          <ul className="mt-1.5 flex flex-wrap gap-1.5">
+            {missing.map((m) => (
+              <li key={m} className="rounded-[4px] bg-[#f3f6f9] px-2 py-0.5 text-xs text-[#384959]">
+                {m}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="mt-3 text-xs text-[#3f8f5a]">Every buyer-facing field is filled in.</p>
+      )}
+    </Panel>
+  );
+}
 
 function SpecsEditor({ value, onChange, disabled }: { value: SpecTable[]; onChange: (v: SpecTable[]) => void; disabled?: boolean }) {
   const setTable = (i: number, t: SpecTable) => onChange(value.map((x, j) => (j === i ? t : x)));

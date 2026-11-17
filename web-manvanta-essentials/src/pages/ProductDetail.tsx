@@ -11,7 +11,7 @@ import { BuyingGuide } from "@/components/BuyingGuide";
 import { GuideLinks } from "@/components/GuideLinks";
 import { guidesForFamilies } from "@/data/buyerGuides";
 import { useSeo } from "@/lib/seo";
-import { familyMeta } from "@/data/seoPages";
+import { familyMeta } from "@/data/pageMeta";
 import { FAMILY_SEO, familyInsLine } from "@/data/keywords";
 import NotFound from "./NotFound";
 

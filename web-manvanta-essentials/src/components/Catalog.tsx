@@ -1,10 +1,10 @@
 import { Fragment, useMemo } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, ChevronDown, ChevronRight, Globe2, Images, LayoutGrid, List, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Globe2, Images, LayoutGrid, List, Search, X } from "lucide-react";
 import { ALL_ITEMS, CATEGORIES, ORIGINS, USES, itemLabel, originsOf, type Category, type Item, type Use } from "@/data/products";
-import { getProductImage } from "@/data/productImages";
-import { USE_ICONS, UseChips, useFromParam } from "./UseFilter";
+import { thumbUrl } from "@/data/productImages";
+import { Ic, IconSprite, USE_ICONS, UseChips, useFromParam } from "./UseFilter";
 import { MiniCard } from "./ProductMiniCard";
 import { cn } from "@/lib/utils";
 import { fuzzyMatch } from "@/lib/fuzzy";
@@ -74,6 +74,7 @@ export function Catalog({ family }: { family?: Category }) {
 
   return (
     <div>
+      <IconSprite />
       {/* Toolbar: search + applications */}
       <div className="sticky top-[72px] z-30 -mx-5 border-b border-border bg-white/90 px-5 py-4 backdrop-blur-xl lg:-mx-8 lg:px-8">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
@@ -185,7 +186,7 @@ export function Catalog({ family }: { family?: Category }) {
                       )}
                     >
                       {c.image ? (
-                        <img src={c.image} alt="" className="h-9 w-9 shrink-0 rounded-lg object-cover" />
+                        <img src={thumbUrl(c.image)} alt="" className="h-9 w-9 shrink-0 rounded-lg object-cover" />
                       ) : (
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
                           <LayoutGrid className="h-4 w-4" aria-hidden />
@@ -298,7 +299,7 @@ export function Catalog({ family }: { family?: Category }) {
                   {!family && (
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <h3 id={`fam-${cat.slug}`} className="flex items-center gap-3 font-display text-lg font-extrabold text-primary">
-                        <img src={cat.image} alt="" className="h-10 w-10 rounded-xl object-cover" />
+                        <img src={thumbUrl(cat.image)} alt="" className="h-10 w-10 rounded-xl object-cover" />
                         {cat.name}
                         <span className="text-sm font-semibold text-muted-foreground">{items.length}</span>
                       </h3>
@@ -381,11 +382,8 @@ function MatrixTable({ items, use, onOpen }: { items: Row[]; use: Use | "All"; o
                     </th>
                   </tr>
                 )}
-                <tr
-                  onClick={() => onOpen(i)}
-                  className="group cursor-pointer border-b border-border last:border-b-0 transition-colors hover:bg-secondary/40"
-                >
-                  <th scope="row" className="px-5 py-3 align-middle font-normal">
+                <tr onClick={() => onOpen(i)} className="group mx-row">
+                  <th scope="row" className="mx-th">
                     <div className="flex items-center gap-3.5">
                     <Thumb item={i} className="h-12 w-[72px]" />
                     <div className="min-w-0">
@@ -396,38 +394,31 @@ function MatrixTable({ items, use, onOpen }: { items: Row[]; use: Use | "All"; o
                         onOpen(i);
                       }}
                       aria-label={`View details for ${itemLabel(i)}`}
-                      className="block rounded text-left font-display text-[15px] font-bold leading-snug text-foreground underline-offset-4 group-hover:text-primary group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="mx-name"
                     >
                       {i.name} {i.isNew && <NewBadge />}
                     </button>
-                    {i.purpose && <span className="mt-0.5 block text-sm text-muted-foreground">{i.purpose}</span>}
-                    {i.origin && (
-                      <span className="mt-0.5 block text-xs text-muted-foreground lg:hidden">Origin: {i.origin}</span>
-                    )}
+                    {i.purpose && <span className="mx-sub">{i.purpose}</span>}
+                    {i.origin && <span className="mx-xs lg:hidden">Origin: {i.origin}</span>}
                     </div>
                     </div>
                   </th>
-                  <td className="hidden px-3 py-3.5 align-middle text-sm lg:table-cell">
-                    <span className="flex max-w-[11rem] items-start gap-1.5 font-semibold leading-snug text-foreground">
-                      <Globe2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-leaf" aria-hidden /> {i.origin ?? "On request"}
+                  <td className="mx-otd">
+                    <span className="mx-o">
+                      <Ic id="globe" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-leaf" /> {i.origin ?? "On request"}
                     </span>
                   </td>
                   {USES.map((u) => {
                     const on = i.uses.includes(u);
                     return (
-                      <td key={u} className={cn("px-1 py-3.5 text-center align-middle", use === u && "bg-accent/20")}>
+                      <td key={u} className={cn("mx-c", use === u && "bg-accent/20")}>
                         {on ? (
-                          <span
-                            className={cn(
-                              "mx-auto flex h-7 w-7 items-center justify-center rounded-full",
-                              use === u ? "bg-primary text-white" : "bg-leaf text-white",
-                            )}
-                          >
-                            <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
+                          <span className={cn("mx-on", use === u && "bg-primary")}>
+                            <Ic id="check" className="h-4 w-4" />
                             <span className="sr-only">Used in {u}</span>
                           </span>
                         ) : (
-                          <span className="mx-auto block h-1.5 w-1.5 rounded-full bg-border" aria-hidden />
+                          <span className="mx-off" aria-hidden />
                         )}
                       </td>
                     );
@@ -437,7 +428,7 @@ function MatrixTable({ items, use, onOpen }: { items: Row[]; use: Use | "All"; o
                       to={quoteHref(i)}
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`Get a quote for ${itemLabel(i)}`}
-                      className="inline-flex items-center rounded-full border border-primary/20 px-3 py-1.5 text-xs font-bold text-primary transition hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="mx-q"
                     >
                       Quote
                     </Link>
@@ -475,7 +466,7 @@ function CardList({ items, use, onOpen }: { items: Row[]; use: Use | "All"; onOp
                 {i.name} {i.isNew && <NewBadge />}
               </span>
               {i.purpose && <span className="block text-sm text-muted-foreground">{i.purpose}</span>}
-              {i.origin && <span className="mt-0.5 block text-xs text-muted-foreground">Origin: {i.origin}</span>}
+              {i.origin && <span className="mx-xs">Origin: {i.origin}</span>}
               <span className="mt-1.5 inline-flex items-center gap-0.5 text-xs font-bold text-primary">
                 View details <ChevronRight className="h-3.5 w-3.5" aria-hidden />
               </span>
@@ -489,7 +480,7 @@ function CardList({ items, use, onOpen }: { items: Row[]; use: Use | "All"; onOp
             </Link>
           </div>
           <div className="mt-2.5">
-            <UseChips uses={i.uses} highlight={use} />
+            <UseChips uses={i.uses} highlight={use} sprite />
           </div>
         </li>
       ))}
@@ -500,13 +491,8 @@ function CardList({ items, use, onOpen }: { items: Row[]; use: Use | "All"; onOp
 /** Small product photo that zooms gently when its row is hovered. */
 function Thumb({ item, className }: { item: Row; className?: string }) {
   return (
-    <span className={cn("block shrink-0 overflow-hidden rounded-xl bg-secondary ring-1 ring-border", className)}>
-      <img
-        src={getProductImage(item, item.category)}
-        alt=""
-        loading="lazy"
-        className="h-full w-full object-cover transition duration-500 group-hover:scale-125"
-      />
+    <span className={cn("mx-thumb", className)}>
+      <img src={thumbUrl(item.image || item.category.image)} alt="" loading="lazy" />
     </span>
   );
 }

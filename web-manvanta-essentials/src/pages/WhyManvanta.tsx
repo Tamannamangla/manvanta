@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { useSeo } from "@/lib/seo";
-import { PAGE_META } from "@/data/seoPages";
+import { PAGE_META } from "@/data/pageMeta";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,

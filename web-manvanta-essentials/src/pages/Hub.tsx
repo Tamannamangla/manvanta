@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { INDUSTRIES, LOCATIONS, type Landing } from "@/data/landings";
-import { PAGE_META } from "@/data/seoPages";
+import { PAGE_META } from "@/data/pageMeta";
 import { Reveal } from "@/components/motion";
 import { useSeo } from "@/lib/seo";
 

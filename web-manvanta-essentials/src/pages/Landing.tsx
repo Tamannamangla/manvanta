@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, MapPi
 import { CONTACT, itemLabel } from "@/data/products";
 import { getLanding } from "@/data/landings";
 import { getProductImage } from "@/data/productImages";
-import { landingMeta, relatedOf } from "@/data/seoPages";
+import { landingMeta, relatedOf } from "@/data/pageMeta";
 import { Reveal } from "@/components/motion";
 import { SectionHead, LineLink } from "@/components/home/SectionHead";
 import { GuideLinks } from "@/components/GuideLinks";

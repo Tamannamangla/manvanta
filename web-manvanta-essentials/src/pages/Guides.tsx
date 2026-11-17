@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { BUYER_GUIDES, GUIDE_TOPICS } from "@/data/buyerGuides";
-import { PAGE_META } from "@/data/seoPages";
+import { PAGE_META } from "@/data/pageMeta";
 import { Reveal } from "@/components/motion";
 import { useSeo } from "@/lib/seo";
 

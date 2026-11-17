@@ -9,7 +9,7 @@ import { TrustStrip } from "@/components/TrustStrip";
 import { FloatingShapes, Reveal } from "@/components/motion";
 import { HeroScene3D } from "@/components/three/Lazy3D";
 import { useSeo } from "@/lib/seo";
-import { PAGE_META } from "@/data/seoPages";
+import { PAGE_META } from "@/data/pageMeta";
 
 export default function Products() {
   const [params, setParams] = useSearchParams();

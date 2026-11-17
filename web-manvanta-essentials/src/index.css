@@ -122,4 +122,22 @@
     background: linear-gradient(120deg, hsl(0 0% 100% / 0.55), hsl(210 91% 86% / 0.25));
     pointer-events: none;
   }
+
+  /* Product finder rows. Short class names keep the 200-row catalogue page light. */
+  .mx-row { @apply cursor-pointer border-b border-border transition-colors last:border-b-0 hover:bg-secondary/40; }
+  .mx-th { @apply px-5 py-3 align-middle font-normal; }
+  .mx-name { @apply block rounded text-left font-display text-[15px] font-bold leading-snug text-foreground underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring; }
+  .group:hover .mx-name { @apply text-primary underline; }
+  .mx-sub { @apply mt-0.5 block text-sm text-muted-foreground; }
+  .mx-xs { @apply mt-0.5 block text-xs text-muted-foreground; }
+  .mx-otd { @apply hidden px-3 py-3.5 align-middle text-sm lg:table-cell; }
+  .mx-o { @apply flex max-w-[11rem] items-start gap-1.5 font-semibold leading-snug text-foreground; }
+  .mx-c { @apply px-1 py-3.5 text-center align-middle; }
+  .mx-on { @apply mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-leaf text-white; }
+  .mx-off { @apply mx-auto block h-1.5 w-1.5 rounded-full bg-border; }
+  .mx-q { @apply inline-flex items-center rounded-full border border-primary/20 px-3 py-1.5 text-xs font-bold text-primary transition hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring; }
+  .mx-thumb { @apply block shrink-0 overflow-hidden rounded-xl bg-secondary ring-1 ring-border; }
+  .mx-thumb > img { @apply h-full w-full object-cover transition duration-500; }
+  .group:hover .mx-thumb > img { @apply scale-125; }
+  .use-chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold; }
 }

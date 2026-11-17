@@ -36,6 +36,12 @@ export interface Item {
   grade?: string;
   /** INS (food additive) number, when certain */
   ins?: string;
+  /** Purity or assay as the supplier's documents state it, e.g. "Min. 99%" */
+  purity?: string;
+  /** Physical form, e.g. "Powder", "Granules", "Liquid" */
+  form?: string;
+  /** Documents the owner can send on request (ticked by the owner only), e.g. COA, TDS */
+  documents?: string[];
   /** Main photo; defaults to the family image */
   image?: string;
   /** Extra photos with alt text */

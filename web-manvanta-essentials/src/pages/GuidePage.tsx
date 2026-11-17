@@ -4,7 +4,7 @@ import { CONTACT, itemLabel } from "@/data/products";
 import { GUIDES_AUTHOR, GUIDES_UPDATED, getBuyerGuide, guideFamilies, guideGrades, relatedGuides } from "@/data/buyerGuides";
 import { LANDINGS } from "@/data/landings";
 import { PageLinks } from "@/components/GuideLinks";
-import { guideMeta } from "@/data/seoPages";
+import { guideMeta } from "@/data/pageMeta";
 import { Reveal } from "@/components/motion";
 import { SectionHead } from "@/components/home/SectionHead";
 import { useSeo } from "@/lib/seo";

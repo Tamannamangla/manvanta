@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { SITE_URL } from "@/data/seoPages";
+import { SITE_URL } from "@/data/pageMeta";
 import { withSeo } from "@/data/cms";
 import { mediaUrl } from "@/data/productImages";
 

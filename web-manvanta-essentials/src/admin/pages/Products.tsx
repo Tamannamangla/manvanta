@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Copy, Eye, EyeOff, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { Copy, Download, Eye, EyeOff, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { api, errorText, fileUrl } from "../api";
 import { confirmAction, useAdmin, useGuardedNavigate } from "../context";
 import type { AdminProduct } from "../types";
+import { COMPLETENESS_CHECKS, completeness } from "@/data/productFields";
 import { Empty, PageHeader, Pill, SearchInput, timeAgo } from "../ui";
 
 const ALL = "__all";
@@ -20,6 +21,7 @@ export default function Products() {
   const [cat, setCat] = useState(ALL);
   const [vis, setVis] = useState(ALL);
   const [origin, setOrigin] = useState(ALL);
+  const [gap, setGap] = useState(ALL);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
 
@@ -29,6 +31,8 @@ export default function Products() {
     [state.products],
   );
   const supplierCount = useMemo(() => new Map(state.products.map((p) => [p.key, p.supplierIds.length])), [state.products]);
+  const scores = useMemo(() => new Map(state.products.map((p) => [p.key, completeness(p.data, p.data.detail)])), [state.products]);
+  const avg = state.products.length ? Math.round([...scores.values()].reduce((s, x) => s + x.score, 0) / state.products.length) : 0;
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -37,9 +41,43 @@ export default function Products() {
       .filter((p) => cat === ALL || p.category === cat || p.data.also?.includes(cat))
       .filter((p) => vis === ALL || (vis === "published" ? p.published : !p.published))
       .filter((p) => origin === ALL || (p.data.origin ?? "").split(/,\s*/).includes(origin))
+      .filter((p) => {
+        if (gap === ALL) return true;
+        const s = scores.get(p.key)!;
+        if (gap === "low") return s.score < 50;
+        return s.missing.includes(gap);
+      })
       .filter((p) => !needle || `${p.data.group ?? ""} ${p.data.name} ${p.data.purpose ?? ""} ${p.id} ${p.data.ins ?? ""}`.toLowerCase().includes(needle))
       .sort((a, b) => (order.get(a.category) ?? 99) - (order.get(b.category) ?? 99) || a.position - b.position);
-  }, [state.products, state.categories, q, cat, vis, origin]);
+  }, [state.products, state.categories, q, cat, vis, origin, gap, scores]);
+
+  /** Every product (or the filtered list) with its missing fields, for working through in a spreadsheet. */
+  const exportGaps = () => {
+    const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
+    const head = ["Product", "Address", "Category", "Published", "Score %", "Missing", "INS", "Origin", "Pack", "Purity", "Form"];
+    const rows = list.map((p) => {
+      const s = scores.get(p.key)!;
+      return [
+        [p.data.name, p.data.purpose].filter(Boolean).join(" – "),
+        `/product/${p.id}`,
+        catName.get(p.category)?.name ?? p.category,
+        p.published ? "yes" : "no",
+        s.score,
+        s.missing.join("; "),
+        p.data.ins ?? "",
+        p.data.origin ?? "",
+        p.data.pack ?? "",
+        p.data.purity ?? "",
+        p.data.form ?? "",
+      ];
+    });
+    const csv = [head, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `product-data-gaps-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
 
   const allPicked = list.length > 0 && list.every((p) => picked.has(p.key));
   const togglePick = (k: string) => setPicked((s) => (s.has(k) ? (s.delete(k), new Set(s)) : new Set(s.add(k))));
@@ -114,17 +152,22 @@ export default function Products() {
       <PageHeader
         eyebrow="Catalogue"
         title="Products"
-        description={`${state.products.length} grades · ${published} on the website · ${state.products.length - published} hidden`}
+        description={`${state.products.length} grades · ${published} on the website · ${state.products.length - published} hidden · average data completeness ${avg}%`}
         actions={
-          canEdit && (
-            <Button onClick={() => void go("/admin/products/new")}>
-              <Plus className="h-4 w-4" /> Add product
+          <>
+            <Button variant="outline" onClick={exportGaps}>
+              <Download className="h-4 w-4" /> Missing data (CSV)
             </Button>
-          )
+            {canEdit && (
+              <Button onClick={() => void go("/admin/products/new")}>
+                <Plus className="h-4 w-4" /> Add product
+              </Button>
+            )}
+          </>
         }
       />
 
-      <div className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
+      <div className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))]">
         <SearchInput value={q} onChange={setQ} placeholder="Search name, address, INS…" />
         <Select value={cat} onValueChange={setCat}>
           <SelectTrigger className="h-9">
@@ -158,6 +201,20 @@ export default function Products() {
             {origins.map((o) => (
               <SelectItem key={o} value={o}>
                 {o}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select value={gap} onValueChange={setGap}>
+          <SelectTrigger className="h-9">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL}>Any data completeness</SelectItem>
+            <SelectItem value="low">Under 50% complete</SelectItem>
+            {COMPLETENESS_CHECKS.map((c) => (
+              <SelectItem key={c.key} value={c.label}>
+                Missing: {c.label.toLowerCase()}
               </SelectItem>
             ))}
           </SelectContent>
@@ -227,6 +284,9 @@ export default function Products() {
                   <span className="hidden md:block">
                     {p.published ? <Pill tone="ok">Published</Pill> : <Pill tone="muted">Hidden</Pill>}
                     {!supplierCount.get(p.key) && <span className="mt-1 block text-[11px] text-[#9fb1c2]">no supplier set</span>}
+                    <span className="mt-1 block text-[11px] text-[#6A89A7]" title={scores.get(p.key)!.missing.join(", ") || "Complete"}>
+                      {scores.get(p.key)!.score}% complete
+                    </span>
                   </span>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>

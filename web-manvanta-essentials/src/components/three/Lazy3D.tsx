@@ -23,10 +23,34 @@ function hasWebGL() {
   }
 }
 
-/** False on the server and the first browser render (so built HTML matches), then the real answer. */
+/** Data-saver or a 2G-class connection: keep the static image instead of downloading the 3D engine. */
+function lightMode() {
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return !!c?.saveData || /(^|-)2g$/.test(c?.effectiveType ?? "");
+}
+
+/**
+ * False on the server and the first browser render (so built HTML matches), then the real answer.
+ * The 3D engine is about 1 MB, so it starts only once the page has loaded and the browser is idle
+ * (on phones, after a further short pause), and it never competes with the page's text and photos.
+ */
 function useWebGL() {
   const [ok, setOk] = useState(false);
-  useEffect(() => setOk(hasWebGL()), []);
+  useEffect(() => {
+    if (lightMode()) return;
+    let cancelled = false;
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    const start = () => {
+      const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
+      window.setTimeout(() => idle(() => !cancelled && setOk(hasWebGL())), phone ? 1500 : 0);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", start);
+    };
+  }, []);
   return ok;
 }
 

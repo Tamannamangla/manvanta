@@ -36,7 +36,7 @@ import { Reveal } from "@/components/motion";
 import { MiniCard } from "@/components/ProductMiniCard";
 import { cn } from "@/lib/utils";
 import { useSeo } from "@/lib/seo";
-import { itemMeta } from "@/data/seoPages";
+import { itemMeta } from "@/data/pageMeta";
 import NotFound from "./NotFound";
 
 type Row = Item & { category: Category };
@@ -158,7 +158,9 @@ export default function ProductPage() {
               <Fact icon={Globe2} label="Origin" value={item.origin ?? "On request"} />
               <Fact icon={Factory} label="Family" value={item.category.name} />
               <Fact icon={ShieldCheck} label="Grade" value={item.grade ?? "Food grade"} />
-              <Fact icon={FileCheck2} label="Documents" value="Spec sheet & COA" />
+              <Fact icon={FileCheck2} label="Documents" value={item.documents?.length ? `${item.documents.join(", ")} on request` : "On request"} />
+              {item.form && <Fact icon={Layers} label="Form" value={item.form} />}
+              {item.purity && <Fact icon={CheckCircle2} label="Purity" value={item.purity} />}
               {item.pack && <Fact icon={Package} label="Standard pack" value={item.pack} />}
               {insOf(item) && <Fact icon={Hash} label="INS number" value={`INS ${insOf(item)}`} />}
             </dl>

@@ -4,7 +4,7 @@ import { Download, Globe2, Loader2, Mail, MapPin, Phone, RotateCw, UserPlus } fr
 import { CONTACT } from "@/data/products";
 import { Reveal, TiltCard } from "@/components/motion";
 import { useSeo } from "@/lib/seo";
-import { PAGE_META } from "@/data/seoPages";
+import { PAGE_META } from "@/data/pageMeta";
 import { buildVCard, cardAddress, downloadCardPdf, downloadVCard, qrDataUrl } from "@/lib/visitingCard";
 
 function CardFront({ qr }: { qr: string | null }) {

@@ -5,7 +5,7 @@ import { CONTACT, getCategory, getItem, itemLabel } from "@/data/products";
 import { FullQuoteForm, type QuoteLine } from "@/components/QuoteForm";
 import { FloatingShapes, Reveal } from "@/components/motion";
 import { useSeo } from "@/lib/seo";
-import { PAGE_META } from "@/data/seoPages";
+import { PAGE_META } from "@/data/pageMeta";
 
 export default function Contact() {
   const [params] = useSearchParams();

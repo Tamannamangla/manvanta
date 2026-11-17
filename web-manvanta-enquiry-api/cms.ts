@@ -111,6 +111,9 @@ const drop = <T extends Json>(o: T): T => {
   return o;
 };
 
+/** Documents a product can be marked as "available on request". Keep in step with the website's productFields.ts. */
+const DOCUMENTS = ["COA", "TDS", "MSDS / SDS", "Specification sheet", "Halal certificate", "Kosher certificate", "Non-GMO declaration", "Allergen statement"];
+
 /** Product fields as the website reads them (plus `detail`). Order follows the original data. */
 function cleanProduct(raw: unknown): Json {
   const o = obj(raw);
@@ -139,6 +142,9 @@ function cleanProduct(raw: unknown): Json {
     pack: str(o.pack, 120, "Packaging"),
     grade: str(o.grade, 120, "Grade"),
     ins: str(o.ins, 40, "INS number"),
+    purity: str(o.purity, 120, "Purity"),
+    form: str(o.form, 120, "Physical form"),
+    documents: strList(o.documents, 12, 60, "Documents").filter((d) => DOCUMENTS.includes(d)),
     image: mediaOrPath(o.image, "Main image"),
     images: images.filter((m) => m.src),
     downloads: downloads.filter((d) => d.src),
@@ -147,7 +153,7 @@ function cleanProduct(raw: unknown): Json {
   // `uses` is always present on the website's items, even when empty.
   if (!out.uses) out.uses = [];
   const ordered: Json = {};
-  for (const k of ["group", "name", "purpose", "origin", "uses", "isNew", "pack", "grade", "ins", "image", "images", "downloads", "also"])
+  for (const k of ["group", "name", "purpose", "origin", "uses", "isNew", "pack", "grade", "ins", "purity", "form", "documents", "image", "images", "downloads", "also"])
     if (k in out) ordered[k] = out[k];
   ordered.detail = cleanDetail(o.detail);
   return ordered;

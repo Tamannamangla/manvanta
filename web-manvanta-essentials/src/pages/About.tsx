@@ -5,7 +5,7 @@ import { CONTACT } from "@/data/products";
 import { FloatingShapes, Reveal, TiltCard } from "@/components/motion";
 import { DownloadCatalog } from "@/components/DownloadCatalog";
 import { useSeo } from "@/lib/seo";
-import { PAGE_META } from "@/data/seoPages";
+import { PAGE_META } from "@/data/pageMeta";
 import { BRAND_FAQS } from "@/data/keywords";
 
 const VALUES = [

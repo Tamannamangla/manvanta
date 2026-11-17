@@ -21,3 +21,13 @@ export const mediaUrl = (src: string) => (src.startsWith("/media/") ? `${API}${s
 export function getProductImage(item: Item, category: Category): string {
   return mediaUrl(item.image || category.image);
 }
+
+/**
+ * Small copy of a site image for thumbnails in long lists (made by scripts/optimize-images.sh):
+ * product photos at 240 px, family images at 160 px. Admin uploads are served as they are.
+ */
+export function thumbUrl(src: string): string {
+  const m = src.match(/^\/images\/(products\/)?([\w-]+\.webp)$/);
+  if (!m) return mediaUrl(src);
+  return m[1] ? `/images/products-240/${m[2]}` : `/images/thumbs/${m[2]}`;
+}

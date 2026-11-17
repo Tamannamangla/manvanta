@@ -12,10 +12,24 @@ webp() { # src dest width quality
 webp manvanta-logo.png manvanta-logo-640.webp 640 92
 webp manvanta-seal.png manvanta-seal-400.webp 400 90
 
-# Family and About photos (1536 px PNGs, about 2 MB each).
+# About photo (PNG original kept for the PDF catalogue). The family PNG originals were removed
+# on 2026-11-17: nothing used them, and their 1200 px WebP copies are what the site shows.
 for f in *.png; do
   case "$f" in manvanta-*) continue ;; esac
   webp "$f" "${f%.png}.webp" 1200 78
+done
+
+# Thumbnails for long lists (the product finder): family images at 160 px.
+mkdir -p thumbs
+for f in *.webp; do
+  case "$f" in manvanta-*|why_*|about_*) continue ;; esac
+  webp "$f" "thumbs/$f" 160 72
+done
+
+# Product photos at 240 px for list thumbnails.
+mkdir -p products-240
+for f in products/*.webp; do
+  webp "$f" "products-240/$(basename "$f")" 240 72
 done
 
 # Smaller product photos for the homepage hero and cards.

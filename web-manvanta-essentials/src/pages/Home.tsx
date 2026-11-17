@@ -9,7 +9,7 @@ import { Differentiators } from "@/components/home/Differentiators";
 import { EnquirySection } from "@/components/home/EnquirySection";
 import { HomeGuides } from "@/components/home/HomeGuides";
 import { useSeo } from "@/lib/seo";
-import { PAGE_META } from "@/data/seoPages";
+import { PAGE_META } from "@/data/pageMeta";
 
 /** Catalogue filters used to live on "/"; old shared links are forwarded to /products. */
 const LEGACY = ["q", "use", "family", "origin", "view", "item"];

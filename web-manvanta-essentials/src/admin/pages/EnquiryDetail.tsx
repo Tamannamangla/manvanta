@@ -27,7 +27,22 @@ const pathOf = (u: string) => {
   }
 };
 
+/** AI assistants and AI search engines that send visitors with a referrer or utm_source. */
+const AI_SOURCES: [RegExp, string][] = [
+  [/chatgpt\.com|chat\.openai\.com|openai/, "ChatGPT"],
+  [/perplexity/, "Perplexity"],
+  [/gemini\.google|bard\.google/, "Gemini"],
+  [/copilot\.microsoft|copilot/, "Microsoft Copilot"],
+  [/claude\.ai|anthropic/, "Claude"],
+  [/you\.com/, "You.com"],
+  [/meta\.ai/, "Meta AI"],
+  [/deepseek/, "DeepSeek"],
+];
+const aiName = (s: string) => AI_SOURCES.find(([re]) => re.test(s.toLowerCase()))?.[1];
+
 function arrivedFrom(e: Enquiry): string {
+  const ai = aiName(`${e.utm?.source ?? ""} ${e.referrer ?? ""}`);
+  if (ai) return `AI assistant (${ai})`;
   if (e.utm?.source) return [e.utm.source, e.utm.medium, e.utm.campaign].filter(Boolean).join(" / ");
   if (!e.referrer) return "Direct (typed or bookmarked)";
   try {

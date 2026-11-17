@@ -626,7 +626,16 @@ export function prerenderPages(): PrerenderPage[] {
           category: i.category.name,
           url: `${SITE_URL}${m.path}`,
           brand: { "@type": "Brand", name: "Manvanta Essentials" },
+          image: i.image ? `${SITE_URL}${i.image}` : undefined,
           ...(i.origin ? { countryOfOrigin: i.origin.split(/,\s*/)[0] } : {}),
+          additionalProperty: [
+            ...(insOf(i) ? [{ "@type": "PropertyValue", name: "INS number", value: insOf(i) }] : []),
+            { "@type": "PropertyValue", name: "Grade", value: i.grade ?? "Food grade" },
+            ...(i.pack ? [{ "@type": "PropertyValue", name: "Pack", value: i.pack }] : []),
+            ...(i.origin ? [{ "@type": "PropertyValue", name: "Country of origin", value: i.origin }] : []),
+            { "@type": "PropertyValue", name: "Applications", value: i.uses.join(", ") },
+          ],
+          seller: { "@id": `${SITE_URL}/#organization` },
           ...(det?.industries?.length
             ? { audience: { "@type": "BusinessAudience", audienceType: det.industries.join(", ") } }
             : {}),

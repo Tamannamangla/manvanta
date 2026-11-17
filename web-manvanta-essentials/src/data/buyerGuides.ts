@@ -828,6 +828,81 @@ export const BUYER_GUIDES: BuyerGuide[] = [
   },
 
   {
+    slug: "buying-imported-food-ingredients-in-india",
+    name: "Buying imported food ingredients in India",
+    topic: "Buying chemicals",
+    h1: "Buying imported food ingredients and chemicals in India: importer, trader or distributor?",
+    lead: "How imported food ingredients and food-grade chemicals reach Indian manufacturers, who you can buy them from, and what to check before you approve a grade.",
+    title: "Buying Imported Food Ingredients in India | Importer vs Trader",
+    description:
+      "How to buy imported food ingredients and food-grade chemicals in India: importer vs trader vs distributor, country of origin, FSSAI import clearance, labels and COAs.",
+    keywords:
+      "imported food ingredients India, food ingredient importer India, food chemical importer India, chemical importer Delhi, imported food chemicals supplier, importer vs trader, food ingredients trader India, buy imported food ingredients in bulk, country of origin food ingredients, FSSAI import clearance, Manvanta Essentials",
+    answer:
+      "Imported food ingredients reach Indian manufacturers through importers, who bring the material in and clear it with FSSAI at the port, and through traders and distributors, who buy from importers and producers and supply smaller lots. Whoever you buy from should state the country of origin, the grade and pass on the producer's specification and batch COA.",
+    table: {
+      caption: "Importer, trader and distributor compared for imported food ingredients",
+      head: ["", "Importer", "Trader or dealer", "Distributor"],
+      rows: [
+        ["What they do", "Bring material into India and clear it at the port", "Buy from importers and producers and resell", "Hold stock of set brands or lines for a region"],
+        ["Typical order size", "Container loads or large lots", "Bulk or regular smaller lots", "Bulk or regular lots"],
+        ["Range", "Products they import", "Many products from several sources", "Usually set brands"],
+        ["Best for", "Very large, steady volumes", "Several grades from one contact", "Steady supply of one brand"],
+        ["What to ask for", "Specification, COA, origin", "Specification, COA, origin", "Specification, COA, origin"],
+      ],
+    },
+    sections: [
+      {
+        title: "What to check on any imported grade",
+        paras: [
+          "Country of origin: it should be stated clearly on the quotation and the documents, and stay the same from batch to batch unless you are told in advance.",
+          "Documents: the producer's specification sheet before you approve the grade, and a certificate of analysis (COA) for each batch with a batch number that matches the bag.",
+          "Labels: imported food sold in India carries the importer's name and address and FSSAI licence details on the pack, alongside the producer's own label.",
+          "Packing: original sealed packing keeps the batch details and the producer's label intact, so the material can be traced back.",
+        ],
+      },
+      {
+        title: "Imported or Indian-made: which should you choose?",
+        paras: [
+          "Some ingredients are made in India in good quality and volume; for others, specific grades come mainly from producers abroad. The right choice depends on the specification your product needs, not the label on the bag.",
+          "Start from your technical parameters, compare the grades that meet them, and run a trial batch before approving a source for regular supply.",
+        ],
+      },
+      {
+        title: "How Manvanta Essentials works",
+        paras: [
+          "Manvanta Essentials is a Delhi-based B2B supplier, trader and dealer of food ingredients and food-grade chemicals, not a manufacturer. Our catalogue includes both imported and Indian-made grades, and the country of origin is stated for every product. We share the specification sheet and batch COA with every dispatch and supply businesses across India only.",
+        ],
+      },
+    ],
+    grades: [
+      ["gums", /Locust|Xanthan|Pectin/],
+      ["dairy-ingredients", /WPC|WPI/],
+      ["cocoa-powder", /./],
+    ],
+    faqs: [
+      {
+        q: "What is the difference between a food ingredient importer and a trader?",
+        a: "An importer brings the material into India and clears it with FSSAI at the port, usually in large lots. A trader or dealer buys from importers and producers and supplies many products in smaller, regular lots through one contact.",
+      },
+      {
+        q: "How do I know where an imported ingredient was made?",
+        a: "Ask for the country of origin in writing. It should appear on the quotation, the producer's specification and COA, and the producer's label on the original sealed pack.",
+      },
+      {
+        q: "Does Manvanta Essentials supply imported food ingredients?",
+        a: "Yes. Manvanta Essentials supplies imported and Indian-made food ingredients and food-grade chemicals to businesses across India, and states the country of origin for every grade in its catalogue.",
+      },
+      {
+        q: "Is Manvanta Essentials an importer or a manufacturer?",
+        a: "Manvanta Essentials is a supplier, trader and dealer based in Delhi, not a manufacturer. It sources from producers in India and abroad.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["how-to-choose-a-reliable-chemical-supplier", "how-to-read-a-coa", "food-grade-vs-industrial-grade-chemicals"],
+  },
+
+  {
     slug: "food-grade-vs-industrial-grade-chemicals",
     name: "Food grade vs industrial grade chemicals",
     topic: "Buying chemicals",
@@ -1196,6 +1271,8 @@ export const GUIDE_ALIASES: Record<string, string> = {
   "citric-acid-vs-lactic-acid": "food-acids-compared",
   "tcp-vs-dcp": "stpp-vs-tcp-vs-dcp",
   "food-phosphates": "stpp-vs-tcp-vs-dcp",
+  "imported-food-ingredients": "buying-imported-food-ingredients-in-india",
+  "food-ingredient-importer-vs-trader": "buying-imported-food-ingredients-in-india",
 };
 
 export const guideAliasRules = (): [string, string][] =>

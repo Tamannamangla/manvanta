@@ -19,6 +19,11 @@ User-agent: Applebot-Extended
 User-agent: Bingbot
 User-agent: CCBot
 User-agent: Meta-ExternalAgent
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: Amazonbot
+User-agent: YouBot
+User-agent: cohere-ai
 Allow: /
 Disallow: /admin
 Disallow: /auth/

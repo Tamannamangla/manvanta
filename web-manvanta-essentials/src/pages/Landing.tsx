@@ -247,7 +247,7 @@ export default function Landing() {
           action={
             <Link to="/why-manvanta" className="group inline-flex">
               <LineLink>
-                Our 10 commitments <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                Our 7 commitments <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </LineLink>
             </Link>
           }

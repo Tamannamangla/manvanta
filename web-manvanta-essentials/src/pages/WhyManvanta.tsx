@@ -5,20 +5,14 @@ import { PAGE_META } from "@/data/seoPages";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  BadgeCheck,
-  CalendarCheck,
   ClipboardList,
-  Coins,
   FileCheck2,
-  FileSearch,
   FileText,
   Handshake,
   Headset,
   MapPin,
   Microscope,
   Package,
-  Scale,
-  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/motion";
@@ -29,16 +23,13 @@ import { ALL_ITEMS } from "@/data/products";
 import { cn } from "@/lib/utils";
 
 const ICONS: LucideIcon[] = [
-  BadgeCheck,
-  Workflow,
-  Coins,
-  FileSearch,
-  CalendarCheck,
-  Headset,
-  ClipboardList,
-  Scale,
-  Handshake,
   Microscope,
+  FileCheck2,
+  FileText,
+  Headset,
+  MapPin,
+  Package,
+  Handshake,
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -194,7 +185,7 @@ function Standards() {
         index="01"
         label="The standards"
         id="std-title"
-        title="Ten commitments behind every order"
+        title="Seven commitments behind every order"
         intro="Select a commitment to see what it means in practice when you buy from us."
       />
 
@@ -292,7 +283,11 @@ function Standards() {
             </AnimatePresence>
 
             {/* Progress rail */}
-            <div className="grid grid-cols-10 gap-px border-t border-rule bg-rule" aria-hidden>
+            <div
+              className="grid gap-px border-t border-rule bg-rule"
+              style={{ gridTemplateColumns: `repeat(${PROMISES.length}, minmax(0, 1fr))` }}
+              aria-hidden
+            >
               {PROMISES.map((_, i) => (
                 <span key={i} className={cn("h-1.5 transition-colors duration-300", i <= active ? "bg-primary" : "bg-paper")} />
               ))}

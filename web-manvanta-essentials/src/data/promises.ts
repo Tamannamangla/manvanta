@@ -1,9 +1,9 @@
 /**
- * The ten promises behind every order. Shared by the Why Manvanta page and the PDF catalogue.
+ * The seven commitments behind every order. Shared by the Why Manvanta page and the PDF catalogue.
  * `bold` lists phrases inside `text` that are emphasised on the website.
  * `detail` is the short extra line revealed when a card is tapped.
  */
-export interface Promise10 {
+export interface Commitment {
   title: string;
   text: string;
   bold: string[];
@@ -11,67 +11,49 @@ export interface Promise10 {
   feature?: boolean;
 }
 
-export const PROMISES: Promise10[] = [
+export const PROMISES: Commitment[] = [
   {
-    title: "Quality Commitment",
-    text: "We prioritise sourcing materials that meet customer specifications and agreed quality standards.",
-    bold: ["customer specifications", "agreed quality standards"],
-    detail: "Specification sheets and COAs are shared with every order.",
+    title: "Specification-first sourcing",
+    text: "We only quote grades that match the technical parameters you give us. If we cannot meet the spec, we say so immediately.",
+    bold: ["match the technical parameters", "we say so immediately"],
+    detail: "Send your specification and target parameters, and we quote only grades that meet them.",
     feature: true,
   },
   {
-    title: "Supply Chain Reliability",
-    text: "We focus on dependable sourcing, organised logistics and timely coordination to support uninterrupted operations.",
-    bold: ["uninterrupted operations"],
-    detail: "Every grade comes from an established, documented source with a known country of origin.",
+    title: "Full documentation with every dispatch",
+    text: "Specification sheet and batch COA travel with the material. No exceptions.",
+    bold: ["batch COA", "No exceptions"],
+    detail: "Documents are shared before dispatch and travel with every consignment.",
   },
   {
-    title: "Competitive Pricing",
-    text: "We strive to offer commercially competitive rates through efficient sourcing and supplier relationships.",
-    bold: ["commercially competitive rates"],
-    detail: "Every quote is prepared for your volume and delivery location in India.",
+    title: "Clear commercial terms in writing",
+    text: "Price, lead time, payment terms and delivery location are confirmed before you place the order.",
+    bold: ["confirmed before you place the order"],
+    detail: "Your quotation states every term in writing, so nothing is left to sort out later.",
   },
   {
-    title: "Transparent Transactions",
-    text: "We believe in honest communication, clear commercial terms and transparent business practices.",
-    bold: ["clear commercial terms"],
-    detail: "Price, lead time and terms are confirmed in writing before dispatch.",
+    title: "Single point of contact",
+    text: "One person handles your enquiry through to delivery coordination. You do not get bounced between departments.",
+    bold: ["One person", "through to delivery coordination"],
+    detail: "The same person answers from your first quotation to the delivered order.",
   },
   {
-    title: "Timely Delivery",
-    text: "We are committed to coordinating deliveries according to mutually agreed schedules and customer requirements.",
-    bold: ["mutually agreed schedules"],
-    detail: "Delivery dates are agreed upfront, and you are kept updated until the order arrives.",
+    title: "Known origin on every grade",
+    text: "Country of origin is stated for every product in the catalogue. We do not hide where the material comes from.",
+    bold: ["Country of origin is stated"],
+    detail: "You can check the origin on any product page, or ask us and we will confirm it in writing.",
   },
   {
-    title: "Customer-Centric Approach",
-    text: "We put customer requirements first through responsive communication and personalised business support.",
-    bold: ["customer requirements first"],
-    detail: "One point of contact handles your enquiry from first quote to delivery.",
+    title: "Delivery coordination, not just \u201cex-godown\u201d",
+    text: "We arrange and track delivery to your plant anywhere in India and keep you updated until the material arrives.",
+    bold: ["anywhere in India", "until the material arrives"],
+    detail: "You get dispatch details and updates, and we stay on it until the material reaches your plant.",
   },
   {
-    title: "Procurement Efficiency",
-    text: "We simplify the sourcing process through structured procurement, supplier coordination and efficient order management.",
-    bold: ["simplify the sourcing process"],
-    detail: "Source several ingredient families through one supplier and one conversation.",
-  },
-  {
-    title: "Business Integrity",
-    text: "We conduct business with honesty, accountability and professionalism in every transaction.",
-    bold: ["honesty, accountability and professionalism"],
-    detail: "What we quote is what we deliver, with no hidden charges.",
-  },
-  {
-    title: "Long-Term Partnerships",
-    text: "We aim to build lasting business relationships based on mutual trust, consistent engagement and shared growth.",
-    bold: ["lasting business relationships"],
-    detail: "We plan ahead with regular customers so repeat orders stay consistent.",
-  },
-  {
-    title: "Specification-Driven Sourcing",
-    text: "We understand individual customer requirements and focus on sourcing materials that align with their technical and commercial needs.",
-    bold: ["technical and commercial needs"],
-    detail: "Share your application and target spec, and we will suggest grades that fit.",
+    title: "Honest \u201cno\u201d when needed",
+    text: "If the grade, volume or timeline is not realistic, we tell you early rather than over-promise.",
+    bold: ["we tell you early", "rather than over-promise"],
+    detail: "A clear no at the start is worth more than a yes that slips later.",
     feature: true,
   },
 ];

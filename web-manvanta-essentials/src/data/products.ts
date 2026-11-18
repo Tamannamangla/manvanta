@@ -218,6 +218,8 @@ export const CONTACT = {
   /** Structured parts for the saved contact (vCard). */
   addressParts: { street: "Kh. No. 152/1, Ground Floor, Budhpur, Bijapur", city: "Delhi", region: "Delhi", postcode: "110036" },
   mapsHref: "https://www.google.com/maps/search/?api=1&query=Budhpur%20Bijapur%2C%20Delhi%20110036",
+  /** Google Business Profile review link: opens the star-rating form directly. */
+  googleReviewHref: "https://g.page/r/CWLE3wAOG5dEECE/review",
   /** The official website, used on the catalogue, visiting card, QR codes and banner. */
   website: "manvantaessentials.com",
   websiteHref: "https://manvantaessentials.com",

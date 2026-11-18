@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CheckCircle2, Headset, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { CheckCircle2, Headset, Linkedin, Mail, MapPin, Phone, Star } from "lucide-react";
 import { CONTACT, getCategory, getItem, itemLabel } from "@/data/products";
 import { FullQuoteForm, type QuoteLine } from "@/components/QuoteForm";
 import { FloatingShapes, Reveal } from "@/components/motion";
@@ -96,6 +96,12 @@ export default function Contact() {
                 <Linkedin className="h-5 w-5 text-primary" aria-hidden />
                 <a href={CONTACT.linkedinHref} target="_blank" rel="noreferrer" className="hover:text-primary">
                   {CONTACT.linkedinLabel}
+                </a>
+              </p>
+              <p className="flex items-center gap-3 font-medium">
+                <Star className="h-5 w-5 text-leaf" aria-hidden />
+                <a href={CONTACT.googleReviewHref} target="_blank" rel="noreferrer" className="hover:text-primary">
+                  Rate us on Google
                 </a>
               </p>
               <p className="flex items-center gap-3 font-medium">

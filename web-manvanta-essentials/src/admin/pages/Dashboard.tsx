@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { ArrowUpRight, Clock, MailWarning } from "lucide-react";
+import { ArrowUpRight, Clock, MailWarning, MousePointerClick } from "lucide-react";
 import { toast } from "sonner";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -9,6 +9,14 @@ import { api, errorText } from "../api";
 import { useAdmin, useGuardedNavigate } from "../context";
 import { STATUSES, STATUS_LABEL, type Enquiry, type Status } from "../types";
 import { Empty, Loading, PageHeader, Panel, StatusBadge, timeAgo } from "../ui";
+
+interface ClarityRow {
+  label: string;
+  traffic: number;
+  dead: number;
+  rage: number;
+}
+type ClarityResult = { ok: true; fetchedAt: string; pages: ClarityRow[]; countries: ClarityRow[] } | { ok: false; error: string };
 
 interface DashboardData {
   products: number;
@@ -37,6 +45,22 @@ export default function Dashboard() {
     refetchInterval: 60_000,
   });
   const overdue = (waiting.data?.rows ?? []).filter((e) => Date.now() - e.created_at > 86_400_000);
+  // Microsoft Clarity insights, cached on the server for six hours (Clarity allows 10 calls a day).
+  const clarity = useQuery({
+    queryKey: ["admin", "clarity"],
+    queryFn: () => api<ClarityResult>("GET", "/admin/clarity"),
+    refetchInterval: 600_000,
+    retry: false,
+  });
+  const cl = clarity.data?.ok
+    ? {
+        sessions: clarity.data.pages.reduce((n, r) => n + r.traffic, 0),
+        dead: clarity.data.pages.reduce((n, r) => n + r.dead, 0),
+        rage: clarity.data.pages.reduce((n, r) => n + r.rage, 0),
+        pages: [...clarity.data.pages].sort((a, b) => b.rage + b.dead - (a.rage + a.dead)).slice(0, 5),
+        fetchedAt: clarity.data.fetchedAt,
+      }
+    : undefined;
   const health = useMemo(() => {
     const scored = state.products.map((p) => ({ p, ...completeness(p.data, p.data.detail) }));
     const live = scored.filter((s) => s.p.published);
@@ -191,6 +215,45 @@ export default function Dashboard() {
                   )}
                   <ExtLink href="https://lookerstudio.google.com/" label="Looker Studio" sub="Free dashboards over Analytics and Search Console" />
                 </div>
+              </Panel>
+
+              <Panel
+                title="Microsoft Clarity"
+                description="Visitor behaviour over the last 3 days. Updated at most every 6 hours."
+                actions={
+                  <a href="https://clarity.microsoft.com/" target="_blank" rel="noreferrer" className="text-[13px] font-semibold text-[#384959] underline-offset-4 hover:underline">
+                    Open Clarity
+                  </a>
+                }
+              >
+                {clarity.isLoading ? (
+                  <Loading />
+                ) : clarity.data && !clarity.data.ok ? (
+                  <p className="text-sm text-[#6A89A7]">Clarity data is not available right now ({clarity.data.error}). It usually appears within a day of the tracking starting.</p>
+                ) : cl && cl.sessions > 0 ? (
+                  <>
+                    <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-[#dbe6f1] bg-[#dbe6f1]">
+                      <Stat label="Sessions" value={cl.sessions} />
+                      <Stat label="Dead clicks" value={cl.dead} sub="Clicked nothing" />
+                      <Stat label="Rage clicks" value={cl.rage} sub="Rapid repeated clicks" />
+                    </div>
+                    {cl.pages.length > 0 && (
+                      <ul className="mt-4 -my-1 divide-y divide-[#eef3f8]">
+                        {cl.pages.map((p) => (
+                          <li key={p.label} className="flex items-center gap-3 py-2 text-sm">
+                            <MousePointerClick className="h-4 w-4 shrink-0 text-[#6A89A7]" />
+                            <span className="min-w-0 flex-1 truncate font-medium">{p.label}</span>
+                            <span className="shrink-0 text-[12.5px] text-[#6A89A7]">
+                              {p.traffic} visits{p.dead + p.rage > 0 ? ` · ${p.dead + p.rage} problem clicks` : ""}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-sm text-[#6A89A7]">No Clarity data in the last 3 days yet. Once the tracking tag has been live for a while, visitor behaviour appears here.</p>
+                )}
               </Panel>
             </div>
           </div>

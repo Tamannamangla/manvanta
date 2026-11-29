@@ -27,6 +27,8 @@ interface Env {
   EMAIL_FROM?: string;
   /** Optional inbox for Resend emails. Without a verified domain, Resend only delivers to the Resend account's own email. */
   ENQUIRY_EMAIL_TO?: string;
+  /** Microsoft Clarity Data Export API token (project env). Powers the dashboard's Clarity panel. */
+  CLARITY_API_TOKEN?: string;
 }
 
 // The project's id (EXPO_PUBLIC_PROJECT_ID): the audience of its sign-in tokens.
@@ -443,6 +445,55 @@ const EXPORT_COLUMNS: [string, (e: Enq) => unknown][] = [
   ["Email sent", (e) => e.email_status],
 ];
 
+// Microsoft Clarity (Data Export API). Clarity's response shape is not documented in detail, so
+// rows are parsed tolerantly: a row is an object (or array) holding a label plus metric numbers.
+interface ClarityRow {
+  label: string;
+  traffic: number;
+  dead: number;
+  rage: number;
+  scroll?: number;
+  engagement?: number;
+}
+type ClarityResult =
+  | { ok: true; fetchedAt: string; pages: ClarityRow[]; countries: ClarityRow[] }
+  | { ok: false; error: string };
+
+const num = (v: unknown): number => (typeof v === "number" && isFinite(v) ? v : typeof v === "string" && v !== "" && isFinite(+v) ? +v : 0);
+
+function clarityRows(data: unknown): ClarityRow[] {
+  const rows: unknown[] = Array.isArray(data)
+    ? data
+    : data && typeof data === "object"
+      ? (Object.values(data).find((v) => Array.isArray(v)) as unknown[] | undefined) ?? []
+      : [];
+  const pick = (o: Record<string, unknown>, re: RegExp): number | undefined => {
+    for (const [k, v] of Object.entries(o)) if (re.test(k) && v !== null && v !== "") return num(v);
+    return undefined;
+  };
+  return rows
+    .map((r): ClarityRow | null => {
+      if (Array.isArray(r)) return { label: String(r[0] ?? ""), traffic: num(r[1]), dead: num(r[2]), rage: num(r[3]) };
+      if (!r || typeof r !== "object") return null;
+      const o = r as Record<string, unknown>;
+      const label =
+        Object.entries(o)
+          .filter(([k, v]) => /url|dimension|name|country|device/i.test(k) && typeof v === "string" && v)
+          .map(([, v]) => v as string)[0] ?? "";
+      if (!label) return null;
+      return {
+        label,
+        traffic: pick(o, /traffic|session/i) ?? 0,
+        dead: pick(o, /dead/i) ?? 0,
+        rage: pick(o, /rage/i) ?? 0,
+        scroll: pick(o, /scroll/i),
+        engagement: pick(o, /engagement/i),
+      };
+    })
+    .filter((r): r is ClarityRow => !!r && !!r.label)
+    .sort((a, b) => b.traffic - a.traffic);
+}
+
 async function handleAdmin(request: Request, env: Env, url: URL, cors: Record<string, string>): Promise<Response> {
   const json = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
   const who = await identify(request, env, url);
@@ -454,6 +505,38 @@ async function handleAdmin(request: Request, env: Env, url: URL, cors: Record<st
   const query = Object.fromEntries(url.searchParams);
   const method = request.method;
   const canWrite = role !== "viewer";
+
+  // Microsoft Clarity insights, fetched from Clarity's Data Export API and cached in KV for six
+  // hours: Clarity allows only 10 API calls per project a day, and a failed refresh is retried at
+  // the earliest after 30 minutes.
+  if (path === "/admin/clarity" && method === "GET") {
+    const token = env.CLARITY_API_TOKEN?.trim();
+    if (!token) return json({ ok: false, error: "No Clarity API token is set on the server." });
+    const cached = await env.CACHE.get<ClarityResult>("clarity-insights", "json");
+    if (cached) return json(cached);
+    let result: ClarityResult;
+    try {
+      const get = async (dimension: string) => {
+        const u = new URL("https://www.clarity.ms/export-data/api/v1/project-live-insights");
+        u.searchParams.set("numOfDays", "3");
+        u.searchParams.set("dimension1", dimension);
+        const r = await fetch(u, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
+        if (!r.ok) throw new Error(`Clarity API returned ${r.status}${r.status === 429 ? " (daily limit reached, try again later)" : ""}`);
+        return (await r.json()) as unknown;
+      };
+      result = {
+        ok: true,
+        fetchedAt: new Date().toISOString(),
+        pages: clarityRows(await get("URL")),
+        countries: clarityRows(await get("Country/Region")),
+      };
+      await env.CACHE.put("clarity-insights", JSON.stringify(result), { expirationTtl: 6 * 3600 });
+    } catch (err) {
+      result = { ok: false, error: err instanceof Error ? err.message : String(err) };
+      await env.CACHE.put("clarity-insights", JSON.stringify(result), { expirationTtl: 1800 });
+    }
+    return json(result);
+  }
 
   // Enquiry email health and a test send through the exact path real enquiries use (owner only).
   if (path === "/admin/email-status" && method === "GET") {

@@ -90,6 +90,7 @@ export function EnquirySection() {
           email: get("email"),
           phone: get("phone"),
           city: get("city"),
+          _honey: get("_honey"),
           notes,
         },
         chosen,
@@ -186,6 +187,7 @@ export function EnquirySection() {
               </div>
             ) : (
               <form onSubmit={submit} className="rounded-md border border-rule bg-white p-6 md:p-8">
+                <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <fieldset>
                   <legend className="mb-2 text-sm font-semibold text-primary">I need</legend>
                   <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-rule bg-rule">

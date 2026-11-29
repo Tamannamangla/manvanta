@@ -193,7 +193,15 @@ export function SiteFooter() {
               manvantaessentials.com
             </a>
           </p>
-          <p>Supplying food businesses across India</p>
+          <p>
+            <Link to="/privacy-policy" className="normal-case hover:text-white">
+              Privacy policy
+            </Link>{" "}
+            ·{" "}
+            <Link to="/terms-of-business" className="normal-case hover:text-white">
+              Terms of business
+            </Link>
+          </p>
           <p>Business-to-business supply only</p>
         </div>
       </div>

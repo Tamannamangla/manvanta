@@ -104,6 +104,20 @@ export const PAGE_META = {
     path: "/about",
     keywords: [...BRAND_KEYWORDS, "about Manvanta Essentials", "Manthan Mangla", "food ingredient company Delhi", ...BASE_KEYWORDS.slice(1, 4)].join(", "),
   },
+  privacy: {
+    title: "Privacy Policy | Manvanta Essentials",
+    description:
+      "How Manvanta Essentials handles enquiry details: what we collect, what we never do with it, and your rights under India's DPDP Act, 2023.",
+    path: "/privacy-policy",
+    keywords: "Manvanta Essentials privacy policy",
+  },
+  terms: {
+    title: "Terms of Business | Manvanta Essentials",
+    description:
+      "How Manvanta Essentials works with business customers: quotations, orders, documents, delivery and payment, in plain language.",
+    path: "/terms-of-business",
+    keywords: "Manvanta Essentials terms of business",
+  },
   industries: {
     title: "Industries We Supply | Food Ingredients for Bakery, Dairy & More",
     description:

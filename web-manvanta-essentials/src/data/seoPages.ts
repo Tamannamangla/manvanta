@@ -42,7 +42,7 @@ const FOOTER = `<footer><p><strong>${CONTACT.brand}</strong>, trusted ingredient
 )}</p><p>Phone: ${link(CONTACT.phoneHref, CONTACT.phone)} · Email: ${link(`mailto:${CONTACT.email}`, CONTACT.email)} · ${link(
   SITE_URL,
   CONTACT.website,
-)}</p></footer>`;
+)}</p><p>${link("/privacy-policy", "Privacy policy")} · ${link("/terms-of-business", "Terms of business")}</p></footer>`;
 
 const familyLinks = () =>
   `<ul>${CATEGORIES.map((c) => `<li>${link(`/products/${c.slug}`, c.name)}: ${esc(c.summary)}</li>`).join("")}</ul>`;
@@ -87,6 +87,26 @@ export function prerenderPages(): PrerenderPage[] {
             .join("")}</ul>`,
       ).join("")}`,
       jsonLd: [crumbs([["Products", "/products"]])],
+    },
+    {
+      meta: PAGE_META.privacy,
+      body: `<h1>Privacy policy</h1><p>What Manvanta Essentials receives through this website, what we do with it, and your choices: ${link(
+        `mailto:${CONTACT.email}`,
+        CONTACT.email,
+      )}, ${link(CONTACT.phoneHref, CONTACT.phone)}.</p>
+<h2>What we collect</h2><ul><li>Enquiry details you give us: name, company, phone, email, delivery city, products, quantities, message and attachments.</li><li>How you reached us: the page you sent from and, where shared, the site or search that brought you here.</li><li>Website usage data from Google Analytics 4 on public pages, which does not identify you by name.</li></ul>
+<h2>What we do with it</h2><p>To reply with a quotation and documents, to keep a record of enquiries and orders, and to improve the website. We never sell or rent your details, and never use them for advertising. Enquiries are stored in our private admin panel and emailed to our founder; nothing you send is shown publicly.</p>
+<h2>Cookies</h2><p>The only cookie the website sets is the analytics cookie from Google Analytics 4, on public pages. You can block it in your browser without losing any part of the site.</p>
+<h2>Your choices</h2><p>Under the Digital Personal Data Protection Act, 2023, you can ask us to show, correct or erase the details we hold about you: email us and we will act within a reasonable time.</p>`,
+    },
+    {
+      meta: PAGE_META.terms,
+      body: `<h1>Terms of business</h1><p>How Manvanta Essentials works with business customers. A summary — the quotation and invoice agreed for your order apply where they say something different.</p>
+<h2>Who we supply</h2><p>Businesses only, within India. We do not sell to consumers and do not export. We are an independent supplier and dealer, not the manufacturer and not an authorised representative of any producer unless a page says otherwise.</p>
+<h2>Prices and quotations</h2><ul><li>Prices are given by quotation only; nothing on this website is an offer at a fixed price.</li><li>A quotation states the price, quantity, packaging, lead time and how long it stands. Freight and delivery charges are confirmed for your delivery city.</li></ul>
+<h2>Orders, delivery and documents</h2><p>An order exists once confirmed in writing. Specification sheets accompany quotations on request and a certificate of analysis is provided with the goods as quoted. If anything about a delivery is not right, contact us promptly and we will put it right.</p>
+<h2>Payment</h2><p>Payment terms and any advance are as stated on the quotation and invoice.</p>
+<h2>Product information</h2><p>Descriptions, origins and applications are given in good faith from our producers' information. You remain responsible for confirming a grade suits your recipe, process and legal requirements. Brand names of the products we supply belong to their owners.</p>`,
     },
     {
       meta: PAGE_META.why,
@@ -501,6 +521,8 @@ ${SECTORS.map((l) => `- [${l.name}](${SITE_URL}/${l.slug}): ${md(l.lead)}`).join
 - [Why Manvanta](${SITE_URL}/why-manvanta): purity, transparent pricing, technical documents, timely supply
 - [About](${SITE_URL}/about): company values and founder
 - [Contact and quotations](${SITE_URL}/contact): request a quotation, technical documents or regular supply
+- [Privacy policy](${SITE_URL}/privacy-policy): what enquiry details are collected and how they are used
+- [Terms of business](${SITE_URL}/terms-of-business): quotations, orders, documents and delivery in plain language
 
 ## Product families
 

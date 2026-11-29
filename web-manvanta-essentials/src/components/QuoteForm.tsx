@@ -222,7 +222,10 @@ export function QuickQuote({ category, initial, id }: { category: Category; init
     if (status === "sending") return;
     setStatus("sending");
     try {
-      await sendQuote({ city, phone, company, email: email.trim() }, [{ slug, qty }]);
+      const fd = new FormData(e.currentTarget as HTMLFormElement);
+      await sendQuote({ city, phone, company, email: email.trim(), _honey: String(fd.get("_honey") ?? "") }, [
+        { slug, qty },
+      ]);
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -257,6 +260,7 @@ export function QuickQuote({ category, initial, id }: { category: Category; init
       className="rounded-3xl bg-primary p-7 text-white shadow-[0_30px_60px_-30px_hsl(210_23%_20%/0.7)]"
     >
       <h2 className="text-3xl font-extrabold">Request a quote</h2>
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <label className="mt-6 block text-sm font-semibold" htmlFor="qq-item">
         Product
       </label>
@@ -407,6 +411,7 @@ export function FullQuoteForm({ lines, setLines }: { lines: QuoteLine[]; setLine
       <h2 id="quote-title" className="text-2xl font-extrabold text-primary md:text-3xl">
         Your details
       </h2>
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         {[
           { id: "company", label: "Company name", type: "text", ac: "organization" },

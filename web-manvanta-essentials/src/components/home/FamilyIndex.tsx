@@ -19,7 +19,7 @@ export function FamilyIndex() {
         label="Product families"
         id="families-title"
         title="What we supply"
-        intro="Ten ingredient families, each with grades of known origin. Open a family to compare its grades by application."
+        intro="Thirteen ingredient families, each with grades of known origin. Open a family to compare its grades by application."
         action={
           <Link to="/products" className="group inline-flex">
             <LineLink>

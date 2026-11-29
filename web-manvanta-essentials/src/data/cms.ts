@@ -31,6 +31,12 @@ export interface LandingOverride {
 export interface SiteSettings {
   /** Google Analytics 4 Measurement ID, e.g. G-XXXXXXXXXX. Public pages only. */
   ga4?: string;
+  /** Google Tag Manager container ID, e.g. GTM-XXXXXX. Public pages only. */
+  gtm?: string;
+  /** Microsoft Clarity project ID (clarity.microsoft.com). Public pages only. */
+  clarity?: string;
+  /** Bing Webmaster verification code (the msvalidate.01 meta content). */
+  bing?: string;
   contact?: { phone?: string; email?: string; addressLine1?: string; addressLine2?: string; reply?: string };
 }
 

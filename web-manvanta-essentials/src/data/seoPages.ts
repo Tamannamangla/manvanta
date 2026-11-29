@@ -596,6 +596,7 @@ export function renderHtml(template: string, page: PrerenderPage, appHtml?: stri
   const url = `${SITE_URL}${m.path === "/" ? "/" : m.path}`;
   const canonical = m.canonical ? (m.canonical.startsWith("/") ? `${SITE_URL}${m.canonical}` : m.canonical) : url;
   const ga = gaSnippet();
+  const bing = bingMetaTag();
   const head = [
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
@@ -606,7 +607,9 @@ export function renderHtml(template: string, page: PrerenderPage, appHtml?: stri
     `<meta property="og:url" content="${url}" />`,
     // Lets the browser app check that this ready-made page belongs to the address being opened.
     `<meta name="prerender-path" content="${esc(m.path)}" />`,
+    ...(bing ? [bing] : []),
     ...(ga ? [ga] : []),
+    ...[gtmSnippet(), claritySnippet()].filter(Boolean),
     // The homepage hero photo is the largest element; let the browser fetch it before the app starts.
     ...(page.meta.path === "/" && HERO_ITEMS[0]
       ? [`<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="${imageOf(HERO_ITEMS[0])}" />`]
@@ -638,6 +641,26 @@ export function gaSnippet(): string {
   const id = SITE.settings.ga4?.trim();
   if (!id || !/^G-[A-Z0-9]{4,}$/.test(id)) return "";
   return `<script>if(location.pathname.indexOf("/admin")!==0&&location.pathname.indexOf("/auth/")!==0){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${id}");addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
+}
+
+/** Google Tag Manager, from the admin's Settings. Public pages only, loaded after the page paints. */
+export function gtmSnippet(): string {
+  const id = SITE.settings.gtm?.trim().toUpperCase();
+  if (!id || !/^GTM-[A-Z0-9]{4,}$/.test(id)) return "";
+  return `<script>if(location.pathname.indexOf("/admin")!==0&&location.pathname.indexOf("/auth/")!==0){window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
+}
+
+/** Microsoft Clarity (heatmaps and recordings), from the admin's Settings. Public pages only. */
+export function claritySnippet(): string {
+  const id = SITE.settings.clarity?.trim().toLowerCase();
+  if (!id || !/^[a-z0-9]{6,24}$/.test(id)) return "";
+  return `<script>if(location.pathname.indexOf("/admin")!==0&&location.pathname.indexOf("/auth/")!==0){addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.clarity.ms/tag/${id}";document.head.appendChild(s)},1600)})}</script>`;
+}
+
+/** Bing Webmaster verification meta tag, from the admin's Settings. Empty when no code is set. */
+export function bingMetaTag(): string {
+  const code = SITE.settings.bing?.trim();
+  return code && /^[A-Za-z0-9+/=]{8,120}$/.test(code) ? `<meta name="msvalidate.01" content="${esc(code)}" />` : "";
 }
 
 /** Business details edited in Settings also update the structured data in the page template. */

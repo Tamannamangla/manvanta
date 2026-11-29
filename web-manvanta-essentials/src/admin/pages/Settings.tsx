@@ -11,10 +11,13 @@ import { useAdmin, useUnsaved } from "../context";
 import { Field, PageHeader, Panel } from "../ui";
 import EmailPanel from "./EmailPanel";
 
-type Form = { ga4: string; phone: string; email: string; addressLine1: string; addressLine2: string; reply: string };
+type Form = { ga4: string; gtm: string; clarity: string; bing: string; phone: string; email: string; addressLine1: string; addressLine2: string; reply: string };
 
 const fromSettings = (s: SiteSettings): Form => ({
   ga4: s.ga4 ?? "",
+  gtm: s.gtm ?? "",
+  clarity: s.clarity ?? "",
+  bing: s.bing ?? "",
   phone: s.contact?.phone ?? "",
   email: s.contact?.email ?? "",
   addressLine1: s.contact?.addressLine1 ?? "",
@@ -32,16 +35,25 @@ export default function Settings() {
   const set = (k: keyof Form, v: string) => setF((x) => ({ ...x, [k]: v }));
   const disabled = !isOwner;
   const gaValid = !f.ga4.trim() || /^G-[A-Z0-9]{4,16}$/i.test(f.ga4.trim());
+  const gtmValid = !f.gtm.trim() || /^GTM-[A-Z0-9]{4,16}$/i.test(f.gtm.trim());
+  const clarityValid = !f.clarity.trim() || /^[a-z0-9]{6,24}$/i.test(f.clarity.trim());
+  const bingValid = !f.bing.trim() || (/^[A-Za-z0-9+/=]{8,120}$/.test(f.bing.trim()) && !/\s/.test(f.bing.trim()));
   const defaults = { phone: CONTACT.phone, email: CONTACT.email, addressLine1: CONTACT.addressLines[0], addressLine2: CONTACT.addressLines[1], reply: CONTACT.reply };
 
   const save = async () => {
     if (!!f.addressLine1.trim() !== !!f.addressLine2.trim()) return toast.error("Fill in both address lines, or leave both empty.");
     if (!gaValid) return toast.error("The Measurement ID looks like G-XXXXXXXXXX.");
+    if (!gtmValid) return toast.error("The Tag Manager ID looks like GTM-XXXXXX.");
+    if (!clarityValid) return toast.error("The Clarity ID is the short code shown by clarity.microsoft.com.");
+    if (!bingValid) return toast.error("The Bing verification code is one long code with no spaces, from Bing Webmaster Tools.");
     setSaving(true);
     try {
       const t = (v: string) => v.trim();
       await api("PUT", "/admin/settings", {
         ga4: t(f.ga4).toUpperCase(),
+        gtm: t(f.gtm).toUpperCase(),
+        clarity: t(f.clarity).toLowerCase(),
+        bing: t(f.bing),
         contact: { phone: t(f.phone), email: t(f.email), addressLine1: t(f.addressLine1), addressLine2: t(f.addressLine2), reply: t(f.reply) },
       });
       await refresh();
@@ -54,6 +66,7 @@ export default function Settings() {
   };
 
   const ga = f.ga4.trim().toUpperCase();
+  const clarity = f.clarity.trim().toLowerCase();
 
   return (
     <>
@@ -86,6 +99,45 @@ export default function Settings() {
               "Analytics is off."
             )}
           </p>
+        </Panel>
+
+        <Panel title="Other tracking tools" description="All optional. Each loads on public pages only, never on the admin, and only after the page has finished loading.">
+          <div className="grid gap-4">
+            <Field
+              label="Google Tag Manager container ID"
+              hint={gtmValid ? "Only needed if you plan to manage marketing tags later. Leave empty otherwise." : <span className="text-[#b4232a]">Should look like GTM-XXXXXX</span>}
+            >
+              <Input value={f.gtm} disabled={disabled} onChange={(e) => set("gtm", e.target.value)} placeholder="GTM-XXXXXX" className="font-mono uppercase" />
+            </Field>
+            <Field
+              label="Microsoft Clarity project ID"
+              hint={
+                clarityValid ? (
+                  clarity ? (
+                    <>Heatmaps and recordings at{" "}<a className="underline" href="https://clarity.microsoft.com/" target="_blank" rel="noreferrer">clarity.microsoft.com</a>.</>
+                  ) : (
+                    "Free heatmaps and visitor recordings. Create a project at clarity.microsoft.com and paste its ID here."
+                  )
+                ) : (
+                  <span className="text-[#b4232a]">The ID is the short code shown by clarity.microsoft.com</span>
+                )
+              }
+            >
+              <Input value={f.clarity} disabled={disabled} onChange={(e) => set("clarity", e.target.value)} placeholder="abcdefghij" className="font-mono" />
+            </Field>
+            <Field
+              label="Bing Webmaster verification code"
+              hint={
+                bingValid ? (
+                  "Verifies the site in Bing Webmaster Tools (which also covers DuckDuckGo). Easiest: in Bing Webmaster, choose Import from Google Search Console, or paste the content of its msvalidate.01 tag."
+                ) : (
+                  <span className="text-[#b4232a]">One long code with no spaces, from Bing Webmaster Tools</span>
+                )
+              }
+            >
+              <Input value={f.bing} disabled={disabled} onChange={(e) => set("bing", e.target.value)} placeholder="Paste the msvalidate.01 content" className="font-mono" />
+            </Field>
+          </div>
         </Panel>
 
         {isOwner && <EmailPanel />}

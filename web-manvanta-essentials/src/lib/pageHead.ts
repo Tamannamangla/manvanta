@@ -1,5 +1,5 @@
 import { prerenderPages, type PrerenderPage } from "@/data/seoPages";
-import { withSeo } from "@/data/cms";
+import { SITE, withSeo } from "@/data/cms";
 import { mediaUrl } from "@/data/productImages";
 import { SITE_URL } from "@/data/pageMeta";
 import { seo } from "@/lib/seo";
@@ -36,6 +36,7 @@ export function pageHead(path: string): { meta: Array<Record<string, string>>; s
         { title: m.title, description: m.description, ...(img ? { image: img } : {}) },
       ).meta,
       ...(m.keywords ? [{ name: "keywords", content: m.keywords }] : []),
+      ...(SITE.settings.bing?.trim() ? [{ name: "msvalidate.01", content: SITE.settings.bing.trim() }] : []),
       { name: "robots", content: m.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1" },
     ],
     scripts: (page?.jsonLd ?? []).map((j) => ({

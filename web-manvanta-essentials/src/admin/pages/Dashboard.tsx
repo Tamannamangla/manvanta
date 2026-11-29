@@ -186,6 +186,10 @@ export default function Dashboard() {
                 <div className="grid gap-2">
                   <ExtLink href="https://analytics.google.com/analytics/web/" label="Google Analytics 4" sub={ga ? `Measurement ID ${ga}` : "No ID set yet (Settings)"} />
                   <ExtLink href="https://search.google.com/search-console?resource_id=sc-domain%3Amanvantaessentials.com" label="Search Console" sub="Searches, clicks and indexing" />
+                  {state.site.settings.clarity?.trim() && (
+                    <ExtLink href="https://clarity.microsoft.com/" label="Microsoft Clarity" sub="Heatmaps and visitor recordings" />
+                  )}
+                  <ExtLink href="https://lookerstudio.google.com/" label="Looker Studio" sub="Free dashboards over Analytics and Search Console" />
                 </div>
               </Panel>
             </div>

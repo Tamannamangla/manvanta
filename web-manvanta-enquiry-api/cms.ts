@@ -249,6 +249,12 @@ function cleanSettings(raw: unknown): Json {
   const o = obj(raw);
   const ga4 = str(o.ga4, 20, "Measurement ID").toUpperCase();
   if (ga4 && !/^G-[A-Z0-9]{4,16}$/.test(ga4)) throw new Bad("The Measurement ID looks like G-XXXXXXXXXX");
+  const gtm = str(o.gtm, 20, "Tag Manager ID").toUpperCase();
+  if (gtm && !/^GTM-[A-Z0-9]{4,16}$/.test(gtm)) throw new Bad("The Tag Manager ID looks like GTM-XXXXXX");
+  const clarity = str(o.clarity, 24, "Clarity ID").toLowerCase();
+  if (clarity && !/^[a-z0-9]{6,24}$/.test(clarity)) throw new Bad("The Clarity ID is the short code shown by clarity.microsoft.com");
+  const bing = str(o.bing, 120, "Bing verification code");
+  if (bing && !/^[A-Za-z0-9+/=]+$/.test(bing)) throw new Bad("The Bing verification code is the content Bing Webmaster gives for the msvalidate.01 tag");
   const c = obj(o.contact);
   const email = str(c.email, 160, "Email");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Bad("Email address is not valid");
@@ -259,7 +265,7 @@ function cleanSettings(raw: unknown): Json {
     addressLine2: str(c.addressLine2, 160, "Address line 2"),
     reply: str(c.reply, 160, "Reply time"),
   });
-  return drop({ ga4, contact: Object.keys(contact).length ? contact : undefined });
+  return drop({ ga4, gtm, clarity, bing, contact: Object.keys(contact).length ? contact : undefined });
 }
 
 const typeFromSubject = (subject: string) =>

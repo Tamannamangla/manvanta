@@ -679,4 +679,55 @@ export const INDUSTRIES: Landing[] = [
     ],
     related: ["industries/beverages", "industries/food-processing", "industries/confectionery"],
   }),
+
+  industry({
+    slug: "industries/cosmetics-personal-care",
+    name: "Cosmetics & Personal Care",
+    eyebrow: "Industry · Cosmetics and personal care",
+    h1: "Raw materials for cosmetics and personal care makers in India",
+    lead: "Glycerine, sorbitol, propylene glycol, xanthan gum, HPMC, food acids, cocoa butter, MCT oil, calcium carbonate and starches for cream, lotion, toothpaste, soap and hair care makers.",
+    title: "Cosmetic Raw Materials Supplier India | Glycerine, Sorbitol, Gums",
+    description:
+      "Raw materials for cosmetics, toothpaste and personal care makers across India: glycerine, sorbitol, propylene glycol, xanthan, HPMC, citric and lactic acid, cocoa butter and MCT oil.",
+    keywords:
+      "cosmetic raw materials supplier India, cosmetic raw material supplier Delhi, personal care raw materials, glycerine supplier for cosmetics, sorbitol supplier for toothpaste, propylene glycol supplier, xanthan gum for cosmetics, HPMC supplier, cocoa butter supplier, MCT oil supplier, toothpaste raw materials, soap raw materials, Manvanta Essentials",
+    overviewTitle: "Materials cosmetic and personal care makers buy from us",
+    intro: [
+      "Many creams, lotions, gels, toothpastes and soaps are built on materials that are also used in food and pharma: humectants such as glycerine and sorbitol, thickeners such as xanthan gum and HPMC, acids to set the pH, and butters and oils for a soft feel.",
+      "Manvanta Essentials supplies these in the grade stated on each product page (food grade, or IP, BP or USP where marked); we do not sell a separately labelled cosmetic grade. Specifications and certificates of analysis are shared on request so your quality team can approve each grade.",
+    ],
+    sections: [
+      pick("Humectants and solvents", "Glycerine and propylene glycol to hold moisture and dissolve actives.", "food-additives", { name: /Glycerine|Propylene/ }),
+      pick("Sorbitol", "Sorbitol, a humectant and base in toothpaste and creams, in food and IP grade.", "polyols", { name: /Sorbitol/ }),
+      pick("Thickeners and gelling agents", "Xanthan gum, HPMC, methylcellulose and sodium CMC for gels, washes, shampoos and toothpaste.", "gums", { name: /Xanthan|HPMC|Methylcellulose|CMC/ }),
+      pick("Acids and preservatives", "Citric and lactic acid to adjust pH, and sodium benzoate and potassium sorbate for low-pH products.", "acids-preservatives", { name: /Citric|Lactic|Benzoate|Potassium Sorbate/ }),
+      pick("Butters and oils", "Natural cocoa butter for lip balms and body butters.", "cocoa-powder", { name: /Cocoa Butter/ }),
+      pick("Emollient oils", "MCT oil, a light, clear emollient and carrier oil.", "fatty-esters", { name: /MCT/ }),
+      pick("Powders and fillers", "Calcium carbonate for toothpaste and powders.", "food-additives", { name: /Calcium Carbonate/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Creams and lotions", text: "Glycerine, propylene glycol, xanthan gum, MCT oil and cocoa butter." },
+      { name: "Toothpaste and oral care", text: "Sorbitol, glycerine, sodium CMC and calcium carbonate." },
+      { name: "Face washes, gels and shampoos", text: "Xanthan gum, HPMC, citric and lactic acid." },
+      { name: "Lip balms and body butters", text: "Natural cocoa butter and MCT oil." },
+      { name: "Soaps", text: "Glycerine and sorbitol." },
+    ],
+    faqs: [
+      {
+        q: "Do you supply cosmetic-grade raw materials?",
+        a: "We supply food-grade and, where marked, IP, BP or USP-grade materials that cosmetic makers commonly use. We do not sell a separately labelled cosmetic grade; your quality team should approve each grade from its specification.",
+      },
+      {
+        q: "Can food-grade glycerine be used in cosmetics?",
+        a: "Food-grade and IP-grade glycerine are widely used in creams, lotions, soaps and toothpaste. Confirm the specification meets your product's requirements and the relevant rules and standards.",
+      },
+      {
+        q: "Which rules apply to cosmetics in India?",
+        a: "Cosmetics are regulated under the Drugs and Cosmetics Act, 1940 and the Cosmetics Rules, 2020, overseen by CDSCO, and many ingredients have BIS standards. Check them for your product.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/pharma", "industries/food-processing", "industries/plant-based"],
+  }),
 ];

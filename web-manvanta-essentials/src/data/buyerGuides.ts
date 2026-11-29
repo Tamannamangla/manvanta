@@ -8,7 +8,7 @@
 import { ALL_ITEMS } from "./products";
 import type { CatItem } from "./landingKit";
 
-export const GUIDES_UPDATED = "2026-11-14";
+export const GUIDES_UPDATED = "2026-11-30";
 export const GUIDES_AUTHOR = "Manthan Mangla";
 
 export interface BuyerGuide {
@@ -1204,6 +1204,692 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     ],
     related: ["food-grade-vs-industrial-grade-chemicals", "how-to-read-a-coa", "food-acids-compared"],
   },
+
+  // ---- Manufacturer guides: written for owners and production heads of small and large units ----
+
+  {
+    slug: "namkeen-preservatives-and-antioxidants",
+    name: "Preservatives and antioxidants for namkeen",
+    topic: "Manufacturer guides",
+    h1: "Which preservative is used in namkeen? Shelf life and rancidity for snack makers",
+    lead: "Why namkeen, bhujia and chips go stale, which antioxidants and processing aids snack makers use, and what else keeps every pack tasting fresh.",
+    title: "Preservative for Namkeen & Snacks | TBHQ, Shelf Life Guide",
+    description:
+      "Which preservative or antioxidant namkeen and snack makers use: why rancidity is the real problem, TBHQ (INS 319) and BHA (320), citric acid, anti-caking agents and packaging.",
+    keywords:
+      "preservative for namkeen, namkeen preservative, antioxidant for namkeen, TBHQ for namkeen, TBHQ for frying oil, how to increase shelf life of namkeen, namkeen rancidity, snacks shelf life, namkeen ke liye preservative, namkeen raw material supplier, bhujia ingredients, chips seasoning anti-caking, namkeen manufacturing raw materials India, snack ingredients supplier Delhi",
+    answer:
+      "Most namkeen does not need a classic preservative such as sodium benzoate, because it is dry and microbes struggle to grow. The real problem is rancidity: the fat taken up during frying oxidises and the snack tastes stale. Snack makers slow it with an antioxidant such as TBHQ (INS 319) or BHA (INS 320), well-kept frying oil and barrier, nitrogen-flushed packaging.",
+    table: {
+      caption: "Common namkeen shelf-life problems and what helps",
+      head: ["Problem", "Usual cause", "What helps"],
+      rows: [
+        ["Stale, rancid smell", "Oxidation of the frying oil and fat in the snack", "Antioxidants (TBHQ, BHA), citric acid, fresh oil, low-oxygen packs"],
+        ["Soft or soggy texture", "Moisture picked up after frying", "Cooling before packing, good seals, moisture-barrier film"],
+        ["Seasoning lumps and caking", "Humidity and fine powders sticking together", "Anti-caking agents such as silica (INS 551) or TCP (INS 341(iii))"],
+        ["Taste changes batch to batch", "Home-mixed seasonings and varying salt", "Ready seasoning blends, MSG, I+G, yeast extract"],
+        ["Colour fading", "Light and oxygen", "Annatto (INS 160b) or other permitted colours, light-proof packs"],
+        ["Mould on moist items", "Higher-moisture farsan, fillings and chutneys", "A permitted preservative such as a sorbate, where FSSAI allows it"],
+      ],
+    },
+    sections: [
+      {
+        title: "Rancidity, not microbes, decides namkeen shelf life",
+        paras: [
+          "Fried namkeen, bhujia, mixtures and chips are low in moisture, so bacteria and moulds find it hard to grow. What changes over the weeks is the fat: oxygen, light, heat and traces of metal break it down and give the stale, cardboard or rancid smell that customers notice first.",
+          "That is why snack makers talk about antioxidants rather than preservatives. A preservative such as sodium benzoate or potassium sorbate targets microbes and does little against rancidity.",
+        ],
+      },
+      {
+        title: "Antioxidants in frying oil and finished snacks",
+        paras: [
+          "TBHQ (INS 319) and BHA (INS 320) are the antioxidants most often used for frying oils and fats in snacks. TBHQ is known for holding up well at frying temperatures. Citric acid is often used alongside them because it binds the metal traces that speed up oxidation.",
+          "An antioxidant only slows oxidation; it cannot rescue oil that has already broken down. Filtering oil, topping it up with fresh oil and not overheating it matter just as much.",
+        ],
+      },
+      {
+        title: "Packaging and handling",
+        paras: [
+          "Metallised or other barrier films, nitrogen flushing and tight seals keep oxygen, light and moisture away from the snack. Cooling the product fully before packing stops condensation inside the pack.",
+          "Store seasonings and antioxidants sealed, in a cool and dry place, and use them in the order they arrive.",
+        ],
+      },
+      {
+        title: "Regulations in India",
+        paras: [
+          "FSSAI sets which antioxidants and preservatives are permitted in oils, fats and savoury snacks, and up to what level. Additives must be declared on the label by class and INS number, for example \"Antioxidant (INS 319)\". Check the current schedule for your product before finalising a formulation.",
+        ],
+      },
+    ],
+    grades: [
+      ["acids-preservatives", /TBHQ|Citric|Ascorbic/],
+      ["food-additives", /Silica|Tricalcium|Annatto/],
+      ["flavours", /Seasoning|Monosodium|I \+ G|Yeast Extract|Ethnic/],
+    ],
+    faqs: [
+      {
+        q: "Namkeen ke liye kaun sa preservative use hota hai?",
+        a: "For most dry, fried namkeen the main need is an antioxidant, not a preservative: TBHQ (INS 319) or BHA (INS 320) in the frying oil slows rancidity. Classic preservatives such as sodium benzoate are mainly for moist or acidic products. Permitted use and levels are set by FSSAI.",
+      },
+      {
+        q: "How can I increase the shelf life of namkeen?",
+        a: "Keep frying oil fresh and filtered, use a permitted antioxidant such as TBHQ, cool the product before packing, and pack in moisture- and oxygen-barrier film, ideally nitrogen-flushed. Validate the shelf life with your own storage trials.",
+      },
+      {
+        q: "Why does my namkeen smell rancid after a few weeks?",
+        a: "The fat in the snack is oxidising. Common causes are reused or overheated oil, no antioxidant, light or oxygen getting into the pack, and warm storage.",
+      },
+      {
+        q: "Is TBHQ allowed in India?",
+        a: "Yes. TBHQ (INS 319) is a permitted antioxidant in India for the foods and levels listed by FSSAI. Check the schedule for your product category.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["food-preservatives-list-ins-numbers", "sauce-and-ketchup-ingredients", "raw-materials-for-small-food-manufacturers"],
+  },
+
+  {
+    slug: "sauce-and-ketchup-ingredients",
+    name: "Ingredients for sauce and ketchup makers",
+    topic: "Manufacturer guides",
+    h1: "What ingredients do sauce and ketchup manufacturers need?",
+    lead: "The thickeners, acids, preservatives and flavour enhancers behind tomato ketchup, chilli and soy sauces, chutneys and pickles, and how each one is chosen.",
+    title: "Sauce & Ketchup Manufacturing Ingredients | Thickener, Preservative",
+    description:
+      "Ingredients for sauce and ketchup manufacturing: xanthan gum, guar and modified starch for body, acetic and citric acid, sodium benzoate (INS 211), MSG and caramel colour.",
+    keywords:
+      "ketchup manufacturing ingredients, sauce manufacturing raw materials, preservative for ketchup, preservative for sauce, thickener for sauce, xanthan gum for ketchup, modified starch for sauces, acetic acid for sauce, ketchup mein kaun sa preservative, sauce water separation, chilli sauce ingredients, soy sauce ingredients, pickle preservative, chutney thickener, sauce ingredients supplier India",
+    answer:
+      "Besides the tomato, chilli or fruit base, a sauce or ketchup line needs four groups of ingredients: a thickener (xanthan gum, guar gum or modified starch) for body and cling, an acid (acetic or citric) for taste and safety, a preservative suited to that acidity, usually sodium benzoate (INS 211), and, for some styles, flavour enhancers or caramel colour.",
+    table: {
+      caption: "Sauce and ketchup ingredients by job",
+      head: ["Job", "Common ingredients", "INS"],
+      rows: [
+        ["Thickening and cling", "Xanthan gum, guar gum, sodium CMC", "415, 412, 466"],
+        ["Body and gloss", "Modified starches", "14xx series"],
+        ["Acidity and tang", "Acetic, citric and lactic acid", "260, 330, 270"],
+        ["Preservation", "Sodium benzoate, potassium sorbate", "211, 202"],
+        ["Savoury taste", "MSG, I+G, yeast extract, soy sauce powder", "621, 635, –, –"],
+        ["Colour", "Caramel (burnt sugar)", "150 series"],
+      ],
+    },
+    sections: [
+      {
+        title: "Getting viscosity that holds",
+        paras: [
+          "Xanthan gum keeps its thickness through heat, acid and salt, which is why it is the usual choice for sauces that are hot-filled and stored for months. Guar gum is a cost-effective partner that adds body. Modified starches give a glossy, spoonable texture and are made to resist acid, heat and the shear of pumps and fillers better than native starch.",
+          "Many ketchups and sauces combine a gum with a starch. Trial the pair in your own recipe and process, because cooking time, acidity and pumping all change the final viscosity.",
+        ],
+      },
+      {
+        title: "Acidity and preservation go together",
+        paras: [
+          "The lower the pH, the better sodium benzoate works, so the acid you choose and how much of it you use also decide how well the sauce keeps. Acetic acid (vinegar) gives the familiar ketchup and pickle sharpness, citric acid a cleaner, fruitier tang.",
+          "Potassium sorbate is often added alongside benzoate to cover moulds and yeasts. Confirm any combination with shelf-life trials.",
+        ],
+      },
+      {
+        title: "Why sauces release water",
+        paras: [
+          "Water separating on top of a sauce or ketchup usually means the thickener system is not strong enough for the product's acidity, process or storage time, or the starch has broken down. Adding or raising xanthan gum, or moving to a more resistant modified starch, are the usual fixes to test.",
+        ],
+      },
+      {
+        title: "Regulations in India",
+        paras: [
+          "FSSAI has product standards for items such as tomato ketchup and sauces, and lists the additives and levels permitted in each. Declare additives on the label by class and INS number, and check the current regulations for your product.",
+        ],
+      },
+    ],
+    grades: [
+      ["gums", /Xanthan|Guar|CMC/],
+      ["starch", /Inscosity|Mayofix/],
+      ["acids-preservatives", /Acetic|Citric|Lactic|Benzoate|Sorbate/],
+      ["flavours", /Monosodium|I \+ G|Yeast Extract|Soy Sauce/],
+      ["sweeteners", /Burnt Sugar/],
+    ],
+    faqs: [
+      {
+        q: "Ketchup mein kaun sa preservative dalte hain?",
+        a: "Tomato ketchup and acidic sauces usually use sodium benzoate (INS 211), sometimes together with potassium sorbate (INS 202). Permitted levels are set by FSSAI for each product.",
+      },
+      {
+        q: "Which thickener is best for ketchup and sauces?",
+        a: "Xanthan gum is the most widely used because it stays stable through heat, acid and salt. Modified starch adds body and gloss, and guar gum adds thickness at lower cost. Many recipes combine a gum and a starch.",
+      },
+      {
+        q: "Why is water separating from my sauce?",
+        a: "The thickener system is usually too weak for the product's acidity, processing or storage time. Testing more xanthan gum or a more acid- and heat-resistant modified starch normally solves it.",
+      },
+      {
+        q: "Which acid is used in pickles and sauces?",
+        a: "Acetic acid (INS 260) for the classic vinegar sharpness, citric acid (INS 330) for a fruitier tang, and lactic acid (INS 270) for a milder sourness.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["sodium-benzoate-vs-potassium-sorbate", "xanthan-gum-vs-guar-gum", "native-vs-modified-starch"],
+  },
+
+  {
+    slug: "bakery-raw-materials-list",
+    name: "Bakery raw materials list",
+    topic: "Manufacturer guides",
+    h1: "Bakery raw materials list: what bread, cake, biscuit and rusk makers buy",
+    lead: "A practical list of the raw materials bakeries buy beyond flour, sugar and fat, grouped by product, with what each one does.",
+    title: "Bakery Raw Materials List | Bread, Cake & Biscuit Ingredients",
+    description:
+      "Bakery raw materials list for bread, cake, biscuit and rusk makers: yeast, baking powder, ammonium bicarbonate, GMS, DATEM, SSL, cake gel, calcium propionate, cocoa and more.",
+    keywords:
+      "bakery raw materials list, bakery raw material supplier, bakery ingredients list, bread ingredients list, cake ingredients supplier, biscuit raw materials, rusk ingredients, bread improver ingredients, bakery emulsifier, preservative for bread, calcium propionate for bread, bakery raw material dealers, bakery ka raw material, bakery ingredients wholesaler India, bakery raw material supplier Delhi",
+    answer:
+      "Beyond flour, sugar and fat, a bakery buys yeast or chemical leaveners (baking soda, baking powder, ammonium bicarbonate), emulsifiers (GMS, DMG, DATEM, SSL or a cake gel), a preservative such as calcium propionate for bread, milk solids, cocoa, flavours and colours. What you need depends on whether you make bread, cakes, biscuits or rusk.",
+    table: {
+      caption: "Bakery raw materials by product (beyond flour, sugar and fat)",
+      head: ["Product", "Key raw materials"],
+      rows: [
+        ["Bread, buns and pav", "Instant or compressed yeast, DATEM or SSL, DMG or GMS, vital wheat gluten, calcium propionate"],
+        ["Cakes and sponges", "Cake gel or sponge emulsifier, GMS, baking powder, sorbitol, egg powder, flavours"],
+        ["Biscuits and cookies", "Sodium and ammonium bicarbonate, shortening, milk powder, cocoa, flavours"],
+        ["Rusk and toast", "Yeast, emulsifiers, wheat fibre or multigrain mix, flavours"],
+        ["Creams and fillings", "Shortening, icing sugar, cocoa, starch, potassium sorbate, flavours"],
+      ],
+    },
+    sections: [
+      {
+        title: "Leavening: yeast or chemical",
+        paras: [
+          "Bread, buns, pav and rusk rise with yeast. Instant dry yeast keeps for months sealed and is easy to store; compressed yeast is preferred by some bakers for flavour and must be kept refrigerated.",
+          "Cakes and biscuits rise with chemical leaveners: baking powder for cakes and muffins, and sodium and ammonium bicarbonate for biscuits and cookies, where ammonium bicarbonate gives a light, crisp bite.",
+        ],
+      },
+      {
+        title: "Emulsifiers and improvers",
+        paras: [
+          "In bread, DATEM and SSL strengthen dough for better volume, while DMG and GMS keep the crumb soft for longer. In cakes, a cake gel or sponge emulsifier helps batter whip quickly and hold air for a fine, even crumb.",
+        ],
+      },
+      {
+        title: "Preservatives in bakery",
+        paras: [
+          "Calcium propionate is the usual mould inhibitor for bread because it does not stop baker's yeast. Sorbates are used in cakes, fillings and toppings instead, as they also slow yeast in dough.",
+        ],
+      },
+      {
+        title: "Buying tips for growing bakeries",
+        paras: [
+          "Ask for samples and run them on your own line before switching grades, and keep one approved grade per ingredient so your products taste the same every day. Ask for a specification and a certificate of analysis with each lot, and check the country of origin.",
+          "FSSAI sets which additives are permitted in bread, biscuits and cakes and at what level, and every additive must be declared on the label by class and INS number.",
+        ],
+      },
+    ],
+    grades: [
+      ["bakery-ingredients", /Yeast|Baking Powder|Bicarbonate|SAPP|Monocalcium|Egg Powder|Fibre|Multigrain/],
+      ["emulsifiers", /GMS|DATEM|SSL|Stearoyl|Sponge|DMG|Lecithin/],
+      ["acids-preservatives", /Propionate|Sorbate/],
+      ["fatty-esters", /Shortening|Margarine/],
+      ["plant-proteins", /Vital Wheat Gluten/],
+    ],
+    faqs: [
+      {
+        q: "Bakery ka raw material kahan se kharidein?",
+        a: "Buy from a supplier who states the country of origin and shares a specification and certificate of analysis for each grade. Manvanta Essentials supplies bakery raw materials (yeast, leaveners, emulsifiers, preservatives, fats, cocoa and more) to bakeries across India from Delhi.",
+      },
+      {
+        q: "Which preservative is used in bread?",
+        a: "Calcium propionate (INS 282) is the usual choice for bread because it inhibits mould without stopping baker's yeast. Permitted levels are set by FSSAI.",
+      },
+      {
+        q: "Which emulsifier is used in bread?",
+        a: "DATEM (INS 472e) and SSL (INS 481(i)) strengthen the dough for volume; DMG and GMS (INS 471) keep the crumb soft. Many bread improvers combine a strengthener with a softener.",
+      },
+      {
+        q: "Instant dry yeast or compressed yeast: which is better?",
+        a: "Both raise bread well. Instant dry yeast is easier to store and keeps longer; compressed yeast must stay refrigerated and is used soon after delivery. Many large bakeries use instant dry yeast for convenience.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["gms-vs-dmg-emulsifier", "datem-emulsifier-guide", "cake-gel-emulsifier-guide"],
+  },
+
+  {
+    slug: "ice-cream-stabilisers-and-emulsifiers",
+    name: "Ice cream stabilisers and emulsifiers",
+    topic: "Manufacturer guides",
+    h1: "Ice cream stabilisers and emulsifiers: a guide for ice cream and kulfi makers",
+    lead: "What stabilisers and emulsifiers do in ice cream, frozen desserts and kulfi, why ice cream turns icy, and when a ready blended system makes sense.",
+    title: "Ice Cream Stabiliser & Emulsifier Guide | For Ice Cream Makers",
+    description:
+      "Ice cream stabilisers (guar, locust bean gum, carrageenan, CMC) and emulsifiers (INS 471): what they do, why ice cream gets icy, and ice cream vs frozen dessert in India.",
+    keywords:
+      "ice cream stabiliser, ice cream stabilizer, ice cream emulsifier, stabiliser for ice cream, ice cream stabiliser supplier India, ice cream raw materials, kulfi stabiliser, frozen dessert ingredients, why ice cream is icy, guar gum for ice cream, locust bean gum ice cream, carrageenan ice cream, GMS for ice cream, ice cream vs frozen dessert India, ice cream ingredients supplier Delhi",
+    answer:
+      "Stabilisers such as guar gum, locust bean gum, carrageenan and sodium CMC bind water, slow the growth of ice crystals and give body and melt resistance. Emulsifiers such as mono- and diglycerides (INS 471) help the fat structure form during freezing, for a drier, smoother scoop. Many makers buy a ready blended stabiliser and emulsifier system.",
+    table: {
+      caption: "Ice cream stabilisers and emulsifiers compared",
+      head: ["Ingredient", "INS", "Main role in ice cream"],
+      rows: [
+        ["Guar gum", "412", "Thickens the mix, slows ice crystal growth"],
+        ["Locust bean gum", "410", "Smooth body and good resistance to heat shock"],
+        ["Carrageenan", "407", "Stops whey separating from the mix"],
+        ["Sodium CMC", "466", "Body and chew, controls ice crystals"],
+        ["Mono- and diglycerides (GMS, DMG)", "471", "Fat structure, dryness, smoother texture"],
+        ["Milk solids and sugars", "–", "Body, sweetness and a softer frozen texture"],
+      ],
+    },
+    sections: [
+      {
+        title: "Why ice cream turns icy and hard",
+        paras: [
+          "Every time ice cream warms slightly and refreezes, during transport, in a shop freezer or when the door is opened, small ice crystals melt and regrow larger. Over time the texture turns coarse and icy. Stabilisers hold water and slow this regrowth; they cannot stop it if the cold chain is poor.",
+          "Too little milk solids or sugar, or a mix that is not aged before freezing, can also give a hard, icy product.",
+        ],
+      },
+      {
+        title: "Single gums or a ready system",
+        paras: [
+          "Most ice cream stabilisers are blends, because each gum does a different job. A ready blended stabiliser and emulsifier system saves weighing several ingredients and keeps batches consistent; single gums give more control for makers who formulate their own.",
+        ],
+      },
+      {
+        title: "Ice cream, frozen dessert and kulfi in India",
+        paras: [
+          "Under FSSAI rules, ice cream is made with milk fat. A product made partly or wholly with vegetable fat is a frozen dessert or frozen confection and must be labelled that way. Kulfi has its own traditional style, built on concentrated milk solids and Indian flavours such as cardamom.",
+          "Check the current FSSAI standards for your product category, including permitted stabilisers and emulsifiers.",
+        ],
+      },
+    ],
+    grades: [
+      ["emulsifiers", /Ice Cream|GMS|DMG/],
+      ["gums", /Guar|Locust|CMC/],
+      ["dairy-ingredients", /Skimmed|Whole Milk|Anhydrous|Mawa/],
+      ["sweeteners", /Glucose Powder|Liquid Glucose/],
+      ["food-additives", /Non-Dairy/],
+      ["flavours", /Cardamom/],
+    ],
+    faqs: [
+      {
+        q: "Which stabiliser is best for ice cream?",
+        a: "There is no single best gum: most ice creams use a blend of guar gum, locust bean gum, carrageenan or CMC with an emulsifier such as INS 471. A ready blended system is the simplest start; test it in your own mix.",
+      },
+      {
+        q: "Why is my ice cream icy?",
+        a: "Usually because of temperature swings in storage and transport, which grow ice crystals, or because the mix is low in stabiliser, milk solids or sugar. Improve the cold chain first, then review the stabiliser.",
+      },
+      {
+        q: "What is the difference between ice cream and frozen dessert in India?",
+        a: "Ice cream is made with milk fat. A product made with vegetable fat is a frozen dessert or frozen confection and must be labelled that way under FSSAI rules.",
+      },
+      {
+        q: "Do you supply ingredients for kulfi?",
+        a: "Yes. The catalogue includes milk powders, milk and mawa compound, cardamom flavour, sweeteners and stabilisers used by kulfi makers.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["carrageenan-kappa-iota-lambda", "gms-vs-dmg-emulsifier", "xanthan-gum-vs-guar-gum"],
+  },
+
+  {
+    slug: "cosmetic-raw-materials-guide",
+    name: "Raw materials for cosmetics makers",
+    topic: "Manufacturer guides",
+    h1: "Glycerine, sorbitol, xanthan and more: raw materials for cosmetics and personal care makers",
+    lead: "Which common food and pharmacopoeia-grade materials cosmetic, toothpaste and personal care makers buy, what each one does, and what to check before you approve a grade.",
+    title: "Cosmetic Raw Materials Supplier India | Glycerine, Sorbitol, Xanthan",
+    description:
+      "Raw materials for cosmetics and personal care makers in India: glycerine, sorbitol, propylene glycol, xanthan gum, HPMC, citric and lactic acid, cocoa butter, MCT oil and more.",
+    keywords:
+      "cosmetic raw materials supplier India, cosmetic raw material supplier Delhi, glycerine for cosmetics, sorbitol for toothpaste, propylene glycol for cosmetics, xanthan gum for cosmetics, HPMC for shampoo, citric acid for cosmetics, lactic acid for skin care, cocoa butter for lip balm, MCT oil for cosmetics, personal care raw materials, soap making raw materials, toothpaste raw materials, cosmetic chemicals supplier",
+    answer:
+      "Many cosmetic and personal care products use the same basic materials as food and pharma: glycerine, sorbitol and propylene glycol as humectants, xanthan gum and HPMC as thickeners, citric and lactic acid to adjust pH, cocoa butter and MCT oil as emollients, and calcium carbonate in toothpaste. Check each grade's specification against your product's requirements.",
+    table: {
+      caption: "Common raw materials for cosmetics and personal care",
+      head: ["Material", "Main role", "Typical products"],
+      rows: [
+        ["Glycerine", "Humectant (holds moisture)", "Creams, lotions, soaps, toothpaste"],
+        ["Sorbitol", "Humectant, sweetness", "Toothpaste, mouthwash, creams"],
+        ["Propylene glycol", "Humectant, solvent", "Lotions, hair products, fragrance bases"],
+        ["Xanthan gum, HPMC, sodium CMC", "Thickeners and stabilisers", "Gels, face washes, shampoos, toothpaste"],
+        ["Citric and lactic acid", "pH adjustment", "Skin care, shampoos, washes"],
+        ["Sodium benzoate, potassium sorbate", "Preservatives at low pH", "Rinse-off and water-based products"],
+        ["Cocoa butter, MCT oil", "Emollients", "Lip balms, body butters, oils"],
+        ["Calcium carbonate", "Mild abrasive, filler", "Toothpaste and powders"],
+        ["Tapioca and maize starch", "Absorbent, soft feel", "Dry shampoo, body powders"],
+      ],
+    },
+    sections: [
+      {
+        title: "Food and pharmacopoeia grades for cosmetics",
+        paras: [
+          "Manvanta Essentials supplies these materials in the grade stated on each product page: food grade, or IP, BP or USP grade where marked. We do not sell a separately labelled \"cosmetic grade\". Food and pharmacopoeia specifications usually set tighter limits on purity and contaminants than technical or industrial grades.",
+          "Your quality team should approve each grade from its specification and certificate of analysis for the product it goes into.",
+        ],
+      },
+      {
+        title: "Choosing a thickener",
+        paras: [
+          "Xanthan gum gives clear to slightly hazy gels that stay stable across a wide pH range and with salt. HPMC and methylcellulose give smooth, clear thickening and some film-forming, and sodium CMC is a long-standing toothpaste binder. Test them in your own base, because surfactants and salts change how each one thickens.",
+        ],
+      },
+      {
+        title: "Regulations in India",
+        paras: [
+          "Cosmetics in India are regulated under the Drugs and Cosmetics Act, 1940 and the Cosmetics Rules, 2020, overseen by CDSCO, and many ingredients and products have BIS standards. Check the rules and standards for your product before you finalise a formulation.",
+        ],
+      },
+    ],
+    grades: [
+      ["food-additives", /Glycerine|Propylene|Calcium Carbonate/],
+      ["polyols", /Sorbitol/],
+      ["gums", /Xanthan|HPMC|Methylcellulose|CMC/],
+      ["acids-preservatives", /Citric|Lactic|Benzoate|Sorbate/],
+      ["cocoa-powder", /Cocoa Butter/],
+      ["fatty-esters", /MCT/],
+      ["starch", /Tapioca|Maize Starch/],
+    ],
+    faqs: [
+      {
+        q: "Can food-grade glycerine be used in cosmetics?",
+        a: "Food-grade and IP-grade glycerine are widely used in creams, lotions, soaps and toothpaste. Your quality team should confirm the specification meets your product's requirements and the relevant standards.",
+      },
+      {
+        q: "Do you supply cosmetic-grade chemicals?",
+        a: "We supply food-grade and, where marked, IP, BP or USP-grade materials that cosmetic makers commonly use, such as glycerine, sorbitol, propylene glycol, xanthan gum and citric acid. We do not sell a separately labelled cosmetic grade.",
+      },
+      {
+        q: "Which thickener is used in gels and face washes?",
+        a: "Xanthan gum, HPMC and sodium CMC are common choices. Xanthan is stable across a wide pH range; HPMC gives smooth, clear thickening. Test each in your own base.",
+      },
+      {
+        q: "Do you supply cocoa butter for lip balm and body butter?",
+        a: "Yes. Natural cocoa butter is in the catalogue, with its country of origin on the product page.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["ip-vs-bp-vs-usp-grade", "food-grade-vs-industrial-grade-chemicals", "how-to-read-a-coa"],
+  },
+
+  {
+    slug: "ins-200-sorbic-acid",
+    name: "INS 200 (sorbic acid)",
+    topic: "Preservatives",
+    h1: "What is INS 200? Sorbic acid explained, and how it differs from INS 202",
+    lead: "What the preservative INS 200 is, where it is used, and how it compares with potassium sorbate (INS 202) and sodium benzoate (INS 211).",
+    title: "INS 200 Preservative (Sorbic Acid) | Uses & INS 200 vs 202",
+    description:
+      "INS 200 is sorbic acid, a preservative against moulds and yeasts. Where it is used, how it differs from potassium sorbate (INS 202) and sodium benzoate (211), and grades supplied in India.",
+    keywords:
+      "INS 200, INS 200 preservative, ins200, sorbic acid, sorbic acid uses, INS 200 vs INS 202, INS 200 and 202, sorbic acid vs potassium sorbate, preservative 200, E200, sorbic acid supplier India, sorbic acid food grade, INS 200 in food",
+    answer:
+      "INS 200 is sorbic acid, a preservative that slows the growth of moulds and yeasts. INS 202 is potassium sorbate, its potassium salt, which dissolves far more easily in water and is therefore more common in liquid products. Both work best in acidic to mildly acidic foods such as cheese, bakery fillings, jams, sauces and beverages.",
+    table: {
+      caption: "INS 200, INS 202 and INS 211 compared",
+      head: ["", "Sorbic acid (INS 200)", "Potassium sorbate (INS 202)", "Sodium benzoate (INS 211)"],
+      rows: [
+        ["What it is", "The acid itself", "Potassium salt of sorbic acid", "Sodium salt of benzoic acid"],
+        ["Solubility in water", "Poor", "High", "High"],
+        ["Main targets", "Moulds and yeasts", "Moulds and yeasts", "Yeasts, moulds, some bacteria"],
+        ["Typical use", "Dry mixes, fat-based products, cheese and bakery surfaces", "Beverages, syrups, jams, fillings, sauces", "Acidic drinks, squashes, ketchup, pickles"],
+        ["Label example", "Preservative (200)", "Preservative (202)", "Preservative (211)"],
+      ],
+    },
+    sections: [
+      {
+        title: "Sorbic acid or potassium sorbate?",
+        paras: [
+          "Both give the same active preservative in the food. Sorbic acid dissolves poorly in water, so it suits dry blends, fat-rich products and surface treatment. Potassium sorbate dissolves readily, so it is the usual pick for drinks, syrups, jams and fillings.",
+          "Like other sorbates, sorbic acid slows baker's yeast, so yeast-raised bread usually uses calcium propionate instead.",
+        ],
+      },
+      {
+        title: "INS 200 is not vitamin C",
+        paras: [
+          "Sorbic acid is often confused with ascorbic acid because the names sound alike. Ascorbic acid is vitamin C (INS 300) and is used as an antioxidant and nutrient, not as a mould inhibitor.",
+        ],
+      },
+      {
+        title: "Regulations and storage",
+        paras: [
+          "FSSAI lists the foods in which sorbic acid and its salts are permitted and the maximum levels, usually as a combined sorbate limit. Check the current schedule for your product. Keep sorbic acid sealed, cool, dry and away from light.",
+        ],
+      },
+    ],
+    grades: [
+      ["acids-preservatives", /Sorbic|Sorbate|Benzoate|Propionate|Ascorbic/],
+    ],
+    faqs: [
+      {
+        q: "What is INS 200 in food?",
+        a: "INS 200 is sorbic acid, a preservative that protects foods such as cheese, bakery products, jams, sauces and beverages against moulds and yeasts.",
+      },
+      {
+        q: "What is the difference between INS 200 and INS 202?",
+        a: "INS 200 is sorbic acid; INS 202 is potassium sorbate, its potassium salt. They protect in the same way, but potassium sorbate dissolves easily in water and sorbic acid does not.",
+      },
+      {
+        q: "Is INS 200 safe?",
+        a: "Sorbic acid is a permitted preservative in India for the foods and levels FSSAI lists, and it is included in the Codex Alimentarius food additive standards.",
+      },
+      {
+        q: "Is sorbic acid the same as ascorbic acid?",
+        a: "No. Sorbic acid (INS 200) is a preservative; ascorbic acid (INS 300) is vitamin C, used as an antioxidant and nutrient.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["sodium-benzoate-vs-potassium-sorbate", "food-preservatives-list-ins-numbers", "food-acids-compared"],
+  },
+
+  {
+    slug: "datem-emulsifier-guide",
+    name: "DATEM emulsifier",
+    topic: "Emulsifiers",
+    h1: "What is DATEM (INS 472e)? Uses in bread, and how it compares with SSL and GMS",
+    lead: "What DATEM does in bread, buns and pav, when bakers choose it over SSL or GMS, and what to check when you buy it.",
+    title: "DATEM Emulsifier (INS 472e) | Uses in Bread, DATEM vs SSL",
+    description:
+      "DATEM (INS 472e) is a dough strengthener for bread, buns and pav. How it works, DATEM vs SSL vs GMS, and DATEM grades supplied to bakeries across India.",
+    keywords:
+      "DATEM, DATEM emulsifier, DATEM INS 472e, DATEM uses in bread, DATEM vs SSL, DATEM supplier India, DATEM manufacturers in India, DATEM powder, DATEM liquid, dough strengthener, bread improver emulsifier, E472e, diacetyl tartaric acid esters of mono and diglycerides",
+    answer:
+      "DATEM (diacetyl tartaric acid esters of mono- and diglycerides, INS 472e) is a dough strengthener. It reinforces the gluten network so bread, buns and pav hold gas, rise higher and keep their shape. SSL (INS 481(i)) also strengthens dough and softens crumb, while GMS and DMG (INS 471) mainly keep the crumb soft for longer.",
+    table: {
+      caption: "DATEM, SSL and GMS/DMG compared",
+      head: ["", "DATEM", "SSL", "GMS / DMG"],
+      rows: [
+        ["INS", "472e", "481(i)", "471"],
+        ["Main job", "Dough strength and volume", "Dough strength and softer crumb", "Crumb softness, slower staling"],
+        ["Best for", "Bread, buns, pav, high-fibre and frozen dough", "Bread and buns", "Bread, cakes, biscuits"],
+        ["Often combined with", "DMG or GMS", "DMG or GMS", "DATEM or SSL"],
+      ],
+    },
+    sections: [
+      {
+        title: "How DATEM works",
+        paras: [
+          "DATEM interacts with gluten proteins and strengthens the dough, so it tolerates mixing, proving and handling better and keeps more of the gas produced by yeast. The result is higher volume, a finer crumb and a loaf that holds its shape, which is especially useful for weaker flours, high-fibre breads and frozen doughs.",
+        ],
+      },
+      {
+        title: "DATEM or SSL?",
+        paras: [
+          "Both strengthen dough. DATEM is usually chosen when volume and dough tolerance matter most; SSL adds noticeable crumb softness as well. Many bread improvers combine a strengthener (DATEM or SSL) with a softener (DMG or GMS). Trial them on your own flour and process.",
+        ],
+      },
+      {
+        title: "Buying DATEM in India",
+        paras: [
+          "DATEM is sold in India as imported and locally made grades. Ask for the specification, a certificate of analysis for the lot and the country of origin, and check whether the fat source suits your vegetarian or other labelling needs. FSSAI sets where DATEM may be used and at what level.",
+        ],
+      },
+    ],
+    grades: [
+      ["emulsifiers", /DATEM|Stearoyl|SSL|GMS|DMG/],
+      ["plant-proteins", /Vital Wheat Gluten/],
+    ],
+    faqs: [
+      {
+        q: "What is DATEM used for?",
+        a: "DATEM (INS 472e) is used mainly in bread, buns and pav to strengthen dough, so it holds more gas and gives higher volume and a finer crumb.",
+      },
+      {
+        q: "What is the difference between DATEM and SSL?",
+        a: "Both strengthen dough. DATEM is chosen mainly for volume and dough tolerance; SSL (INS 481(i)) also gives a softer crumb. They are often combined with DMG or GMS.",
+      },
+      {
+        q: "Is DATEM vegetarian?",
+        a: "It depends on the fat source used to make the mono- and diglycerides. Ask your supplier for the specification and source declaration of the exact grade.",
+      },
+      {
+        q: "Do you supply DATEM in India?",
+        a: "Yes. DATEM is in the catalogue, with its country of origin shown on the product page and specifications shared on request.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["gms-vs-dmg-emulsifier", "bakery-raw-materials-list", "cake-gel-emulsifier-guide"],
+  },
+
+  {
+    slug: "cake-gel-emulsifier-guide",
+    name: "Cake gel and sponge emulsifiers",
+    topic: "Emulsifiers",
+    h1: "Cake gel emulsifier: what it does, and how it differs from GMS",
+    lead: "What a cake gel or sponge emulsifier does in batter, when to use it instead of GMS, and what it can and cannot do for eggless cakes.",
+    title: "Cake Gel Emulsifier | Sponge Emulsifier vs GMS Guide",
+    description:
+      "Cake gel (sponge or activated cake emulsifier) vs GMS: how each works in cake batter, all-in-one mixing, eggless cakes, and cake emulsifiers supplied across India.",
+    keywords:
+      "cake gel emulsifier, cake gel, sponge emulsifier, activated cake emulsifier, emulsifier for cake, cake emulsifier supplier, cake emulsifier in India, cake gel vs GMS, GMS for cake, emulsifier for eggless cake, sponge cake improver, baking emulsifier in India, Admul sponge emulsifier",
+    answer:
+      "A cake gel, also called a sponge or activated cake emulsifier, is a ready emulsifier paste that helps batter whip quickly and hold air. It gives sponges a fine, even crumb and makes all-in-one mixing easier. GMS (glycerol monostearate, INS 471) is a single emulsifier, usually a powder, mainly used for softness and texture.",
+    table: {
+      caption: "Cake gel and GMS compared",
+      head: ["", "Cake gel / sponge emulsifier", "GMS"],
+      rows: [
+        ["Form", "Paste or gel", "Powder or flakes"],
+        ["Main job", "Fast whipping, stable air bubbles, fine crumb", "Softness, texture, slower staling"],
+        ["Mixing", "All-in-one batter mixing", "Usually added with the fat or creamed"],
+        ["Typical products", "Sponges, Swiss rolls, muffins, eggless cakes", "Cakes, bread, biscuits, ice cream"],
+      ],
+    },
+    sections: [
+      {
+        title: "How a cake gel works",
+        paras: [
+          "A cake gel typically combines emulsifiers such as mono- and diglycerides (INS 471), polyglycerol esters (INS 475) or propylene glycol esters (INS 477) in a water and sorbitol base. The emulsifiers sit at the surface of air bubbles and keep them small and stable, so all ingredients can be whipped together in one step and the batter keeps its volume in the oven.",
+        ],
+      },
+      {
+        title: "Cake gels in eggless cakes",
+        paras: [
+          "Eggless cakes lose the foaming and structure that egg protein gives. A cake gel helps the batter hold air, but it does not replace egg protein, so eggless recipes also adjust leavening, milk solids and sometimes starch or protein. Trial the full recipe, not just the emulsifier.",
+        ],
+      },
+      {
+        title: "Choosing and storing",
+        paras: [
+          "Cake gels differ in strength and in how fast they whip, so compare samples on your own mixer and recipe. Keep tubs closed and follow the storage advice on the specification, because a gel that dries out or separates whips poorly.",
+        ],
+      },
+    ],
+    grades: [
+      ["emulsifiers", /Sponge|GMS|PGMS|DMG/],
+      ["bakery-ingredients", /Baking Powder|Egg Powder/],
+      ["polyols", /Sorbitol/],
+    ],
+    faqs: [
+      {
+        q: "What is a sponge emulsifier?",
+        a: "It is another name for a cake gel: a ready emulsifier paste that helps cake batter whip quickly and hold air for a light, fine-textured sponge.",
+      },
+      {
+        q: "Can I use GMS instead of cake gel?",
+        a: "GMS improves softness and texture, but on its own it does not give the fast, stable whipping of a cake gel. Many bakeries use a cake gel for sponges and GMS in other cakes and bread.",
+      },
+      {
+        q: "Is a cake gel needed for eggless cakes?",
+        a: "It is not essential, but it helps eggless batter hold air. Eggless recipes usually also adjust leavening and milk solids, so trial the whole recipe.",
+      },
+      {
+        q: "Do you supply Admul sponge emulsifier?",
+        a: "Yes. Admul Emulsifier Sponge 5306 is in the catalogue, along with GMS 40, PGMS and DMG.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["gms-vs-dmg-emulsifier", "bakery-raw-materials-list", "baking-soda-vs-baking-powder"],
+  },
+
+  {
+    slug: "raw-materials-for-small-food-manufacturers",
+    name: "Buying raw materials as a small food manufacturer",
+    topic: "Manufacturer guides",
+    h1: "How small food manufacturers in India can buy raw materials with confidence",
+    lead: "A step-by-step checklist for new and growing food businesses, from FSSAI registration to samples, documents and labels, so every batch is safe and consistent.",
+    title: "Raw Materials for Small Food Manufacturers in India | Checklist",
+    description:
+      "How small and new food manufacturers in India should buy raw materials: FSSAI registration, food-grade ingredients, origin, specifications, COA, samples, batch records and labels.",
+    keywords:
+      "raw materials for food manufacturing, food business raw material supplier, small food manufacturer India, starting a food manufacturing business, food processing unit raw materials, food ingredients for startups, food grade raw material supplier, FSSAI licence for food manufacturing, where to buy food ingredients in bulk, food raw material wholesaler India, food chemicals for small business, MSME food manufacturer ingredients",
+    answer:
+      "Start with an FSSAI registration or licence, then buy only food-grade ingredients from a supplier who states the country of origin and shares a specification and certificate of analysis (COA) for each lot. Test samples in your own recipe before you commit, record the batch numbers you use, and declare every additive on your label by its class and INS number.",
+    table: {
+      caption: "A buying checklist for small food manufacturers",
+      head: ["Step", "What to do", "Why it matters"],
+      rows: [
+        ["1. FSSAI", "Get the registration or licence that fits your business", "Needed to make and sell food; suppliers and buyers may ask for it"],
+        ["2. Grade", "Buy food grade (or IP/BP/USP where needed), never technical grade", "Technical grades are not made for food"],
+        ["3. Documents", "Ask for the specification and a COA for each lot", "Proves what you received matches what you approved"],
+        ["4. Origin", "Know the country of origin of each grade", "Affects quality, consistency and labelling"],
+        ["5. Samples", "Trial samples in your own recipe and process", "Grades with the same name can behave differently"],
+        ["6. Records", "Note the batch number of every ingredient you use", "Lets you trace and fix any problem quickly"],
+        ["7. Label", "Declare additives by class and INS number", "Required by FSSAI labelling rules"],
+      ],
+    },
+    sections: [
+      {
+        title: "Food grade, every time",
+        paras: [
+          "The same chemical name can be sold in food, pharmacopoeia and technical grades. Only food grade (or IP, BP or USP where your product needs it) is made and tested for use in food. A cheaper technical grade can carry impurities your product and your customers should never see.",
+        ],
+      },
+      {
+        title: "Fewer suppliers, more consistency",
+        paras: [
+          "Small units often buy from many shops and get a slightly different ingredient each time, which shows up as a product that tastes or behaves differently. Approving one grade per ingredient, and buying it from a supplier who can supply it again and again, keeps every batch the same.",
+          "A trader or dealer that covers several ingredient families can also give one quotation, one invoice and one contact for documents.",
+        ],
+      },
+      {
+        title: "Ask before you buy",
+        paras: [
+          "Good questions to ask any supplier: Which grade is this, and who made it? What is the country of origin? Can I see the specification and a recent COA? Will the next lot be the same grade? A reliable supplier answers all of them in writing.",
+        ],
+      },
+    ],
+    grades: [
+      ["acids-preservatives", /Citric|Benzoate|Potassium Sorbate|Calcium Propionate/],
+      ["gums", /Xanthan Gum 80/],
+      ["flavours", /Monosodium/],
+    ],
+    faqs: [
+      {
+        q: "Do I need an FSSAI licence to start food manufacturing?",
+        a: "Yes. Every food business in India needs an FSSAI registration or licence; the type depends on the size and nature of the business. Check the current FSSAI rules for your case.",
+      },
+      {
+        q: "How do I know an ingredient is food grade?",
+        a: "The specification and certificate of analysis should state the grade and the standard it meets. If a supplier cannot show either, do not use the material in food.",
+      },
+      {
+        q: "What documents should I ask a raw material supplier for?",
+        a: "The product specification, a certificate of analysis for the lot you receive, the country of origin and, where relevant, other quality or regulatory documents for the grade.",
+      },
+      {
+        q: "Does Manvanta Essentials supply small manufacturers?",
+        a: "Yes. We supply food and other manufacturers of all sizes across India, from Delhi. Send the grades you need and we reply with a written quotation, usually within 24 hours.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["how-to-choose-a-reliable-chemical-supplier", "how-to-read-a-coa", "food-grade-vs-industrial-grade-chemicals"],
+  },
 ];
 
 export const getBuyerGuide = (slug: string) => BUYER_GUIDES.find((g) => g.slug === slug);
@@ -1293,6 +1979,22 @@ export const GUIDE_ALIASES: Record<string, string> = {
   "food-phosphates": "stpp-vs-tcp-vs-dcp",
   "imported-food-ingredients": "buying-imported-food-ingredients-in-india",
   "food-ingredient-importer-vs-trader": "buying-imported-food-ingredients-in-india",
+  "namkeen-preservative": "namkeen-preservatives-and-antioxidants",
+  "preservative-for-namkeen": "namkeen-preservatives-and-antioxidants",
+  "ketchup-ingredients": "sauce-and-ketchup-ingredients",
+  "sauce-ingredients": "sauce-and-ketchup-ingredients",
+  "bakery-raw-materials": "bakery-raw-materials-list",
+  "bakery-ingredients-list": "bakery-raw-materials-list",
+  "ice-cream-stabiliser": "ice-cream-stabilisers-and-emulsifiers",
+  "ice-cream-stabilizer": "ice-cream-stabilisers-and-emulsifiers",
+  "cosmetic-raw-materials": "cosmetic-raw-materials-guide",
+  "ins-200": "ins-200-sorbic-acid",
+  "sorbic-acid": "ins-200-sorbic-acid",
+  "datem": "datem-emulsifier-guide",
+  "datem-vs-ssl": "datem-emulsifier-guide",
+  "cake-gel": "cake-gel-emulsifier-guide",
+  "sponge-emulsifier": "cake-gel-emulsifier-guide",
+  "small-food-manufacturers": "raw-materials-for-small-food-manufacturers",
 };
 
 export const guideAliasRules = (): [string, string][] =>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/useSearchParams";
 import { CheckCircle2, Headset, Linkedin, Mail, MapPin, Phone, Star } from "lucide-react";
 import { CONTACT, getCategory, getItem, itemLabel } from "@/data/products";
 import { FullQuoteForm, type QuoteLine } from "@/components/QuoteForm";

@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "@/lib/router";
+import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { INDUSTRIES, LOCATIONS, type Landing } from "@/data/landings";
 import { PAGE_META } from "@/data/pageMeta";

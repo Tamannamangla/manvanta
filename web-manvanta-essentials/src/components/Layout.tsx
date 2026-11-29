@@ -1,8 +1,10 @@
 import { Suspense, useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation } from "@tanstack/react-router";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { WhatsAppPicker } from "./WhatsAppPicker";
+import { rememberSource } from "@/lib/source";
+import { startCmsLive } from "@/lib/cmsLive";
 
 export function Layout() {
   const { pathname, hash } = useLocation();
@@ -15,6 +17,12 @@ export function Layout() {
     }
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname, hash]);
+  useEffect(() => {
+    // How this visit arrived (for the enquiry log) and keeping the page in step with the admin's
+    // latest content (both browser-only).
+    rememberSource();
+    startCmsLive(false);
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col">

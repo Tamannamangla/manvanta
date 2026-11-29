@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router";
 import { ArrowRight } from "lucide-react";
 import type { Category, Use } from "@/data/products";
 import { TiltCard } from "./motion";

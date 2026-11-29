@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "@/lib/router";
+import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, MapPin, Phone } from "lucide-react";
 import { CONTACT, itemLabel } from "@/data/products";
 import { getLanding } from "@/data/landings";

@@ -1,5 +1,7 @@
 import { Fragment, useMemo } from "react";
-import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Navigate } from "@/lib/router";
+import { useNavigate } from "@tanstack/react-router";
+import { useSearchParams } from "@/lib/useSearchParams";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, ChevronRight, Globe2, Images, LayoutGrid, List, Search, X } from "lucide-react";
 import { ALL_ITEMS, CATEGORIES, ORIGINS, USES, itemLabel, originsOf, type Category, type Item, type Use } from "@/data/products";
@@ -35,7 +37,7 @@ export function Catalog({ family }: { family?: Category }) {
 
   const navigate = useNavigate();
   const legacyItem = ALL_ITEMS.find((i) => i.id === params.get("item"));
-  const open = (i: Row) => navigate(`/product/${i.id}`);
+  const open = (i: Row) => navigate({ to: `/product/${i.id}` });
   const view = params.get("view") === "gallery" ? "gallery" : "list";
 
   const query = q.trim().toLowerCase();

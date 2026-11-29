@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "@/lib/router";
+import { useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { DownloadCatalog } from "@/components/DownloadCatalog";
@@ -25,7 +26,7 @@ export function HomeHero() {
   const go = (d: number) => setI((v) => (v + d + n) % n);
   const search = (e: FormEvent) => {
     e.preventDefault();
-    navigate(q.trim() ? `/products?q=${encodeURIComponent(q.trim())}#catalog` : "/products");
+    navigate({ to: "/products", search: q.trim() ? { q: q.trim() } : {}, hash: "catalog" });
   };
 
   return (

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { BUYER_GUIDES, GUIDE_TOPICS } from "@/data/buyerGuides";
 import { PAGE_META } from "@/data/pageMeta";

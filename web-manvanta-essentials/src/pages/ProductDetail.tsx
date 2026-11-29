@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate } from "@/lib/router";
+import { useParams } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Leaf, Truck, Coins, Headset } from "lucide-react";
 import { CATEGORIES, getCategory, isRetired } from "@/data/products";
 import { ProductJar3D } from "@/components/three/Lazy3D";
@@ -16,7 +17,7 @@ import { FAMILY_SEO, familyInsLine } from "@/data/keywords";
 import NotFound from "./NotFound";
 
 export default function ProductDetail() {
-  const { slug } = useParams();
+  const { slug } = useParams({ strict: false });
   const category = getCategory(slug);
 
   useSeo(category ? familyMeta(category) : null);

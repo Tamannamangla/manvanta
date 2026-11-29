@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/useSearchParams";
 import { Search } from "lucide-react";
 import { motion } from "framer-motion";
 import { ALL_ITEMS, CATEGORIES, USES } from "@/data/products";

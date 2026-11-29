@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link } from "@/lib/router";
+import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, Menu, Star, X } from "lucide-react";
 import { CONTACT } from "@/data/products";
 import { cn } from "@/lib/utils";
@@ -50,7 +51,7 @@ export function SiteHeader() {
           {LINKS.map((l) => {
             const active = l.match(pathname);
             return (
-              <NavLink
+              <Link
                 key={l.to}
                 to={l.to}
                 aria-current={active ? "page" : undefined}
@@ -63,7 +64,7 @@ export function SiteHeader() {
                 )}
               >
                 {l.label}
-              </NavLink>
+              </Link>
             );
           })}
         </nav>
@@ -103,7 +104,7 @@ export function SiteHeader() {
           <ul className="divide-y divide-rule">
             {LINKS.map((l) => (
               <li key={l.to}>
-                <NavLink
+                <Link
                   to={l.to}
                   className={cn(
                     "flex items-center justify-between py-3.5 text-base font-semibold",
@@ -112,7 +113,7 @@ export function SiteHeader() {
                 >
                   {l.label}
                   {l.match(pathname) && <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />}
-                </NavLink>
+                </Link>
               </li>
             ))}
           </ul>

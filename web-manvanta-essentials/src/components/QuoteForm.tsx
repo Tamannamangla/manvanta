@@ -179,7 +179,8 @@ function postWithFiles(payload: Record<string, string>, files: File[]) {
       cleanup();
       resolve();
     });
-    document.body.append(frame, form);
+    document.body.appendChild(frame);
+    document.body.appendChild(form);
     form.submit();
   });
 }

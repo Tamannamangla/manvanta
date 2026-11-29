@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "@/lib/router";
+import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { CONTACT, itemLabel } from "@/data/products";
 import { GUIDES_AUTHOR, GUIDES_UPDATED, getBuyerGuide, guideFamilies, guideGrades, relatedGuides } from "@/data/buyerGuides";

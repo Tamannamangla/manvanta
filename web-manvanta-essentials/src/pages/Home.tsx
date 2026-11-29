@@ -1,4 +1,5 @@
-import { Navigate, useSearchParams } from "react-router-dom";
+import { Navigate } from "@/lib/router";
+import { useSearchParams } from "@/lib/useSearchParams";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeIntro } from "@/components/home/HomeIntro";
 import { FamilyIndex } from "@/components/home/FamilyIndex";
@@ -19,7 +20,7 @@ export default function Home() {
 
   useSeo(PAGE_META.home);
 
-  if (LEGACY.some((k) => params.has(k))) return <Navigate to={`/products?${params}`} replace />;
+  if (LEGACY.some((k) => params.has(k))) return <Navigate to="/products" search={Object.fromEntries(params.entries())} replace />;
 
   return (
     <>

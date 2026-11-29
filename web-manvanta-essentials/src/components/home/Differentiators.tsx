@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { PROMISES } from "@/data/promises";

@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "@/lib/router";
+import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, Globe2, Linkedin, Mail, MapPin, Phone, Star } from "lucide-react";
 import { CATEGORIES, CONTACT } from "@/data/products";
 import { INDUSTRIES, LOCATIONS } from "@/data/landings";

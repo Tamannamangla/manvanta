@@ -134,7 +134,7 @@ async function requestRefresh(): Promise<string | null> {
 
   // No network, a timeout, a 429, a 5xx or an unreadable answer says nothing about the session:
   // keep both tokens, stay signed in as the stored user, and wait before asking again.
-  const access_token: unknown = body?.access_token;
+  const access_token: unknown = (body as Record<string, unknown> | null)?.access_token;
   if (typeof access_token !== "string") {
     retryRefreshAfter = Date.now() + REFRESH_RETRY_MS;
     const staleToken = localStorage.getItem(ACCESS_TOKEN_KEY);
@@ -241,12 +241,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     if (!response.ok) {
-      const body = await response.json().catch(() => ({}));
+      const body = (await response.json().catch(() => ({}))) as { error?: string };
       setError(body.error || `Sign in failed (${response.status})`);
       return;
     }
 
-    const { access_token, refresh_token, user: userData } = await response.json();
+    const { access_token, refresh_token, user: userData } = (await response.json()) as { access_token: string; refresh_token: string; user: User | null };
     localStorage.setItem(ACCESS_TOKEN_KEY, access_token);
     localStorage.setItem(REFRESH_TOKEN_KEY, refresh_token);
     setUser(userData);
@@ -285,12 +285,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       if (!response.ok) {
         localStorage.removeItem(CODE_VERIFIER_KEY);
-        const errorBody = await response.json().catch(() => ({}));
+        const errorBody = (await response.json().catch(() => ({}))) as { error?: string };
         setError(errorBody.error || `Sign in failed (${response.status})`);
         return;
       }
 
-      const { auth_url } = await response.json();
+      const { auth_url } = (await response.json()) as { auth_url: string };
 
       if (isPreview) {
         // Preview iframe: open a popup; Rork's /oauth/callback posts the code

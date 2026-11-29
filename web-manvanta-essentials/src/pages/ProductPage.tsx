@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate } from "@/lib/router";
+import { useNavigate, useParams } from "@tanstack/react-router";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
@@ -44,7 +45,7 @@ type Row = Item & { category: Category };
 
 /** Full page for one grade: big photo, the story, specs, and a quote form ready to send. */
 export default function ProductPage() {
-  const { id } = useParams();
+  const { id } = useParams({ strict: false });
   const item = getItem(id);
   const navigate = useNavigate();
 
@@ -66,8 +67,8 @@ export default function ProductPage() {
       const t = e.target as HTMLElement | null;
       if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "ArrowLeft" && prev) navigate(`/product/${prev.id}`);
-      if (e.key === "ArrowRight" && next) navigate(`/product/${next.id}`);
+      if (e.key === "ArrowLeft" && prev) navigate({ to: `/product/${prev.id}` });
+      if (e.key === "ArrowRight" && next) navigate({ to: `/product/${next.id}` });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

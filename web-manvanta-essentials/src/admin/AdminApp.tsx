@@ -16,6 +16,7 @@ import {
   MapPinned,
   Menu,
   Package,
+  Search,
   SearchCheck,
   Settings as SettingsIcon,
   UsersRound,
@@ -23,6 +24,7 @@ import {
 import { Toaster } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { ApiError, api, errorText } from "./api";
@@ -379,6 +381,17 @@ function SidebarBody({ onGo }: { onGo?: () => void }) {
         </div>
       </div>
       <div className="flex-1 overflow-y-auto px-3 py-5">
+        <button
+          onClick={() => {
+            onGo?.();
+            openSearch();
+          }}
+          className="mb-5 flex w-full items-center gap-2.5 rounded-[5px] border border-white/15 bg-white/[0.05] px-3 py-2 text-left text-[13.5px] text-[#BDDDFC] transition-colors hover:border-[#88BDF2]/60 hover:bg-white/[0.09]"
+        >
+          <Search className="h-4 w-4 shrink-0" />
+          <span className="flex-1">Find anything</span>
+          <kbd className="hidden rounded-[3px] border border-white/15 px-1.5 font-mono text-[10px] text-[#9db8d2] lg:inline">{shortcutLabel()}</kbd>
+        </button>
         <NavList onGo={onGo} />
       </div>
       <div className="space-y-3 border-t border-white/10 px-5 py-4">
@@ -428,9 +441,14 @@ function Shell() {
           <span className="font-display text-[15px] font-extrabold">Admin</span>
           {state.newEnquiries > 0 && <span className="rounded-[3px] bg-[#88BDF2] px-1.5 font-mono text-[11px] text-[#1f2d3a]">{state.newEnquiries} new</span>}
         </div>
-        <button onClick={() => setOpen(true)} className="rounded-[5px] p-2 hover:bg-white/10" aria-label="Open menu">
-          <Menu className="h-5 w-5" />
-        </button>
+        <div className="flex items-center gap-1">
+          <button onClick={openSearch} className="rounded-[5px] p-2 hover:bg-white/10" aria-label="Find anything">
+            <Search className="h-5 w-5" />
+          </button>
+          <button onClick={() => setOpen(true)} className="rounded-[5px] p-2 hover:bg-white/10" aria-label="Open menu">
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
       </header>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" className="w-72 border-0 p-0 [&>button]:text-white">
@@ -438,6 +456,7 @@ function Shell() {
           <SidebarBody onGo={() => setOpen(false)} />
         </SheetContent>
       </Sheet>
+      <QuickSearch />
       <main className="mx-auto w-full max-w-[1240px] px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
         <Suspense fallback={<Loading />}>
           <Routes>
@@ -459,6 +478,90 @@ function Shell() {
         </Suspense>
       </main>
     </div>
+  );
+}
+
+/* ---------- quick search (Ctrl/⌘ K) ---------- */
+
+const SEARCH_EVENT = "manvanta-admin:search";
+const openSearch = () => window.dispatchEvent(new Event(SEARCH_EVENT));
+const shortcutLabel = () => (typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K");
+
+/** Jump straight to any admin page, product or category by typing part of its name, INS number or address. */
+function QuickSearch() {
+  const [open, setOpen] = useState(false);
+  const { state, isOwner } = useAdmin();
+  const go = useGuardedNavigate();
+  const nav = useNav().flat().filter((i) => !i.ownerOnly || isOwner);
+  const catName = new Map(state.categories.map((c) => [c.slug, c.name]));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((o) => !o);
+      }
+    };
+    const onOpen = () => setOpen(true);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener(SEARCH_EVENT, onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(SEARCH_EVENT, onOpen);
+    };
+  }, []);
+
+  const pick = (to: string) => {
+    setOpen(false);
+    void go(to);
+  };
+
+  return (
+    <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandInput placeholder="Search products, INS numbers, categories or admin pages…" />
+      <CommandList className="max-h-[60vh]">
+        <CommandEmpty>Nothing matches that.</CommandEmpty>
+        <CommandGroup heading="Admin pages">
+          {nav.map((i) => (
+            <CommandItem key={i.to} value={`page ${i.label}`} onSelect={() => pick(i.to)}>
+              <i.icon className="mr-2 h-4 w-4 text-[#6A89A7]" />
+              {i.label}
+              {!!i.badge && <CommandShortcut>{i.badge} new</CommandShortcut>}
+            </CommandItem>
+          ))}
+          <CommandItem value="page new product add" onSelect={() => pick("/admin/products/new")}>
+            <Package className="mr-2 h-4 w-4 text-[#6A89A7]" />
+            Add a new product
+          </CommandItem>
+        </CommandGroup>
+        <CommandGroup heading="Categories">
+          {state.categories.map((c) => (
+            <CommandItem key={c.slug} value={`category ${c.name} ${c.slug}`} onSelect={() => pick("/admin/categories")}>
+              <FolderTree className="mr-2 h-4 w-4 text-[#6A89A7]" />
+              {c.name}
+            </CommandItem>
+          ))}
+        </CommandGroup>
+        <CommandGroup heading="Products">
+          {state.products.map((p) => (
+            <CommandItem
+              key={p.key}
+              value={`${p.data.name} ${p.data.purpose ?? ""} ${p.data.ins ? `ins ${p.data.ins}` : ""} ${p.id} ${p.key}`}
+              onSelect={() => pick(`/admin/products/${encodeURIComponent(p.key)}`)}
+            >
+              <Package className="mr-2 h-4 w-4 shrink-0 text-[#6A89A7]" />
+              <span className="min-w-0 flex-1 truncate">
+                {p.data.name}
+                {p.data.purpose && <span className="text-[#7d8fa0]"> · {p.data.purpose}</span>}
+              </span>
+              <CommandShortcut className="tracking-normal">
+                {!p.published ? "Hidden" : catName.get(p.category) ?? ""}
+              </CommandShortcut>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </CommandDialog>
   );
 }
 

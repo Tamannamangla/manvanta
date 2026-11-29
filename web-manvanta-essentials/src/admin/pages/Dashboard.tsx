@@ -1,8 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, MailWarning } from "lucide-react";
+import { useMemo } from "react";
+import { ArrowUpRight, Clock, MailWarning } from "lucide-react";
 import { toast } from "sonner";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { completeness } from "@/data/productFields";
 import { api, errorText } from "../api";
 import { useAdmin, useGuardedNavigate } from "../context";
 import { STATUSES, STATUS_LABEL, type Enquiry, type Status } from "../types";
@@ -28,6 +30,25 @@ export default function Dashboard() {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["admin", "dashboard"], queryFn: () => api<DashboardData>("GET", "/admin/dashboard"), refetchInterval: 60_000 });
   const ga = state.site.settings.ga4;
+  // New enquiries nobody has answered for more than a day.
+  const waiting = useQuery({
+    queryKey: ["admin", "enquiries", "status=new", 0],
+    queryFn: () => api<{ rows: Enquiry[]; total: number }>("GET", "/admin/enquiries?status=new&offset=0"),
+    refetchInterval: 60_000,
+  });
+  const overdue = (waiting.data?.rows ?? []).filter((e) => Date.now() - e.created_at > 86_400_000);
+  const health = useMemo(() => {
+    const scored = state.products.map((p) => ({ p, ...completeness(p.data, p.data.detail) }));
+    const live = scored.filter((s) => s.p.published);
+    const avg = scored.length ? Math.round(scored.reduce((n, s) => n + s.score, 0) / scored.length) : 0;
+    return {
+      avg,
+      complete: scored.filter((s) => s.score >= 100).length,
+      weak: live.filter((s) => s.score < 50).length,
+      hidden: scored.length - live.length,
+      worst: [...live].sort((a, b) => a.score - b.score).slice(0, 5),
+    };
+  }, [state.products]);
 
   const setStatus = async (id: number, status: Status) => {
     try {
@@ -58,6 +79,36 @@ export default function Dashboard() {
               {d.emailFailed} recent {d.emailFailed === 1 ? "enquiry was" : "enquiries were"} saved but the email notification failed. Open Enquiries to
               follow up.
             </button>
+          )}
+
+          {overdue.length > 0 && (
+            <Panel
+              title="Waiting for a reply"
+              description="Still marked New more than a day after they arrived. A quick reply usually wins the order."
+              actions={
+                <button onClick={() => void go("/admin/enquiries?status=new")} className="text-[13px] font-semibold text-[#384959] underline-offset-4 hover:underline">
+                  All new
+                </button>
+              }
+            >
+              <ul className="-my-2 divide-y divide-[#eef3f8]">
+                {overdue.slice(0, 6).map((e) => (
+                  <li key={e.id}>
+                    <button onClick={() => void go(`/admin/enquiries/${e.id}`)} className="flex w-full items-center gap-3 py-2.5 text-left">
+                      <Clock className="h-4 w-4 shrink-0 text-[#b07a00]" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{e.company || e.name || e.email || e.phone}</span>
+                        <span className="block truncate text-[12.5px] text-[#6A89A7]">
+                          {e.lines.length ? e.lines.map((l) => l.label).join(", ") : e.type}
+                        </span>
+                      </span>
+                      <span className="shrink-0 font-mono text-[12px] text-[#b07a00]">{timeAgo(e.created_at)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {overdue.length > 6 && <p className="mt-3 text-xs text-[#7d8fa0]">And {overdue.length - 6} more.</p>}
+            </Panel>
           )}
 
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[#dbe6f1] bg-[#dbe6f1] lg:grid-cols-4">
@@ -148,6 +199,45 @@ export default function Dashboard() {
               <Ranked rows={d.byProduct.map((r) => ({ label: r.label, n: r.n }))} empty="No products requested yet." />
             </Panel>
           </div>
+
+          <Panel
+            title="Catalogue health"
+            description="How complete each product page is: description, specifications, origin, pack size and the other details buyers and Google look for."
+            actions={
+              <button onClick={() => void go("/admin/products")} className="text-[13px] font-semibold text-[#384959] underline-offset-4 hover:underline">
+                All products
+              </button>
+            }
+          >
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+              <div className="grid grid-cols-2 gap-3 self-start">
+                <MiniStat label="Average" value={`${health.avg}%`} />
+                <MiniStat label="Fully complete" value={String(health.complete)} />
+                <MiniStat label="Live but under 50%" value={String(health.weak)} warn={health.weak > 0} />
+                <MiniStat label="Hidden" value={String(health.hidden)} />
+              </div>
+              <div className="min-w-0">
+                <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#6A89A7]">Improve these first</p>
+                {health.worst.length === 0 ? (
+                  <p className="text-sm text-[#7d8fa0]">No published products yet.</p>
+                ) : (
+                  <ul className="divide-y divide-[#eef3f8]">
+                    {health.worst.map(({ p, score, missing }) => (
+                      <li key={p.key}>
+                        <button onClick={() => void go(`/admin/products/${encodeURIComponent(p.key)}`)} className="flex w-full items-center gap-3 py-2 text-left hover:bg-[#f7fafd]">
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-semibold">{p.data.name}</span>
+                            <span className="block truncate text-[12.5px] text-[#7d8fa0]">Missing: {missing.join(", ") || "nothing"}</span>
+                          </span>
+                          <span className="w-11 shrink-0 text-right font-mono text-[13px] tabular-nums">{score}%</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </Panel>
         </div>
       )}
     </>
@@ -161,6 +251,15 @@ function Stat({ label, value, sub, accent, onClick }: { label: string; value: nu
       <p className="mt-2 font-display text-[34px] font-extrabold leading-none tabular-nums">{value}</p>
       {sub && <p className={`mt-2 text-xs ${accent ? "text-[#BDDDFC]" : "text-[#7d8fa0]"}`}>{sub}</p>}
     </button>
+  );
+}
+
+function MiniStat({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
+  return (
+    <div className={`rounded-md border px-3.5 py-3 ${warn ? "border-[#f2dca2] bg-[#fff8e6]" : "border-[#e3ecf5] bg-[#f7fafd]"}`}>
+      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6A89A7]">{label}</p>
+      <p className="mt-1 font-display text-2xl font-extrabold tabular-nums">{value}</p>
+    </div>
   );
 }
 

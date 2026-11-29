@@ -332,7 +332,8 @@ export default function EnquiryDetail() {
               </div>
             ) : e.email_status === "whatsapp" ? (
               <p className="text-sm text-[#4d6175]">
-                Not emailed: the visitor opened WhatsApp with this product list, so their message and number arrive in your WhatsApp.
+                Not emailed: the visitor opened WhatsApp with this product list, so their message arrives in your WhatsApp.
+                {e.phone ? " They also left their number, saved in Contact." : " They left no number here."}
               </p>
             ) : (
               <p className="text-sm text-[#6A89A7]">Sending…</p>

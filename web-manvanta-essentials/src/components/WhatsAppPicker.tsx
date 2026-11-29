@@ -54,6 +54,7 @@ export function WhatsAppPicker() {
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<WaLine[]>([]);
   const [note, setNote] = useState("");
+  const [phone, setPhone] = useState("");
 
   useEffect(
     () =>
@@ -86,7 +87,7 @@ export function WhatsAppPicker() {
   const canSend = picked.length > 0 || note.trim().length > 0;
   const send = () => {
     if (!canSend) return;
-    openWhatsApp(picked, note);
+    openWhatsApp(picked, note, phone);
   };
 
   return (
@@ -214,7 +215,21 @@ export function WhatsAppPicker() {
           </div>
 
           <div className="border-t border-border bg-white px-5 pb-5 pt-3">
-            <label htmlFor="wa-note" className="text-xs font-semibold text-muted-foreground">
+            <label htmlFor="wa-phone" className="mt-3 block text-xs font-semibold text-muted-foreground">
+              Your number (optional) — so Manvanta can call or WhatsApp you back
+            </label>
+            <input
+              id="wa-phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength={20}
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="e.g. 98765 43210"
+              className="mt-1 w-full rounded-xl border border-input bg-white px-3 py-2 text-[15px] outline-none focus:border-primary focus:ring-2 focus:ring-ring/30"
+            />
+            <label htmlFor="wa-note" className="mt-3 block text-xs font-semibold text-muted-foreground">
               Note (optional): city, grade, packaging…
             </label>
             <textarea

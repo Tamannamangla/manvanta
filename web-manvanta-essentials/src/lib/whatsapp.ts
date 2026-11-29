@@ -34,16 +34,16 @@ export function waMessage(lines: WaLine[], note: string, page: string): string {
 }
 
 /** Opens WhatsApp with the message. Must run inside the tap handler so browsers allow the new tab. */
-export function openWhatsApp(lines: WaLine[], note = "") {
+export function openWhatsApp(lines: WaLine[], note = "", phone = "") {
   const page = location.origin + location.pathname;
   const text = waMessage(lines, note, page);
   const url = `https://wa.me/${waNumber()}?text=${encodeURIComponent(text)}`;
-  logWhatsApp(lines, note);
+  logWhatsApp(lines, note, phone);
   const win = window.open(url, "_blank", "noopener");
   if (!win) location.href = url;
 }
 
-function logWhatsApp(lines: WaLine[], note: string) {
+function logWhatsApp(lines: WaLine[], note: string, phone: string) {
   try {
     const src = visitSource();
     const body = {
@@ -52,6 +52,7 @@ function logWhatsApp(lines: WaLine[], note: string) {
         return { id: it?.id ?? l.slug, label: it ? `${it.category.name}: ${itemLabel(it)}` : l.slug, origin: it?.origin ?? "", qty: l.qty };
       }),
       notes: note.trim(),
+      phone: phone.trim(),
       page: location.href,
       unit: "kg",
       landing: src?.landing ?? "",

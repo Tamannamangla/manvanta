@@ -11,6 +11,8 @@ export const Route = createFileRoute("/_layout")({
   // The snippet loads the tag once the page has finished loading, so it never slows the first paint.
   head: () => {
     const ga = gaSnippet();
-    return { scripts: ga ? [{ children: ga }] : [] };
+    // gaSnippet() is a full <script> tag (also used by llms/static output); the head wants only its code.
+    const code = ga.replace(/^<script>/, "").replace(/<\/script>$/, "");
+    return { scripts: code ? [{ children: code }] : [] };
   },
 });

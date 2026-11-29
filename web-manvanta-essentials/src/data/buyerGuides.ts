@@ -102,6 +102,10 @@ export const BUYER_GUIDES: BuyerGuide[] = [
         q: "What are the INS numbers of sodium benzoate and potassium sorbate?",
         a: "Sodium benzoate is INS 211 and potassium sorbate is INS 202.",
       },
+      {
+        q: "What does INS 211 and INS 202 on a label mean?",
+        a: "The product contains both sodium benzoate (INS 211) and potassium sorbate (INS 202). The pair is common in soft drinks, squashes, sauces and jams: benzoate covers the acidic range and sorbate adds protection against moulds and yeasts.",
+      },
       DOCS_FAQ,
     ],
     related: ["ip-vs-bp-vs-usp-grade", "how-to-read-a-coa", "baking-soda-vs-baking-powder"],
@@ -115,7 +119,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     lead: "What the three pharmacopoeia grades mean, how they differ from food grade, and which one to ask for.",
     title: "IP vs BP vs USP Grade Explained | Pharma Raw Materials India",
     description:
-      "IP, BP and USP grades explained: Indian, British and United States Pharmacopoeia standards, how they differ from food grade and which one your product needs.",
+      "IP vs BP vs USP in one table: Indian, British and US Pharmacopoeia standards, the difference in medicines, and pharma grade vs food grade, explained simply.",
     keywords:
       "IP vs BP vs USP, what is IP grade, what is USP grade, BP grade meaning, pharmacopoeia grade, food grade vs pharma grade, IP grade sugar, USP sucralose, sorbitol IP, pharma raw material supplier India",
     answer:
@@ -155,6 +159,14 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       {
         q: "Is USP grade better than IP grade?",
         a: "Neither is simply better. They are different standards. Use the one your product licence, regulator or customer specifies.",
+      },
+      {
+        q: "What is the difference between IP and USP in medicine?",
+        a: "IP means the ingredient meets the Indian Pharmacopoeia monograph; USP means it meets the United States Pharmacopeia monograph. Tests and limits can differ between the two books, so the grade written in the product licence or dossier is the one to buy.",
+      },
+      {
+        q: "What is the difference between pharma grade and food grade?",
+        a: "Pharma grade (IP, BP or USP) is tested against a pharmacopoeia monograph for use in medicines. Food grade meets food regulations, set by FSSAI in India. The same substance can be sold in both grades; food grade does not replace pharma grade in medicines.",
       },
       {
         q: "Which of your products are available in pharmacopoeia grades?",
@@ -984,9 +996,9 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     lead: "The preservatives and antioxidants most used by Indian food manufacturers, with their INS numbers, how they work and the products they usually go into.",
     title: "Food Preservatives List with INS Numbers | Uses & Supplier India",
     description:
-      "List of common food preservatives and antioxidants with INS numbers: sorbates, benzoate, propionates, SMBS, TBHQ, BHA and ascorbic acid, with typical uses and grades supplied in India.",
+      "INS 200 is sorbic acid, INS 202 potassium sorbate, INS 211 sodium benzoate: a full list of food preservatives and antioxidants with INS numbers and typical uses.",
     keywords:
-      "food preservatives list, list of preservatives with INS number, food preservatives INS numbers, preservatives used in food industry, food antioxidants list, INS 202, INS 211, INS 282, INS 223, INS 319, food preservative supplier India, preservative supplier Delhi, food chemicals supplier",
+      "food preservatives list, list of preservatives with INS number, food preservatives INS numbers, INS 200, INS 200 preservative, INS preservatives, preservatives used in food industry, food antioxidants list, INS 202, INS 211, INS 282, INS 223, INS 319, food preservative supplier India, preservative supplier Delhi, food chemicals supplier",
     answer:
       "The common food preservatives in India are sorbic acid (INS 200) and potassium sorbate (INS 202) against moulds and yeasts, sodium benzoate (INS 211) for acidic foods, calcium and sodium propionate (INS 282, 281) for bread, and sodium metabisulphite (INS 223). TBHQ (INS 319) and BHA (INS 320) slow fat rancidity; ascorbic acid (INS 300) is an antioxidant.",
     table: {
@@ -1030,8 +1042,16 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     ],
     faqs: [
       {
+        q: "What is INS 200?",
+        a: "INS 200 is sorbic acid, a preservative that slows moulds and yeasts. It is used in cheese, bakery products and spreads. Its potassium salt, potassium sorbate, is INS 202.",
+      },
+      {
         q: "What is the INS number of potassium sorbate?",
         a: "Potassium sorbate is INS 202. Sorbic acid is INS 200.",
+      },
+      {
+        q: "What do INS 200 and INS 202 together mean on a label?",
+        a: "The product contains sorbic acid (INS 200) and potassium sorbate (INS 202), the same preservative in two forms. Products with INS 211 and INS 202 contain sodium benzoate and potassium sorbate, a common pair in drinks and sauces.",
       },
       {
         q: "Which preservative is used in bread?",

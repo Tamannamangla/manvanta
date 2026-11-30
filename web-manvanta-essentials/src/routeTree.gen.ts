@@ -27,6 +27,7 @@ import { Route as LayoutVisitingCardRouteImport } from './routes/_layout.visitin
 import { Route as LayoutWhyManvantaRouteImport } from './routes/_layout.why-manvanta'
 import { Route as AdminSplatRouteImport } from './routes/admin.$'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as PreviewLogoAnimationRouteImport } from './routes/preview.logo-animation'
 import { Route as LayoutApplicationsIndexRouteImport } from './routes/_layout.applications.index'
 import { Route as LayoutApplicationsSlugRouteImport } from './routes/_layout.applications.$slug'
 import { Route as LayoutGuidesIndexRouteImport } from './routes/_layout.guides.index'
@@ -134,6 +135,11 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreviewLogoAnimationRoute = PreviewLogoAnimationRouteImport.update({
+  id: '/preview/logo-animation',
+  path: '/preview/logo-animation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LayoutApplicationsIndexRoute = LayoutApplicationsIndexRouteImport.update({
   id: '/applications/',
   path: '/applications/',
@@ -228,6 +234,7 @@ export interface FileRoutesByFullPath {
   '/why-manvanta': typeof LayoutWhyManvantaRoute
   '/admin/$': typeof AdminSplatRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/preview/logo-animation': typeof PreviewLogoAnimationRoute
   '/applications/$slug': typeof LayoutApplicationsSlugRoute
   '/guides/$slug': typeof LayoutGuidesSlugRoute
   '/industries/$slug': typeof LayoutIndustriesSlugRoute
@@ -261,6 +268,7 @@ export interface FileRoutesByTo {
   '/why-manvanta': typeof LayoutWhyManvantaRoute
   '/admin/$': typeof AdminSplatRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/preview/logo-animation': typeof PreviewLogoAnimationRoute
   '/': typeof LayoutIndexRoute
   '/applications/$slug': typeof LayoutApplicationsSlugRoute
   '/guides/$slug': typeof LayoutGuidesSlugRoute
@@ -297,6 +305,7 @@ export interface FileRoutesById {
   '/_layout/why-manvanta': typeof LayoutWhyManvantaRoute
   '/admin/$': typeof AdminSplatRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/preview/logo-animation': typeof PreviewLogoAnimationRoute
   '/_layout/': typeof LayoutIndexRoute
   '/_layout/applications/$slug': typeof LayoutApplicationsSlugRoute
   '/_layout/guides/$slug': typeof LayoutGuidesSlugRoute
@@ -334,6 +343,7 @@ export interface FileRouteTypes {
     | '/why-manvanta'
     | '/admin/$'
     | '/auth/callback'
+    | '/preview/logo-animation'
     | '/applications/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
@@ -367,6 +377,7 @@ export interface FileRouteTypes {
     | '/why-manvanta'
     | '/admin/$'
     | '/auth/callback'
+    | '/preview/logo-animation'
     | '/'
     | '/applications/$slug'
     | '/guides/$slug'
@@ -402,6 +413,7 @@ export interface FileRouteTypes {
     | '/_layout/why-manvanta'
     | '/admin/$'
     | '/auth/callback'
+    | '/preview/logo-animation'
     | '/_layout/'
     | '/_layout/applications/$slug'
     | '/_layout/guides/$slug'
@@ -427,6 +439,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AdminSplatRoute: typeof AdminSplatRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
+  PreviewLogoAnimationRoute: typeof PreviewLogoAnimationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -555,6 +568,13 @@ declare module '@tanstack/react-router' {
       path: '/auth/callback'
       fullPath: '/auth/callback'
       preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preview/logo-animation': {
+      id: '/preview/logo-animation'
+      path: '/preview/logo-animation'
+      fullPath: '/preview/logo-animation'
+      preLoaderRoute: typeof PreviewLogoAnimationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_layout/applications/': {
@@ -735,6 +755,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AdminSplatRoute: AdminSplatRoute,
   AuthCallbackRoute: AuthCallbackRoute,
+  PreviewLogoAnimationRoute: PreviewLogoAnimationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

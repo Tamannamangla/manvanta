@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_layout")({
   head: () => {
     // Each snippet is a full <script> tag (also used by the static pages); the head wants only its code.
     const codes = [gaSnippet(), gtmSnippet(), claritySnippet()].map((s) =>
-      s.replace(/^<script>/, "").replace(/<\/script>$/, ""),
+      s.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, ""),
     );
     return { scripts: codes.filter(Boolean).map((children) => ({ children })) };
   },

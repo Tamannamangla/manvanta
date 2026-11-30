@@ -658,11 +658,21 @@ export function gtmSnippet(): string {
   return `<script>if(${TRACK_IF}){window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
 }
 
-/** Microsoft Clarity (heatmaps and recordings), from the admin's Settings. Public pages only. */
+/**
+ * Microsoft Clarity (heatmaps and recordings), project ID from the admin's Settings. Microsoft's
+ * official tracking snippet, unchanged, wrapped in the public-visitor guard and a once-only check so
+ * the tag is never added twice.
+ */
 export function claritySnippet(): string {
   const id = SITE.settings.clarity?.trim().toLowerCase();
   if (!id || !/^[a-z0-9]{6,24}$/.test(id)) return "";
-  return `<script>if(${TRACK_IF}){addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.clarity.ms/tag/${id}";document.head.appendChild(s)},1600)})}</script>`;
+  return `<script type="text/javascript">if(${TRACK_IF}&&!window.__clarityTag){window.__clarityTag=1;
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "${id}");
+}</script>`;
 }
 
 /** Bing Webmaster verification meta tag, from the admin's Settings. Empty when no code is set. */

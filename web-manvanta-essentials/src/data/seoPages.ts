@@ -16,8 +16,12 @@ import { HERO_ITEMS, imageOf } from "./home";
 import { SITE, withSeo } from "./cms";
 import { mediaUrl } from "./productImages";
 
-export { SITE_URL, PAGE_META, landingMeta, guideMeta, applicationMeta, familyMeta, itemMeta, relatedOf, type PageMeta } from "./pageMeta";
-import { SITE_URL, PAGE_META, landingMeta, guideMeta, applicationMeta, familyMeta, itemMeta, relatedOf, type PageMeta } from "./pageMeta";
+import { TOOLS, TOOLS_UPDATED, FSSAI_REGS_URL } from "./tools";
+import { TECH_FAQ, TECH_FAQ_UPDATED } from "./technicalFaq";
+import { GLOSSARY } from "./glossary";
+
+export { SITE_URL, PAGE_META, landingMeta, guideMeta, applicationMeta, familyMeta, itemMeta, toolMeta, relatedOf, type PageMeta } from "./pageMeta";
+import { SITE_URL, PAGE_META, landingMeta, guideMeta, applicationMeta, familyMeta, itemMeta, toolMeta, relatedOf, type PageMeta } from "./pageMeta";
 
 /* ---------- Pre-built HTML for the build step ---------- */
 
@@ -34,6 +38,7 @@ const NAV = `<nav aria-label="Main">${[
   link("/locations", "Locations"),
   link("/guides", "Buyer guides"),
   link("/applications", "Applications"),
+  link("/tools", "Tools"),
   link("/why-manvanta", "Why Manvanta"),
   link("/about", "About"),
   link("/contact", "Contact"),
@@ -231,6 +236,10 @@ export function prerenderPages(): PrerenderPage[] {
         .join("")}</tbody></table>${g.sections
         .map((s) => `<h2>${esc(s.title)}</h2>${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}`)
         .join("")}${
+        g.sources?.length
+          ? `<h2>Official sources</h2><ul>${g.sources.map((s) => `<li><a href="${s.url}" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul>`
+          : ""
+      }${
         grades.length
           ? `<h2>Related grades from our catalogue</h2><ul>${grades
               .map((i) => `<li>${link(`/product/${i.id}`, itemLabel(i))}${i.origin ? `, origin ${esc(i.origin)}` : ""}</li>`)
@@ -259,6 +268,7 @@ export function prerenderPages(): PrerenderPage[] {
           publisher: { "@id": `${SITE_URL}/#organization` },
           about: g.topic,
           abstract: g.answer,
+          ...(g.sources?.length ? { citation: g.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })) } : {}),
         },
         {
           "@context": "https://schema.org",
@@ -366,6 +376,148 @@ export function prerenderPages(): PrerenderPage[] {
       ],
     });
   }
+
+  /* ---------- Tools, technical FAQ and glossary ---------- */
+  const toolGuideLinks = (slugs: string[]) =>
+    slugs
+      .map((s) => {
+        const g = guideBySlug.get(s);
+        if (!g) throw new Error(`Unknown guide ${s} on a tool`);
+        return `<li>${link(`/guides/${s}`, g.name)}</li>`;
+      })
+      .join("");
+  pages.push({
+    meta: PAGE_META.tools,
+    body: `<h1>Free food formulation tools</h1><p>${esc(PAGE_META.tools.description)}</p><ul>${TOOLS.map(
+      (t) => `<li>${link(`/tools/${t.slug}`, t.name)}: ${esc(t.lead)}</li>`,
+    ).join("")}</ul><p>The tools do the arithmetic; they do not set legal limits. See ${link(
+      "/guides/fssai-food-additive-rules",
+      "FSSAI food additive rules explained",
+    )}, the ${link("/technical-faq", "technical FAQ")} and the ${link("/glossary", "ingredient glossary")}.</p><p>${link(
+      "/contact",
+      "Request a quotation",
+    )}</p>`,
+    jsonLd: [
+      crumbs([["Tools", "/tools"]]),
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Free food formulation tools",
+        description: PAGE_META.tools.description,
+        url: `${SITE_URL}/tools`,
+        about: { "@id": `${SITE_URL}/#business` },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: TOOLS.length,
+          itemListElement: TOOLS.map((t, k) => ({
+            "@type": "ListItem",
+            position: k + 1,
+            url: `${SITE_URL}/tools/${t.slug}`,
+            name: t.name,
+          })),
+        },
+      },
+    ],
+  });
+  for (const t of TOOLS) {
+    const m = toolMeta(t);
+    pages.push({
+      meta: m,
+      body: `<article><h1>${esc(t.h1)}</h1><p>${esc(t.lead)}</p><p>Free tool, runs in your browser. Updated ${TOOLS_UPDATED}.</p>
+<h2>How it works</h2>${t.how.map((p) => `<p>${esc(p)}</p>`).join("")}<p>Legal limits: ${link(
+        FSSAI_REGS_URL,
+        "FSSAI Food Safety and Standards Regulations",
+      )}.</p>
+<h2>Frequently asked questions</h2>${t.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</article>
+<h2>Buyer guides that go deeper</h2><ul>${toolGuideLinks(t.guides)}</ul>
+<h2>More free tools</h2><ul>${TOOLS.filter((o) => o.slug !== t.slug)
+        .map((o) => `<li>${link(`/tools/${o.slug}`, o.name)}</li>`)
+        .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
+      jsonLd: [
+        crumbs([
+          ["Tools", "/tools"],
+          [t.name, m.path],
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: t.name,
+          description: t.description,
+          url: `${SITE_URL}${m.path}`,
+          applicationCategory: "UtilitiesApplication",
+          operatingSystem: "Any (runs in the browser)",
+          browserRequirements: "Requires JavaScript",
+          isAccessibleForFree: true,
+          inLanguage: "en-IN",
+          dateModified: TOOLS_UPDATED,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: t.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    });
+  }
+  const faqItems = TECH_FAQ.flatMap((t) => t.items);
+  pages.push({
+    meta: PAGE_META.technicalFaq,
+    body: `<h1>Food ingredient technical FAQ</h1><p>${esc(PAGE_META.technicalFaq.description)}</p><p>Updated ${TECH_FAQ_UPDATED}.</p>${TECH_FAQ.map(
+      (t) =>
+        `<h2>${esc(t.topic)}</h2>${t.items
+          .map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>${f.more ? `<p>${link(f.more.to, f.more.label)}</p>` : ""}`)
+          .join("")}`,
+    ).join("")}<p>${link("/glossary", "Ingredient glossary")} · ${link("/tools", "Free tools")} · ${link(
+      "/contact",
+      "Ask a question or request a quotation",
+    )}</p>`,
+    jsonLd: [
+      crumbs([["Technical FAQ", "/technical-faq"]]),
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        url: `${SITE_URL}/technical-faq`,
+        mainEntity: faqItems.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  });
+  pages.push({
+    meta: PAGE_META.glossary,
+    body: `<h1>Food ingredient glossary</h1><p>${esc(PAGE_META.glossary.description)}</p><dl>${GLOSSARY.map(
+      (g) => `<dt id="${g.id}">${esc(g.term)}</dt><dd>${esc(g.def)}${g.more ? ` ${link(g.more.to, g.more.label)}` : ""}</dd>`,
+    ).join("")}</dl><p>${link("/technical-faq", "Technical FAQ")} · ${link("/tools", "Free tools")} · ${link(
+      "/contact",
+      "Request a quotation",
+    )}</p>`,
+    jsonLd: [
+      crumbs([["Glossary", "/glossary"]]),
+      {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "@id": `${SITE_URL}/glossary#terms`,
+        name: "Food ingredient glossary",
+        description: PAGE_META.glossary.description,
+        url: `${SITE_URL}/glossary`,
+        hasDefinedTerm: GLOSSARY.map((g) => ({
+          "@type": "DefinedTerm",
+          name: g.term,
+          description: g.def,
+          url: `${SITE_URL}/glossary#${g.id}`,
+          inDefinedTermSet: `${SITE_URL}/glossary#terms`,
+        })),
+      },
+    ],
+  });
 
   for (const l of LANDINGS) {
     const m = landingMeta(l);
@@ -544,6 +696,12 @@ export function prerenderPages(): PrerenderPage[] {
     });
   }
 
+  // Every internal link from the FAQ and glossary must be a real page.
+  const known = new Set(pages.map((p) => p.meta.path));
+  for (const to of [...faqItems.map((f) => f.more?.to), ...GLOSSARY.map((g) => g.more?.to)]) {
+    if (to && !known.has(to.split("#")[0])) throw new Error(`Link to unknown page ${to}`);
+  }
+
   return pages.map((p) => ({ ...p, body: `${NAV}<main>${p.body}</main>${FOOTER}` }));
 }
 
@@ -616,6 +774,9 @@ ${SECTORS.map((l) => `- [${l.name}](${SITE_URL}/${l.slug}): ${md(l.lead)}`).join
 - [Locations](${SITE_URL}/locations): cities and states supplied from Delhi
 - [Buyer guides](${SITE_URL}/guides): short answers and comparisons for choosing ingredient grades
 - [Applications](${SITE_URL}/applications): where and how ingredients work, from bread improvers to protein drinks
+- [Free tools](${SITE_URL}/tools): INS lookup, sweetener equivalence, dosage, unit, Brix and stabiliser calculators
+- [Technical FAQ](${SITE_URL}/technical-faq): short answers on documents, FSSAI rules, dosing and storage
+- [Glossary](${SITE_URL}/glossary): plain definitions of ingredient and specification terms
 - [Why Manvanta](${SITE_URL}/why-manvanta): purity, transparent pricing, technical documents, timely supply
 - [About](${SITE_URL}/about): company values and founder
 - [Contact and quotations](${SITE_URL}/contact): request a quotation, technical documents or regular supply
@@ -637,6 +798,10 @@ ${BUYER_GUIDES.map((g) => `- [${g.name}](${SITE_URL}/guides/${g.slug}): ${md(g.a
 ## Applications
 
 ${APPLICATIONS.map((a) => `- [${a.name}](${SITE_URL}/applications/${a.slug}): ${md(a.answer)}`).join("\n")}
+
+## Free tools
+
+${TOOLS.map((t) => `- [${t.name}](${SITE_URL}/tools/${t.slug}): ${md(t.lead)}`).join("\n")}
 
 ## Locations supplied (dispatched from Delhi; India only)
 

@@ -74,7 +74,25 @@ export default function Guides() {
         ))}
       </div>
 
-      <section className="mx-auto max-w-7xl px-5 pt-16 lg:px-8">
+      <section className="mx-auto max-w-7xl px-5 pt-14 lg:px-8">
+        <p className="max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
+          Need a quick number? Try the{" "}
+          <Link to="/tools" className="font-semibold text-primary underline underline-offset-2">
+            free formulation tools
+          </Link>
+          , the{" "}
+          <Link to="/technical-faq" className="font-semibold text-primary underline underline-offset-2">
+            technical FAQ
+          </Link>{" "}
+          or the{" "}
+          <Link to="/glossary" className="font-semibold text-primary underline underline-offset-2">
+            ingredient glossary
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pt-10 lg:px-8">
         <div className="flex flex-col gap-4 rounded-md border border-rule bg-paper p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-[20px] font-bold text-primary">Not sure which grade fits your product? Ask us.</p>
           <Link

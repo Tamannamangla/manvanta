@@ -159,6 +159,39 @@ export function ArticleView({
           </section>
         ))}
 
+        {/* Official sources */}
+        {article.sources && article.sources.length > 0 && (
+          <section aria-labelledby="sources-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
+            <SectionHead
+              index={n()}
+              label="Check the source"
+              id="sources-title"
+              title="Official sources"
+              intro="Rules change. Always confirm against the current official text."
+            />
+            <Reveal>
+              <ul className="mt-8 border-t border-primary md:ml-[200px] lg:ml-[240px]">
+                {article.sources.map((s) => (
+                  <li key={s.url}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-3 border-b border-rule py-3 pr-1 font-semibold text-primary transition-colors hover:bg-paper sm:px-2"
+                    >
+                      <span className="min-w-0">{s.label}</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-[hsl(209_26%_45%)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </section>
+        )}
+
         {/* Grades */}
         {grades.length > 0 && (
           <section aria-labelledby="grades-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">

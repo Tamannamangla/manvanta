@@ -7,6 +7,7 @@
  */
 import { ALL_ITEMS } from "./products";
 import type { CatItem } from "./landingKit";
+import { RESOURCE_GUIDES } from "./resourceGuides";
 
 export const GUIDES_UPDATED = "2026-11-30";
 export const GUIDES_AUTHOR = "Manthan Mangla";
@@ -30,6 +31,8 @@ export interface BuyerGuide {
   grades: [string, RegExp][];
   faqs: { q: string; a: string }[];
   related: string[];
+  /** Official sources (regulators, standards bodies) linked under the detail. */
+  sources?: { label: string; url: string }[];
 }
 
 const DOCS_FAQ = {
@@ -2516,6 +2519,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     ],
     related: ["native-vs-modified-starch", "sucralose-vs-stevia-vs-erythritol", "namkeen-preservatives-and-antioxidants"],
   },
+  ...RESOURCE_GUIDES,
 ];
 
 export const getBuyerGuide = (slug: string) => BUYER_GUIDES.find((g) => g.slug === slug);

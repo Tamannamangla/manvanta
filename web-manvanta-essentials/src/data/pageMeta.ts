@@ -8,6 +8,7 @@ import { ALL_ITEMS, CATEGORIES, CONTACT, itemLabel, type Category, type Item } f
 import type { BuyerGuide } from "./buyerGuides";
 import { LANDINGS, type Landing } from "./landings";
 import { BRAND_KEYWORDS, FAMILY_SEO, insOf } from "./keywords";
+import type { Tool } from "./tools";
 export const SITE_URL = "https://manvantaessentials.com";
 
 export interface PageMeta {
@@ -177,6 +178,51 @@ export const PAGE_META = {
       "Manvanta Essentials",
     ].join(", "),
   },
+  tools: {
+    title: "Free Food Formulation Tools & Calculators | Manvanta",
+    description:
+      "Free tools for food manufacturers: INS number lookup, sweetener equivalence, ppm dosage, unit converter, Brix syrup calculator and a stabiliser selector.",
+    path: "/tools",
+    keywords: [
+      "food formulation tools",
+      "food additive calculator",
+      "INS number lookup",
+      "sweetener equivalence calculator",
+      "ppm calculator",
+      "brix calculator",
+      "stabiliser selector",
+      "Manvanta Essentials",
+    ].join(", "),
+  },
+  technicalFaq: {
+    title: "Food Ingredient Technical FAQ | COA, FSSAI, Dosing | Manvanta",
+    description:
+      "Short technical answers on food ingredients: COA vs TDS, FSSAI additive limits and labels, ppm dosing, Brix, gum mesh, maltodextrin DE, storage and shelf life.",
+    path: "/technical-faq",
+    keywords: [
+      "food ingredient technical FAQ",
+      "food additive questions",
+      "COA vs TDS",
+      "FSSAI additive limits",
+      "ppm to grams",
+      "maltodextrin DE meaning",
+      "Manvanta Essentials",
+    ].join(", "),
+  },
+  glossary: {
+    title: "Food Ingredient Glossary | Terms from COA to Viscosity | Manvanta",
+    description:
+      "Plain definitions of food ingredient terms: COA, TDS, INS number, DE, Brix, ppm, hydrocolloid, humectant, mesh size, CBS and CBE, polyol and more.",
+    path: "/glossary",
+    keywords: [
+      "food ingredient glossary",
+      "food additive terms",
+      "food technology glossary",
+      "what is a hydrocolloid",
+      "what is DE maltodextrin",
+      "Manvanta Essentials",
+    ].join(", "),
+  },
   locations: {
     title: "Food Ingredients & Chemical Supplier Across India | Locations",
     description:
@@ -258,6 +304,13 @@ export const applicationMeta = (a: BuyerGuide): PageMeta => ({
   description: fitSentences(a.description),
   path: `/applications/${a.slug}`,
   keywords: a.keywords,
+});
+
+export const toolMeta = (t: Tool): PageMeta => ({
+  title: t.title,
+  description: fitSentences(t.description),
+  path: `/tools/${t.slug}`,
+  keywords: t.keywords,
 });
 
 export const familyMeta = (c: Category): PageMeta => ({

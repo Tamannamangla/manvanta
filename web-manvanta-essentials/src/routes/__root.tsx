@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { canonicalUrl, seo } from "@/lib/seo";
 import { getSiteOrigin } from "@/lib/site.functions";
 import { SITE_JSONLD } from "@/data/siteJsonLd";
+import { LOGO_INTRO_SCRIPT } from "@/components/brand/HeaderLogo";
 
 import appCss from "../index.css?url";
 
@@ -50,7 +51,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "preload", as: "image", href: "/images/manvanta-logo-640.webp", type: "image/webp" },
         ...(url === undefined ? [] : [{ rel: "canonical", href: url }]),
       ],
-      scripts: [{ type: "application/ld+json", children: SITE_JSONLD }],
+      scripts: [{ children: LOGO_INTRO_SCRIPT }, { type: "application/ld+json", children: SITE_JSONLD }],
     };
   },
   component: RootComponent,
@@ -109,7 +110,7 @@ function ErrorHead() {
 
 function RootDocument({ children, head = <HeadContent /> }: { children: ReactNode; head?: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>{head}</head>
       <body>
         {children}

@@ -22,6 +22,10 @@ type Props = {
   /** Total length in ms (default 2600 powder, 2400 parts). */
   duration?: number;
   onDone?: () => void;
+  /** Another copy of the same logo file (e.g. the smaller WebP for the header). */
+  src?: string;
+  /** Extra classes for the final <img>. */
+  imgClassName?: string;
 };
 
 const SRC = { lockup: "/images/manvanta-logo.png", seal: "/images/manvanta-seal.png" } as const;
@@ -135,12 +139,15 @@ function rng(seed: number) {
   };
 }
 
-export function LogoAssemble({ variant, mark = "lockup", playKey = 0, className, duration, onDone }: Props) {
+export function LogoAssemble({ variant, mark = "lockup", playKey = 0, className, duration, onDone, src, imgClassName }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [phase, setPhase] = useState<"static" | "playing" | "done">("static");
   const doneRef = useRef(onDone);
-  doneRef.current = onDone;
+  useEffect(() => {
+    doneRef.current = onDone;
+  }, [onDone]);
+  const file = src ?? SRC[mark];
 
   useEffect(() => {
     const el = wrap.current;
@@ -155,7 +162,7 @@ export function LogoAssemble({ variant, mark = "lockup", playKey = 0, className,
     let cancelled = false;
     const img = new Image();
     img.decoding = "async";
-    img.src = SRC[mark];
+    img.src = file;
 
     const start = () => {
       if (cancelled) return;
@@ -382,16 +389,16 @@ export function LogoAssemble({ variant, mark = "lockup", playKey = 0, className,
       cancelAnimationFrame(raf);
       img.onload = null;
     };
-  }, [variant, mark, playKey, duration]);
+  }, [variant, mark, playKey, duration, file]);
 
   return (
     <div ref={wrap} className={cn("relative", className)} style={{ aspectRatio: String(RATIO[mark]) }}>
       <img
-        src={SRC[mark]}
+        src={file}
         alt="Manvanta Essentials"
         width={mark === "lockup" ? 1280 : 512}
         height={mark === "lockup" ? 420 : 506}
-        className={cn("absolute inset-0 h-full w-full", phase === "done" || phase === "static" ? "opacity-100" : "opacity-0")}
+        className={cn("absolute inset-0 h-full w-full", imgClassName, phase === "done" || phase === "static" ? "opacity-100" : "opacity-0")}
         style={phase === "static" ? { opacity: 0 } : undefined}
       />
       <canvas ref={canvas} aria-hidden className="pointer-events-none absolute" />

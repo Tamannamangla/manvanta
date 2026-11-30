@@ -80,6 +80,11 @@
     scroll-behavior: smooth;
   }
 
+  /* First page of a visit: the header logo assembles instead of showing first (see HeaderLogo). */
+  html[data-logo-intro] .mv-header-logo {
+    opacity: 0;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }

@@ -22,8 +22,12 @@ export default createServerEntry({
     // www.manvantaessentials.com and manvantaessentials.com are one site: the www host moves to
     // the canonical one permanently (the old client-side script did the same in the browser).
     if (url.hostname === "www.manvantaessentials.com") {
-      url.hostname = "manvantaessentials.com";
-      return new Response(null, { status: 301, headers: { location: `${url.pathname}${url.search}` } });
+      // The location must name the canonical host: a bare path would keep the visitor on www
+      // and loop forever.
+      return new Response(null, {
+        status: 301,
+        headers: { location: `https://manvantaessentials.com${url.pathname}${url.search}` },
+      });
     }
     // One address per page: /about/, /about// and //about move permanently to /about. pagePath always
     // starts the location with exactly one slash, so a path such as //evil.com/ never becomes a

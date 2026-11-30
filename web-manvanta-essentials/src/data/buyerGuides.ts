@@ -1890,6 +1890,632 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     ],
     related: ["how-to-choose-a-reliable-chemical-supplier", "how-to-read-a-coa", "food-grade-vs-industrial-grade-chemicals"],
   },
+  {
+    slug: "cmc-vs-xanthan-gum",
+    name: "CMC vs xanthan gum",
+    topic: "Gums and stabilisers",
+    h1: "CMC vs xanthan gum: which thickener should you use?",
+    lead: "Sodium carboxymethyl cellulose and xanthan gum compared by source, texture, stability and the products each suits.",
+    title: "CMC vs Xanthan Gum | Thickener Comparison for Food Makers",
+    description:
+      "Sodium CMC (INS 466) vs xanthan gum (INS 415): source, texture, heat, acid and salt stability, and typical foods, with both grades supplied across India.",
+    keywords:
+      "CMC vs xanthan gum, difference between CMC and xanthan gum, sodium CMC vs xanthan, carboxymethyl cellulose vs xanthan gum, INS 466, INS 415, CMC for ice cream, xanthan gum for sauces, thickener for beverages, CMC supplier India, xanthan gum supplier India, food thickener supplier Delhi",
+    answer:
+      "Sodium CMC (INS 466) is a cellulose-based thickener chosen for clear, smooth body and water binding in beverages, ice cream, bakery and noodles, and it comes in many viscosity grades. Xanthan gum (INS 415) is made by fermentation and gives strong, shear-thinning body that stays stable through heat, acid and salt, which makes it the usual pick for sauces, dressings and gluten-free baking.",
+    table: {
+      caption: "Sodium CMC and xanthan gum compared",
+      head: ["", "Sodium CMC", "Xanthan gum"],
+      rows: [
+        ["INS number", "466", "415"],
+        ["Source", "Cellulose, chemically modified", "Bacterial fermentation of sugars"],
+        ["Texture", "Smooth, can be slightly slimy at high viscosity", "Strongly shear-thinning: thick at rest, pours easily"],
+        ["Grades", "Wide range of viscosity grades", "Usually chosen by mesh size and clarity"],
+        ["Acid and salt", "Can lose viscosity in strongly acidic or salty systems", "Very stable"],
+        ["Suspending particles", "Moderate", "Excellent"],
+        ["Typical products", "Beverages, ice cream, noodles, bakery, squashes", "Sauces, dressings, gravies, gluten-free baking, beverages"],
+      ],
+    },
+    sections: [
+      {
+        title: "How they behave differently",
+        paras: [
+          "Xanthan gum forms a weak network at rest, so it holds particles, herbs and oil droplets in suspension, then thins when poured or pumped. That is why it is common in sauces and dressings. CMC thickens more like a smooth syrup, binds water well and gives clear solutions, which suits drinks, squashes and frozen desserts.",
+          "CMC is sold by viscosity range, so a buyer can pick a light or heavy grade for the job. Xanthan is usually chosen by mesh size (how fast it disperses) and clarity.",
+        ],
+      },
+      {
+        title: "When to choose which",
+        paras: [
+          "Pick xanthan for acidic or salty products, products that are heated hard, and anything that must keep particles suspended. Pick CMC for clear drinks, ice cream, noodles and bakery, where smooth body and water binding matter and the system is not strongly acidic.",
+          "The two are often blended with each other or with guar gum, and the right combination is best found by trials in your own recipe.",
+        ],
+      },
+      {
+        title: "Regulations in India",
+        paras: [
+          "Both are permitted food additives in India for listed food categories. Check the current FSSAI food additive regulations for your product before finalising a formulation.",
+        ],
+      },
+    ],
+    grades: [
+      ["gums", /Sodium CMC|Xanthan/],
+    ],
+    faqs: [
+      {
+        q: "Can I replace xanthan gum with CMC?",
+        a: "Sometimes. In clear drinks, ice cream or bakery, CMC can do a similar job. In acidic sauces, dressings or products that must suspend particles, xanthan usually performs better. Test the swap in your own recipe.",
+      },
+      {
+        q: "Which is better for ice cream, CMC or xanthan?",
+        a: "CMC is a long-standing choice in ice cream and frozen desserts, usually in a blend with other stabilisers. Xanthan is also used. Our ice cream stabiliser guide covers the common blends.",
+      },
+      {
+        q: "What viscosity of CMC do I need?",
+        a: "It depends on the product and dose. Our catalogue lists sodium CMC from 500 to 50,000 cps; tell us your application and we will suggest grades to sample.",
+      },
+      {
+        q: "What are the INS numbers of CMC and xanthan gum?",
+        a: "Sodium carboxymethyl cellulose is INS 466 and xanthan gum is INS 415.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["xanthan-gum-vs-guar-gum", "ice-cream-stabilisers-and-emulsifiers", "sauce-and-ketchup-ingredients"],
+  },
+  {
+    slug: "smp-vs-wmp-vs-dairy-whitener",
+    name: "SMP vs WMP vs dairy whitener",
+    topic: "Proteins",
+    h1: "SMP vs WMP vs dairy whitener: which milk powder do you need?",
+    lead: "Skimmed milk powder, whole milk powder and dairy whitener compared by fat, sugar, taste and where each is used.",
+    title: "SMP vs WMP vs Dairy Whitener | Milk Powder Buyer Guide India",
+    description:
+      "Skimmed milk powder vs whole milk powder vs dairy whitener: fat, added sugar, flavour, shelf life and typical uses in bakery, sweets, beverages and dairy.",
+    keywords:
+      "SMP vs WMP, skimmed milk powder vs whole milk powder, dairy whitener vs milk powder, difference between dairy whitener and milk powder, SMP for bakery, WMP for chocolate, milk powder for mithai, dairy whitener for tea, milk powder supplier India, SMP supplier Delhi, WMP supplier India",
+    answer:
+      "Skimmed milk powder (SMP) is milk with almost all the fat removed, so it brings milk protein and lactose with a long shelf life. Whole milk powder (WMP) keeps the milk fat, giving a richer taste for chocolate, sweets and recombined milk. Dairy whitener is a milk powder that usually contains added sugar and is made to whiten tea and coffee.",
+    table: {
+      caption: "SMP, WMP and dairy whitener compared",
+      head: ["", "SMP", "WMP", "Dairy whitener"],
+      rows: [
+        ["Milk fat", "Very low", "Full milk fat", "Partly skimmed, varies by product"],
+        ["Added sugar", "No", "No", "Usually yes"],
+        ["Taste", "Clean, milky", "Rich, creamy", "Sweet, creamy"],
+        ["Shelf life", "Longest", "Shorter, as fat can oxidise", "Depends on product"],
+        ["Typical uses", "Bakery, beverages, yoghurt, protein fortification", "Chocolate, mithai, ice cream, recombined milk", "Tea, coffee, vending, home use"],
+      ],
+    },
+    sections: [
+      {
+        title: "Fat is the main difference",
+        paras: [
+          "SMP carries milk solids without the fat, so it stores longer and lets a manufacturer add fat separately, for example as butter oil or vegetable fat. WMP carries the milk fat already, which gives a fuller taste in chocolate, sweets and ice cream but can turn stale sooner if stored badly.",
+        ],
+      },
+      {
+        title: "Why dairy whitener is different",
+        paras: [
+          "Dairy whitener is made for tea and coffee: it usually contains added sugar and is designed to dissolve and whiten. In manufacturing it is rarely a direct swap for SMP or WMP, because the sugar changes the recipe and the label.",
+          "FSSAI sets separate composition standards for each type of milk powder, including milk fat and milk protein. Check the current FSSAI dairy standards for the exact figures.",
+        ],
+      },
+      {
+        title: "Choosing for your product",
+        paras: [
+          "Bakery, beverages and yoghurt usually use SMP. Chocolate, mithai and premium ice cream often use WMP for flavour. Tea premixes and vending may use dairy whitener. Fat-filled milk powder is a lower-cost option where milk fat is replaced with vegetable fat, and it must be labelled accordingly.",
+        ],
+      },
+    ],
+    grades: [
+      ["dairy-ingredients", /Skimmed Milk|Whole Milk|Dairy Whitener|Fat-Filled/],
+    ],
+    faqs: [
+      {
+        q: "Can I use dairy whitener instead of milk powder in baking?",
+        a: "It is not a direct swap, because dairy whitener usually contains added sugar. Reformulate the sugar and check your label if you use it.",
+      },
+      {
+        q: "Which milk powder is best for mithai?",
+        a: "Whole milk powder is often chosen for richer sweets such as barfi and gulab jamun mixes, while SMP is used where fat comes from ghee or butter oil. Trials in your recipe decide.",
+      },
+      {
+        q: "Why does SMP last longer than WMP?",
+        a: "SMP has very little fat, and fat is what oxidises and goes stale in storage. Store both cool, dry and sealed.",
+      },
+      {
+        q: "Do you show the origin of your milk powders?",
+        a: "Yes. Every grade on our site shows its country of origin.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["wpc-35-vs-wpc-80", "bakery-raw-materials-list", "ice-cream-stabilisers-and-emulsifiers"],
+  },
+  {
+    slug: "wpc-35-vs-wpc-80",
+    name: "WPC 35 vs WPC 80",
+    topic: "Proteins",
+    h1: "WPC 35 vs WPC 80: which whey protein concentrate should you buy?",
+    lead: "Two whey protein concentrates compared by protein, lactose, cost and the products each suits.",
+    title: "WPC 35 vs WPC 80 | Whey Protein Concentrate Comparison",
+    description:
+      "WPC 35 vs WPC 80: protein and lactose content, taste, functionality, cost per unit of protein and typical uses in dairy, bakery and protein products.",
+    keywords:
+      "WPC 35 vs WPC 80, WPC 34 vs WPC 80, whey protein concentrate 35 vs 80, difference between WPC 35 and WPC 80, WPC 35 uses, WPC 80 uses, whey protein for yoghurt, whey protein for protein bars, SMP replacer, WPC supplier India, whey protein concentrate supplier Delhi",
+    answer:
+      "The number is the approximate protein content: WPC 35 has about 35% protein and a lot of lactose, so it works much like a skimmed milk powder replacer in dairy, bakery and confectionery. WPC 80 has about 80% protein and far less lactose, so it is used to raise protein in protein powders, bars, drinks and high-protein foods.",
+    table: {
+      caption: "WPC 35 and WPC 80 compared",
+      head: ["", "WPC 35", "WPC 80"],
+      rows: [
+        ["Protein", "About 35%", "About 80%"],
+        ["Lactose", "High", "Low"],
+        ["Main role", "Milk solids, body and browning", "Protein enrichment"],
+        ["Taste", "Milky, slightly sweet", "Clean, mild dairy"],
+        ["Typical products", "Yoghurt, ice cream, bakery, confectionery, SMP replacement", "Protein powders, bars, drinks, high-protein foods"],
+      ],
+    },
+    sections: [
+      {
+        title: "Protein versus milk solids",
+        paras: [
+          "WPC 35 is used where a recipe needs dairy solids, body and Maillard browning at a sensible cost, often to partly replace SMP. WPC 80 is used where the label needs a protein claim or a higher protein figure, because it adds much more protein per kilo.",
+          "Compare offers on cost per unit of protein, not per kilo, when protein is the goal.",
+        ],
+      },
+      {
+        title: "Lactose matters",
+        paras: [
+          "The extra lactose in WPC 35 adds sweetness and browning, which helps in bakery but can be unwanted in protein products or in foods for people avoiding lactose. WPC 80 has much less lactose; whey protein isolate (WPI 90) has less again.",
+        ],
+      },
+      {
+        title: "Next step up: WPI",
+        paras: [
+          "If you need even more protein and less fat and lactose, see our WPC 80 vs WPI 90 guide.",
+        ],
+      },
+    ],
+    grades: [
+      ["dairy-ingredients", /WPC 34|WPC 80|WPCF 80/],
+    ],
+    faqs: [
+      {
+        q: "Can WPC 35 replace skimmed milk powder?",
+        a: "It is widely used to partly replace SMP in dairy, bakery and confectionery. Taste, texture and labelling should be checked in trials.",
+      },
+      {
+        q: "Is WPC 80 used in bakery?",
+        a: "Yes, for protein-enriched breads, cookies and bars. Bakery-specific WPC 80 grades are also available; see the grades listed on this page.",
+      },
+      {
+        q: "Is WPC 34 the same as WPC 35?",
+        a: "They describe the same type of product, a whey protein concentrate with roughly a third of its weight as protein. Check the specification for the exact figure.",
+      },
+      {
+        q: "How should WPC be stored?",
+        a: "Cool, dry and sealed, away from strong smells. Milk proteins pick up moisture and odours easily.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["wpc-80-vs-wpi-90", "smp-vs-wmp-vs-dairy-whitener", "raw-materials-for-small-food-manufacturers"],
+  },
+  {
+    slug: "sucralose-vs-stevia-vs-erythritol",
+    name: "Sucralose vs stevia vs erythritol",
+    topic: "Sweeteners and polyols",
+    h1: "Sucralose vs stevia vs erythritol: which sugar replacer should you use?",
+    lead: "Three popular sugar replacers compared by sweetness, taste, bulk, heat stability and label appeal.",
+    title: "Sucralose vs Stevia vs Erythritol | Sugar Replacer Guide India",
+    description:
+      "Sucralose (INS 955) vs stevia (INS 960) vs erythritol (INS 968): relative sweetness, taste, bulk, baking stability and typical uses, with grades supplied across India.",
+    keywords:
+      "sucralose vs stevia, stevia vs erythritol, sucralose vs erythritol, best sugar substitute for baking, sugar free sweetener for mithai, INS 955, INS 960, INS 968, high intensity sweetener supplier India, sucralose supplier Delhi, stevia supplier India, erythritol supplier India",
+    answer:
+      "Sucralose (INS 955) and stevia (steviol glycosides, INS 960) are high-intensity sweeteners used in tiny amounts, so they add sweetness but no bulk. Erythritol (INS 968) is a polyol that is less sweet than sugar but replaces its bulk and texture. Many sugar-free products combine erythritol with sucralose or stevia to get both sweetness and body.",
+    table: {
+      caption: "Sucralose, stevia and erythritol compared",
+      head: ["", "Sucralose", "Stevia (Reb A)", "Erythritol"],
+      rows: [
+        ["INS number", "955", "960", "968"],
+        ["Type", "High-intensity sweetener", "High-intensity sweetener from the stevia plant", "Polyol (sugar alcohol)"],
+        ["Sweetness vs sugar", "Roughly 600 times", "Roughly 200 to 300 times", "Less sweet than sugar"],
+        ["Adds bulk", "No", "No", "Yes"],
+        ["Taste notes", "Close to sugar", "Can be bitter or liquorice-like at higher use", "Clean, with a cooling effect"],
+        ["Label appeal", "Artificial sweetener", "Plant-derived", "Polyol"],
+      ],
+    },
+    sections: [
+      {
+        title: "Sweetness versus bulk",
+        paras: [
+          "Sugar does more than sweeten: it gives body, texture, browning and shelf life. Sucralose and stevia only replace the sweetness, so a recipe that removes a lot of sugar needs a bulking agent such as erythritol, maltitol, polydextrose or fibre to fill the gap.",
+          "Erythritol replaces bulk well, but on its own it is not sweet enough and can give a cooling effect, which is why it is so often paired with a high-intensity sweetener.",
+        ],
+      },
+      {
+        title: "Taste and heat",
+        paras: [
+          "Sucralose has a sugar-like taste and is widely used in baked goods and beverages. Stevia is chosen for its plant origin; purer Reb A grades reduce its aftertaste. Erythritol can crystallise in some products, so trials matter in fillings and chocolate.",
+        ],
+      },
+      {
+        title: "Regulations and labels",
+        paras: [
+          "Permitted foods and maximum levels for sweeteners, and the warning statements required on labels, are set by FSSAI. Check the current additive and labelling regulations for your product before launch.",
+        ],
+      },
+    ],
+    grades: [
+      ["sweeteners", /Sucralose|Stevia/],
+      ["polyols", /Erythritol|Maltitol/],
+    ],
+    faqs: [
+      {
+        q: "Which sugar substitute is best for baking?",
+        a: "Most sugar-free bakery uses a polyol such as erythritol or maltitol for bulk with sucralose or stevia for sweetness. Sucralose is widely used because it stays stable during baking.",
+      },
+      {
+        q: "Is stevia natural?",
+        a: "Steviol glycosides are extracted from the leaves of the stevia plant and purified. They are often chosen for products marketed as plant-derived.",
+      },
+      {
+        q: "Can erythritol replace sugar one for one?",
+        a: "It can replace bulk roughly weight for weight but is less sweet, so a little sucralose or stevia is usually added. Trials decide the final ratio.",
+      },
+      {
+        q: "What are the INS numbers?",
+        a: "Sucralose is INS 955, steviol glycosides are INS 960 and erythritol is INS 968.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["sorbitol-vs-maltitol-vs-erythritol", "maltodextrin-vs-dextrose", "bakery-raw-materials-list"],
+  },
+  {
+    slug: "citric-acid-monohydrate-vs-anhydrous",
+    name: "Citric acid monohydrate vs anhydrous",
+    topic: "Acids",
+    h1: "Citric acid monohydrate vs anhydrous: what is the difference?",
+    lead: "The two forms of citric acid compared by water content, caking, conversion and where each is used.",
+    title: "Citric Acid Monohydrate vs Anhydrous | Difference and Uses",
+    description:
+      "Citric acid monohydrate vs anhydrous (INS 330): water of crystallisation, how to convert between them, caking in dry mixes and typical uses in food and beverages.",
+    keywords:
+      "citric acid monohydrate vs anhydrous, difference between citric acid monohydrate and anhydrous, anhydrous citric acid uses, citric acid monohydrate uses, INS 330, citric acid for beverages, citric acid for powder drinks, citric acid conversion, citric acid supplier India, citric acid supplier Delhi",
+    answer:
+      "Both are the same acid, citric acid (INS 330). The monohydrate carries one molecule of water in each crystal, while the anhydrous form has none. Anhydrous citric acid is preferred in dry mixes, tablets and powder drinks because it cakes less; the monohydrate is common in liquids, where the water does not matter. About 1.09 kg of monohydrate gives the same acid as 1 kg of anhydrous.",
+    table: {
+      caption: "Citric acid monohydrate and anhydrous compared",
+      head: ["", "Monohydrate", "Anhydrous"],
+      rows: [
+        ["INS number", "330", "330"],
+        ["Water of crystallisation", "One molecule per molecule of acid", "None"],
+        ["Molar mass", "210.14 g/mol", "192.12 g/mol"],
+        ["Caking in dry mixes", "More likely", "Less likely"],
+        ["Typical uses", "Beverages, syrups, sauces, jams", "Powder drinks, effervescent tablets, dry mixes, confectionery"],
+      ],
+    },
+    sections: [
+      {
+        title: "Converting between the two",
+        paras: [
+          "Because the monohydrate includes water, you need slightly more of it for the same acidity. Using the molar masses, 1 kg of anhydrous citric acid equals about 1.094 kg of monohydrate, and 1 kg of monohydrate equals about 0.914 kg of anhydrous.",
+        ],
+      },
+      {
+        title: "Which to choose",
+        paras: [
+          "In liquids it makes no difference to the result once dissolved, so choose on price per unit of acid and availability. In dry products, anhydrous is safer against caking and moisture pick-up. Store either form sealed in a dry place.",
+          "Our catalogue lists citric acid as one product; tell us which form you need when you send an enquiry and we will confirm what is available.",
+        ],
+      },
+      {
+        title: "Other food acids",
+        paras: [
+          "For a comparison of citric, malic, lactic, tartaric and other food acids, see our food acids guide.",
+        ],
+      },
+    ],
+    grades: [
+      ["acids-preservatives", /Citric/],
+    ],
+    faqs: [
+      {
+        q: "Is anhydrous citric acid stronger?",
+        a: "Per kilo, slightly, because it contains no water. Per molecule the acid is identical.",
+      },
+      {
+        q: "Which citric acid is used in soft drinks?",
+        a: "Either can be used in liquids. Many beverage makers use the monohydrate; powder drink makers usually prefer anhydrous.",
+      },
+      {
+        q: "Why does my citric acid cake in the bag?",
+        a: "Citric acid picks up moisture from humid air. Keep bags sealed and dry; in dry mixes, anhydrous is less prone to caking.",
+      },
+      {
+        q: "Which form does Manvanta Essentials supply?",
+        a: "Citric acid is in our catalogue. Tell us whether you need monohydrate or anhydrous in your enquiry and we will confirm the grade.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["food-acids-compared", "sodium-benzoate-vs-potassium-sorbate", "how-to-read-a-coa"],
+  },
+  {
+    slug: "low-acyl-vs-high-acyl-gellan",
+    name: "Low-acyl vs high-acyl gellan gum",
+    topic: "Gums and stabilisers",
+    h1: "Low-acyl vs high-acyl gellan gum: which one do you need?",
+    lead: "The two types of gellan gum compared by gel texture, clarity and the products each suits.",
+    title: "Low Acyl vs High Acyl Gellan Gum | Differences and Uses",
+    description:
+      "Low-acyl vs high-acyl gellan gum (INS 418): firm and brittle versus soft and elastic gels, clarity, suspension in drinks and typical uses in desserts and plant milks.",
+    keywords:
+      "low acyl vs high acyl gellan, gellan gum types, low acyl gellan gum uses, high acyl gellan gum uses, gellan gum for plant milk, gellan gum for suspension, gellan gum for jelly, INS 418, gellan gum supplier India, gellan gum supplier Delhi, gelatin substitute",
+    answer:
+      "Both are gellan gum (INS 418), made by fermentation. Low-acyl gellan forms firm, brittle and clear gels, used in jellies, glazes and desserts. High-acyl gellan forms soft, elastic and opaque gels and is used to keep particles such as cocoa, calcium or pulp suspended in milks and drinks. The two are often blended for textures in between.",
+    table: {
+      caption: "Low-acyl and high-acyl gellan compared",
+      head: ["", "Low-acyl gellan", "High-acyl gellan"],
+      rows: [
+        ["INS number", "418", "418"],
+        ["Gel texture", "Firm, brittle", "Soft, elastic"],
+        ["Clarity", "Clear", "Opaque"],
+        ["Main use", "Gelling", "Suspension and soft gels"],
+        ["Typical products", "Jellies, glazes, dessert gels, bakery fillings", "Plant milks, flavoured milks, protein drinks, pulpy drinks"],
+      ],
+    },
+    sections: [
+      {
+        title: "What acyl groups change",
+        paras: [
+          "Gellan is made with acyl groups attached to its chain. Removing them gives low-acyl gellan, which packs into firm, clear gels. Leaving them gives high-acyl gellan, whose chains cannot pack as tightly, so the gel is soft, elastic and cloudy.",
+        ],
+      },
+      {
+        title: "Suspension in drinks",
+        paras: [
+          "High-acyl gellan, at low use, builds a fluid gel that feels like a normal drink but stops cocoa, calcium salts or fruit pulp from settling. That is why it is common in plant milks, flavoured milks and protein shakes.",
+          "Low-acyl gellan is a vegetarian alternative to gelatin in many firm gels, alongside agar and carrageenan.",
+        ],
+      },
+      {
+        title: "Buying gellan",
+        paras: [
+          "Our catalogue lists gellan gum as low and high acyl. Tell us your product and which type, or blend, you need, and we will share the specification and samples.",
+        ],
+      },
+    ],
+    grades: [
+      ["gums", /Gellan|Agar/],
+    ],
+    faqs: [
+      {
+        q: "Which gellan gum is used in almond or oat milk?",
+        a: "High-acyl gellan is the common choice, because it keeps calcium and other particles suspended without making the drink feel thick.",
+      },
+      {
+        q: "Can gellan replace gelatin?",
+        a: "Low-acyl gellan can replace gelatin in many firm gels and is plant-based. The texture is more brittle, so blends with high-acyl gellan or other gums are often used.",
+      },
+      {
+        q: "Is gellan gum vegetarian?",
+        a: "Gellan gum is made by bacterial fermentation, not from animals. Ask for the specification and any certificates you need for your claims.",
+      },
+      {
+        q: "What is the INS number of gellan gum?",
+        a: "Gellan gum is INS 418.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["carrageenan-kappa-iota-lambda", "high-vs-low-methoxyl-pectin", "cmc-vs-xanthan-gum"],
+  },
+  {
+    slug: "soya-vs-sunflower-lecithin-vs-pgpr",
+    name: "Soya lecithin vs sunflower lecithin vs PGPR",
+    topic: "Emulsifiers",
+    h1: "Soya lecithin vs sunflower lecithin vs PGPR: which emulsifier for chocolate?",
+    lead: "Three emulsifiers compared by source, function in chocolate, label and allergen points.",
+    title: "Soya Lecithin vs Sunflower Lecithin vs PGPR | Chocolate Emulsifiers",
+    description:
+      "Soya lecithin vs sunflower lecithin (INS 322) vs PGPR (INS 476): how each changes chocolate flow, label and allergen points, and typical uses in bakery and spreads.",
+    keywords:
+      "soya lecithin vs sunflower lecithin, lecithin vs PGPR, PGPR in chocolate, lecithin in chocolate, INS 322, INS 476, emulsifier for chocolate, emulsifier for compound chocolate, soy free lecithin, soya lecithin supplier India, PGPR supplier India, chocolate emulsifier supplier Delhi",
+    answer:
+      "Soya and sunflower lecithin (both INS 322) are natural emulsifiers that thin chocolate by reducing its viscosity and are also used in bakery, spreads and instant powders; sunflower lecithin is chosen to avoid soy on the label. PGPR (INS 476) lowers the force needed to start chocolate flowing, so it is used with lecithin to make thin coatings and enrobing easier.",
+    table: {
+      caption: "Soya lecithin, sunflower lecithin and PGPR compared",
+      head: ["", "Soya lecithin", "Sunflower lecithin", "PGPR"],
+      rows: [
+        ["INS number", "322", "322", "476"],
+        ["Source", "Soybean oil", "Sunflower oil", "Made from castor oil fatty acids and polyglycerol"],
+        ["Effect in chocolate", "Lowers viscosity", "Lowers viscosity", "Lowers yield value (helps flow start)"],
+        ["Allergen and label", "Soy is declared as an allergen in many markets", "Avoids soy", "Synthetic emulsifier"],
+        ["Other uses", "Bakery, spreads, instant powders", "Same as soya lecithin", "Mainly chocolate and coatings"],
+        ["Stocked by us", "Yes", "Not currently", "Yes"],
+      ],
+    },
+    sections: [
+      {
+        title: "Why chocolate uses both lecithin and PGPR",
+        paras: [
+          "Molten chocolate has two flow properties: how thick it is once moving (viscosity) and how much force it takes to start moving (yield value). Lecithin mainly lowers viscosity, so less cocoa butter is needed for the same flow. PGPR mainly lowers yield value, which helps thin, even coatings and moulding. Used together they let makers control flow and fat content.",
+        ],
+      },
+      {
+        title: "Soya or sunflower?",
+        paras: [
+          "Both lecithins work in a similar way. Sunflower lecithin is chosen when a product must avoid soy or carry a non-GM story. We currently stock soya lecithin, not sunflower lecithin; if you need sunflower lecithin, say so in your enquiry and we will tell you honestly whether we can help.",
+        ],
+      },
+      {
+        title: "Regulations and labels",
+        paras: [
+          "Permitted foods and limits for emulsifiers, and how allergens must be declared, are set by FSSAI. Check the current additive and labelling regulations for your product.",
+        ],
+      },
+    ],
+    grades: [
+      ["emulsifiers", /Soya Lecithin|PGPR/],
+    ],
+    faqs: [
+      {
+        q: "Can PGPR replace lecithin in chocolate?",
+        a: "Not usually. They do different jobs, so most recipes that use PGPR also use lecithin.",
+      },
+      {
+        q: "Do you supply sunflower lecithin?",
+        a: "Not currently. We stock soya lecithin and PGPR. Ask us if you need sunflower lecithin and we will tell you whether we can help.",
+      },
+      {
+        q: "Is lecithin used in compound chocolate?",
+        a: "Yes. Lecithin and often PGPR are used in compound chocolate and coatings for flow. See our compound chocolate application page.",
+      },
+      {
+        q: "What are the INS numbers?",
+        a: "Lecithins are INS 322 and PGPR (polyglycerol polyricinoleate) is INS 476.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["gms-vs-dmg-emulsifier", "natural-vs-alkalized-cocoa-powder", "datem-emulsifier-guide"],
+  },
+  {
+    slug: "calcium-propionate-vs-sodium-benzoate-in-bread",
+    name: "Calcium propionate vs sodium benzoate in bread",
+    topic: "Preservatives",
+    h1: "Calcium propionate vs sodium benzoate: which preservative works in bread?",
+    lead: "Why bread makers use propionates, where sodium benzoate fits, and when to choose sodium propionate instead.",
+    title: "Calcium Propionate vs Sodium Benzoate in Bread | Bakery Guide",
+    description:
+      "Calcium propionate (INS 282) vs sodium benzoate (INS 211) in bread: pH, effect on yeast, mould control, and when sodium propionate suits cakes better.",
+    keywords:
+      "calcium propionate vs sodium benzoate, preservative for bread, bread preservative India, calcium propionate in bread, sodium benzoate in bread, mould inhibitor for bread, sodium propionate for cakes, INS 282, INS 211, bakery preservative supplier, calcium propionate supplier Delhi",
+    answer:
+      "Calcium propionate (INS 282) is the usual mould inhibitor in bread and other yeast-raised bakery, because it works at the mildly acidic pH of bread and barely affects baker's yeast. Sodium benzoate (INS 211) needs a much more acidic product to work, so it suits squashes, sauces and pickles rather than bread. For cakes made with baking powder, sodium propionate is often chosen.",
+    table: {
+      caption: "Calcium propionate and sodium benzoate in bakery",
+      head: ["", "Calcium propionate", "Sodium benzoate"],
+      rows: [
+        ["INS number", "282", "211"],
+        ["Works best in", "Mildly acidic foods such as bread", "Strongly acidic foods"],
+        ["Main target", "Moulds and rope-forming bacteria", "Yeasts and moulds"],
+        ["Effect on baker's yeast", "Small", "Not used in yeast doughs"],
+        ["Typical products", "Bread, buns, pav, pizza bases", "Squashes, sauces, pickles, soft drinks"],
+      ],
+    },
+    sections: [
+      {
+        title: "Why pH rules out benzoate in bread",
+        paras: [
+          "Preservatives such as propionates and benzoates work through their undissociated acid form, and benzoic acid needs a much lower pH than bread has. In bread it would do little, while propionic acid is still effective at bread's pH.",
+        ],
+      },
+      {
+        title: "Calcium or sodium propionate?",
+        paras: [
+          "Calcium propionate is the standard choice for yeast-raised bread, and it adds a little calcium. In chemically leavened cakes and muffins, calcium can interfere with some leavening acids, so sodium propionate is often used instead.",
+          "Hygiene, cooling and packing matter as much as the preservative. Mould spores that land after baking are the usual cause of mouldy bread.",
+        ],
+      },
+      {
+        title: "Regulations in India",
+        paras: [
+          "FSSAI sets which preservatives are permitted in bread and other bakery products, and at what levels. Check the current food additive regulations before finalising a formulation.",
+        ],
+      },
+    ],
+    grades: [
+      ["acids-preservatives", /Propionate|Sodium Benzoate/],
+    ],
+    faqs: [
+      {
+        q: "Can I use sodium benzoate in bread?",
+        a: "It is not the usual choice, because it needs a more acidic product than bread to work. Bread makers normally use calcium propionate. Check FSSAI rules for what is permitted.",
+      },
+      {
+        q: "Does calcium propionate affect yeast?",
+        a: "Its effect on baker's yeast is small compared with sorbates, which is why it suits yeast-raised bread. Some bakers adjust yeast slightly when adding it.",
+      },
+      {
+        q: "Which preservative is better for cakes?",
+        a: "Sodium propionate or potassium sorbate are often used in cakes made with baking powder. Our cake gel and bakery guides cover cake ingredients.",
+      },
+      {
+        q: "What are the INS numbers?",
+        a: "Calcium propionate is INS 282, sodium propionate is INS 281 and sodium benzoate is INS 211.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["sodium-benzoate-vs-potassium-sorbate", "bakery-raw-materials-list", "food-preservatives-list-ins-numbers"],
+  },
+  {
+    slug: "maltodextrin-vs-dextrose",
+    name: "Maltodextrin vs dextrose",
+    topic: "Starch",
+    h1: "Maltodextrin vs dextrose: what is the difference?",
+    lead: "Two starch-derived carbohydrates compared by DE, sweetness, browning and where each is used.",
+    title: "Maltodextrin vs Dextrose | Differences, DE and Uses",
+    description:
+      "Maltodextrin vs dextrose (glucose powder): dextrose equivalent, sweetness, solubility, browning and typical uses in beverages, bakery, seasonings and sports nutrition.",
+    keywords:
+      "maltodextrin vs dextrose, difference between maltodextrin and dextrose, dextrose equivalent, maltodextrin DE, glucose powder vs maltodextrin, maltodextrin uses, dextrose uses, carrier for seasoning, energy drink carbohydrate, maltodextrin supplier India, dextrose supplier Delhi",
+    answer:
+      "Both are made from starch. Dextrose is pure glucose: fully broken down, sweet, quick to dissolve and strong in browning. Maltodextrin is only partly broken down (a dextrose equivalent, or DE, below 20), so it is barely sweet and is used as a bland carrier, bulking agent and body builder in powders, beverages and seasonings.",
+    table: {
+      caption: "Maltodextrin and dextrose compared",
+      head: ["", "Maltodextrin", "Dextrose (glucose powder)"],
+      rows: [
+        ["What it is", "Partly hydrolysed starch, chains of glucose", "Single glucose molecules"],
+        ["Dextrose equivalent (DE)", "Below 20", "About 100"],
+        ["Sweetness", "Low", "Sweet, less than sugar"],
+        ["Browning", "Low", "High"],
+        ["Typical uses", "Seasoning carrier, powder drinks, spray-dried flavours, infant and sports nutrition, body in beverages", "Bakery, confectionery, energy drinks, fermentation, ORS-type products"],
+      ],
+    },
+    sections: [
+      {
+        title: "What DE means",
+        paras: [
+          "Dextrose equivalent describes how far starch has been broken down, on a scale where starch is near 0 and pure glucose is 100. Maltodextrins are below 20; products from 20 upwards are glucose syrups or syrup solids. Higher DE means sweeter, more soluble, more hygroscopic and more browning.",
+        ],
+      },
+      {
+        title: "Choosing between them",
+        paras: [
+          "Use maltodextrin when you need solids or bulk without much sweetness: as a carrier for flavours and seasonings, to give body to drinks, or to dilute high-intensity sweeteners in tabletop products. Use dextrose when you want sweetness, fast-dissolving energy, browning in bakery, or food for yeast in fermentation.",
+        ],
+      },
+      {
+        title: "Labelling",
+        paras: [
+          "Neither has an INS number; both are declared by name on labels. Check FSSAI labelling rules for your product.",
+        ],
+      },
+    ],
+    grades: [
+      ["starch", /Maltodextrin/],
+      ["sweeteners", /Dextrose|Liquid Glucose/],
+    ],
+    faqs: [
+      {
+        q: "Is maltodextrin a sugar?",
+        a: "It is a carbohydrate made from starch and is not very sweet. On nutrition labels it counts as carbohydrate.",
+      },
+      {
+        q: "Which is better in sports drinks?",
+        a: "Both are used. Dextrose gives fast sweetness and energy; maltodextrin adds carbohydrate with less sweetness. Many products blend them.",
+      },
+      {
+        q: "Why is maltodextrin used in seasoning?",
+        a: "It is bland, dissolves easily and spreads flavour evenly, so it works as a carrier and filler in seasonings and tastemakers.",
+      },
+      {
+        q: "Is glucose powder the same as dextrose?",
+        a: "Yes. Glucose powder sold for food is dextrose.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["native-vs-modified-starch", "sucralose-vs-stevia-vs-erythritol", "namkeen-preservatives-and-antioxidants"],
+  },
 ];
 
 export const getBuyerGuide = (slug: string) => BUYER_GUIDES.find((g) => g.slug === slug);

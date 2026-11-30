@@ -730,4 +730,357 @@ export const INDUSTRIES: Landing[] = [
     ],
     related: ["industries/pharma", "industries/food-processing", "industries/plant-based"],
   }),
+
+  industry({
+    slug: "industries/meat-poultry",
+    name: "Meat & Poultry Processing",
+    eyebrow: "Industry · Meat and poultry",
+    h1: "Meat and poultry processing ingredients supplier in India",
+    lead: "Phosphates, soy proteins, carrageenan, starches, binders and seasonings for sausage, nugget, kebab, ham, marinated and coated meat and poultry makers.",
+    title: "Meat & Poultry Processing Ingredients Supplier India | STPP, Soy",
+    description:
+      "Ingredients for meat and poultry processors across India: STPP, isolated soy protein, textured soy, carrageenan, starches, MSG, yeast extract and seasonings.",
+    keywords:
+      "meat processing ingredients supplier India, poultry processing ingredients, STPP for meat, sodium tripolyphosphate for chicken, phosphate for meat moisture, soy protein for sausages, isolated soy protein for meat, textured soy protein for kebab, carrageenan for meat, binder for chicken nuggets, starch for meat products, seasoning for chicken, meat processing chemicals Delhi, Manvanta Essentials",
+    overviewTitle: "Ingredients for meat and poultry processors",
+    intro: [
+      "Processed meat and poultry products depend on a few functional ingredients: phosphates and proteins to hold water and bind, hydrocolloids and starches to keep texture through cooking and freezing, and seasonings that carry flavour. Coated products add batter and breading starches.",
+      "Manvanta Essentials supplies these functional ingredients to sausage, nugget, kebab, ham and marinated-meat makers across India, with origin shown on every grade and specifications shared on request. We do not supply meat or casings.",
+    ],
+    sections: [
+      pick("Phosphates", "Sodium tripolyphosphate (STPP, INS 451(i)) for water holding, yield and a juicier bite in whole-muscle and emulsified products.", "food-additives", { name: /Tripolyphosphate/ }),
+      pick("Soy proteins", "Isolated soy protein, soy protein concentrate and textured soy for binding, emulsion stability and extended products.", "plant-proteins", { name: /Isolated Soy|Soy Protein Concentrate|Textured Soy/ }),
+      pick("Binders and gelling agents", "Carrageenan for injected and emulsified products, guar gum and methylcellulose for binding formed products.", "gums", { name: /86119A|Guar Gum|Methylcellulose MX/ }),
+      pick("Starches for binding and coating", "Maize, tapioca and potato starch, corn flour and coating starch for formed products, batters and breading.", "starch", { name: /Maize Starch|Corn Flour|Tapioca|Potato Starch|Pure Cote/ }),
+      pick("Flavour enhancers and seasonings", "MSG, I+G, yeast extract, seasoning blends and savoury flavours for marinades, sausages and coated products.", "flavours", { name: /Monosodium|I \+ G|Yeast Extract|Seasoning Blends|Savoury Flavours/ }),
+      pick("Batter ingredients", "Egg powder for batters, coatings and binding.", "bakery-ingredients", { name: /Egg Powder/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Sausages, frankfurters and salami", text: "STPP, isolated soy protein, carrageenan, starches and seasonings." },
+      { name: "Nuggets, patties and kebabs", text: "Textured soy, soy protein concentrate, methylcellulose, starches and seasoning blends." },
+      { name: "Ham and whole-muscle products", text: "STPP and carrageenan for brine injection and yield." },
+      { name: "Marinated and tandoori products", text: "Seasoning blends, Indian ethnic flavours, MSG and yeast extract." },
+      { name: "Coated and fried products", text: "Coating starches, corn flour, egg powder and seasonings.", to: "/industries/frozen-foods" },
+    ],
+    faqs: [
+      {
+        q: "Why is STPP used in meat and poultry?",
+        a: "Sodium tripolyphosphate helps muscle proteins hold water, which improves yield, juiciness and texture in chicken, ham and sausages. Permitted products and maximum levels are set by FSSAI, so check the current additive schedule for your product.",
+      },
+      {
+        q: "Which soy protein is used in sausages and nuggets?",
+        a: "Isolated soy protein is used where strong emulsion and gel strength are needed, such as sausages. Soy protein concentrate and textured soy are used for binding and texture in nuggets, patties and kebabs.",
+      },
+      {
+        q: "Do you supply carrageenan for meat products?",
+        a: "Yes. Our catalogue includes carrageenan grades for savoury and dairy use. Tell us your product and process (injection, tumbling or emulsion) and we will suggest grades to sample.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/frozen-foods", "industries/plant-based", "industries/food-processing"],
+  }),
+
+  industry({
+    slug: "industries/noodles-pasta",
+    name: "Noodles & Pasta",
+    eyebrow: "Industry · Noodles and pasta",
+    h1: "Noodle and pasta ingredients supplier in India",
+    lead: "Guar gum, sodium CMC, alkaline salts, phosphates, wheat gluten, starches, frying-oil antioxidants and seasoning ingredients for instant noodle, hakka noodle, vermicelli and pasta makers.",
+    title: "Noodles & Pasta Ingredients Supplier India | Guar, CMC, Seasoning",
+    description:
+      "Ingredients for noodle and pasta makers across India: guar gum, sodium CMC, potassium carbonate, STPP, vital wheat gluten, starches, TBHQ and seasoning materials.",
+    keywords:
+      "noodles ingredients supplier India, instant noodles raw material, noodle improver ingredients, guar gum for noodles, CMC for noodles, potassium carbonate for noodles, kansui salt, wheat gluten for pasta, tapioca starch for noodles, TBHQ for instant noodles, noodle seasoning ingredients, tastemaker ingredients, MSG supplier, pasta ingredients supplier, Manvanta Essentials",
+    overviewTitle: "Ingredients for noodle and pasta makers",
+    intro: [
+      "Noodle and pasta quality comes down to the dough: how firm and elastic the strands are, how they hold up in boiling water, and, for instant noodles, how they fry and rehydrate. Gums, alkaline salts, phosphates, gluten and starches shape that texture, while antioxidants protect fried noodles and seasoning ingredients go into the tastemaker sachet.",
+      "Manvanta Essentials supplies these to noodle, vermicelli and pasta plants across India, with origin shown for every grade and specifications shared on request. We do not supply wheat flour or semolina.",
+    ],
+    sections: [
+      pick("Gums for texture", "Guar gum and sodium CMC for firmer, smoother strands, less breakage and better rehydration.", "gums", { name: /Guar Gum|CMC/ }),
+      pick("Alkaline salts and phosphates", "Potassium carbonate, the alkaline salt behind springy yellow noodles, and STPP for texture.", "food-additives", { name: /Potassium Carbonate|Tripolyphosphate/ }),
+      pick("Wheat gluten", "Vital wheat gluten to strengthen weaker flours for noodles and pasta.", "plant-proteins", { name: /Vital Wheat Gluten/ }),
+      pick("Starches", "Tapioca and potato starch for a smooth, elastic bite, and maltodextrin as a carrier in seasoning.", "starch", { name: /Tapioca|Potato Starch|Maltodextrin/ }),
+      pick("Antioxidant for fried noodles", "TBHQ / BHA to slow rancidity in the frying oil and in fried instant noodles.", "acids-preservatives", { name: /TBHQ/ }),
+      pick("Seasoning and tastemaker ingredients", "MSG, I+G, yeast extract, soy sauce powder, seasoning blends and savoury flavours.", "flavours", { name: /Monosodium|I \+ G|Yeast Extract|Soy Sauce|Seasoning Blends|Savoury Flavours/ }),
+      pick("Anti-caking agent", "Silica powder (INS 551) to keep seasoning powder free-flowing in the sachet.", "food-additives", { name: /Silica/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Instant fried noodles", text: "Guar gum, CMC, potassium carbonate, STPP, TBHQ and tastemaker ingredients." },
+      { name: "Hakka and dry noodles", text: "Guar gum, potassium carbonate, tapioca starch and wheat gluten." },
+      { name: "Vermicelli and seviyan", text: "Guar gum, CMC and starches for strands that stay separate." },
+      { name: "Pasta and macaroni", text: "Vital wheat gluten and starches." },
+      { name: "Seasoning sachets", text: "MSG, I+G, yeast extract, seasoning blends, maltodextrin and silica.", to: "/industries/snacks-namkeen" },
+    ],
+    faqs: [
+      {
+        q: "Which gum is used in instant noodles?",
+        a: "Guar gum and sodium CMC are the gums most often used in instant noodles, for firmer strands, less breakage and better rehydration. Both are in our catalogue; ask for samples to trial in your dough.",
+      },
+      {
+        q: "What is kansui and do you supply it?",
+        a: "Kansui is the alkaline salt solution, usually potassium and sodium carbonate, that gives ramen-style noodles their yellow colour and springy bite. We supply potassium carbonate; your R&D team sets the blend.",
+      },
+      {
+        q: "Why is TBHQ used in instant noodles?",
+        a: "Instant noodles are usually fried, and TBHQ slows the oxidation of the oil they absorb, which helps prevent rancid flavours during shelf life. Permitted use and levels are set by FSSAI.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/snacks-namkeen", "industries/ready-to-eat", "industries/food-processing"],
+  }),
+
+  industry({
+    slug: "industries/frozen-foods",
+    name: "Frozen Foods",
+    eyebrow: "Industry · Frozen foods",
+    h1: "Frozen food ingredients supplier in India: parathas, snacks and desserts",
+    lead: "Emulsifiers, shortenings, wheat gluten, gums, cellulose binders, starches, stabiliser systems and seasonings for frozen paratha, frozen snack and frozen dessert makers.",
+    title: "Frozen Food Ingredients Supplier India | Paratha, Snacks, Desserts",
+    description:
+      "Ingredients for frozen food makers across India: GMS and DMG, shortenings, wheat gluten, guar gum, methylcellulose, starches, ice cream stabilisers and seasonings.",
+    keywords:
+      "frozen food ingredients supplier India, frozen paratha ingredients, paratha improver, emulsifier for frozen paratha, frozen snacks ingredients, binder for frozen cutlets, methylcellulose for frozen snacks, coating starch for fried snacks, frozen dessert stabiliser, guar gum for frozen food, freeze thaw stability, frozen food raw material supplier Delhi, Manvanta Essentials",
+    overviewTitle: "Ingredients for frozen food makers",
+    intro: [
+      "Freezing is hard on texture. Ice crystals grow, starches retrograde, coatings go soggy and doughs turn tough after thawing and reheating. Emulsifiers, gums, cellulose binders and the right starches are what keep frozen parathas soft, frozen snacks crisp and frozen desserts smooth.",
+      "Manvanta Essentials supplies these to frozen food plants across India. Every grade shows its origin, and specifications are shared before you order so your team can run freeze-thaw trials.",
+    ],
+    sections: [
+      pick("Emulsifiers for dough", "Distilled monoglycerides and GMS for softer, more pliable frozen parathas and breads after reheating.", "emulsifiers", { name: /Myverol 18-04|GMS 40/ }),
+      pick("Shortenings", "Bakery shortenings for layered parathas and laminated doughs.", "fatty-esters", { name: /Bakery Shortenings/ }),
+      pick("Wheat gluten", "Vital wheat gluten for dough strength and stretch.", "plant-proteins", { name: /Vital Wheat Gluten/ }),
+      pick("Gums and cellulose binders", "Guar gum and locust bean gum for water binding, and methylcellulose and HPMC for binding cutlets, tikkis and formed snacks that hold their shape when fried.", "gums", { name: /Guar Gum|Locust Bean Gum|Methylcellulose MX|HPMC F50/ }),
+      pick("Starches", "Native and modified starches for fillings, binding and crisp coatings.", "starch", { name: /Modified Starch|Maize Starch|Potato Starch|Tapioca/ }),
+      pick("Frozen dessert systems", "Stabiliser and emulsifier systems for ice cream and frozen desserts.", "emulsifiers", { name: /Ice Cream Stabiliser/ }),
+      pick("Seasonings and flavours", "Seasoning blends, Indian ethnic flavours and savoury flavours for snacks and fillings.", "flavours", { name: /Seasoning Blends|Indian Ethnic|Savoury Flavours/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Frozen parathas and rotis", text: "GMS, DMG, shortenings, wheat gluten and guar gum." },
+      { name: "Frozen snacks: samosa, spring roll, cutlet", text: "Methylcellulose, HPMC, starches and seasoning blends." },
+      { name: "Frozen coated meat and vegetable products", text: "Coating starches, binders and seasonings.", to: "/industries/meat-poultry" },
+      { name: "Frozen desserts and ice cream", text: "Stabiliser systems, locust bean and guar gum.", to: "/industries/ice-cream" },
+    ],
+    faqs: [
+      {
+        q: "How do I keep frozen parathas soft after reheating?",
+        a: "Emulsifiers such as distilled monoglycerides or GMS, together with hydrocolloids such as guar gum, help the dough stay soft and pliable after freezing and reheating. Fat type and level matter too. Run trials with samples before scaling up.",
+      },
+      {
+        q: "Which binder stops frozen cutlets and tikkis breaking when fried?",
+        a: "Methylcellulose and HPMC form a gel when heated, which helps formed snacks keep their shape in the fryer. Starches and breadcrumbs add binding too. Ask us for samples to test.",
+      },
+      {
+        q: "Do you supply stabilisers for frozen desserts?",
+        a: "Yes. Ice cream stabiliser and emulsifier systems, locust bean gum, guar gum and carrageenan are in the catalogue.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/meat-poultry", "industries/ready-to-eat", "industries/ice-cream"],
+  }),
+
+  industry({
+    slug: "industries/ready-to-eat",
+    name: "Ready-to-Eat & Retort Foods",
+    eyebrow: "Industry · Ready-to-eat foods",
+    h1: "Ready-to-eat and retort food ingredients supplier in India",
+    lead: "Starches, gums, food acids, milk solids, Indian flavours and savoury enhancers for ready-to-eat curry, dal, gravy, rice and meal makers.",
+    title: "Ready-to-Eat & Retort Food Ingredients Supplier India",
+    description:
+      "Ingredients for ready-to-eat and retort food makers across India: starches, xanthan and guar gum, citric and lactic acid, milk powders, butter oil and Indian flavours.",
+    keywords:
+      "ready to eat food ingredients supplier, RTE food ingredients India, retort food ingredients, retort pouch curry ingredients, thickener for gravies, starch for curry, xanthan gum for gravy, ready meals ingredients, instant curry ingredients, Indian ethnic flavours supplier, milk powder for gravy, butter oil supplier, citric acid for RTE food, Manvanta Essentials",
+    overviewTitle: "Ingredients for ready-to-eat and retort food makers",
+    intro: [
+      "Ready-to-eat curries, dals, gravies and meals are cooked, sealed and heat-processed, often in retort pouches or cans. Thickeners have to hold viscosity through that heat and through shelf life without turning gluey, acids set taste and, for acidified products, safety, and flavours have to survive processing.",
+      "Manvanta Essentials supplies the starches, gums, acids, milk solids and flavours RTE makers buy. Shelf stability in retort products comes from the heat process itself, so we focus on texture and taste; specifications for every grade are shared on request.",
+    ],
+    sections: [
+      pick("Starches", "Native starches and corn flour for body in gravies, curries and soups.", "starch", { use: "Savoury", not: /Maltodextrin|FOODSTAR|Pure Cote/ }),
+      pick("Gums", "Xanthan and guar gum to keep gravies smooth and stable through heat processing and storage.", "gums", { name: /Xanthan|Guar Gum/ }),
+      pick("Food acids", "Citric, lactic and acetic acid for taste and pH control.", "acids-preservatives", { groups: ["Acids"], name: /Citric|Lactic|Acetic/ }),
+      pick("Milk solids and fats", "Milk powders, butter oil and anhydrous milk fat for makhani, korma and paneer gravies.", "dairy-ingredients", { name: /Skimmed Milk|Whole Milk|Butter Oil|Anhydrous Milk Fat/ }),
+      pick("Flavours and enhancers", "Indian ethnic and savoury flavours, MSG, yeast extract and seasoning blends.", "flavours", { name: /Indian Ethnic|Savoury Flavours|Monosodium|Yeast Extract|Seasoning Blends/ }),
+      pick("Colour", "Burnt sugar (caramel) for colour in gravies and sauces.", "sweeteners", { name: /Burnt Sugar/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Retort curries and dals", text: "Starches, xanthan, milk solids, butter oil and Indian flavours." },
+      { name: "Gravies and cooking pastes", text: "Starches, gums, acids and caramel colour.", to: "/industries/sauces-condiments" },
+      { name: "Instant meal and soup mixes", text: "Corn flour, starches, maltodextrin, MSG and seasoning blends." },
+      { name: "Ready meals and rice dishes", text: "Flavours, enhancers and milk fats." },
+    ],
+    faqs: [
+      {
+        q: "Which thickener holds up in retort processing?",
+        a: "Xanthan gum keeps its viscosity well through heat, acid and salt, so it is common in retort gravies. Native starches thin out under severe heat and stirring, which is why many RTE makers combine starch with a gum or move to a process-tolerant starch. Trials in your own process decide.",
+      },
+      {
+        q: "Do retort foods need preservatives?",
+        a: "Commercially sterile retort products rely on the heat process and the sealed pack for shelf stability, not preservatives. Process validation and FSSAI rules for your product category set what is needed.",
+      },
+      {
+        q: "Do you supply milk powder and butter oil for gravies?",
+        a: "Yes. Skimmed and whole milk powder, butter oil and anhydrous milk fat are in the catalogue, each with its origin shown.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/sauces-condiments", "industries/frozen-foods", "industries/food-processing"],
+  }),
+
+  industry({
+    slug: "industries/pet-food",
+    name: "Pet Food",
+    eyebrow: "Industry · Pet food",
+    h1: "Pet food ingredients supplier in India",
+    lead: "Soy and wheat proteins, whey, gums, starches, calcium phosphates, yeast and preservatives for dry kibble, wet food and treat makers.",
+    title: "Pet Food Ingredients Supplier India | Proteins, Gums, Minerals",
+    description:
+      "Ingredients for pet food makers across India: soy protein concentrate, wheat gluten, whey powder, guar gum, carrageenan, starches, DCP, calcium carbonate and yeast.",
+    keywords:
+      "pet food ingredients supplier India, pet food raw material, dog food ingredients supplier, cat food ingredients, soy protein for pet food, wheat gluten for pet food, guar gum for wet pet food, carrageenan for pet food, dicalcium phosphate for pet food, calcium carbonate supplier, yeast for pet food palatability, starch for kibble, pet treats ingredients, Manvanta Essentials",
+    overviewTitle: "Ingredients for pet food makers",
+    intro: [
+      "Dry kibble needs starch for expansion and proteins for nutrition and structure; wet food and gravies rely on gums to gel and hold moisture; treats need binders and mould protection; and almost every recipe adds calcium and phosphorus sources and something for palatability.",
+      "Manvanta Essentials supplies these ingredients in the food grade stated on each product page; we do not sell a separately labelled feed grade, and we do not supply meat meals or animal by-products. Your nutritionist sets the formulation, and we share specifications for every grade before you order.",
+    ],
+    sections: [
+      pick("Plant proteins", "Soy protein concentrate, isolated soy protein, defatted soy flour and vital wheat gluten for protein and structure.", "plant-proteins", { name: /Soy Protein Concentrate|Isolated Soy|Defatted Soy Flour \(Toasted\)|Vital Wheat Gluten/ }),
+      pick("Dairy proteins", "Sweet whey powder and WPC 35 for treats and milk-based products.", "dairy-ingredients", { name: /Sweet Whey|WPC 34/ }),
+      pick("Gums for wet food", "Guar gum, locust bean gum and carrageenan to gel and hold gravy and chunks.", "gums", { name: /Guar Gum|Locust Bean Gum|86119A/ }),
+      pick("Starches for kibble and treats", "Tapioca, maize and potato starch for expansion, binding and texture.", "starch", { name: /Tapioca|Maize Starch|Potato Starch/ }),
+      pick("Calcium and phosphorus sources", "Dicalcium phosphate, tricalcium phosphate and calcium carbonate.", "food-additives", { name: /Dicalcium|Tricalcium|Calcium Carbonate/ }),
+      pick("Yeast for palatability", "Inactive dry yeast, used for flavour and palatability.", "bakery-ingredients", { name: /Inactive Dry Yeast/ }),
+      pick("Mould inhibitors", "Potassium sorbate and calcium propionate for semi-moist treats and baked biscuits.", "acids-preservatives", { name: /Potassium Sorbate|Calcium Propionate/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Dry kibble", text: "Starches, soy and wheat proteins, calcium phosphates and yeast." },
+      { name: "Wet food and gravies", text: "Guar gum, locust bean gum and carrageenan." },
+      { name: "Biscuits and baked treats", text: "Starches, whey powder, wheat gluten and calcium propionate." },
+      { name: "Chews and semi-moist treats", text: "Wheat gluten, starches, glycerine and potassium sorbate." },
+    ],
+    faqs: [
+      {
+        q: "Do you supply feed-grade or food-grade ingredients for pet food?",
+        a: "We supply food-grade ingredients, as stated on each product page. We do not sell a separately labelled feed grade. Your quality team should confirm each grade suits your product and the standards your buyers ask for.",
+      },
+      {
+        q: "Which gum is used in wet pet food?",
+        a: "Guar gum, locust bean gum and carrageenan are widely used, often together, to gel the loaf or hold chunks in gravy. Ask for samples to test in your recipe and retort process.",
+      },
+      {
+        q: "Do you supply meat meals or animal proteins?",
+        a: "No. We supply plant and dairy proteins, gums, starches, minerals, yeast and preservatives, not meat meals or animal by-products.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/meat-poultry", "industries/plant-based", "industries/bakery"],
+  }),
+
+  industry({
+    slug: "industries/edible-oil-refining",
+    name: "Edible Oil Refining & Fats",
+    eyebrow: "Industry · Edible oils and fats",
+    h1: "Ingredients for edible oil refiners, vanaspati and fat makers in India",
+    lead: "Citric acid, TBHQ / BHA antioxidants, silica, emulsifiers and colours for edible oil refineries, packers, vanaspati, margarine and bakery fat makers.",
+    title: "Edible Oil Refining Chemicals & Ingredients Supplier India | TBHQ",
+    description:
+      "Ingredients for edible oil refiners and fat makers across India: citric acid for degumming, TBHQ / BHA antioxidants, silica, DMG, GMS, lecithin and beta carotene.",
+    keywords:
+      "edible oil refining chemicals supplier, oil refinery chemicals India, citric acid for oil degumming, TBHQ for edible oil, antioxidant for edible oil, BHA supplier, oil packer antioxidant, silica for oil refining, vanaspati ingredients, margarine emulsifier, lecithin for margarine, beta carotene for margarine, bakery fat ingredients, Manvanta Essentials",
+    overviewTitle: "What oil refiners and fat makers buy from us",
+    intro: [
+      "Refining removes gums, free fatty acids, colour and odour from crude oil, and the refined oil then needs protecting from oxidation in the bottle or tin. Citric acid helps in degumming and binds trace metals that speed up rancidity, and antioxidants such as TBHQ extend shelf life. Vanaspati, margarine and bakery fat makers add emulsifiers and colour.",
+      "Manvanta Essentials supplies these food-grade ingredients to refineries, packers and fat makers across India. To be clear about what we do not carry: we do not supply bleaching earth, activated carbon, phosphoric acid or caustic soda.",
+    ],
+    sections: [
+      pick("Citric acid", "For acid degumming and as a metal chelator that helps protect refined oil from oxidation.", "acids-preservatives", { name: /Citric/ }),
+      pick("Antioxidants", "TBHQ / BHA (INS 319 / 320) to slow rancidity in refined oils, vanaspati and fats.", "acids-preservatives", { name: /TBHQ/ }),
+      pick("Silica", "Silica powder; ask us whether our grade suits your process before you trial it.", "food-additives", { name: /Silica/ }),
+      pick("Emulsifiers for margarine and fats", "Distilled monoglycerides, GMS, soya lecithin and sorbitan monostearate for margarine, shortening and spreads.", "emulsifiers", { name: /Myverol 18-04|GMS 40|Soya Lecithin|Sorbitan/ }),
+      pick("Colours", "Beta carotene and annatto for the yellow colour of margarine and fats.", "food-additives", { groups: ["Colours"] }),
+    ],
+    industriesTitle: "Who buys these",
+    industries: [
+      { name: "Edible oil refineries", text: "Citric acid for degumming and metal chelation." },
+      { name: "Oil packers and blenders", text: "TBHQ / BHA antioxidants and citric acid." },
+      { name: "Vanaspati and bakery fat makers", text: "Antioxidants, emulsifiers and colours.", to: "/industries/bakery" },
+      { name: "Margarine and spread makers", text: "DMG, GMS, lecithin, SMS and beta carotene." },
+    ],
+    faqs: [
+      {
+        q: "Which antioxidant is used in edible oil?",
+        a: "TBHQ (INS 319) is the most widely used synthetic antioxidant in refined edible oils in India, sometimes with BHA (INS 320). Permitted antioxidants and levels for each oil are set by FSSAI, so check the current additive schedule.",
+      },
+      {
+        q: "Why is citric acid used in oil refining?",
+        a: "Citric acid is used in acid degumming and, at the end of refining, to bind trace metals such as iron and copper that speed up oxidation. It is a food-grade acid in our catalogue.",
+      },
+      {
+        q: "Do you supply bleaching earth or phosphoric acid?",
+        a: "No. We supply citric acid, antioxidants, silica, emulsifiers and colours. We do not carry bleaching earth, activated carbon, phosphoric acid or caustic soda.",
+      },
+      {
+        q: "Is edible oil fortification covered by FSSAI?",
+        a: "Yes. FSSAI's food fortification regulations cover vitamin A and D in edible oil. See the official regulations on fssai.gov.in for the current standard.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/bakery", "industries/snacks-namkeen", "industries/food-processing"],
+  }),
+
+  industry({
+    slug: "industries/fruit-processing",
+    name: "Fruit Processing: Jams, Squash & Juices",
+    eyebrow: "Industry · Fruit processing",
+    h1: "Fruit processing ingredients supplier in India: jams, squash and juices",
+    lead: "Pectin, citric, malic and ascorbic acid, preservatives, sugars and syrups, cloud and body gums, fruit flavours and colour for jam, jelly, squash, crush, juice and fruit-pulp makers.",
+    title: "Fruit Processing Ingredients Supplier India | Pectin, Citric Acid",
+    description:
+      "Ingredients for jam, squash, juice and fruit pulp makers across India: pectin, citric and ascorbic acid, sodium benzoate, potassium sorbate, KMS, glucose and flavours.",
+    keywords:
+      "fruit processing ingredients supplier India, jam ingredients supplier, pectin for jam, squash ingredients, squash preservative, sodium benzoate for squash, KMS for fruit pulp, potassium metabisulphite, ascorbic acid for juice, citric acid for jam, malic acid for juice, gum acacia for cloud, CMC for squash, fruit flavours supplier, Manvanta Essentials",
+    overviewTitle: "Ingredients for jam, squash and juice makers",
+    intro: [
+      "Fruit products balance sugar, acid and pectin to set and taste right, and they need protection from yeasts, moulds and browning through a long shelf life. Squashes and pulpy drinks also need gums so pulp and cloud stay evenly spread.",
+      "Manvanta Essentials supplies the pectins, acids, preservatives, sugars and syrups, gums and flavours fruit processors buy, with origin shown on every grade and specifications shared on request.",
+    ],
+    sections: [
+      pick("Pectin", "High methoxyl pectin for jams, jellies and fruit fillings, and low methoxyl pectin for reduced-sugar products.", "gums", { groups: ["Pectin"] }),
+      pick("Food acids", "Citric and malic acid for tartness and pectin setting, and ascorbic acid against browning.", "acids-preservatives", { groups: ["Acids"], name: /Citric|Malic|Ascorbic/ }),
+      pick("Preservatives", "Sodium benzoate, potassium sorbate and sodium metabisulphite for squash, crush, pulp and jam.", "acids-preservatives", { name: /Sodium Benzoate|Potassium Sorbate|Metabisulphite/ }),
+      pick("Sugars and syrups", "Liquid glucose, invert syrup and fructose for body, sweetness and to prevent crystallisation.", "sweeteners", { name: /Liquid Glucose|Invert|Fructose/ }),
+      pick("Cloud and body", "Gum acacia for cloud emulsions, and sodium CMC and xanthan gum for body and pulp suspension.", "gums", { name: /Gum Acacia|CMC|Xanthan Gum 80/ }),
+      pick("Fruit flavours", "Fruit flavours to round out or standardise taste across seasons.", "flavours", { name: /Fruit Flavours/ }),
+      pick("Colour", "Beta carotene for orange and mango shades.", "food-additives", { name: /Beta Carotene/ }),
+    ],
+    industriesTitle: "Products we supply for",
+    industries: [
+      { name: "Jams, jellies and marmalades", text: "HM pectin, citric acid, liquid glucose and potassium sorbate." },
+      { name: "Squashes, crushes and syrups", text: "Sodium benzoate, citric acid, CMC, gum acacia and fruit flavours.", to: "/industries/beverages" },
+      { name: "Juices and nectars", text: "Ascorbic, citric and malic acid, pectin and flavours." },
+      { name: "Fruit pulp and concentrates", text: "Sodium metabisulphite, citric and ascorbic acid." },
+      { name: "Fruit fillings for bakery", text: "Pectin, starches and sorbates.", to: "/industries/bakery" },
+    ],
+    faqs: [
+      {
+        q: "Which pectin is used for jam?",
+        a: "High methoxyl (HM) pectin is used for standard jams and jellies with high sugar and acid. Low methoxyl (LM) pectin sets with calcium and suits reduced-sugar products. Our buyer guide on HM vs LM pectin explains the difference.",
+      },
+      {
+        q: "Which preservative is used in squash?",
+        a: "Sodium benzoate (INS 211) is the usual preservative in acidic squashes and crushes, sometimes with potassium sorbate. Fruit pulp is often preserved with a sulphite such as KMS or SMBS. Permitted products and levels are set by FSSAI.",
+      },
+      {
+        q: "Why add ascorbic acid to juice?",
+        a: "Ascorbic acid (vitamin C, INS 300) slows browning caused by oxidation and can add vitamin C. It is in our catalogue alongside citric and malic acid.",
+      },
+      ...COMMON_FAQS,
+    ],
+    related: ["industries/beverages", "industries/sauces-condiments", "industries/confectionery"],
+  }),
 ];

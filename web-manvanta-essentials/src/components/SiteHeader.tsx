@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { to: "/products", label: "Products", match: (p: string) => p.startsWith("/products") || p.startsWith("/product/") },
   { to: "/guides", label: "Guides", match: (p: string) => p.startsWith("/guides") },
+  { to: "/applications", label: "Applications", match: (p: string) => p.startsWith("/applications") },
   { to: "/why-manvanta", label: "Why Manvanta", match: (p: string) => p.startsWith("/why") },
   { to: "/about", label: "About", match: (p: string) => p.startsWith("/about") },
   { to: "/contact", label: "Contact", match: (p: string) => p.startsWith("/contact") },
@@ -47,7 +48,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden h-full items-stretch gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden h-full items-stretch gap-5 lg:flex xl:gap-7">
           {LINKS.map((l) => {
             const active = l.match(pathname);
             return (

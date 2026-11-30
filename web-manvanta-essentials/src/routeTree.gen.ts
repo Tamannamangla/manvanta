@@ -17,22 +17,24 @@ import { Route as LayoutIndexRouteImport } from './routes/_layout.index'
 import { Route as LayoutAboutRouteImport } from './routes/_layout.about'
 import { Route as LayoutContactRouteImport } from './routes/_layout.contact'
 import { Route as LayoutFoodIngredientsRouteImport } from './routes/_layout.food-ingredients'
-import { Route as LayoutGuidesRouteImport } from './routes/_layout.guides'
 import { Route as LayoutIndustrialChemicalsRouteImport } from './routes/_layout.industrial-chemicals'
-import { Route as LayoutIndustriesRouteImport } from './routes/_layout.industries'
-import { Route as LayoutLocationsRouteImport } from './routes/_layout.locations'
 import { Route as LayoutPrivacyPolicyRouteImport } from './routes/_layout.privacy-policy'
-import { Route as LayoutProductsRouteImport } from './routes/_layout.products'
 import { Route as LayoutSpecialtyMaterialsRouteImport } from './routes/_layout.specialty-materials'
 import { Route as LayoutTermsOfBusinessRouteImport } from './routes/_layout.terms-of-business'
 import { Route as LayoutVisitingCardRouteImport } from './routes/_layout.visiting-card'
 import { Route as LayoutWhyManvantaRouteImport } from './routes/_layout.why-manvanta'
 import { Route as AdminSplatRouteImport } from './routes/admin.$'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as LayoutApplicationsIndexRouteImport } from './routes/_layout.applications.index'
+import { Route as LayoutApplicationsSlugRouteImport } from './routes/_layout.applications.$slug'
+import { Route as LayoutGuidesIndexRouteImport } from './routes/_layout.guides.index'
 import { Route as LayoutGuidesSlugRouteImport } from './routes/_layout.guides.$slug'
+import { Route as LayoutIndustriesIndexRouteImport } from './routes/_layout.industries.index'
 import { Route as LayoutIndustriesSlugRouteImport } from './routes/_layout.industries.$slug'
+import { Route as LayoutLocationsIndexRouteImport } from './routes/_layout.locations.index'
 import { Route as LayoutLocationsSlugRouteImport } from './routes/_layout.locations.$slug'
 import { Route as LayoutProductIdRouteImport } from './routes/_layout.product.$id'
+import { Route as LayoutProductsIndexRouteImport } from './routes/_layout.products.index'
 import { Route as LayoutProductsSlugRouteImport } from './routes/_layout.products.$slug'
 
 const LayoutRoute = LayoutRouteImport.update({
@@ -74,35 +76,15 @@ const LayoutFoodIngredientsRoute = LayoutFoodIngredientsRouteImport.update({
   path: '/food-ingredients',
   getParentRoute: () => LayoutRoute,
 } as any)
-const LayoutGuidesRoute = LayoutGuidesRouteImport.update({
-  id: '/guides',
-  path: '/guides',
-  getParentRoute: () => LayoutRoute,
-} as any)
 const LayoutIndustrialChemicalsRoute =
   LayoutIndustrialChemicalsRouteImport.update({
     id: '/industrial-chemicals',
     path: '/industrial-chemicals',
     getParentRoute: () => LayoutRoute,
   } as any)
-const LayoutIndustriesRoute = LayoutIndustriesRouteImport.update({
-  id: '/industries',
-  path: '/industries',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutLocationsRoute = LayoutLocationsRouteImport.update({
-  id: '/locations',
-  path: '/locations',
-  getParentRoute: () => LayoutRoute,
-} as any)
 const LayoutPrivacyPolicyRoute = LayoutPrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutProductsRoute = LayoutProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutSpecialtyMaterialsRoute =
@@ -136,30 +118,60 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LayoutApplicationsIndexRoute = LayoutApplicationsIndexRouteImport.update({
+  id: '/applications/',
+  path: '/applications/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutApplicationsSlugRoute = LayoutApplicationsSlugRouteImport.update({
+  id: '/applications/$slug',
+  path: '/applications/$slug',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutGuidesIndexRoute = LayoutGuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutGuidesSlugRoute = LayoutGuidesSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => LayoutGuidesRoute,
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutIndustriesIndexRoute = LayoutIndustriesIndexRouteImport.update({
+  id: '/industries/',
+  path: '/industries/',
+  getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutIndustriesSlugRoute = LayoutIndustriesSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => LayoutIndustriesRoute,
+  id: '/industries/$slug',
+  path: '/industries/$slug',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutLocationsIndexRoute = LayoutLocationsIndexRouteImport.update({
+  id: '/locations/',
+  path: '/locations/',
+  getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutLocationsSlugRoute = LayoutLocationsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => LayoutLocationsRoute,
+  id: '/locations/$slug',
+  path: '/locations/$slug',
+  getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutProductIdRoute = LayoutProductIdRouteImport.update({
   id: '/product/$id',
   path: '/product/$id',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutProductsIndexRoute = LayoutProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutProductsSlugRoute = LayoutProductsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => LayoutProductsRoute,
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => LayoutRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -170,23 +182,25 @@ export interface FileRoutesByFullPath {
   '/about': typeof LayoutAboutRoute
   '/contact': typeof LayoutContactRoute
   '/food-ingredients': typeof LayoutFoodIngredientsRoute
-  '/guides': typeof LayoutGuidesRouteWithChildren
   '/industrial-chemicals': typeof LayoutIndustrialChemicalsRoute
-  '/industries': typeof LayoutIndustriesRouteWithChildren
-  '/locations': typeof LayoutLocationsRouteWithChildren
   '/privacy-policy': typeof LayoutPrivacyPolicyRoute
-  '/products': typeof LayoutProductsRouteWithChildren
   '/specialty-materials': typeof LayoutSpecialtyMaterialsRoute
   '/terms-of-business': typeof LayoutTermsOfBusinessRoute
   '/visiting-card': typeof LayoutVisitingCardRoute
   '/why-manvanta': typeof LayoutWhyManvantaRoute
   '/admin/$': typeof AdminSplatRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/applications/$slug': typeof LayoutApplicationsSlugRoute
   '/guides/$slug': typeof LayoutGuidesSlugRoute
   '/industries/$slug': typeof LayoutIndustriesSlugRoute
   '/locations/$slug': typeof LayoutLocationsSlugRoute
   '/product/$id': typeof LayoutProductIdRoute
   '/products/$slug': typeof LayoutProductsSlugRoute
+  '/applications/': typeof LayoutApplicationsIndexRoute
+  '/guides/': typeof LayoutGuidesIndexRoute
+  '/industries/': typeof LayoutIndustriesIndexRoute
+  '/locations/': typeof LayoutLocationsIndexRoute
+  '/products/': typeof LayoutProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/llms-full.txt': typeof LlmsFullDottxtRoute
@@ -195,12 +209,8 @@ export interface FileRoutesByTo {
   '/about': typeof LayoutAboutRoute
   '/contact': typeof LayoutContactRoute
   '/food-ingredients': typeof LayoutFoodIngredientsRoute
-  '/guides': typeof LayoutGuidesRouteWithChildren
   '/industrial-chemicals': typeof LayoutIndustrialChemicalsRoute
-  '/industries': typeof LayoutIndustriesRouteWithChildren
-  '/locations': typeof LayoutLocationsRouteWithChildren
   '/privacy-policy': typeof LayoutPrivacyPolicyRoute
-  '/products': typeof LayoutProductsRouteWithChildren
   '/specialty-materials': typeof LayoutSpecialtyMaterialsRoute
   '/terms-of-business': typeof LayoutTermsOfBusinessRoute
   '/visiting-card': typeof LayoutVisitingCardRoute
@@ -208,11 +218,17 @@ export interface FileRoutesByTo {
   '/admin/$': typeof AdminSplatRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/': typeof LayoutIndexRoute
+  '/applications/$slug': typeof LayoutApplicationsSlugRoute
   '/guides/$slug': typeof LayoutGuidesSlugRoute
   '/industries/$slug': typeof LayoutIndustriesSlugRoute
   '/locations/$slug': typeof LayoutLocationsSlugRoute
   '/product/$id': typeof LayoutProductIdRoute
   '/products/$slug': typeof LayoutProductsSlugRoute
+  '/applications': typeof LayoutApplicationsIndexRoute
+  '/guides': typeof LayoutGuidesIndexRoute
+  '/industries': typeof LayoutIndustriesIndexRoute
+  '/locations': typeof LayoutLocationsIndexRoute
+  '/products': typeof LayoutProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -223,12 +239,8 @@ export interface FileRoutesById {
   '/_layout/about': typeof LayoutAboutRoute
   '/_layout/contact': typeof LayoutContactRoute
   '/_layout/food-ingredients': typeof LayoutFoodIngredientsRoute
-  '/_layout/guides': typeof LayoutGuidesRouteWithChildren
   '/_layout/industrial-chemicals': typeof LayoutIndustrialChemicalsRoute
-  '/_layout/industries': typeof LayoutIndustriesRouteWithChildren
-  '/_layout/locations': typeof LayoutLocationsRouteWithChildren
   '/_layout/privacy-policy': typeof LayoutPrivacyPolicyRoute
-  '/_layout/products': typeof LayoutProductsRouteWithChildren
   '/_layout/specialty-materials': typeof LayoutSpecialtyMaterialsRoute
   '/_layout/terms-of-business': typeof LayoutTermsOfBusinessRoute
   '/_layout/visiting-card': typeof LayoutVisitingCardRoute
@@ -236,11 +248,17 @@ export interface FileRoutesById {
   '/admin/$': typeof AdminSplatRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/_layout/': typeof LayoutIndexRoute
+  '/_layout/applications/$slug': typeof LayoutApplicationsSlugRoute
   '/_layout/guides/$slug': typeof LayoutGuidesSlugRoute
   '/_layout/industries/$slug': typeof LayoutIndustriesSlugRoute
   '/_layout/locations/$slug': typeof LayoutLocationsSlugRoute
   '/_layout/product/$id': typeof LayoutProductIdRoute
   '/_layout/products/$slug': typeof LayoutProductsSlugRoute
+  '/_layout/applications/': typeof LayoutApplicationsIndexRoute
+  '/_layout/guides/': typeof LayoutGuidesIndexRoute
+  '/_layout/industries/': typeof LayoutIndustriesIndexRoute
+  '/_layout/locations/': typeof LayoutLocationsIndexRoute
+  '/_layout/products/': typeof LayoutProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -252,23 +270,25 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/food-ingredients'
-    | '/guides'
     | '/industrial-chemicals'
-    | '/industries'
-    | '/locations'
     | '/privacy-policy'
-    | '/products'
     | '/specialty-materials'
     | '/terms-of-business'
     | '/visiting-card'
     | '/why-manvanta'
     | '/admin/$'
     | '/auth/callback'
+    | '/applications/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
     | '/locations/$slug'
     | '/product/$id'
     | '/products/$slug'
+    | '/applications/'
+    | '/guides/'
+    | '/industries/'
+    | '/locations/'
+    | '/products/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/llms-full.txt'
@@ -277,12 +297,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/food-ingredients'
-    | '/guides'
     | '/industrial-chemicals'
-    | '/industries'
-    | '/locations'
     | '/privacy-policy'
-    | '/products'
     | '/specialty-materials'
     | '/terms-of-business'
     | '/visiting-card'
@@ -290,11 +306,17 @@ export interface FileRouteTypes {
     | '/admin/$'
     | '/auth/callback'
     | '/'
+    | '/applications/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
     | '/locations/$slug'
     | '/product/$id'
     | '/products/$slug'
+    | '/applications'
+    | '/guides'
+    | '/industries'
+    | '/locations'
+    | '/products'
   id:
     | '__root__'
     | '/_layout'
@@ -304,12 +326,8 @@ export interface FileRouteTypes {
     | '/_layout/about'
     | '/_layout/contact'
     | '/_layout/food-ingredients'
-    | '/_layout/guides'
     | '/_layout/industrial-chemicals'
-    | '/_layout/industries'
-    | '/_layout/locations'
     | '/_layout/privacy-policy'
-    | '/_layout/products'
     | '/_layout/specialty-materials'
     | '/_layout/terms-of-business'
     | '/_layout/visiting-card'
@@ -317,11 +335,17 @@ export interface FileRouteTypes {
     | '/admin/$'
     | '/auth/callback'
     | '/_layout/'
+    | '/_layout/applications/$slug'
     | '/_layout/guides/$slug'
     | '/_layout/industries/$slug'
     | '/_layout/locations/$slug'
     | '/_layout/product/$id'
     | '/_layout/products/$slug'
+    | '/_layout/applications/'
+    | '/_layout/guides/'
+    | '/_layout/industries/'
+    | '/_layout/locations/'
+    | '/_layout/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -391,13 +415,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutFoodIngredientsRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/guides': {
-      id: '/_layout/guides'
-      path: '/guides'
-      fullPath: '/guides'
-      preLoaderRoute: typeof LayoutGuidesRouteImport
-      parentRoute: typeof LayoutRoute
-    }
     '/_layout/industrial-chemicals': {
       id: '/_layout/industrial-chemicals'
       path: '/industrial-chemicals'
@@ -405,32 +422,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndustrialChemicalsRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/industries': {
-      id: '/_layout/industries'
-      path: '/industries'
-      fullPath: '/industries'
-      preLoaderRoute: typeof LayoutIndustriesRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/locations': {
-      id: '/_layout/locations'
-      path: '/locations'
-      fullPath: '/locations'
-      preLoaderRoute: typeof LayoutLocationsRouteImport
-      parentRoute: typeof LayoutRoute
-    }
     '/_layout/privacy-policy': {
       id: '/_layout/privacy-policy'
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof LayoutPrivacyPolicyRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/products': {
-      id: '/_layout/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof LayoutProductsRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/specialty-materials': {
@@ -475,26 +471,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_layout/applications/': {
+      id: '/_layout/applications/'
+      path: '/applications'
+      fullPath: '/applications/'
+      preLoaderRoute: typeof LayoutApplicationsIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/applications/$slug': {
+      id: '/_layout/applications/$slug'
+      path: '/applications/$slug'
+      fullPath: '/applications/$slug'
+      preLoaderRoute: typeof LayoutApplicationsSlugRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/guides/': {
+      id: '/_layout/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof LayoutGuidesIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/guides/$slug': {
       id: '/_layout/guides/$slug'
-      path: '/$slug'
+      path: '/guides/$slug'
       fullPath: '/guides/$slug'
       preLoaderRoute: typeof LayoutGuidesSlugRouteImport
-      parentRoute: typeof LayoutGuidesRoute
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/industries/': {
+      id: '/_layout/industries/'
+      path: '/industries'
+      fullPath: '/industries/'
+      preLoaderRoute: typeof LayoutIndustriesIndexRouteImport
+      parentRoute: typeof LayoutRoute
     }
     '/_layout/industries/$slug': {
       id: '/_layout/industries/$slug'
-      path: '/$slug'
+      path: '/industries/$slug'
       fullPath: '/industries/$slug'
       preLoaderRoute: typeof LayoutIndustriesSlugRouteImport
-      parentRoute: typeof LayoutIndustriesRoute
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/locations/': {
+      id: '/_layout/locations/'
+      path: '/locations'
+      fullPath: '/locations/'
+      preLoaderRoute: typeof LayoutLocationsIndexRouteImport
+      parentRoute: typeof LayoutRoute
     }
     '/_layout/locations/$slug': {
       id: '/_layout/locations/$slug'
-      path: '/$slug'
+      path: '/locations/$slug'
       fullPath: '/locations/$slug'
       preLoaderRoute: typeof LayoutLocationsSlugRouteImport
-      parentRoute: typeof LayoutLocationsRoute
+      parentRoute: typeof LayoutRoute
     }
     '/_layout/product/$id': {
       id: '/_layout/product/$id'
@@ -503,97 +534,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutProductIdRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/products/': {
+      id: '/_layout/products/'
+      path: '/products'
+      fullPath: '/products/'
+      preLoaderRoute: typeof LayoutProductsIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/products/$slug': {
       id: '/_layout/products/$slug'
-      path: '/$slug'
+      path: '/products/$slug'
       fullPath: '/products/$slug'
       preLoaderRoute: typeof LayoutProductsSlugRouteImport
-      parentRoute: typeof LayoutProductsRoute
+      parentRoute: typeof LayoutRoute
     }
   }
 }
-
-interface LayoutGuidesRouteChildren {
-  LayoutGuidesSlugRoute: typeof LayoutGuidesSlugRoute
-}
-
-const LayoutGuidesRouteChildren: LayoutGuidesRouteChildren = {
-  LayoutGuidesSlugRoute: LayoutGuidesSlugRoute,
-}
-
-const LayoutGuidesRouteWithChildren = LayoutGuidesRoute._addFileChildren(
-  LayoutGuidesRouteChildren,
-)
-
-interface LayoutIndustriesRouteChildren {
-  LayoutIndustriesSlugRoute: typeof LayoutIndustriesSlugRoute
-}
-
-const LayoutIndustriesRouteChildren: LayoutIndustriesRouteChildren = {
-  LayoutIndustriesSlugRoute: LayoutIndustriesSlugRoute,
-}
-
-const LayoutIndustriesRouteWithChildren =
-  LayoutIndustriesRoute._addFileChildren(LayoutIndustriesRouteChildren)
-
-interface LayoutLocationsRouteChildren {
-  LayoutLocationsSlugRoute: typeof LayoutLocationsSlugRoute
-}
-
-const LayoutLocationsRouteChildren: LayoutLocationsRouteChildren = {
-  LayoutLocationsSlugRoute: LayoutLocationsSlugRoute,
-}
-
-const LayoutLocationsRouteWithChildren = LayoutLocationsRoute._addFileChildren(
-  LayoutLocationsRouteChildren,
-)
-
-interface LayoutProductsRouteChildren {
-  LayoutProductsSlugRoute: typeof LayoutProductsSlugRoute
-}
-
-const LayoutProductsRouteChildren: LayoutProductsRouteChildren = {
-  LayoutProductsSlugRoute: LayoutProductsSlugRoute,
-}
-
-const LayoutProductsRouteWithChildren = LayoutProductsRoute._addFileChildren(
-  LayoutProductsRouteChildren,
-)
 
 interface LayoutRouteChildren {
   LayoutAboutRoute: typeof LayoutAboutRoute
   LayoutContactRoute: typeof LayoutContactRoute
   LayoutFoodIngredientsRoute: typeof LayoutFoodIngredientsRoute
-  LayoutGuidesRoute: typeof LayoutGuidesRouteWithChildren
   LayoutIndustrialChemicalsRoute: typeof LayoutIndustrialChemicalsRoute
-  LayoutIndustriesRoute: typeof LayoutIndustriesRouteWithChildren
-  LayoutLocationsRoute: typeof LayoutLocationsRouteWithChildren
   LayoutPrivacyPolicyRoute: typeof LayoutPrivacyPolicyRoute
-  LayoutProductsRoute: typeof LayoutProductsRouteWithChildren
   LayoutSpecialtyMaterialsRoute: typeof LayoutSpecialtyMaterialsRoute
   LayoutTermsOfBusinessRoute: typeof LayoutTermsOfBusinessRoute
   LayoutVisitingCardRoute: typeof LayoutVisitingCardRoute
   LayoutWhyManvantaRoute: typeof LayoutWhyManvantaRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
+  LayoutApplicationsSlugRoute: typeof LayoutApplicationsSlugRoute
+  LayoutGuidesSlugRoute: typeof LayoutGuidesSlugRoute
+  LayoutIndustriesSlugRoute: typeof LayoutIndustriesSlugRoute
+  LayoutLocationsSlugRoute: typeof LayoutLocationsSlugRoute
   LayoutProductIdRoute: typeof LayoutProductIdRoute
+  LayoutProductsSlugRoute: typeof LayoutProductsSlugRoute
+  LayoutApplicationsIndexRoute: typeof LayoutApplicationsIndexRoute
+  LayoutGuidesIndexRoute: typeof LayoutGuidesIndexRoute
+  LayoutIndustriesIndexRoute: typeof LayoutIndustriesIndexRoute
+  LayoutLocationsIndexRoute: typeof LayoutLocationsIndexRoute
+  LayoutProductsIndexRoute: typeof LayoutProductsIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAboutRoute: LayoutAboutRoute,
   LayoutContactRoute: LayoutContactRoute,
   LayoutFoodIngredientsRoute: LayoutFoodIngredientsRoute,
-  LayoutGuidesRoute: LayoutGuidesRouteWithChildren,
   LayoutIndustrialChemicalsRoute: LayoutIndustrialChemicalsRoute,
-  LayoutIndustriesRoute: LayoutIndustriesRouteWithChildren,
-  LayoutLocationsRoute: LayoutLocationsRouteWithChildren,
   LayoutPrivacyPolicyRoute: LayoutPrivacyPolicyRoute,
-  LayoutProductsRoute: LayoutProductsRouteWithChildren,
   LayoutSpecialtyMaterialsRoute: LayoutSpecialtyMaterialsRoute,
   LayoutTermsOfBusinessRoute: LayoutTermsOfBusinessRoute,
   LayoutVisitingCardRoute: LayoutVisitingCardRoute,
   LayoutWhyManvantaRoute: LayoutWhyManvantaRoute,
   LayoutIndexRoute: LayoutIndexRoute,
+  LayoutApplicationsSlugRoute: LayoutApplicationsSlugRoute,
+  LayoutGuidesSlugRoute: LayoutGuidesSlugRoute,
+  LayoutIndustriesSlugRoute: LayoutIndustriesSlugRoute,
+  LayoutLocationsSlugRoute: LayoutLocationsSlugRoute,
   LayoutProductIdRoute: LayoutProductIdRoute,
+  LayoutProductsSlugRoute: LayoutProductsSlugRoute,
+  LayoutApplicationsIndexRoute: LayoutApplicationsIndexRoute,
+  LayoutGuidesIndexRoute: LayoutGuidesIndexRoute,
+  LayoutIndustriesIndexRoute: LayoutIndustriesIndexRoute,
+  LayoutLocationsIndexRoute: LayoutLocationsIndexRoute,
+  LayoutProductsIndexRoute: LayoutProductsIndexRoute,
 }
 
 const LayoutRouteWithChildren =

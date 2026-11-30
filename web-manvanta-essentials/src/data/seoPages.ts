@@ -8,6 +8,7 @@ import { ALL_ITEMS, CATEGORIES, CONTACT, itemLabel, type Category, type Item } f
 import { GUIDES } from "./guides";
 import { BUYER_GUIDES, GUIDES_AUTHOR, GUIDES_UPDATED, guideGrades, relatedGuides, type BuyerGuide } from "./buyerGuides";
 import { getProductDetail, type ProductDetail } from "./productDetails";
+import { APPLICATIONS, APPLICATIONS_UPDATED, relatedApplications } from "./applications";
 import { productFaqs } from "./productFaq";
 import { INDUSTRIES, LANDINGS, LOCATIONS, SECTORS, type Landing } from "./landings";
 import { BRAND_FAQS, BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./keywords";
@@ -15,8 +16,8 @@ import { HERO_ITEMS, imageOf } from "./home";
 import { SITE, withSeo } from "./cms";
 import { mediaUrl } from "./productImages";
 
-export { SITE_URL, PAGE_META, landingMeta, guideMeta, familyMeta, itemMeta, relatedOf, type PageMeta } from "./pageMeta";
-import { SITE_URL, PAGE_META, landingMeta, guideMeta, familyMeta, itemMeta, relatedOf, type PageMeta } from "./pageMeta";
+export { SITE_URL, PAGE_META, landingMeta, guideMeta, applicationMeta, familyMeta, itemMeta, relatedOf, type PageMeta } from "./pageMeta";
+import { SITE_URL, PAGE_META, landingMeta, guideMeta, applicationMeta, familyMeta, itemMeta, relatedOf, type PageMeta } from "./pageMeta";
 
 /* ---------- Pre-built HTML for the build step ---------- */
 
@@ -32,6 +33,7 @@ const NAV = `<nav aria-label="Main">${[
   link("/industries", "Industries"),
   link("/locations", "Locations"),
   link("/guides", "Buyer guides"),
+  link("/applications", "Applications"),
   link("/why-manvanta", "Why Manvanta"),
   link("/about", "About"),
   link("/contact", "Contact"),
@@ -76,6 +78,7 @@ export function prerenderPages(): PrerenderPage[] {
 <h2>Where we supply</h2><p>From Delhi to manufacturers across India: ${LOCATIONS.map((l) => link(`/${l.slug}`, l.name)).join(", ")}.</p>
 <h2>Product families</h2>${familyLinks()}
 <h2>Buyer guides</h2><ul>${BUYER_GUIDES.map((g) => `<li>${link(`/guides/${g.slug}`, g.name)}</li>`).join("")}</ul>
+<h2>Applications</h2><ul>${APPLICATIONS.map((a) => `<li>${link(`/applications/${a.slug}`, a.name)}</li>`).join("")}</ul>
 <h2>Enquiries</h2><p>Request a quotation, technical documents or regular supply: ${link("/contact", "contact Manvanta Essentials")}.</p>`,
     },
     {
@@ -261,6 +264,100 @@ export function prerenderPages(): PrerenderPage[] {
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: g.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    });
+  }
+
+  // Applications: hub plus one article per application, with links to guides and industries.
+  const guideBySlug = new Map(BUYER_GUIDES.map((g) => [g.slug, g]));
+  const landingBySlug = new Map(LANDINGS.map((l) => [l.slug, l]));
+  for (const a of APPLICATIONS) {
+    for (const s of a.guides) if (!guideBySlug.has(s)) throw new Error(`Unknown guide ${s} on application ${a.slug}`);
+    for (const s of a.industries) if (!landingBySlug.has(s)) throw new Error(`Unknown industry ${s} on application ${a.slug}`);
+  }
+  pages.push({
+    meta: PAGE_META.applications,
+    body: `<h1>Food ingredient applications</h1><p>${esc(PAGE_META.applications.description)}</p><ul>${APPLICATIONS.map(
+      (a) => `<li>${link(`/applications/${a.slug}`, a.name)}: ${esc(a.lead)}</li>`,
+    ).join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
+    jsonLd: [
+      crumbs([["Applications", "/applications"]]),
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Food ingredient applications",
+        description: PAGE_META.applications.description,
+        url: `${SITE_URL}/applications`,
+        about: { "@id": `${SITE_URL}/#business` },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: APPLICATIONS.length,
+          itemListElement: APPLICATIONS.map((a, k) => ({
+            "@type": "ListItem",
+            position: k + 1,
+            url: `${SITE_URL}/applications/${a.slug}`,
+            name: a.name,
+          })),
+        },
+      },
+    ],
+  });
+  for (const a of APPLICATIONS) {
+    const m = applicationMeta(a);
+    const grades = guideGrades(a);
+    pages.push({
+      meta: m,
+      body: `<article><h1>${esc(a.h1)}</h1><p>${esc(a.lead)}</p><p>By ${esc(GUIDES_AUTHOR)}, Manvanta Essentials. Updated ${APPLICATIONS_UPDATED}.</p>
+<h2>Quick answer</h2><p>${esc(a.answer)}</p>
+<h2>${esc(a.table.caption)}</h2><table><thead><tr>${a.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${a.table.rows
+        .map((r) => `<tr>${r.map((c, k) => (k ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join("")}</tr>`)
+        .join("")}</tbody></table>${a.sections
+        .map((s) => `<h2>${esc(s.title)}</h2>${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}`)
+        .join("")}${
+        grades.length
+          ? `<h2>Grades for this application</h2><ul>${grades
+              .map((i) => `<li>${link(`/product/${i.id}`, itemLabel(i))}${i.origin ? `, origin ${esc(i.origin)}` : ""}</li>`)
+              .join("")}</ul>`
+          : ""
+      }<h2>Frequently asked questions</h2>${a.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</article>
+<h2>Industries</h2><ul>${a.industries
+        .map((s) => `<li>${link(`/${s}`, landingBySlug.get(s)!.name)}</li>`)
+        .join("")}</ul>
+<h2>Buyer guides</h2><ul>${a.guides
+        .map((s) => `<li>${link(`/guides/${s}`, guideBySlug.get(s)!.name)}</li>`)
+        .join("")}</ul>
+<h2>More applications</h2><ul>${relatedApplications(a)
+        .map((r) => `<li>${link(`/applications/${r.slug}`, r.name)}</li>`)
+        .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
+      jsonLd: [
+        crumbs([
+          ["Applications", "/applications"],
+          [a.name, m.path],
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: a.h1,
+          description: a.description,
+          url: `${SITE_URL}${m.path}`,
+          mainEntityOfPage: `${SITE_URL}${m.path}`,
+          datePublished: APPLICATIONS_UPDATED,
+          dateModified: APPLICATIONS_UPDATED,
+          inLanguage: "en-IN",
+          author: { "@type": "Person", name: GUIDES_AUTHOR, url: `${SITE_URL}/about` },
+          publisher: { "@id": `${SITE_URL}/#organization` },
+          about: a.topic,
+          abstract: a.answer,
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: a.faqs.map((f) => ({
             "@type": "Question",
             name: f.q,
             acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -518,6 +615,7 @@ ${SECTORS.map((l) => `- [${l.name}](${SITE_URL}/${l.slug}): ${md(l.lead)}`).join
 - [Industries](${SITE_URL}/industries): ingredients grouped by industry
 - [Locations](${SITE_URL}/locations): cities and states supplied from Delhi
 - [Buyer guides](${SITE_URL}/guides): short answers and comparisons for choosing ingredient grades
+- [Applications](${SITE_URL}/applications): where and how ingredients work, from bread improvers to protein drinks
 - [Why Manvanta](${SITE_URL}/why-manvanta): purity, transparent pricing, technical documents, timely supply
 - [About](${SITE_URL}/about): company values and founder
 - [Contact and quotations](${SITE_URL}/contact): request a quotation, technical documents or regular supply
@@ -535,6 +633,10 @@ ${INDUSTRIES.map((l) => `- [${l.name}](${SITE_URL}/${l.slug}): ${md(l.lead)}`).j
 ## Buyer guides
 
 ${BUYER_GUIDES.map((g) => `- [${g.name}](${SITE_URL}/guides/${g.slug}): ${md(g.answer)}`).join("\n")}
+
+## Applications
+
+${APPLICATIONS.map((a) => `- [${a.name}](${SITE_URL}/applications/${a.slug}): ${md(a.answer)}`).join("\n")}
 
 ## Locations supplied (dispatched from Delhi; India only)
 
@@ -575,15 +677,15 @@ export function llmsFullTxt(): string {
       : "";
     return `## ${c.name}\n\n${md(c.summary)}\nPage: ${SITE_URL}/products/${c.slug}\n\n### Grades\n\n${items}${guide}`;
   }).join("\n\n");
-  const guides = BUYER_GUIDES.map(
+  const guides = [...BUYER_GUIDES, ...APPLICATIONS].map(
     (g) =>
-      `## ${g.h1}\n\nPage: ${SITE_URL}/guides/${g.slug}\n\n**Quick answer:** ${md(g.answer)}\n\n${[g.table.head, ...g.table.rows]
+      `## ${g.h1}\n\nPage: ${SITE_URL}/${"guides" in g ? "applications" : "guides"}/${g.slug}\n\n**Quick answer:** ${md(g.answer)}\n\n${[g.table.head, ...g.table.rows]
         .map((r, k) => `| ${r.join(" | ")} |${k === 0 ? `\n|${r.map(() => " --- |").join("")}` : ""}`)
         .join("\n")}\n\n${g.sections.map((s) => `### ${s.title}\n\n${s.paras.map(md).join("\n\n")}`).join("\n\n")}\n\n${g.faqs
         .map((f) => `**Q: ${f.q}**\nA: ${md(f.a)}`)
         .join("\n\n")}`,
   ).join("\n\n");
-  return `# Manvanta Essentials: full product catalogue\n\n${ABOUT_MD}\n\nAll grades are food grade unless stated. Specifications and documents are shared on request. Prices are given by quotation only.\n\n${fams}\n\n# Buyer guides\n\n${guides}\n`;
+  return `# Manvanta Essentials: full product catalogue\n\n${ABOUT_MD}\n\nAll grades are food grade unless stated. Specifications and documents are shared on request. Prices are given by quotation only.\n\n${fams}\n\n# Buyer guides and applications\n\n${guides}\n`;
 }
 
 /**

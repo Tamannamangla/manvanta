@@ -158,6 +158,25 @@ export const PAGE_META = {
       "Manvanta Essentials",
     ].join(", "),
   },
+  applications: {
+    title: "Food Ingredient Applications | How & Where They Work | Manvanta",
+    description:
+      "Where and how food ingredients work: bread improvers, egg replacement, gluten-free baking, sugar-free mithai, pickle preservation, protein drinks and more.",
+    path: "/applications",
+    keywords: [
+      "food ingredient applications",
+      "bread improver ingredients",
+      "egg replacer for cake",
+      "gluten free baking ingredients",
+      "sugar free mithai ingredients",
+      "preservative for pickles",
+      "compound chocolate ingredients",
+      "plant based meat ingredients",
+      "protein drink ingredients",
+      "beverage stabiliser",
+      "Manvanta Essentials",
+    ].join(", "),
+  },
   locations: {
     title: "Food Ingredients & Chemical Supplier Across India | Locations",
     description:
@@ -232,6 +251,13 @@ export const guideMeta = (g: BuyerGuide): PageMeta => ({
   description: fitSentences(g.description),
   path: `/guides/${g.slug}`,
   keywords: g.keywords,
+});
+
+export const applicationMeta = (a: BuyerGuide): PageMeta => ({
+  title: a.title,
+  description: fitSentences(a.description),
+  path: `/applications/${a.slug}`,
+  keywords: a.keywords,
 });
 
 export const familyMeta = (c: Category): PageMeta => ({

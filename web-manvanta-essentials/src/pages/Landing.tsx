@@ -8,7 +8,8 @@ import { getProductImage } from "@/data/productImages";
 import { landingMeta, relatedOf } from "@/data/pageMeta";
 import { Reveal } from "@/components/motion";
 import { SectionHead, LineLink } from "@/components/home/SectionHead";
-import { GuideLinks } from "@/components/GuideLinks";
+import { GuideLinks, PageLinks } from "@/components/GuideLinks";
+import { applicationsForIndustry } from "@/data/applications";
 import { guidesForFamilies } from "@/data/buyerGuides";
 import { useSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -289,6 +290,18 @@ export default function Landing() {
           guides={guidesForFamilies(landing.sections.map((s) => s.family.slug))}
           title={`Buyer guides for ${landing.name.toLowerCase()}`}
           className="pt-20"
+        />
+      )}
+
+      {landing.kind === "industry" && (
+        <PageLinks
+          title={`Applications in ${landing.name.toLowerCase()}`}
+          links={applicationsForIndustry(landing.slug).map((a) => ({
+            to: `/applications/${a.slug}`,
+            eyebrow: `Application · ${a.topic}`,
+            name: a.name,
+          }))}
+          className="pt-16"
         />
       )}
 

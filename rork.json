@@ -14,5 +14,14 @@
         "kind": "server-only"
       }
     }
+  ],
+  "crons": [
+    {
+      "name": "indexnow-sync",
+      "schedule": "*/15 * * * *",
+      "target": "https://manvanta-enquiry-api.rork.app/cron/indexnow",
+      "payload": { "job": "indexnow" },
+      "enabled": true
+    }
   ]
 }

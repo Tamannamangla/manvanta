@@ -10,6 +10,7 @@ import { api, errorText } from "../api";
 import { useAdmin, useUnsaved } from "../context";
 import { Field, PageHeader, Panel } from "../ui";
 import EmailPanel from "./EmailPanel";
+import IndexNowPanel from "./IndexNowPanel";
 
 type Form = { ga4: string; gtm: string; clarity: string; bing: string; phone: string; email: string; addressLine1: string; addressLine2: string; reply: string };
 
@@ -139,6 +140,8 @@ export default function Settings() {
             </Field>
           </div>
         </Panel>
+
+        <IndexNowPanel isOwner={isOwner} />
 
         {isOwner && <EmailPanel />}
 

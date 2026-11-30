@@ -11,6 +11,7 @@
  */
 import { createRemoteJWKSet, decodeJwt, jwtVerify } from "jose";
 import type { CmsDb, EnquiryInput } from "./cms";
+import { indexNowStatus, runIndexNow, verifyCronSignature } from "./indexnow";
 
 export { CmsDb } from "./cms";
 
@@ -29,6 +30,8 @@ interface Env {
   ENQUIRY_EMAIL_TO?: string;
   /** Microsoft Clarity Data Export API token (project env). Powers the dashboard's Clarity panel. */
   CLARITY_API_TOKEN?: string;
+  /** Set by Rork for the project's Workers: verifies scheduled (cron) calls. */
+  CRON_SECRET?: string;
 }
 
 // The project's id (EXPO_PUBLIC_PROJECT_ID): the audience of its sign-in tokens.
@@ -538,6 +541,13 @@ async function handleAdmin(request: Request, env: Env, url: URL, cors: Record<st
     return json(result);
   }
 
+  // Automatic IndexNow (Bing / Copilot): status, and the owner's "send every page now".
+  if (path === "/admin/indexnow" && method === "GET") return json(await indexNowStatus(env.CACHE));
+  if (path === "/admin/indexnow/submit-all" && method === "POST") {
+    if (role !== "owner") return json({ error: "Only the owner can do this." }, 403);
+    return json(await runIndexNow(env.CACHE, "manual", true));
+  }
+
   // Enquiry email health and a test send through the exact path real enquiries use (owner only).
   if (path === "/admin/email-status" && method === "GET") {
     if (role !== "owner") return json({ error: "Only the owner can see this." }, 403);
@@ -664,6 +674,15 @@ export default {
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (url.pathname === "/ping") return Response.json({ ok: true }, { headers: cors });
+
+    // Scheduled by Rork (rork.json crons): automatic IndexNow submissions.
+    if (url.pathname === "/cron/indexnow" && request.method === "POST") {
+      const raw = await request.text();
+      if (!(await verifyCronSignature(env.CRON_SECRET, raw, request.headers.get("X-Rork-Cron-Signature"))))
+        return Response.json({ error: "unauthorised" }, { status: 401 });
+      const run = await runIndexNow(env.CACHE, "cron");
+      return Response.json({ ok: !run.error, run });
+    }
 
     if (url.pathname === "/enquiry") {
       if (request.method !== "POST") return Response.json({ error: "method_not_allowed" }, { status: 405, headers: cors });

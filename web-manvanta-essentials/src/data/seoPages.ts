@@ -637,24 +637,32 @@ export function renderHtml(template: string, page: PrerenderPage, appHtml?: stri
  * Google Analytics 4, from the admin's Settings. Public pages only: the tag never loads on /admin.
  * It loads once the page has finished loading so it never slows the first paint.
  */
+/**
+ * Tracking runs only for real visitors: never on /admin or /auth, never on the preview addresses
+ * (*.rork.live) and never inside a frame (the editor's preview), where Clarity's script throws a
+ * cross-origin "Script error." and test visits would skew the stats.
+ */
+const TRACK_IF =
+  'location.pathname.indexOf("/admin")!==0&&location.pathname.indexOf("/auth/")!==0&&!/\\.rork\\.live$/.test(location.hostname)&&window.top===window.self';
+
 export function gaSnippet(): string {
   const id = SITE.settings.ga4?.trim();
   if (!id || !/^G-[A-Z0-9]{4,}$/.test(id)) return "";
-  return `<script>if(location.pathname.indexOf("/admin")!==0&&location.pathname.indexOf("/auth/")!==0){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${id}");addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
+  return `<script>if(${TRACK_IF}){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${id}");addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
 }
 
 /** Google Tag Manager, from the admin's Settings. Public pages only, loaded after the page paints. */
 export function gtmSnippet(): string {
   const id = SITE.settings.gtm?.trim().toUpperCase();
   if (!id || !/^GTM-[A-Z0-9]{4,}$/.test(id)) return "";
-  return `<script>if(location.pathname.indexOf("/admin")!==0&&location.pathname.indexOf("/auth/")!==0){window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
+  return `<script>if(${TRACK_IF}){window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
 }
 
 /** Microsoft Clarity (heatmaps and recordings), from the admin's Settings. Public pages only. */
 export function claritySnippet(): string {
   const id = SITE.settings.clarity?.trim().toLowerCase();
   if (!id || !/^[a-z0-9]{6,24}$/.test(id)) return "";
-  return `<script>if(location.pathname.indexOf("/admin")!==0&&location.pathname.indexOf("/auth/")!==0){addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.clarity.ms/tag/${id}";document.head.appendChild(s)},1600)})}</script>`;
+  return `<script>if(${TRACK_IF}){addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.clarity.ms/tag/${id}";document.head.appendChild(s)},1600)})}</script>`;
 }
 
 /** Bing Webmaster verification meta tag, from the admin's Settings. Empty when no code is set. */

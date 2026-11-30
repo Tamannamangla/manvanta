@@ -9,6 +9,7 @@ import { COMMON_FAQS, COMMON_POINTS, fam, section, type Landing } from "./landin
 import { INDUSTRIES } from "./industries";
 import { SITE, onCmsUpdate, type LandingOverride } from "./cms";
 import { LOCATIONS } from "./locations";
+import { INGREDIENTS } from "./ingredients";
 
 export type { Landing, LandingSection, LandingKind } from "./landingKit";
 
@@ -166,10 +167,10 @@ export const SECTORS: Landing[] = [
   }),
 ];
 
-export { INDUSTRIES, LOCATIONS };
+export { INDUSTRIES, LOCATIONS, INGREDIENTS };
 
-/** Every landing page: sectors, industries and locations. */
-export const LANDINGS: Landing[] = [...SECTORS, ...INDUSTRIES, ...LOCATIONS];
+/** Every landing page: sectors, industries, locations and ingredients. */
+export const LANDINGS: Landing[] = [...SECTORS, ...INDUSTRIES, ...LOCATIONS, ...INGREDIENTS];
 
 export const getLanding = (slug: string | undefined) => LANDINGS.find((l) => l.slug === slug);
 

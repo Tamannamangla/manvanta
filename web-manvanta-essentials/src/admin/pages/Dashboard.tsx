@@ -26,6 +26,7 @@ interface DashboardData {
   week: number;
   month: number;
   byStatus: Partial<Record<Status, number>>;
+  byType?: Record<string, number>;
   latest: Enquiry[];
   byPage: { page: string; n: number }[];
   byProduct: { id: string; label: string; n: number }[];
@@ -257,6 +258,25 @@ export default function Dashboard() {
               </Panel>
             </div>
           </div>
+
+          <Panel title="Enquiries by type" description="Last 90 days. Quote lists and document requests are counted separately from single quotations.">
+            {d.byType && Object.keys(d.byType).length ? (
+              <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[#dbe6f1] bg-[#dbe6f1] sm:grid-cols-3 lg:grid-cols-6">
+                {Object.entries(d.byType)
+                  .sort((a, b) => b[1] - a[1])
+                  .map(([t, n]) => (
+                    <li key={t}>
+                      <button onClick={() => void go(`/admin/enquiries?type=${encodeURIComponent(t)}`)} className="block w-full bg-white px-4 py-3 text-left hover:bg-[#f7fafd]">
+                        <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#6A89A7]">{t}</span>
+                        <span className="mt-1 block font-mono text-[22px] font-semibold tabular-nums text-[#384959]">{n}</span>
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-[#7d8fa0]">No enquiries in the last 90 days.</p>
+            )}
+          </Panel>
 
           <div className="grid gap-6 lg:grid-cols-2">
             <Panel title="Enquiries by page" description="Last 90 days. The page each enquiry was sent from.">

@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { Link } from "@/lib/router";
 import { useLocation } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, FileText, MapPin, Phone } from "lucide-react";
 import { CONTACT, itemLabel } from "@/data/products";
-import { getLanding } from "@/data/landings";
+import { INGREDIENTS, getLanding } from "@/data/landings";
+import { readingLinks } from "@/data/ingredients";
+import { getTool } from "@/data/tools";
+import { AddToQuoteButton } from "@/components/buyer/QuoteList";
+import { DocumentRequestButton } from "@/components/buyer/DocumentRequest";
+import { IngredientLinks } from "@/components/buyer/IngredientLinks";
 import { getProductImage } from "@/data/productImages";
 import { landingMeta, relatedOf } from "@/data/pageMeta";
 import { Reveal } from "@/components/motion";
@@ -31,6 +36,11 @@ export default function Landing() {
   const lead = landing.sections[0]?.items[0];
   const n = (k: number) => String(k).padStart(2, "0");
   const step = landing.areas ? 1 : 0;
+  const gradeIds = [...new Set(landing.sections.flatMap((s) => s.items.map((i) => i.id)))];
+  const ingredient = landing.kind === "ingredient";
+  const reading = ingredient ? readingLinks(landing, (s) => getTool(s)?.name) : [];
+  const industryIngredients =
+    landing.kind === "industry" ? INGREDIENTS.filter((x) => x.industries.some((i) => i.to === `/${landing.slug}`)) : [];
 
   return (
     <>
@@ -82,6 +92,12 @@ export default function Landing() {
               >
                 <Phone className="h-4 w-4" aria-hidden /> <span className="tabular">{CONTACT.phone}</span>
               </a>
+              <DocumentRequestButton
+                options={gradeIds}
+                className="inline-flex items-center gap-2 rounded-md px-2 py-3.5 text-[15px] font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <FileText className="h-4 w-4" aria-hidden /> Request COA / TDS
+              </DocumentRequestButton>
             </div>
           </div>
 
@@ -153,10 +169,10 @@ export default function Landing() {
                   <div className="min-w-0">
                     <ul className="grid grid-cols-1 sm:grid-cols-2">
                       {items.map((i) => (
-                        <li key={i.id} className="min-w-0">
+                        <li key={i.id} className="flex min-w-0 items-center gap-2 border-b border-rule sm:pr-2">
                           <Link
                             to={`/product/${i.id}`}
-                            className="group flex items-center justify-between gap-3 border-b border-rule py-3 pr-1 transition-colors hover:bg-paper sm:px-2"
+                            className="group flex min-w-0 flex-1 items-center justify-between gap-3 py-3 pr-1 transition-colors hover:bg-paper sm:px-2"
                           >
                             <span className="min-w-0">
                               <span className="block truncate font-semibold text-primary">{itemLabel(i)}</span>
@@ -169,6 +185,7 @@ export default function Landing() {
                               aria-hidden
                             />
                           </Link>
+                          <AddToQuoteButton id={i.id} compact from="landing" className="shrink-0" />
                         </li>
                       ))}
                     </ul>
@@ -285,6 +302,40 @@ export default function Landing() {
         </Reveal>
       </section>
 
+      {ingredient && (
+        <>
+          <PageLinks title="Guides, applications and tools" links={reading} className="pt-20" />
+          {!!landing.sources?.length && (
+            <section aria-labelledby="sources-title" className="mx-auto max-w-7xl px-5 pt-16 lg:px-8">
+              <h2 id="sources-title" className="eyebrow border-t border-rule pt-6 text-[hsl(209_26%_42%)]">
+                Official sources
+              </h2>
+              <ul className="mt-4 space-y-2">
+                {landing.sources.map((s) => (
+                  <li key={s.url}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      {s.label} <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
+                Legal limits and labelling rules are set by FSSAI. Check the current official text for your product category.
+              </p>
+            </section>
+          )}
+        </>
+      )}
+
+      {landing.kind === "industry" && (
+        <IngredientLinks pages={industryIngredients} title={`Ingredient pages for ${landing.name.toLowerCase()}`} className="pt-16" />
+      )}
+
       {landing.kind !== "location" && (
         <GuideLinks
           guides={guidesForFamilies(landing.sections.map((s) => s.family.slug))}
@@ -308,7 +359,13 @@ export default function Landing() {
       {/* Other sectors */}
       <section aria-labelledby="more-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
         <h2 id="more-title" className="eyebrow border-t border-rule pt-6 text-[hsl(209_26%_42%)]">
-          {landing.kind === "location" ? "Nearby locations" : landing.kind === "industry" ? "Related industries" : "Also from Manvanta Essentials"}
+          {landing.kind === "location"
+            ? "Nearby locations"
+            : landing.kind === "industry"
+              ? "Related industries"
+              : ingredient
+                ? "Related ingredients"
+                : "Also from Manvanta Essentials"}
         </h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {others.map((l) => (
@@ -329,25 +386,56 @@ export default function Landing() {
           ))}
           <li>
             <Link
-              to={landing.kind === "location" ? "/locations" : landing.kind === "industry" ? "/industries" : "/products"}
+              to={landing.kind === "location" ? "/locations" : landing.kind === "industry" ? "/industries" : ingredient ? "/ingredients" : "/products"}
               className="group flex h-full flex-col justify-between gap-6 rounded-md border border-rule p-6 transition-colors hover:border-primary hover:bg-paper"
             >
               <span>
                 <span className="block font-display text-[20px] font-bold text-primary">
-                  {landing.kind === "location" ? "All locations" : landing.kind === "industry" ? "All industries" : "Full catalogue"}
+                  {landing.kind === "location"
+                    ? "All locations"
+                    : landing.kind === "industry"
+                      ? "All industries"
+                      : ingredient
+                        ? "All ingredients"
+                        : "Full catalogue"}
                 </span>
                 <span className="mt-2 block text-[14px] leading-relaxed text-muted-foreground">
                   {landing.kind === "location"
                     ? "Every city and state we supply from Delhi."
                     : landing.kind === "industry"
                       ? "Ingredients for bakery, dairy, beverages, sweets, nutrition, plant-based foods, food processing and pharma."
-                      : "Search every grade by name, application and origin."}
+                      : ingredient
+                        ? "Every ingredient page, with all the grades we supply of each."
+                        : "Search every grade by name, application and origin."}
                 </span>
               </span>
               <ArrowUpRight className="h-5 w-5 text-[hsl(209_26%_45%)] group-hover:text-primary" aria-hidden />
             </Link>
           </li>
         </ul>
+      </section>
+
+      {/* Closing call to action */}
+      <section aria-labelledby="cta-title" className="mx-auto max-w-7xl px-5 pt-16 lg:px-8">
+        <div className="flex flex-col gap-5 rounded-md border border-rule bg-paper p-6 md:flex-row md:items-center md:justify-between md:p-8">
+          <div>
+            <h2 id="cta-title" className="font-display text-[22px] font-bold leading-snug text-primary">
+              Ready to price {landing.name.toLowerCase()}?
+            </h2>
+            <p className="mt-1.5 text-[15px] text-muted-foreground">
+              Tell us the grade and delivery city. We reply within 24 hours with pricing, availability and documents.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-[15px] font-bold text-white transition hover:bg-[hsl(210_23%_22%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              Get a quote <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <DocumentRequestButton options={gradeIds} />
+          </div>
+        </div>
       </section>
     </>
   );

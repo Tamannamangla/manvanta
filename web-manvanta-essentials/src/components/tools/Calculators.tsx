@@ -39,9 +39,17 @@ const INS_ITEMS = () =>
 export function InsLookup() {
   const [q, setQ] = useState("");
   const all = useMemo(INS_ITEMS, []);
-  const query = q.trim().toLowerCase().replace(/^(ins|e)\s*-?\s*/, "");
+  const raw = q.trim().toLowerCase();
+  // "E415", "INS 211", "ins-330" → the number; plain words ("emulsifier") are searched as typed.
+  const query = raw.replace(/^(ins|e)\s*-?\s*(?=\d)/, "");
+  const compact = query.replace(/\s/g, "");
+  const isNumber = /^\d/.test(compact);
   const rows = query
-    ? all.filter((r) => r.ins.toLowerCase().replace(/\s/g, "").startsWith(query.replace(/\s/g, "")) || r.ins.toLowerCase().includes(` ${query}`) || r.label.toLowerCase().includes(query))
+    ? all.filter((r) =>
+        isNumber
+          ? r.ins.toLowerCase().replace(/\s/g, "").startsWith(compact)
+          : r.label.toLowerCase().includes(raw) || r.family.toLowerCase().includes(raw) || r.uses.some((u) => u.toLowerCase().includes(raw)),
+      )
     : all;
   return (
     <Panel>
@@ -156,8 +164,13 @@ export function DosageCalc() {
   const [grams, setGrams] = useState("100");
   const kg = num(batch);
   const ppmPer = doseUnit === "%" ? 10000 : 1;
-  const g = (kg * num(dose) * ppmPer) / 1000;
-  const ppm = (num(grams) * 1000) / kg;
+  const d = num(dose);
+  const added = num(grams);
+  // A dose above 100% (1,000,000 ppm) or a negative figure is not a real recipe.
+  const okDose = kg > 0 && d >= 0 && d * ppmPer <= 1_000_000;
+  const okBack = kg > 0 && added >= 0 && added <= kg * 1000;
+  const g = okDose ? (kg * d * ppmPer) / 1000 : NaN;
+  const ppm = okBack ? (added * 1000) / kg : NaN;
   return (
     <Panel>
       <Segmented
@@ -182,12 +195,20 @@ export function DosageCalc() {
       </div>
       <div className="mt-6">
         {mode === "dose" ? (
-          <Result label="Weigh out" value={kg > 0 && Number.isFinite(g) ? fmt(g) : "–"} unit="g">
-            {kg > 0 && Number.isFinite(g) ? `That is ${fmt(g / kg)} g per kg of finished product (${fmt(num(dose) * ppmPer)} ppm, ${fmt((num(dose) * ppmPer) / 10000, 4)}%).` : "Enter a batch size and a dose."}
+          <Result label="Weigh out" value={Number.isFinite(g) ? fmt(g) : "–"} unit="g">
+            {Number.isFinite(g)
+              ? `That is ${fmt(g / kg)} g per kg of finished product (${fmt(d * ppmPer)} ppm, ${fmt((d * ppmPer) / 10000, 4)}%).`
+              : !(kg > 0)
+                ? "Enter a batch size above zero."
+                : "Enter a dose between 0 and 100% (1,000,000 ppm)."}
           </Result>
         ) : (
-          <Result label="Level in the finished product" value={kg > 0 && Number.isFinite(ppm) ? fmt(ppm, 1) : "–"} unit="ppm">
-            {kg > 0 && Number.isFinite(ppm) ? `That is ${fmt(ppm / 10000, 4)}%, or ${fmt(ppm)} mg per kg.` : "Enter a batch size and the amount you add."}
+          <Result label="Level in the finished product" value={Number.isFinite(ppm) ? fmt(ppm, 1) : "–"} unit="ppm">
+            {Number.isFinite(ppm)
+              ? `That is ${fmt(ppm / 10000, 4)}%, or ${fmt(ppm)} mg per kg.`
+              : !(kg > 0)
+                ? "Enter a batch size above zero."
+                : "Enter an amount from 0 up to the batch weight."}
           </Result>
         )}
       </div>
@@ -220,11 +241,17 @@ export function UnitConverter() {
             value={editing?.key === u.key ? editing.text : Number.isFinite(ppm) ? String(+(ppm * u.perPpm).toPrecision(10)) : ""}
             onChange={(text) => {
               setEditing({ key: u.key, text });
-              setPpm(num(text) / u.perPpm);
+              const v = num(text);
+              setPpm(v >= 0 ? v / u.perPpm : NaN);
             }}
           />
         ))}
       </div>
+      {!Number.isFinite(ppm) && (
+        <p role="alert" className="mt-4 text-[14px] font-semibold text-[hsl(0_60%_42%)]">
+          Enter a number of zero or more.
+        </p>
+      )}
       <p className="mt-6 rounded-md bg-paper p-4 text-[15px] leading-relaxed text-primary">
         <strong>1% = 10 g/kg = 10,000 ppm = 10,000 mg/kg.</strong> 1 ppm = 1 mg/kg = 0.0001%.
       </p>
@@ -267,11 +294,19 @@ export function BrixCalc() {
           <Result label="Water to add" value={okDilute ? fmt(water, 2) : "–"} unit="kg">
             {okDilute
               ? `You will have ${fmt(m + water, 2)} kg at ${fmt(b2)} °Brix, with the same ${fmt((m * b1) / 100, 2)} kg of sugar.`
-              : "The target Brix must be lower than the starting Brix."}
+              : !(m > 0)
+                ? "Enter how much syrup you have."
+                : !(b1 > 0 && b1 <= 100)
+                  ? "Enter a starting Brix between 0 and 100."
+                  : "The target Brix must be above 0 and lower than the starting Brix."}
           </Result>
         ) : (
           <Result label="Sugar to dissolve" value={okMake ? fmt(sugar, 2) : "–"} unit="kg">
-            {okMake ? `Plus ${fmt(m - sugar, 2)} kg of water, for ${fmt(m, 2)} kg of syrup at ${fmt(b2)} °Brix. Allow for water lost to evaporation if you heat it.` : "Enter a target Brix below 100."}
+            {okMake
+              ? `Plus ${fmt(m - sugar, 2)} kg of water, for ${fmt(m, 2)} kg of syrup at ${fmt(b2)} °Brix. Allow for water lost to evaporation if you heat it.`
+              : !(m > 0)
+                ? "Enter how much syrup to make."
+                : "Enter a target Brix above 0 and below 100."}
           </Result>
         )}
       </div>

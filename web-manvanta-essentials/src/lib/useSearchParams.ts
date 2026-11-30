@@ -25,7 +25,11 @@ export function useSearchParams(): [URLSearchParams, SetFn] {
     (next: URLSearchParams | ((prev: URLSearchParams) => URLSearchParams), opts?: SetOpts) => {
       const value = typeof next === "function" ? next(params) : next;
       // Single-value parameters only, everywhere in this app.
-      navigate({ search: Object.fromEntries(value.entries()) as never, replace: opts?.replace });
+      // Plain numbers go in as numbers so the URL reads ?ins=415 rather than ?ins=%22415%22.
+      const search = Object.fromEntries(
+        [...value.entries()].map(([k, v]) => [k, v !== "" && String(Number(v)) === v ? Number(v) : v]),
+      );
+      navigate({ search: search as never, replace: opts?.replace });
     },
     [navigate, params],
   );

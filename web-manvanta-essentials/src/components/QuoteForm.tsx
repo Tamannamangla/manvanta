@@ -9,12 +9,20 @@ import { WhatsAppButton } from "@/components/WhatsAppPicker";
 export interface QuoteLine {
   slug: string;
   qty: string;
+  /** Grade or specification the buyer typed, sent with the line */
+  note?: string;
 }
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 /** Server answered with its own error: show it, don't retry elsewhere. */
-class EnquiryRejected extends Error {}
+export class EnquiryRejected extends Error {}
+
+/** Plain-language message for a failed enquiry. */
+export function enquiryErrorText(err: unknown) {
+  if (err instanceof EnquiryRejected) return err.message;
+  return `Sorry, that didn't send. Please try again, or call ${CONTACT.phone}.`;
+}
 
 const ERRORS: Record<string, string> = {
   too_large: "Files must be 10 MB or less in total. Please email larger files.",
@@ -52,7 +60,7 @@ async function deliverQuote(
       const it = getItem(l.slug);
       return {
         id: it?.id ?? l.slug,
-        label: it ? `${it.category.name}: ${itemLabel(it)}` : l.slug,
+        label: `${it ? `${it.category.name}: ${itemLabel(it)}` : l.slug}${l.note?.trim() ? ` · Grade: ${l.note.trim().slice(0, 80)}` : ""}`,
         origin: it?.origin ?? "",
         qty: l.qty,
       };

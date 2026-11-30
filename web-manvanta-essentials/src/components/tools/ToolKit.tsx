@@ -125,7 +125,7 @@ export function Result({ label, value, unit, children }: { label: string; value:
       <p className="eyebrow text-accent">{label}</p>
       <p className="mt-2 font-display text-[40px] font-extrabold leading-none tracking-[-0.02em] tabular sm:text-[48px]">
         {value}
-        {unit && <span className="ml-2 text-[20px] font-bold text-white/70">{unit}</span>}
+        {unit && value !== "–" && <span className="ml-2 text-[20px] font-bold text-white/70">{unit}</span>}
       </p>
       {children && <div className="mt-4 text-[15px] leading-relaxed text-white/80">{children}</div>}
     </div>

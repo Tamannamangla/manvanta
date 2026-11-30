@@ -3,6 +3,8 @@ import { BUYER_GUIDES } from "@/data/buyerGuides";
 import { APPLICATIONS_UPDATED, getApplication, relatedApplications } from "@/data/applications";
 import { LANDINGS } from "@/data/landings";
 import { PageLinks } from "@/components/GuideLinks";
+import { IngredientLinks } from "@/components/buyer/IngredientLinks";
+import { ingredientsForPath } from "@/data/ingredients";
 import { ArticleView } from "@/components/ArticleView";
 import { applicationMeta } from "@/data/pageMeta";
 import { useSeo } from "@/lib/seo";
@@ -36,6 +38,7 @@ export default function ApplicationPage() {
         <>
           <PageLinks title="Industries" links={industries} className="pt-16" />
           <PageLinks title="Buyer guides that go deeper" links={guides} className="pt-16" />
+          <IngredientLinks pages={ingredientsForPath(`/applications/${app.slug}`)} title="Ingredient pages" className="pt-16" />
         </>
       }
       more={{

@@ -3,6 +3,8 @@ import { GUIDES_UPDATED, getBuyerGuide, guideFamilies, relatedGuides } from "@/d
 import { applicationsForGuide } from "@/data/applications";
 import { LANDINGS } from "@/data/landings";
 import { PageLinks } from "@/components/GuideLinks";
+import { IngredientLinks } from "@/components/buyer/IngredientLinks";
+import { ingredientsForPath } from "@/data/ingredients";
 import { ArticleView } from "@/components/ArticleView";
 import { guideMeta } from "@/data/pageMeta";
 import { useSeo } from "@/lib/seo";
@@ -41,6 +43,7 @@ export default function GuidePage() {
         <>
           <PageLinks title="Industries that use these grades" links={industries} className="pt-16" />
           <PageLinks title="Applications that use these grades" links={applications} className="pt-16" />
+          <IngredientLinks pages={ingredientsForPath(`/guides/${guide.slug}`)} title="Ingredient pages" className="pt-16" />
         </>
       }
       more={{

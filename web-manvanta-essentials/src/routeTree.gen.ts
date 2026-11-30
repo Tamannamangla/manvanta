@@ -33,6 +33,8 @@ import { Route as LayoutGuidesIndexRouteImport } from './routes/_layout.guides.i
 import { Route as LayoutGuidesSlugRouteImport } from './routes/_layout.guides.$slug'
 import { Route as LayoutIndustriesIndexRouteImport } from './routes/_layout.industries.index'
 import { Route as LayoutIndustriesSlugRouteImport } from './routes/_layout.industries.$slug'
+import { Route as LayoutIngredientsIndexRouteImport } from './routes/_layout.ingredients.index'
+import { Route as LayoutIngredientsSlugRouteImport } from './routes/_layout.ingredients.$slug'
 import { Route as LayoutLocationsIndexRouteImport } from './routes/_layout.locations.index'
 import { Route as LayoutLocationsSlugRouteImport } from './routes/_layout.locations.$slug'
 import { Route as LayoutProductIdRouteImport } from './routes/_layout.product.$id'
@@ -162,6 +164,16 @@ const LayoutIndustriesSlugRoute = LayoutIndustriesSlugRouteImport.update({
   path: '/industries/$slug',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutIngredientsIndexRoute = LayoutIngredientsIndexRouteImport.update({
+  id: '/ingredients/',
+  path: '/ingredients/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutIngredientsSlugRoute = LayoutIngredientsSlugRouteImport.update({
+  id: '/ingredients/$slug',
+  path: '/ingredients/$slug',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutLocationsIndexRoute = LayoutLocationsIndexRouteImport.update({
   id: '/locations/',
   path: '/locations/',
@@ -219,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/applications/$slug': typeof LayoutApplicationsSlugRoute
   '/guides/$slug': typeof LayoutGuidesSlugRoute
   '/industries/$slug': typeof LayoutIndustriesSlugRoute
+  '/ingredients/$slug': typeof LayoutIngredientsSlugRoute
   '/locations/$slug': typeof LayoutLocationsSlugRoute
   '/product/$id': typeof LayoutProductIdRoute
   '/products/$slug': typeof LayoutProductsSlugRoute
@@ -226,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/applications/': typeof LayoutApplicationsIndexRoute
   '/guides/': typeof LayoutGuidesIndexRoute
   '/industries/': typeof LayoutIndustriesIndexRoute
+  '/ingredients/': typeof LayoutIngredientsIndexRoute
   '/locations/': typeof LayoutLocationsIndexRoute
   '/products/': typeof LayoutProductsIndexRoute
   '/tools/': typeof LayoutToolsIndexRoute
@@ -251,6 +265,7 @@ export interface FileRoutesByTo {
   '/applications/$slug': typeof LayoutApplicationsSlugRoute
   '/guides/$slug': typeof LayoutGuidesSlugRoute
   '/industries/$slug': typeof LayoutIndustriesSlugRoute
+  '/ingredients/$slug': typeof LayoutIngredientsSlugRoute
   '/locations/$slug': typeof LayoutLocationsSlugRoute
   '/product/$id': typeof LayoutProductIdRoute
   '/products/$slug': typeof LayoutProductsSlugRoute
@@ -258,6 +273,7 @@ export interface FileRoutesByTo {
   '/applications': typeof LayoutApplicationsIndexRoute
   '/guides': typeof LayoutGuidesIndexRoute
   '/industries': typeof LayoutIndustriesIndexRoute
+  '/ingredients': typeof LayoutIngredientsIndexRoute
   '/locations': typeof LayoutLocationsIndexRoute
   '/products': typeof LayoutProductsIndexRoute
   '/tools': typeof LayoutToolsIndexRoute
@@ -285,6 +301,7 @@ export interface FileRoutesById {
   '/_layout/applications/$slug': typeof LayoutApplicationsSlugRoute
   '/_layout/guides/$slug': typeof LayoutGuidesSlugRoute
   '/_layout/industries/$slug': typeof LayoutIndustriesSlugRoute
+  '/_layout/ingredients/$slug': typeof LayoutIngredientsSlugRoute
   '/_layout/locations/$slug': typeof LayoutLocationsSlugRoute
   '/_layout/product/$id': typeof LayoutProductIdRoute
   '/_layout/products/$slug': typeof LayoutProductsSlugRoute
@@ -292,6 +309,7 @@ export interface FileRoutesById {
   '/_layout/applications/': typeof LayoutApplicationsIndexRoute
   '/_layout/guides/': typeof LayoutGuidesIndexRoute
   '/_layout/industries/': typeof LayoutIndustriesIndexRoute
+  '/_layout/ingredients/': typeof LayoutIngredientsIndexRoute
   '/_layout/locations/': typeof LayoutLocationsIndexRoute
   '/_layout/products/': typeof LayoutProductsIndexRoute
   '/_layout/tools/': typeof LayoutToolsIndexRoute
@@ -319,6 +337,7 @@ export interface FileRouteTypes {
     | '/applications/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
+    | '/ingredients/$slug'
     | '/locations/$slug'
     | '/product/$id'
     | '/products/$slug'
@@ -326,6 +345,7 @@ export interface FileRouteTypes {
     | '/applications/'
     | '/guides/'
     | '/industries/'
+    | '/ingredients/'
     | '/locations/'
     | '/products/'
     | '/tools/'
@@ -351,6 +371,7 @@ export interface FileRouteTypes {
     | '/applications/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
+    | '/ingredients/$slug'
     | '/locations/$slug'
     | '/product/$id'
     | '/products/$slug'
@@ -358,6 +379,7 @@ export interface FileRouteTypes {
     | '/applications'
     | '/guides'
     | '/industries'
+    | '/ingredients'
     | '/locations'
     | '/products'
     | '/tools'
@@ -384,6 +406,7 @@ export interface FileRouteTypes {
     | '/_layout/applications/$slug'
     | '/_layout/guides/$slug'
     | '/_layout/industries/$slug'
+    | '/_layout/ingredients/$slug'
     | '/_layout/locations/$slug'
     | '/_layout/product/$id'
     | '/_layout/products/$slug'
@@ -391,6 +414,7 @@ export interface FileRouteTypes {
     | '/_layout/applications/'
     | '/_layout/guides/'
     | '/_layout/industries/'
+    | '/_layout/ingredients/'
     | '/_layout/locations/'
     | '/_layout/products/'
     | '/_layout/tools/'
@@ -575,6 +599,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndustriesSlugRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/ingredients/': {
+      id: '/_layout/ingredients/'
+      path: '/ingredients'
+      fullPath: '/ingredients/'
+      preLoaderRoute: typeof LayoutIngredientsIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/ingredients/$slug': {
+      id: '/_layout/ingredients/$slug'
+      path: '/ingredients/$slug'
+      fullPath: '/ingredients/$slug'
+      preLoaderRoute: typeof LayoutIngredientsSlugRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/locations/': {
       id: '/_layout/locations/'
       path: '/locations'
@@ -643,6 +681,7 @@ interface LayoutRouteChildren {
   LayoutApplicationsSlugRoute: typeof LayoutApplicationsSlugRoute
   LayoutGuidesSlugRoute: typeof LayoutGuidesSlugRoute
   LayoutIndustriesSlugRoute: typeof LayoutIndustriesSlugRoute
+  LayoutIngredientsSlugRoute: typeof LayoutIngredientsSlugRoute
   LayoutLocationsSlugRoute: typeof LayoutLocationsSlugRoute
   LayoutProductIdRoute: typeof LayoutProductIdRoute
   LayoutProductsSlugRoute: typeof LayoutProductsSlugRoute
@@ -650,6 +689,7 @@ interface LayoutRouteChildren {
   LayoutApplicationsIndexRoute: typeof LayoutApplicationsIndexRoute
   LayoutGuidesIndexRoute: typeof LayoutGuidesIndexRoute
   LayoutIndustriesIndexRoute: typeof LayoutIndustriesIndexRoute
+  LayoutIngredientsIndexRoute: typeof LayoutIngredientsIndexRoute
   LayoutLocationsIndexRoute: typeof LayoutLocationsIndexRoute
   LayoutProductsIndexRoute: typeof LayoutProductsIndexRoute
   LayoutToolsIndexRoute: typeof LayoutToolsIndexRoute
@@ -671,6 +711,7 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutApplicationsSlugRoute: LayoutApplicationsSlugRoute,
   LayoutGuidesSlugRoute: LayoutGuidesSlugRoute,
   LayoutIndustriesSlugRoute: LayoutIndustriesSlugRoute,
+  LayoutIngredientsSlugRoute: LayoutIngredientsSlugRoute,
   LayoutLocationsSlugRoute: LayoutLocationsSlugRoute,
   LayoutProductIdRoute: LayoutProductIdRoute,
   LayoutProductsSlugRoute: LayoutProductsSlugRoute,
@@ -678,6 +719,7 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutApplicationsIndexRoute: LayoutApplicationsIndexRoute,
   LayoutGuidesIndexRoute: LayoutGuidesIndexRoute,
   LayoutIndustriesIndexRoute: LayoutIndustriesIndexRoute,
+  LayoutIngredientsIndexRoute: LayoutIngredientsIndexRoute,
   LayoutLocationsIndexRoute: LayoutLocationsIndexRoute,
   LayoutProductsIndexRoute: LayoutProductsIndexRoute,
   LayoutToolsIndexRoute: LayoutToolsIndexRoute,

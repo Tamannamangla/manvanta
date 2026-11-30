@@ -5,6 +5,8 @@ import { BUYER_GUIDES } from "@/data/buyerGuides";
 import { TOOLS, TOOLS_UPDATED, getTool } from "@/data/tools";
 import { toolMeta } from "@/data/pageMeta";
 import { PageLinks } from "@/components/GuideLinks";
+import { IngredientLinks } from "@/components/buyer/IngredientLinks";
+import { ingredientsForPath } from "@/data/ingredients";
 import { CALCULATORS } from "@/components/tools/Calculators";
 import { SectionHead } from "@/components/home/SectionHead";
 import { Reveal } from "@/components/motion";
@@ -86,6 +88,7 @@ export default function ToolPage() {
       </section>
 
       <PageLinks title="Buyer guides that go deeper" links={guides} className="pt-20" />
+      <IngredientLinks pages={ingredientsForPath(`/tools/${tool.slug}`)} title="Ingredient pages" className="pt-16" />
       <PageLinks title="More free tools" links={others} className="pt-16" />
 
       <section className="mx-auto max-w-7xl px-5 pt-16 lg:px-8">

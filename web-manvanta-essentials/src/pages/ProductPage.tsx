@@ -34,6 +34,11 @@ import { USE_ICONS } from "@/components/UseFilter";
 import { QuickQuote } from "@/components/QuoteForm";
 import { GuideLinks } from "@/components/GuideLinks";
 import { guidesForItem } from "@/data/buyerGuides";
+import { ingredientsForItem } from "@/data/ingredients";
+import { IngredientLinks } from "@/components/buyer/IngredientLinks";
+import { AddToQuoteButton } from "@/components/buyer/QuoteList";
+import { CompareToggle } from "@/components/buyer/Compare";
+import { DocumentRequestButton } from "@/components/buyer/DocumentRequest";
 import { Reveal } from "@/components/motion";
 import { MiniCard } from "@/components/ProductMiniCard";
 import { cn } from "@/lib/utils";
@@ -230,6 +235,16 @@ export default function ProductPage() {
                 <Link2 className="h-5 w-5" aria-hidden />
               </button>
             </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2" data-testid="product-buyer-actions">
+              <AddToQuoteButton id={item.id} from="product" className="px-4 py-2.5 text-sm" />
+              <DocumentRequestButton
+                productId={item.id}
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-primary/25 bg-white px-4 py-2.5 text-sm font-bold text-primary transition hover:border-primary/50 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <FileCheck2 className="h-4 w-4" aria-hidden /> Request COA / TDS
+              </DocumentRequestButton>
+              <CompareToggle id={item.id} label="Compare grades" className="py-2.5 text-sm" />
+            </div>
 
             {/* Prev / next in this family */}
             <div className="mt-auto flex items-stretch gap-3 pt-8">
@@ -257,6 +272,8 @@ export default function ProductPage() {
       <ProductFaqs item={item} detail={d} />
 
       <GuideLinks guides={guidesForItem(item)} title="Choosing a grade? Read the buyer guide" className="pb-12" />
+
+      <IngredientLinks pages={ingredientsForItem(item.id)} title="Every grade of this ingredient" className="pb-12" />
 
       <Related item={item} />
     </>

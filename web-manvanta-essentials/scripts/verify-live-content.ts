@@ -86,7 +86,7 @@ await pool(pages, 8, async (p) => {
   const gotH1 = h1s[0] ?? "";
   if (!gotH1) fail(`${where}: empty <h1>`);
   h1Of.set(where, gotH1);
-  const isHub = ["/guides", "/industries", "/locations", "/products", "/applications", "/tools", "/technical-faq", "/glossary"].includes(where);
+  const isHub = ["/guides", "/industries", "/locations", "/products", "/applications", "/tools", "/technical-faq", "/glossary", "/ingredients"].includes(where);
   if (!isHub && /id="hub-title"/.test(html)) fail(`${where}: renders a hub page`);
   const text = norm(html.replace(/<script[\s\S]*?<\/script>/g, " "));
   if (DETAIL.test(where)) {

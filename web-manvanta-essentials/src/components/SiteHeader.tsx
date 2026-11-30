@@ -4,6 +4,7 @@ import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, Menu, Star, X } from "lucide-react";
 import { CONTACT } from "@/data/products";
 import { cn } from "@/lib/utils";
+import { QuoteListButton } from "./buyer/QuoteList";
 
 const LINKS = [
   { to: "/products", label: "Products", match: (p: string) => p.startsWith("/products") || p.startsWith("/product/") },
@@ -81,6 +82,7 @@ export function SiteHeader() {
             <Star className="h-4 w-4 transition-transform group-hover:scale-110" aria-hidden />
             Rate us
           </a>
+          <QuoteListButton />
           <Link
             to={quoteHref}
             className="group hidden items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-[hsl(210_23%_22%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:inline-flex"

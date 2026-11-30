@@ -11,6 +11,9 @@ import { Reveal } from "@/components/motion";
 import { BuyingGuide } from "@/components/BuyingGuide";
 import { GuideLinks } from "@/components/GuideLinks";
 import { guidesForFamilies } from "@/data/buyerGuides";
+import { ingredientsForFamily } from "@/data/ingredients";
+import { IngredientLinks } from "@/components/buyer/IngredientLinks";
+import { DocumentRequestButton } from "@/components/buyer/DocumentRequest";
 import { useSeo } from "@/lib/seo";
 import { familyMeta } from "@/data/pageMeta";
 import { FAMILY_SEO, familyInsLine } from "@/data/keywords";
@@ -96,8 +99,19 @@ export default function ProductDetail() {
 
       <GuideLinks guides={guidesForFamilies([category.slug])} title={`${category.name}: buyer guides`} className="pt-12" />
 
+      <IngredientLinks pages={ingredientsForFamily(category.slug)} title="Ingredient pages with these grades" className="pt-12" />
+
       <section aria-label="Request a quote" className="mx-auto max-w-3xl px-5 py-14 lg:px-8">
         <QuickQuote category={category} />
+        <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-muted-foreground">
+          Need the spec sheet first?
+          <DocumentRequestButton
+            options={category.items.map((i) => i.id)}
+            className="font-bold text-primary underline underline-offset-4 hover:no-underline"
+          >
+            Request COA / TDS / MSDS
+          </DocumentRequestButton>
+        </p>
       </section>
 
       <TrustStrip

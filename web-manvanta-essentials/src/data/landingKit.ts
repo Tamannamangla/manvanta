@@ -6,7 +6,7 @@
 import { ALL_ITEMS, CATEGORIES, type Category, type Item, type Use } from "./products";
 
 export type CatItem = Item & { category: Category };
-export type LandingKind = "sector" | "industry" | "location";
+export type LandingKind = "sector" | "industry" | "location" | "ingredient";
 
 export interface LandingSection {
   title: string;
@@ -45,6 +45,10 @@ export interface Landing {
   faqs: { q: string; a: string }[];
   /** Slugs of closely related pages shown at the end. */
   related?: string[];
+  /** Ingredient pages: site paths of guides, applications and tools to read next. */
+  reading?: string[];
+  /** Official sources for regulatory points (FSSAI). */
+  sources?: { label: string; url: string }[];
 }
 
 export const fam = (slug: string) => {

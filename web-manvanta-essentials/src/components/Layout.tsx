@@ -3,6 +3,8 @@ import { Outlet, useLocation } from "@tanstack/react-router";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { WhatsAppPicker } from "./WhatsAppPicker";
+import { QuoteListSheet } from "./buyer/QuoteList";
+import { CompareTray } from "./buyer/Compare";
 import { rememberSource } from "@/lib/source";
 import { startCmsLive } from "@/lib/cmsLive";
 
@@ -40,6 +42,8 @@ export function Layout() {
       </main>
       <SiteFooter />
       <WhatsAppPicker />
+      <CompareTray />
+      <QuoteListSheet />
     </div>
   );
 }

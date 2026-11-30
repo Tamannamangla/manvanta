@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router";
 import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
-import { INDUSTRIES, LOCATIONS, type Landing } from "@/data/landings";
+import { INDUSTRIES, INGREDIENTS, LOCATIONS, type Landing } from "@/data/landings";
 import { PAGE_META } from "@/data/pageMeta";
 import { Reveal } from "@/components/motion";
 import { useSeo } from "@/lib/seo";
@@ -22,6 +22,14 @@ const HUBS = {
     h1: "Where we supply: food ingredients and chemicals across India",
     lead: "Manvanta Essentials supplies manufacturers across India from Delhi. Freight and delivery time are confirmed with each quotation.",
     pages: LOCATIONS,
+  },
+  "/ingredients": {
+    meta: PAGE_META.ingredients,
+    name: "Ingredients",
+    eyebrow: "Ingredients",
+    h1: "Food ingredients by name: every grade we supply",
+    lead: "Each page brings together every grade of one ingredient we stock, with origin, applications, documents and answers to common buyer questions.",
+    pages: INGREDIENTS,
   },
 } as const;
 

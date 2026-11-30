@@ -11,7 +11,7 @@ import type { CatalogueSnapshot } from "@/data/products";
 import { prerenderPages, type PageMeta } from "@/data/seoPages";
 import type { AdminState } from "./types";
 
-export type PageKind = "main" | "category" | "product" | "sector" | "industry" | "location";
+export type PageKind = "main" | "category" | "product" | "sector" | "industry" | "location" | "ingredient";
 export const KIND_LABEL: Record<PageKind, string> = {
   main: "Main pages",
   category: "Categories",
@@ -19,6 +19,7 @@ export const KIND_LABEL: Record<PageKind, string> = {
   sector: "Sectors",
   industry: "Industries",
   location: "Locations",
+  ingredient: "Ingredients",
 };
 
 export const KIND_ONE: Record<PageKind, string> = {
@@ -28,6 +29,7 @@ export const KIND_ONE: Record<PageKind, string> = {
   sector: "Sector",
   industry: "Industry",
   location: "Location",
+  ingredient: "Ingredient",
 };
 
 export interface PageDefault extends PageMeta {

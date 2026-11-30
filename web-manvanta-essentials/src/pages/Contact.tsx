@@ -4,12 +4,14 @@ import { CheckCircle2, Headset, Linkedin, Mail, MapPin, Phone, Star } from "luci
 import { CONTACT, getCategory, getItem, itemLabel } from "@/data/products";
 import { FullQuoteForm, type QuoteLine } from "@/components/QuoteForm";
 import { FloatingShapes, Reveal } from "@/components/motion";
+import { DocumentRequestForm } from "@/components/buyer/DocumentRequest";
 import { useSeo } from "@/lib/seo";
 import { PAGE_META } from "@/data/pageMeta";
 
 export default function Contact() {
   const [params] = useSearchParams();
   const initial = params.get("product");
+  const documents = params.get("type") === "documents";
   useSeo(PAGE_META.contact);
   const [lines, setLines] = useState<QuoteLine[]>([
     { slug: getItem(initial)?.id ?? getCategory(initial ?? undefined)?.items[0]?.id ?? "", qty: "" },
@@ -24,11 +26,25 @@ export default function Contact() {
           <Reveal eager>
             <h1 className="text-[42px] font-extrabold leading-tight text-primary sm:text-[56px]">Request a quote</h1>
             <p className="mt-3 max-w-xl text-lg text-foreground/85">
-              Tell us what you need and where to deliver in India — we'll get back with clear, fair pricing.
+              {documents
+                ? "Need a COA, TDS or MSDS first? Request the documents below, or ask for pricing further down."
+                : "Tell us what you need and where to deliver in India — we'll get back with clear, fair pricing."}
             </p>
           </Reveal>
         </div>
       </section>
+
+      {documents && (
+        <section id="documents" className="mx-auto max-w-7xl px-5 pt-12 lg:px-8" aria-labelledby="doc-title">
+          <div className="card-raised max-w-3xl p-6 md:p-8">
+            <h2 id="doc-title" className="text-2xl font-extrabold text-primary md:text-3xl">
+              Request COA, TDS or MSDS
+            </h2>
+            <p className="mb-6 mt-2 text-[15px] text-foreground/80">Choose the documents and the grade. We reply within 24 hours.</p>
+            <DocumentRequestForm productId={getItem(initial)?.id} idPrefix="cdoc" />
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 lg:grid-cols-[1.5fr_1fr] lg:px-8">
         <Reveal>

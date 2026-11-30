@@ -14,7 +14,9 @@ import { STATUSES, STATUS_LABEL, type Enquiry } from "../types";
 import { Empty, Label, Loading, PageHeader, SearchInput, StatusBadge, timeAgo } from "../ui";
 
 const PAGE = 50;
-const FILTER_KEYS = ["status", "from", "to", "product", "q"] as const;
+const FILTER_KEYS = ["status", "type", "from", "to", "product", "q"] as const;
+/** Enquiry types the server records (from the form's subject). */
+const ENQUIRY_TYPES = ["Quotation", "Quote list", "Document request", "Technical documents", "Regular supply", "WhatsApp"] as const;
 
 export default function Enquiries() {
   const { state } = useAdmin();
@@ -44,7 +46,7 @@ export default function Enquiries() {
     const p = new URLSearchParams();
     for (const k of FILTER_KEYS) if (filters[k]) p.set(k, filters[k]);
     return p;
-  }, [filters.status, filters.from, filters.to, filters.product, filters.q]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [filters.status, filters.type, filters.from, filters.to, filters.product, filters.q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const query = useQuery({
     queryKey: ["admin", "enquiries", qs.toString(), offset],
@@ -114,8 +116,21 @@ export default function Enquiries() {
         ))}
       </div>
 
-      <div className="mb-4 grid gap-2 rounded-md border border-[#dbe6f1] bg-white p-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_auto_auto_auto]">
+      <div className="mb-4 grid gap-2 rounded-md border border-[#dbe6f1] bg-white p-3 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.1fr_auto_auto_auto]">
         <SearchInput value={search} onChange={setSearch} placeholder="Name, company, email, phone, city" />
+        <Select value={filters.type || "all"} onValueChange={(v) => setFilter("type", v === "all" ? "" : v)}>
+          <SelectTrigger className="h-9 bg-white" aria-label="Enquiry type">
+            <SelectValue placeholder="Any type" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Any type</SelectItem>
+            {ENQUIRY_TYPES.map((t) => (
+              <SelectItem key={t} value={t}>
+                {t}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Select value={filters.product || "all"} onValueChange={(v) => setFilter("product", v === "all" ? "" : v)}>
           <SelectTrigger className="h-9 bg-white">
             <SelectValue placeholder="Any product" />
@@ -206,7 +221,7 @@ function EnquiryRow({ e }: { e: Enquiry }) {
             )}
           </div>
           <p className="mt-0.5 truncate text-[13px] text-[#5a6b7b]">
-            {e.type}
+            <span className={e.type === "Document request" || e.type === "Quote list" ? "font-semibold text-[#384959]" : undefined}>{e.type}</span>
             {products.length > 0 && ` · ${products.slice(0, 3).join(", ")}${products.length > 3 ? ` +${products.length - 3}` : ""}`}
           </p>
           <p className="mt-0.5 truncate text-xs text-[#9fb1c2]">

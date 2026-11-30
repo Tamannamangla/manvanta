@@ -6,17 +6,18 @@
  */
 import { ALL_ITEMS, CATEGORIES, CONTACT, itemLabel, type Category, type Item } from "./products";
 import { GUIDES } from "./guides";
-import { BUYER_GUIDES, GUIDES_AUTHOR, GUIDES_UPDATED, guideGrades, relatedGuides, type BuyerGuide } from "./buyerGuides";
+import { BUYER_GUIDES, GUIDES_AUTHOR, GUIDES_UPDATED, guideGrades, guidesForFamilies, guidesForItem, relatedGuides, type BuyerGuide } from "./buyerGuides";
 import { getProductDetail, type ProductDetail } from "./productDetails";
 import { APPLICATIONS, APPLICATIONS_UPDATED, relatedApplications } from "./applications";
 import { productFaqs } from "./productFaq";
-import { INDUSTRIES, LANDINGS, LOCATIONS, SECTORS, type Landing } from "./landings";
+import { INDUSTRIES, INGREDIENTS, LANDINGS, LOCATIONS, SECTORS, type Landing } from "./landings";
+import { ingredientsForFamily, ingredientsForItem, ingredientsForPath, readingLinks } from "./ingredients";
 import { BRAND_FAQS, BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./keywords";
 import { HERO_ITEMS, imageOf } from "./home";
 import { SITE, withSeo } from "./cms";
 import { mediaUrl } from "./productImages";
 
-import { TOOLS, TOOLS_UPDATED, FSSAI_REGS_URL } from "./tools";
+import { TOOLS, TOOLS_UPDATED, FSSAI_REGS_URL, getTool } from "./tools";
 import { TECH_FAQ, TECH_FAQ_UPDATED } from "./technicalFaq";
 import { GLOSSARY } from "./glossary";
 
@@ -35,6 +36,7 @@ const NAV = `<nav aria-label="Main">${[
   link("/products", "Products"),
   ...SECTORS.map((l) => link(`/${l.slug}`, l.name)),
   link("/industries", "Industries"),
+  link("/ingredients", "Ingredients"),
   link("/locations", "Locations"),
   link("/guides", "Buyer guides"),
   link("/applications", "Applications"),
@@ -50,6 +52,12 @@ const FOOTER = `<footer><p><strong>${CONTACT.brand}</strong>, trusted ingredient
   SITE_URL,
   CONTACT.website,
 )}</p><p>${link("/privacy-policy", "Privacy policy")} · ${link("/terms-of-business", "Terms of business")}</p></footer>`;
+
+/** "Ingredient pages" list for prerendered bodies; empty when there are none. */
+const ingredientList = (title: string, ls: Landing[]) =>
+  ls.length ? `<h2>${esc(title)}</h2><ul>${ls.map((l) => `<li>${link(`/${l.slug}`, l.name)}: ${esc(l.lead)}</li>`).join("")}</ul>` : "";
+
+const toolName = (slug: string) => getTool(slug)?.name;
 
 const familyLinks = () =>
   `<ul>${CATEGORIES.map((c) => `<li>${link(`/products/${c.slug}`, c.name)}: ${esc(c.summary)}</li>`).join("")}</ul>`;
@@ -80,6 +88,7 @@ export function prerenderPages(): PrerenderPage[] {
 <p>Manvanta Essentials is a Delhi-based wholesale B2B supplier of food ingredients, food chemicals and specialty materials to manufacturers across India, with ${ALL_ITEMS.length} grades in ${CATEGORIES.length} product families.</p>
 <h2>What we supply</h2><ul>${SECTORS.map((l) => `<li>${link(`/${l.slug}`, l.name)}: ${esc(l.lead)}</li>`).join("")}</ul>
 <h2>Industries we supply</h2><ul>${INDUSTRIES.map((l) => `<li>${link(`/${l.slug}`, l.name)}</li>`).join("")}</ul>
+<h2>Ingredients</h2><ul>${INGREDIENTS.map((l) => `<li>${link(`/${l.slug}`, l.name)}</li>`).join("")}</ul>
 <h2>Where we supply</h2><p>From Delhi to manufacturers across India: ${LOCATIONS.map((l) => link(`/${l.slug}`, l.name)).join(", ")}.</p>
 <h2>Product families</h2>${familyLinks()}
 <h2>Buyer guides</h2><ul>${BUYER_GUIDES.map((g) => `<li>${link(`/guides/${g.slug}`, g.name)}</li>`).join("")}</ul>
@@ -171,6 +180,7 @@ export function prerenderPages(): PrerenderPage[] {
   for (const [meta, kind, h1] of [
     [PAGE_META.industries, INDUSTRIES, "Industries we supply"],
     [PAGE_META.locations, LOCATIONS, "Where we supply: food ingredients and chemicals across India"],
+    [PAGE_META.ingredients, INGREDIENTS, "Food ingredients by name: every grade we supply"],
   ] as const) {
     pages.push({
       meta,
@@ -178,7 +188,7 @@ export function prerenderPages(): PrerenderPage[] {
         .map((l) => `<li>${link(`/${l.slug}`, l.name)}: ${esc(l.lead)}</li>`)
         .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
       jsonLd: [
-        crumbs([[meta === PAGE_META.industries ? "Industries" : "Locations", meta.path]]),
+        crumbs([[meta === PAGE_META.industries ? "Industries" : meta === PAGE_META.ingredients ? "Ingredients" : "Locations", meta.path]]),
         {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
@@ -246,7 +256,7 @@ export function prerenderPages(): PrerenderPage[] {
               .join("")}</ul>`
           : ""
       }<h2>Frequently asked questions</h2>${g.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</article>
-<h2>More buyer guides</h2><ul>${relatedGuides(g)
+${ingredientList("Ingredient pages", ingredientsForPath(`/guides/${g.slug}`))}<h2>More buyer guides</h2><ul>${relatedGuides(g)
         .map((r) => `<li>${link(`/guides/${r.slug}`, r.name)}</li>`)
         .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
       jsonLd: [
@@ -341,7 +351,7 @@ export function prerenderPages(): PrerenderPage[] {
 <h2>Buyer guides</h2><ul>${a.guides
         .map((s) => `<li>${link(`/guides/${s}`, guideBySlug.get(s)!.name)}</li>`)
         .join("")}</ul>
-<h2>More applications</h2><ul>${relatedApplications(a)
+${ingredientList("Ingredient pages", ingredientsForPath(`/applications/${a.slug}`))}<h2>More applications</h2><ul>${relatedApplications(a)
         .map((r) => `<li>${link(`/applications/${r.slug}`, r.name)}</li>`)
         .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
       jsonLd: [
@@ -430,7 +440,7 @@ export function prerenderPages(): PrerenderPage[] {
       )}.</p>
 <h2>Frequently asked questions</h2>${t.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</article>
 <h2>Buyer guides that go deeper</h2><ul>${toolGuideLinks(t.guides)}</ul>
-<h2>More free tools</h2><ul>${TOOLS.filter((o) => o.slug !== t.slug)
+${ingredientList("Ingredient pages", ingredientsForPath(`/tools/${t.slug}`))}<h2>More free tools</h2><ul>${TOOLS.filter((o) => o.slug !== t.slug)
         .map((o) => `<li>${link(`/tools/${o.slug}`, o.name)}</li>`)
         .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
       jsonLd: [
@@ -522,6 +532,7 @@ export function prerenderPages(): PrerenderPage[] {
   for (const l of LANDINGS) {
     const m = landingMeta(l);
     const related = relatedOf(l);
+    const reading = readingLinks(l, toolName);
     pages.push({
       meta: m,
       body: `<h1>${esc(l.h1)}</h1><p>${esc(l.lead)}</p>${l.intro.map((p) => `<p>${esc(p)}</p>`).join("")}${l.sections
@@ -535,13 +546,21 @@ export function prerenderPages(): PrerenderPage[] {
         .map((x) => `<li><strong>${x.to ? link(x.to, x.name) : esc(x.name)}:</strong> ${esc(x.text)}</li>`)
         .join("")}</ul>${
         l.areas ? `<h2>${esc(l.areas.title)}</h2><ul>${l.areas.list.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""
+      }${
+        reading.length
+          ? `<h2>Guides, applications and tools</h2><ul>${reading.map((r) => `<li>${esc(r.eyebrow)}: ${link(r.to, r.name)}</li>`).join("")}</ul>`
+          : ""
+      }${
+        l.sources?.length
+          ? `<h2>Official sources</h2><ul>${l.sources.map((s) => `<li><a href="${s.url}" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul>`
+          : ""
       }<h2>Why buy from Manvanta Essentials</h2><ul>${l.points
         .map((x) => `<li><strong>${esc(x.title)}:</strong> ${esc(x.text)}</li>`)
         .join("")}</ul><h2>Frequently asked questions</h2>${l.faqs
         .map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`)
         .join("")}<h2>Related pages</h2><ul>${related
         .map((r) => `<li>${link(`/${r.slug}`, r.name)}</li>`)
-        .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
+        .join("")}</ul><p>${link("/contact", "Request a quotation")} · ${link("/contact?type=documents", "Request COA / TDS / MSDS")}</p>`,
       jsonLd: [
         crumbs(l.parent ? [[l.parent.name, l.parent.path], [l.name, m.path]] : [[l.name, m.path]]),
         ...(l.place
@@ -606,6 +625,12 @@ export function prerenderPages(): PrerenderPage[] {
               .map((f) => `<h4>${esc(f.q)}</h4><p>${esc(f.a)}</p>`)
               .join("")}`
           : ""
+      }${ingredientList("Ingredient pages", ingredientsForFamily(c.slug))}${
+        guidesForFamilies([c.slug]).length
+          ? `<h2>${esc(c.name)}: buyer guides</h2><ul>${guidesForFamilies([c.slug])
+              .map((g) => `<li>${link(`/guides/${g.slug}`, g.name)}</li>`)
+              .join("")}</ul>`
+          : ""
       }<p>${link(`/contact?product=${c.slug}`, `Request a quotation for ${c.name.toLowerCase()}`)}</p>`,
       jsonLd: [
         crumbs([
@@ -645,10 +670,16 @@ export function prerenderPages(): PrerenderPage[] {
         faqs.length
           ? `<h2>Questions buyers ask about ${esc(label)}</h2>${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`
           : ""
-      }<p>${link(
+      }${ingredientList("Ingredient pages with this grade", ingredientsForItem(i.id))}${
+        guidesForItem(i).length
+          ? `<h2>Buyer guides</h2><ul>${guidesForItem(i)
+              .map((g) => `<li>${link(`/guides/${g.slug}`, g.name)}</li>`)
+              .join("")}</ul>`
+          : ""
+      }${relatedItemsHtml(i)}<p>${link(
         `/contact?product=${i.id}`,
         `Request a quotation for ${label}`,
-      )}</p>`,
+      )} · ${link(`/contact?product=${i.id}&type=documents`, `Request COA / TDS / MSDS for ${label}`)}</p>`,
       jsonLd: [
         crumbs([
           ["Products", "/products"],
@@ -703,6 +734,15 @@ export function prerenderPages(): PrerenderPage[] {
   }
 
   return pages.map((p) => ({ ...p, body: `${NAV}<main>${p.body}</main>${FOOTER}` }));
+}
+
+/** Up to 6 more grades from the same family, same sub-family first (matches the product page rail). */
+function relatedItemsHtml(i: Item & { category: Category }): string {
+  const others = i.category.items.filter((x) => x.id !== i.id);
+  const sorted = [...others.filter((x) => i.group && x.group === i.group), ...others.filter((x) => !i.group || x.group !== i.group)].slice(0, 6);
+  return sorted.length
+    ? `<h2>Related products</h2><ul>${sorted.map((x) => `<li>${link(`/product/${x.id}`, itemLabel(x))}</li>`).join("")}</ul>`
+    : "";
 }
 
 function detailHtml(d: ProductDetail | undefined): string {

@@ -3,22 +3,86 @@ import { Link, Navigate } from "@/lib/router";
 import { useNavigate } from "@tanstack/react-router";
 import { useSearchParams } from "@/lib/useSearchParams";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, ChevronRight, Globe2, Images, LayoutGrid, List, Search, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronDown, ChevronRight, Globe2, Hash, Images, LayoutGrid, List, Search, X, type LucideIcon } from "lucide-react";
 import { ALL_ITEMS, CATEGORIES, ORIGINS, USES, itemLabel, originsOf, type Category, type Item, type Use } from "@/data/products";
 import { thumbUrl } from "@/data/productImages";
 import { Ic, IconSprite, USE_ICONS, UseChips, useFromParam } from "./UseFilter";
 import { MiniCard } from "./ProductMiniCard";
 import { cn } from "@/lib/utils";
 import { fuzzyMatch } from "@/lib/fuzzy";
+import { AddToQuoteButton } from "./buyer/QuoteList";
+import { CompareToggle } from "./buyer/Compare";
 
 type Row = Item & { category: Category };
 
 const quoteHref = (i: Item) => `/contact?product=${encodeURIComponent(i.id)}`;
 
+/** "Food grade / USP 36" → ["Food grade", "USP"]: the grade standards a product is offered in. */
+const gradesOf = (i: Item): string[] =>
+  (i.grade ?? "")
+    .split("/")
+    .map((g) => g.trim().replace(/^(IP|BP|USP)\b.*$/i, (m, s: string) => s.toUpperCase()))
+    .filter(Boolean);
+
+const insNum = (s: string) => parseFloat(s) || 0;
+
+/** A compact select used for the origin, grade and INS filters. */
+function FilterSelect({
+  id,
+  label,
+  Icon,
+  value,
+  allLabel,
+  options,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  Icon: LucideIcon;
+  value: string;
+  allLabel: string;
+  options: { value: string; label: string; n: number }[];
+  onChange: (v: string | null) => void;
+}) {
+  const active = value !== "all";
+  return (
+    <div className="relative sm:w-56 xl:w-44">
+      <Icon
+        className={cn("pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2", active ? "text-white" : "text-leaf")}
+        aria-hidden
+      />
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value === "all" ? null : e.target.value)}
+        className={cn(
+          "w-full cursor-pointer appearance-none rounded-xl border py-3 pl-11 pr-10 text-[15px] font-semibold outline-none transition focus:ring-2 focus:ring-ring/30",
+          active ? "border-primary bg-primary text-white" : "border-input bg-white text-foreground hover:border-leaf",
+        )}
+      >
+        <option value="all">{allLabel}</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value} disabled={o.n === 0 && value !== o.value}>
+            {o.label} ({o.n})
+          </option>
+        ))}
+      </select>
+      <ChevronDown
+        className={cn("pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2", active ? "text-white" : "text-muted-foreground")}
+        aria-hidden
+      />
+    </div>
+  );
+}
+
 /**
  * The product finder: search by name, filter by application and product family,
  * and read every grade with the applications it is used in.
- * Filters live in the URL (?q=, ?use=, ?family=) so links can be shared.
+ * Filters live in the URL (?q=, ?use=, ?family=, ?origin=, ?grade=, ?ins=) so links can be shared;
+ * filtered views keep the hub's canonical and are not in the sitemap.
  */
 export function Catalog({ family }: { family?: Category }) {
   const [params, setParams] = useSearchParams();
@@ -27,6 +91,13 @@ export function Catalog({ family }: { family?: Category }) {
   const famParam = family?.slug ?? params.get("family") ?? "all";
   const originParam = params.get("origin");
   const origin = ORIGINS.find((o) => o.toLowerCase() === originParam?.toLowerCase()) ?? "all";
+  const scope = family ? ALL_ITEMS.filter((i) => i.category.slug === family.slug) : ALL_ITEMS;
+  const gradesHere = [...new Set(scope.flatMap(gradesOf))];
+  const insHere = [...new Set(scope.map((i) => i.ins).filter((x): x is string => !!x))].sort((a, b) => insNum(a) - insNum(b) || a.localeCompare(b));
+  const gradeParam = params.get("grade");
+  const grade = gradesHere.find((g) => g.toLowerCase() === gradeParam?.toLowerCase()) ?? "all";
+  const insParam = params.get("ins");
+  const ins = insParam === "any" ? "any" : (insHere.find((x) => x.toLowerCase() === insParam?.toLowerCase()) ?? "all");
 
   const set = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
@@ -50,26 +121,34 @@ export function Catalog({ family }: { family?: Category }) {
   const matchesUse = (i: Row) => use === "All" || i.uses.includes(use);
   const matchesOrigin = (i: Row) => origin === "all" || originsOf(i).includes(origin);
   const matchesFam = (i: Row) => famParam === "all" || i.category.slug === famParam;
+  const gradeIs = (g: string) => (i: Row) => g === "all" || gradesOf(i).includes(g);
+  const insIs = (x: string) => (i: Row) => x === "all" || (x === "any" ? !!i.ins : i.ins === x);
+  const matchesGrade = gradeIs(grade);
+  const matchesIns = insIs(ins);
+  const matchesExtra = (i: Row) => matchesGrade(i) && matchesIns(i);
 
-  const scope = family ? ALL_ITEMS.filter((i) => i.category.slug === family.slug) : ALL_ITEMS;
   const rows = useMemo(
-    () => scope.filter((i) => matchesUse(i) && matchesQuery(i) && matchesFam(i) && matchesOrigin(i)),
+    () => scope.filter((i) => matchesUse(i) && matchesQuery(i) && matchesFam(i) && matchesOrigin(i) && matchesExtra(i)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [scope, use, query, famParam, origin],
+    [scope, use, query, famParam, origin, grade, ins],
   );
 
   const useCount = (u: Use | "All") =>
-    scope.filter((i) => (u === "All" || i.uses.includes(u)) && matchesQuery(i) && matchesFam(i) && matchesOrigin(i)).length;
+    scope.filter((i) => (u === "All" || i.uses.includes(u)) && matchesQuery(i) && matchesFam(i) && matchesOrigin(i) && matchesExtra(i)).length;
   const famCount = (slug: string) =>
-    ALL_ITEMS.filter((i) => i.category.slug === slug && matchesUse(i) && matchesQuery(i) && matchesOrigin(i)).length;
+    ALL_ITEMS.filter((i) => i.category.slug === slug && matchesUse(i) && matchesQuery(i) && matchesOrigin(i) && matchesExtra(i)).length;
   const originCount = (o: string) =>
-    scope.filter((i) => (o === "all" || originsOf(i).includes(o)) && matchesUse(i) && matchesQuery(i) && matchesFam(i)).length;
+    scope.filter((i) => (o === "all" || originsOf(i).includes(o)) && matchesUse(i) && matchesQuery(i) && matchesFam(i) && matchesExtra(i)).length;
+  const others = (i: Row) => matchesUse(i) && matchesQuery(i) && matchesFam(i) && matchesOrigin(i);
+  const gradeCount = (g: string) => scope.filter((i) => gradeIs(g)(i) && matchesIns(i) && others(i)).length;
+  const insCount = (x: string) => scope.filter((i) => insIs(x)(i) && matchesGrade(i) && others(i)).length;
   const originsHere = ORIGINS.filter((o) => scope.some((i) => originsOf(i).includes(o)));
 
   const groups = CATEGORIES.map((c) => ({ cat: c, items: rows.filter((r) => r.category.slug === c.slug) })).filter(
     (g) => g.items.length,
   );
-  const filtered = use !== "All" || !!query || origin !== "all" || (!family && famParam !== "all");
+  const filtered =
+    use !== "All" || !!query || origin !== "all" || grade !== "all" || ins !== "all" || (!family && famParam !== "all");
 
   // Old ?item= links (from the side panel) now open the full product page
   if (legacyItem) return <Navigate to={`/product/${legacyItem.id}`} replace />;
@@ -133,6 +212,31 @@ export function Catalog({ family }: { family?: Category }) {
                 aria-hidden
               />
             </div>
+          )}
+          {gradesHere.length > 0 && (
+            <FilterSelect
+              id="catalog-grade"
+              label="Filter by grade"
+              Icon={BadgeCheck}
+              value={grade}
+              allLabel={`All grades (${gradeCount("all")})`}
+              options={gradesHere.map((g) => ({ value: g, label: g, n: gradeCount(g) }))}
+              onChange={(v) => set("grade", v && v.toLowerCase())}
+            />
+          )}
+          {insHere.length > 0 && (
+            <FilterSelect
+              id="catalog-ins"
+              label="Filter by INS number"
+              Icon={Hash}
+              value={ins}
+              allLabel={`All INS (${insCount("all")})`}
+              options={[
+                { value: "any", label: "Has an INS number", n: insCount("any") },
+                ...insHere.map((x) => ({ value: x, label: `INS ${x}`, n: insCount(x) })),
+              ]}
+              onChange={(v) => set("ins", v && v.toLowerCase())}
+            />
           )}
           </div>
           <div role="group" aria-label="Filter by application" className="-mx-1 flex min-w-0 gap-2 overflow-x-auto px-1 pb-1 xl:pb-0">
@@ -219,6 +323,18 @@ export function Catalog({ family }: { family?: Category }) {
                 <>
                   {" "}
                   from <strong className="text-primary">{origin}</strong>
+                </>
+              )}
+              {grade !== "all" && (
+                <>
+                  {" "}
+                  in <strong className="text-primary">{grade}</strong> grade
+                </>
+              )}
+              {ins !== "all" && (
+                <>
+                  {" "}
+                  with <strong className="text-primary">{ins === "any" ? "an INS number" : `INS ${ins}`}</strong>
                 </>
               )}
               {query && (
@@ -362,8 +478,8 @@ function MatrixTable({ items, use, onOpen }: { items: Row[]; use: Use | "All"; o
                 </th>
               );
             })}
-            <th scope="col" className="w-[92px] px-3 py-3">
-              <span className="sr-only">Quote</span>
+            <th scope="col" className="w-[150px] px-3 py-3">
+              <span className="sr-only">Quote and compare</span>
             </th>
           </tr>
         </thead>
@@ -425,15 +541,14 @@ function MatrixTable({ items, use, onOpen }: { items: Row[]; use: Use | "All"; o
                       </td>
                     );
                   })}
-                  <td className="px-3 py-3.5 text-right align-middle">
-                    <Link
-                      to={quoteHref(i)}
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`Get a quote for ${itemLabel(i)}`}
-                      className="mx-q"
-                    >
-                      Quote
-                    </Link>
+                  <td className="px-3 py-3.5 text-right align-middle" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex items-center justify-end gap-1.5">
+                      <AddToQuoteButton id={i.id} from="catalogue" compact />
+                      <Link to={quoteHref(i)} aria-label={`Get a quote for ${itemLabel(i)}`} className="mx-q">
+                        Quote
+                      </Link>
+                    </div>
+                    <CompareToggle id={i.id} label="Compare" className="mt-1.5 justify-end" />
                   </td>
                 </tr>
               </Fragment>
@@ -483,6 +598,10 @@ function CardList({ items, use, onOpen }: { items: Row[]; use: Use | "All"; onOp
           </div>
           <div className="mt-2.5">
             <UseChips uses={i.uses} highlight={use} sprite />
+          </div>
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <CompareToggle id={i.id} label="Compare" />
+            <AddToQuoteButton id={i.id} from="catalogue" compact />
           </div>
         </li>
       ))}

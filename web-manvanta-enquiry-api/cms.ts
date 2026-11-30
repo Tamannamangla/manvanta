@@ -268,8 +268,14 @@ function cleanSettings(raw: unknown): Json {
   return drop({ ga4, gtm, clarity, bing, contact: Object.keys(contact).length ? contact : undefined });
 }
 
+export const ENQUIRY_TYPES = ["Quotation", "Quote list", "Document request", "Technical documents", "Regular supply", "WhatsApp"] as const;
+
 const typeFromSubject = (subject: string) =>
-  /whatsapp/i.test(subject)
+  /^quote list/i.test(subject)
+    ? "Quote list"
+    : /^document request/i.test(subject)
+      ? "Document request"
+      : /whatsapp/i.test(subject)
     ? "WhatsApp"
     : /regular supply/i.test(subject)
       ? "Regular supply"
@@ -1142,6 +1148,10 @@ export class CmsDb extends DurableObject<Env> {
       where.push("status = ?");
       args.push(q.status);
     }
+    if (q.type && (ENQUIRY_TYPES as readonly string[]).includes(q.type)) {
+      where.push("type = ?");
+      args.push(q.type);
+    }
     if (q.from) {
       where.push("created_at >= ?");
       args.push(Date.parse(q.from) || 0);
@@ -1211,6 +1221,8 @@ export class CmsDb extends DurableObject<Env> {
     const month = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1);
     const byStatus: Record<string, number> = {};
     for (const r of this.all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM enquiries GROUP BY status")) byStatus[r.status] = r.n;
+    const byType: Record<string, number> = {};
+    for (const r of this.all<{ type: string; n: number }>("SELECT type, COUNT(*) AS n FROM enquiries WHERE created_at > ? GROUP BY type", now - 90 * 86_400_000)) byType[r.type] = r.n;
     const pages = new Map<string, number>();
     const products = new Map<string, { label: string; n: number }>();
     for (const r of this.all<{ page: string; landing: string; lines: string }>("SELECT page, landing, lines FROM enquiries WHERE created_at > ?", now - 90 * 86_400_000)) {
@@ -1237,6 +1249,7 @@ export class CmsDb extends DurableObject<Env> {
       week: count("SELECT COUNT(*) AS n FROM enquiries WHERE created_at >= ?", week),
       month: count("SELECT COUNT(*) AS n FROM enquiries WHERE created_at >= ?", month),
       byStatus,
+      byType,
       latest: this.all("SELECT * FROM enquiries ORDER BY id DESC LIMIT 10").map(parseEnquiry),
       byPage: top(pages, (v) => v).map(([page, n]) => ({ page, n })),
       byProduct: top(products, (v) => v.n).map(([id, v]) => ({ id, label: v.label, n: v.n })),

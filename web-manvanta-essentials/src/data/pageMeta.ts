@@ -141,6 +141,24 @@ export const PAGE_META = {
       "Manvanta Essentials",
     ].join(", "),
   },
+  ingredients: {
+    title: "Food Ingredients by Name | All Grades, Documents & FAQs | Manvanta",
+    description:
+      "Ingredient pages for buyers in India: xanthan gum, carrageenan, pectin, whey protein, milk powder, caseinates, soy protein, HPMC, modified starch, preservatives, phosphates, sugar.",
+    path: "/ingredients",
+    keywords: [
+      "food ingredients supplier India",
+      "xanthan gum supplier India",
+      "carrageenan supplier India",
+      "pectin supplier India",
+      "whey protein supplier India",
+      "milk powder supplier India",
+      "soy protein isolate supplier",
+      "modified starch supplier India",
+      "food preservatives supplier",
+      "Manvanta Essentials",
+    ].join(", "),
+  },
   guides: {
     title: "Food Ingredient Buyer Guides | Comparisons & Answers | Manvanta",
     description:

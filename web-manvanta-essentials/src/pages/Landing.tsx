@@ -41,6 +41,11 @@ export default function Landing() {
   const reading = ingredient ? readingLinks(landing, (s) => getTool(s)?.name) : [];
   const industryIngredients =
     landing.kind === "industry" ? INGREDIENTS.filter((x) => x.industries.some((i) => i.to === `/${landing.slug}`)) : [];
+  // Sector pages (food ingredients, chemicals) link every ingredient page whose grades they list.
+  const sectorIngredients =
+    landing.kind === "sector"
+      ? INGREDIENTS.filter((x) => x.sections.some((s) => s.items.some((i) => gradeIds.includes(i.id))))
+      : [];
 
   return (
     <>
@@ -330,6 +335,10 @@ export default function Landing() {
             </section>
           )}
         </>
+      )}
+
+      {landing.kind === "sector" && (
+        <IngredientLinks pages={sectorIngredients} title="Supplier pages by ingredient" className="pt-16" />
       )}
 
       {landing.kind === "industry" && (

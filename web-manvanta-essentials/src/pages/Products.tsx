@@ -10,6 +10,8 @@ import { FloatingShapes, Reveal } from "@/components/motion";
 import { HeroScene3D } from "@/components/three/Lazy3D";
 import { useSeo } from "@/lib/seo";
 import { PAGE_META } from "@/data/pageMeta";
+import { IngredientLinks } from "@/components/buyer/IngredientLinks";
+import { INGREDIENTS } from "@/data/ingredients";
 
 export default function Products() {
   const [params, setParams] = useSearchParams();
@@ -115,6 +117,8 @@ export default function Products() {
         </div>
 
       </section>
+
+      <IngredientLinks pages={INGREDIENTS} title="Supplier pages by ingredient" className="pt-16" />
     </>
   );
 }

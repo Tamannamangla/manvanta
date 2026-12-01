@@ -435,7 +435,7 @@ export function Catalog({ family }: { family?: Category }) {
                   ) : (
                     <>
                       <MatrixTable items={items} use={use} onOpen={open} />
-                      <CardList items={items} use={use} onOpen={open} />
+                      <CardList items={items} use={use} />
                     </>
                   )}
                 </motion.section>
@@ -505,17 +505,15 @@ function MatrixTable({ items, use, onOpen }: { items: Row[]; use: Use | "All"; o
                     <div className="flex items-center gap-3.5">
                     <Thumb item={i} className="h-12 w-[72px]" />
                     <div className="min-w-0">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpen(i);
-                      }}
+                    {/* A real link (not a button) so search engines can follow the category → product path. */}
+                    <Link
+                      to={`/product/${i.id}`}
+                      onClick={(e) => e.stopPropagation()}
                       aria-label={`View details for ${itemLabel(i)}`}
                       className="mx-name"
                     >
                       {i.name} {i.isNew && <NewBadge />}
-                    </button>
+                    </Link>
                     {i.purpose && <span className="mx-sub">{i.purpose}</span>}
                     {i.origin && <span className="mx-xs lg:hidden">Origin: {i.origin}</span>}
                     </div>
@@ -561,7 +559,7 @@ function MatrixTable({ items, use, onOpen }: { items: Row[]; use: Use | "All"; o
 }
 
 /** Mobile: one compact card per product with application chips. */
-function CardList({ items, use, onOpen }: { items: Row[]; use: Use | "All"; onOpen: (i: Row) => void }) {
+function CardList({ items, use }: { items: Row[]; use: Use | "All" }) {
   return (
     <ul className="card-raised divide-y divide-border overflow-hidden md:hidden">
       {items.map((i) => (
@@ -570,14 +568,13 @@ function CardList({ items, use, onOpen }: { items: Row[]; use: Use | "All"; onOp
             <p className="text-[11px] font-bold uppercase tracking-widest text-[hsl(209_26%_45%)]">{i.group}</p>
           )}
           <div className="flex items-start justify-between gap-3">
-            <button type="button" tabIndex={-1} aria-hidden onClick={() => onOpen(i)} className="shrink-0 active:scale-95">
+            <Link to={`/product/${i.id}`} tabIndex={-1} aria-hidden className="block shrink-0 active:scale-95">
               <Thumb item={i} className="h-16 w-16" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpen(i)}
+            </Link>
+            <Link
+              to={`/product/${i.id}`}
               aria-label={`View details for ${itemLabel(i)}`}
-              className="min-w-0 flex-1 rounded text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:opacity-70"
+              className="block min-w-0 flex-1 rounded text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:opacity-70"
             >
               <span className="block font-display text-base font-bold leading-snug text-foreground">
                 {i.name} {i.isNew && <NewBadge />}
@@ -587,7 +584,7 @@ function CardList({ items, use, onOpen }: { items: Row[]; use: Use | "All"; onOp
               <span className="mt-1.5 inline-flex items-center gap-0.5 text-xs font-bold text-primary">
                 View details <ChevronRight className="h-3.5 w-3.5" aria-hidden />
               </span>
-            </button>
+            </Link>
             <Link
               to={quoteHref(i)}
               aria-label={`Get a quote for ${itemLabel(i)}`}

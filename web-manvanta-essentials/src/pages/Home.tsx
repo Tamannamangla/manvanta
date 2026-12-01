@@ -9,6 +9,8 @@ import { IndustriesServed } from "@/components/home/IndustriesServed";
 import { Differentiators } from "@/components/home/Differentiators";
 import { EnquirySection } from "@/components/home/EnquirySection";
 import { HomeGuides } from "@/components/home/HomeGuides";
+import { IngredientLinks } from "@/components/buyer/IngredientLinks";
+import { INGREDIENTS } from "@/data/ingredients";
 import { useSeo } from "@/lib/seo";
 import { PAGE_META } from "@/data/pageMeta";
 
@@ -32,6 +34,7 @@ export default function Home() {
       <IndustriesServed />
       <Differentiators />
       <HomeGuides />
+      <IngredientLinks pages={INGREDIENTS} title="Supplier pages by ingredient" className="pt-16" />
       <EnquirySection />
     </>
   );

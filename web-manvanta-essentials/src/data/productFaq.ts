@@ -6,6 +6,7 @@
 import { CONTACT, itemLabel, type Category, type Item } from "./products";
 import type { ProductDetail } from "./productDetails";
 import { insOf } from "./keywords";
+import { getProductNote } from "./productNotes";
 
 export interface Faq {
   q: string;
@@ -47,5 +48,6 @@ export function productFaqs(item: Item & { category: Category }, detail: Product
   if (ins) {
     out.push({ q: `What is the INS number of ${name}?`, a: `${name} carries INS number ${ins}.` });
   }
+  out.push(...(getProductNote(item.id)?.faqs ?? []));
   return out;
 }

@@ -2,9 +2,10 @@
  * Ingredient pages (/ingredients/<slug>): one page per ingredient that we stock in several grades,
  * gathering every grade with its origin, applications, documents and FAQs.
  *
- * Chosen so no page competes with an existing one: single-grade ingredients (sucralose, maltodextrin,
- * sodium benzoate, SMP) already have their own product page, and cocoa powder has its family page,
- * so sodium benzoate sits on the preservatives page and SMP on the milk powder page instead.
+ * Chosen so no page competes with an existing one. Single-grade ingredients that rank on their own
+ * product page get a page only when it groups the grades buyers compare them with (guar gum with other
+ * gums, maltodextrin with dextrose, sucralose with stevia and polyols, I + G with MSG); sodium benzoate
+ * sits on the preservatives page, SMP and WMP on the milk powder page, cocoa powder on its family page.
  * Every fact here comes from the catalogue; legal limits point to FSSAI.
  * Relative imports only: seoPages.ts (and so vite.config.ts) loads this file.
  */
@@ -602,6 +603,217 @@ export const INGREDIENTS: Landing[] = [
     reading: ["/guides/ip-vs-bp-vs-usp-grade", "/guides/sugar-substitution-and-sweetness-equivalence", "/tools/brix-dilution-calculator", "/applications/sugar-reduction-in-mithai"],
     sources: [FSSAI_REGS],
     related: ["ingredients/milk-powder", "ingredients/pectin", "ingredients/modified-starch"],
+  }),
+  // ---- Visibility sprint (December 2026): named supplier searches. Each page groups the hero grade
+  // with the grades buyers compare it against, so it never repeats the single product page. ----
+  ingredient({
+    slug: "ingredients/guar-gum",
+    name: "Guar Gum",
+    eyebrow: "Ingredient · Guar gum (INS 412)",
+    h1: "Guar gum supplier in India, with the gums it is compared against",
+    lead: "Food-grade guar gum (INS 412) for ice cream, bakery, noodles, sauces and beverages, alongside locust bean gum, gum acacia and agar when you need a different texture.",
+    title: "Guar Gum Supplier in India | Food Grade INS 412",
+    description:
+      "Food-grade guar gum (INS 412) supplier in India for ice cream, bakery, noodles and sauces, plus locust bean gum, gum acacia and agar. COA and TDS on request.",
+    keywords:
+      "guar gum supplier India, guar gum supplier Delhi, food grade guar gum, guar gum powder, INS 412, guar gum for ice cream, guar gum for noodles, guar gum wholesale, guar gum price India, locust bean gum supplier, Manvanta Essentials",
+    overviewTitle: "Guar gum and related gums we supply",
+    intro: [
+      "Guar gum (INS 412) is a galactomannan from the seed of the guar plant, a crop India grows more of than any other country. It thickens quickly in hot and cold water and binds water strongly at a low cost in use, which is why it turns up in ice cream, bakery, noodles, sauces, soups and beverages.",
+      "Buyers often weigh guar against other gums. Locust bean gum (INS 410, Switzerland) is the other galactomannan and is used mainly in dairy and ice cream; gum acacia (INS 414, India) is a low-viscosity gum for emulsions and coatings; agar (INS 406) sets firm gels. For thickening at low dose with good suspension, compare guar with xanthan and CMC in our guides. Viscosity and mesh decide how a guar grade behaves, so check them on the TDS before you trial.",
+    ],
+    sections: [
+      pick("Guar gum", "Food-grade guar gum, INS 412, for bakery, dairy and savoury products.", "gums", { name: /Guar Gum/ }),
+      pick("Gums compared with guar", "Locust bean gum, gum acacia and agar, for a different body, gel or emulsion.", "gums", { groups: ["Acacia & Locust Bean", "Guar & Agar"], not: /Guar Gum/ }),
+      pick("Higher-performance alternatives", "Xanthan gum and sodium CMC, when you need more suspension or a defined viscosity.", "gums", { name: /Xanthan Gum 80|Sodium CMC/ }),
+    ],
+    industriesTitle: "Where guar gum is used",
+    industries: [
+      { name: "Ice cream", text: "Body and water binding in the mix, often together with other stabilisers.", to: "/industries/ice-cream" },
+      { name: "Bakery", text: "Water retention and softness in breads, cakes and gluten-free bakes.", to: "/industries/bakery" },
+      { name: "Noodles and pasta", text: "Dough handling and texture in instant noodles and pasta.", to: "/industries/noodles-pasta" },
+      { name: "Sauces and condiments", text: "Low-cost thickening in sauces, soups and gravies.", to: "/industries/sauces-condiments" },
+    ],
+    faqs: [
+      {
+        q: "Do you supply food-grade guar gum in India?",
+        a: "Yes. We supply food-grade guar gum (INS 412) to manufacturers across India from Delhi, with its COA and TDS on request. Tell us your product and process and we will quote for the grade that suits it.",
+      },
+      {
+        q: "What should I check on a guar gum specification?",
+        a: "Viscosity (and the method and concentration it was measured at), mesh size, moisture and the microbiological limits. Our guide on reading gum specifications explains viscosity and mesh.",
+      },
+      {
+        q: "Guar gum or xanthan gum: which should I use?",
+        a: "Guar is usually cheaper and binds water well; xanthan suspends particles better and is more stable to heat, acid and salt. Many recipes use both. Our xanthan gum vs guar gum guide compares them.",
+      },
+      {
+        q: "How much guar gum is allowed in food?",
+        a: "Permitted foods and limits are set by the FSSAI Food Products Standards and Food Additives Regulations. Check the official text for your product category.",
+      },
+      docsFaq("guar gum"),
+      ...COMMON_FAQS.slice(0, 2),
+    ],
+    reading: ["/guides/xanthan-gum-vs-guar-gum", "/guides/gum-specifications-viscosity-and-mesh", "/guides/ice-cream-stabilisers-and-emulsifiers", "/tools/stabiliser-selector"],
+    sources: [FSSAI_REGS],
+    related: ["ingredients/xanthan-gum", "ingredients/carrageenan", "ingredients/methylcellulose-and-hpmc"],
+  }),
+
+  ingredient({
+    slug: "ingredients/maltodextrin-and-dextrose",
+    name: "Maltodextrin and Dextrose",
+    eyebrow: "Ingredient · Maltodextrin, dextrose and glucose",
+    h1: "Maltodextrin and dextrose supplier in India",
+    lead: "Maltodextrin, glucose powder (dextrose) and liquid glucose for beverage powders, seasonings, nutrition, bakery, confectionery and pharma, from one Delhi supplier.",
+    title: "Maltodextrin & Dextrose Supplier in India | Glucose Powder",
+    description:
+      "Maltodextrin, dextrose (glucose powder) and liquid glucose supplier in India for beverage powders, seasonings, nutrition, bakery and pharma. COA and TDS on request.",
+    keywords:
+      "maltodextrin supplier India, maltodextrin supplier Delhi, maltodextrin powder, dextrose supplier India, glucose powder supplier, dextrose monohydrate, liquid glucose supplier, maltodextrin for beverages, maltodextrin price India, Manvanta Essentials",
+    overviewTitle: "Starch sugars we supply",
+    intro: [
+      "Maltodextrin, dextrose and liquid glucose are all made by breaking down starch, and they are told apart by how far that goes, measured as DE (dextrose equivalent). Maltodextrin has a low DE: it is bland, barely sweet and dissolves easily, so it is used as a carrier for flavours and spray-dried powders, a bulking agent and a body builder in beverage powders, seasonings, dairy blends, nutrition products and pharma granulation.",
+      "Dextrose (glucose powder) is fully broken down to glucose. It is about 70% as sweet as sugar, feeds yeast for faster proofing and helps browning. Liquid glucose sits in between: a clear syrup that adds body and sheen and stops sugar crystallising in candy, fillings and Indian sweets. Our guides on maltodextrin vs dextrose and on DE values explain which to choose; ask for the DE of the grade on its TDS.",
+    ],
+    sections: [
+      pick("Maltodextrin", "A low-sweetness carrier and bulking agent for powders, seasonings, nutrition and pharma.", "starch", { name: /Maltodextrin/ }),
+      pick("Dextrose and liquid glucose", "Glucose powder for fermentation, browning and sweetness; liquid glucose for body and crystallisation control.", "sweeteners", { name: /Glucose/ }),
+      pick("Fibre alongside maltodextrin", "Resistant starch, when you want bulk with added dietary fibre.", "starch", { name: /Fybrin/ }),
+    ],
+    industriesTitle: "Where maltodextrin and dextrose are used",
+    industries: [
+      { name: "Beverages", text: "Maltodextrin in instant drink powders; dextrose in glucose and energy drinks.", to: "/industries/beverages" },
+      { name: "Nutrition", text: "Carbohydrate source and carrier in protein and sports nutrition powders.", to: "/industries/nutrition" },
+      { name: "Snacks and namkeen", text: "Maltodextrin as a seasoning carrier.", to: "/industries/snacks-namkeen" },
+      { name: "Confectionery", text: "Liquid glucose and dextrose in candy, toffee and fillings.", to: "/industries/confectionery" },
+      { name: "Pharma", text: "Maltodextrin for granulation and dextrose for oral rehydration and syrups.", to: "/industries/pharma" },
+    ],
+    faqs: [
+      {
+        q: "What is the difference between maltodextrin and dextrose?",
+        a: "Both come from starch. Maltodextrin is only partly broken down (low DE), so it is bland and used for body and as a carrier; dextrose is pure glucose (DE about 100), sweeter and fermentable. Our maltodextrin vs dextrose guide goes through the uses of each.",
+      },
+      {
+        q: "Which DE of maltodextrin do I need?",
+        a: "Lower DE gives more body and less sweetness; higher DE dissolves faster and is a little sweeter. Tell us your application and we will confirm the DE on the grade's TDS. Our DE values guide explains the range.",
+      },
+      {
+        q: "How should maltodextrin be stored?",
+        a: "Sealed, in a cool, dry place away from humidity, since it picks up moisture and can cake. Our guide on storing food powders covers this.",
+      },
+      docsFaq("maltodextrin or dextrose"),
+      ...COMMON_FAQS.slice(0, 2),
+    ],
+    reading: ["/guides/maltodextrin-vs-dextrose", "/guides/maltodextrin-de-values-explained", "/guides/storing-food-powders-and-shelf-life", "/applications/protein-fortification-of-drinks"],
+    sources: [FSSAI_REGS],
+    related: ["ingredients/modified-starch", "ingredients/sugar", "ingredients/sucralose-and-sweeteners"],
+  }),
+
+  ingredient({
+    slug: "ingredients/sucralose-and-sweeteners",
+    name: "Sucralose and Sugar-Free Sweeteners",
+    eyebrow: "Ingredient · Sucralose (INS 955) and sweeteners",
+    h1: "Sucralose supplier in India, with stevia and polyols",
+    lead: "Micronised food-grade sucralose from the USA and a USP 36 grade from China, plus stevia Reb A and erythritol, maltitol, xylitol, sorbitol and isomalt for sugar-free recipes.",
+    title: "Sucralose Supplier in India | Food Grade & USP, Stevia, Polyols",
+    description:
+      "Sucralose supplier in India: food grade (USA) and USP 36 (China), plus stevia Reb A, erythritol, maltitol, xylitol and sorbitol for sugar-free products.",
+    keywords:
+      "sucralose supplier India, sucralose supplier Delhi, sucralose powder, sucralose USP, food grade sucralose, INS 955, sucralose price India, stevia supplier India, erythritol supplier, maltitol supplier, sugar free sweetener supplier, Manvanta Essentials",
+    overviewTitle: "Sucralose and the sweeteners used with it",
+    intro: [
+      "Sucralose (INS 955) is a high-potency sweetener made from sucrose, about 600 times sweeter than sugar with no calories. Its sugar-like taste holds through baking, pasteurisation, a wide pH range and long shelf life. We supply a micronised food grade from the USA and a USP 36 grade from China for pharma and nutraceuticals such as syrups, chewables and sachets.",
+      "A high-intensity sweetener replaces sweetness but not the bulk, body or browning of sugar, so sugar-free recipes usually pair it with a polyol or a fibre. We also supply stevia Tasteprint Reb A grades (INS 960) and erythritol, maltitol, xylitol, sorbitol and isomalt. Our sweetener equivalence calculator and comparison guides help you work out the blend.",
+    ],
+    sections: [
+      pick("Sucralose", "Micronised food grade (USA) and USP 36 (China), INS 955.", "sweeteners", { name: /Sucralose/ }),
+      pick("Stevia", "Tasteprint Reb A grades SA 5001 to 9901 (China), INS 960, matched to taste and cost.", "sweeteners", { name: /Stevia/ }),
+      pick("Polyols for bulk and body", "Erythritol, maltitol, xylitol and sorbitol to replace the bulk of sugar.", "polyols"),
+      pick("Isomalt and isomaltulose", "Isomalt (INS 953) for sugar-free hard candy and isomaltulose, both from Thailand.", "sweeteners", { name: /Isomalt/ }),
+    ],
+    industriesTitle: "Where sucralose is used",
+    industries: [
+      { name: "Sugar-free foods", text: "Sugar-free sweets, chocolate, bakery and tabletop sweeteners.", to: "/industries/sugar-free" },
+      { name: "Beverages", text: "Zero-calorie and reduced-sugar drinks and drink powders.", to: "/industries/beverages" },
+      { name: "Dairy", text: "Flavoured milk, yoghurt and desserts with less sugar.", to: "/industries/dairy" },
+      { name: "Pharma", text: "USP 36 sucralose for syrups, chewables and sachets.", to: "/industries/pharma" },
+    ],
+    faqs: [
+      {
+        q: "Which sucralose grades do you supply?",
+        a: "Micronised food-grade sucralose from the USA, and a USP 36 grade from China for pharma and nutraceutical use. Both are INS 955.",
+      },
+      {
+        q: "How sweet is sucralose compared with sugar?",
+        a: "About 600 times sweeter, so very little is needed. Use our sweetener equivalence calculator for a starting point, then adjust by taste.",
+      },
+      {
+        q: "Sucralose, stevia or erythritol: which should I use?",
+        a: "Sucralose has the most sugar-like taste and is heat stable; stevia is plant-derived; erythritol adds bulk with almost no calories. Many products combine them. Our sucralose vs stevia vs erythritol guide compares them.",
+      },
+      {
+        q: "How much sucralose is allowed in food in India?",
+        a: "Permitted foods and limits are set by the FSSAI Food Additives Regulations. Check the official text for your product category.",
+      },
+      docsFaq("sucralose"),
+      ...COMMON_FAQS.slice(0, 2),
+    ],
+    reading: ["/guides/sucralose-vs-stevia-vs-erythritol", "/guides/sorbitol-vs-maltitol-vs-erythritol", "/tools/sweetener-equivalence-calculator", "/applications/sugar-reduction-in-mithai"],
+    sources: [FSSAI_REGS],
+    related: ["ingredients/sugar", "ingredients/maltodextrin-and-dextrose", "ingredients/pectin"],
+  }),
+
+  ingredient({
+    slug: "ingredients/i-plus-g-and-flavour-enhancers",
+    name: "I + G and Flavour Enhancers",
+    eyebrow: "Ingredient · I + G (INS 635) and savoury enhancers",
+    h1: "I + G supplier in India, with MSG and yeast extract",
+    lead: "I + G (disodium inosinate and guanylate, INS 635) from Indonesia, with MSG, yeast extract, soy sauce powder and seasoning blends for snacks, noodles, sauces and ready meals.",
+    title: "I + G Supplier in India | INS 635 Flavour Enhancer, MSG",
+    description:
+      "I + G flavour enhancer (INS 635) supplier in India, with MSG (INS 621), yeast extract and soy sauce powder for snacks, noodles, sauces and ready meals.",
+    keywords:
+      "I+G supplier India, I+G flavour enhancer, INS 635, disodium inosinate and guanylate, I+G ins number, ribotide supplier, MSG supplier India, INS 621, yeast extract supplier, flavour enhancer supplier Delhi, Manvanta Essentials",
+    overviewTitle: "Savoury enhancers we supply",
+    intro: [
+      "I + G is a 50 : 50 blend of disodium inosinate (INS 627) and disodium guanylate (INS 631), listed together as INS 635 and sometimes called ribotides. On its own it has little taste, but with MSG it multiplies savoury, umami taste, so seasoning makers can use less of other enhancers. Ours is from Indonesia.",
+      "We supply it alongside the enhancers it is used with: MSG (INS 621), yeast extract for a brothy, clean-label taste, spray-dried soy sauce powder and seasoning blends, plus Saltprint for salt reduction. Tell us the product and the label you want and we will suggest a combination.",
+    ],
+    sections: [
+      pick("I + G", "Disodium inosinate and guanylate (INS 635), from Indonesia.", "flavours", { name: /I \+ G/ }),
+      pick("MSG, yeast extract and seasonings", "MSG (INS 621), yeast extract, soy sauce powder and seasoning blends.", "flavours", { groups: ["Savoury Enhancers"] }),
+      pick("Salt reduction and savoury flavours", "Saltprint for lower-salt recipes, and savoury flavour profiles such as chicken and cheese.", "flavours", { name: /Saltprint|Savoury Flavours/ }),
+    ],
+    industriesTitle: "Where I + G is used",
+    industries: [
+      { name: "Snacks and namkeen", text: "Seasonings for chips, extruded snacks and namkeen.", to: "/industries/snacks-namkeen" },
+      { name: "Noodles and pasta", text: "Tastemaker sachets for instant noodles and soups.", to: "/industries/noodles-pasta" },
+      { name: "Sauces and condiments", text: "Sauces, ketchup and gravies.", to: "/industries/sauces-condiments" },
+      { name: "Ready-to-eat foods", text: "Ready meals, curries and frozen foods.", to: "/industries/ready-to-eat" },
+    ],
+    faqs: [
+      {
+        q: "What is the INS number of I + G?",
+        a: "I + G is INS 635, disodium 5'-ribonucleotides. It is a blend of disodium inosinate (INS 627) and disodium guanylate (INS 631). MSG is INS 621.",
+      },
+      {
+        q: "Why is I + G used with MSG?",
+        a: "The two work together: a small amount of I + G added to MSG gives a much stronger umami taste than either alone, so the total amount of enhancer can come down. Find the right ratio by trial in your recipe.",
+      },
+      {
+        q: "Is there an alternative to MSG for a cleaner label?",
+        a: "Yeast extract gives a savoury, brothy taste and is often used to reduce or replace MSG on the label. Labelling rules are set by FSSAI, so check how it must be declared for your product.",
+      },
+      {
+        q: "How much I + G is allowed in food?",
+        a: "Permitted foods and limits are set by the FSSAI Food Additives Regulations. Check the official text for your product category.",
+      },
+      docsFaq("I + G or MSG"),
+      ...COMMON_FAQS.slice(0, 2),
+    ],
+    reading: ["/tools/ins-number-lookup", "/guides/sauce-and-ketchup-ingredients", "/guides/fssai-food-additive-rules", "/tools/dosage-calculator"],
+    sources: [FSSAI_REGS],
+    related: ["ingredients/food-preservatives", "ingredients/maltodextrin-and-dextrose", "ingredients/soy-protein"],
   }),
 ];
 

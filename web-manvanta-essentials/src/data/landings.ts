@@ -174,6 +174,15 @@ export const LANDINGS: Landing[] = [...SECTORS, ...INDUSTRIES, ...LOCATIONS, ...
 
 export const getLanding = (slug: string | undefined) => LANDINGS.find((l) => l.slug === slug);
 
+/** Sector hubs (/food-ingredients, /industrial-chemicals...) that list these grades, most overlap first. */
+export const sectorsForItems = (ids: Iterable<string>): Landing[] => {
+  const want = new Set(ids);
+  return SECTORS.map((s) => ({ s, n: new Set(s.sections.flatMap((x) => x.items.map((i) => i.id).filter((id) => want.has(id)))).size }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .map((x) => x.s);
+};
+
 /* Text edited in the admin (headline, intro, FAQs) replaces the written defaults. */
 type Editable = Pick<Landing, "eyebrow" | "h1" | "lead" | "intro" | "faqs">;
 const DEFAULTS = new Map<string, Editable>(

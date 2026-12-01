@@ -49,7 +49,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     lead: "The two most common food preservatives in India, compared by pH, target microbes and typical products.",
     title: "Sodium Benzoate vs Potassium Sorbate | Food Preservative Guide",
     description:
-      "Sodium benzoate (INS 211) vs potassium sorbate (INS 202): how they differ by pH, mould and yeast control and typical foods, with grades supplied across India.",
+      "INS 211 is sodium benzoate and INS 202 potassium sorbate. How they differ by pH, mould and yeast control and typical foods, and why many products use both.",
     keywords:
       "sodium benzoate vs potassium sorbate, difference between sodium benzoate and potassium sorbate, INS 211, INS 202, food preservative for beverages, preservative for sauces, preservative for jam, sodium benzoate supplier India, potassium sorbate supplier India, food preservatives supplier Delhi",
     answer:
@@ -122,7 +122,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     lead: "What the three pharmacopoeia grades mean, how they differ from food grade, and which one to ask for.",
     title: "IP vs BP vs USP Grade Explained | Pharma Raw Materials India",
     description:
-      "IP vs BP vs USP in one table: Indian, British and US Pharmacopoeia standards, the difference in medicines, and pharma grade vs food grade, explained simply.",
+      "IP vs BP vs USP in medicine: which is better? Each is a national pharmacopoeia standard (India, UK, US). The difference in one table, plus pharma grade vs food grade.",
     keywords:
       "IP vs BP vs USP, what is IP grade, what is USP grade, BP grade meaning, pharmacopoeia grade, food grade vs pharma grade, IP grade sugar, USP sucralose, sorbitol IP, pharma raw material supplier India",
     answer:
@@ -999,7 +999,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     lead: "The preservatives and antioxidants most used by Indian food manufacturers, with their INS numbers, how they work and the products they usually go into.",
     title: "Food Preservatives List with INS Numbers | Uses & Supplier India",
     description:
-      "INS 200 is sorbic acid, INS 202 potassium sorbate, INS 211 sodium benzoate: a full list of food preservatives and antioxidants with INS numbers and typical uses.",
+      "INS 200 is sorbic acid, 202 potassium sorbate, 211 sodium benzoate and 300 ascorbic acid. Full list of food preservatives and antioxidants by INS number, with uses.",
     keywords:
       "food preservatives list, list of preservatives with INS number, food preservatives INS numbers, INS 200, INS 200 preservative, INS preservatives, preservatives used in food industry, food antioxidants list, INS 202, INS 211, INS 282, INS 223, INS 319, food preservative supplier India, preservative supplier Delhi, food chemicals supplier",
     answer:
@@ -1081,7 +1081,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     lead: "The five most used food acids compared by taste, form and typical products, with their INS numbers.",
     title: "Citric vs Malic vs Lactic Acid | Food Acids Compared",
     description:
-      "Citric acid (INS 330) vs malic (296), lactic (270), acetic (260) and ascorbic acid (300): taste, form and uses in beverages, confectionery, dairy, sauces and bakery.",
+      "Citric (INS 330) vs lactic (270) vs malic acid (296), plus acetic and ascorbic: how each tastes and where it is used in drinks, sweets, dairy and sauces, in one table.",
     keywords:
       "citric acid vs malic acid, citric acid vs lactic acid, food acids, acidity regulator, acidulant, INS 330, INS 296, INS 270, INS 260, INS 300, citric acid supplier India, malic acid supplier, lactic acid supplier, food acid supplier Delhi",
     answer:
@@ -1431,6 +1431,9 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       ["acids-preservatives", /Propionate|Sorbate/],
       ["fatty-esters", /Shortening|Margarine/],
       ["plant-proteins", /Vital Wheat Gluten/],
+      ["dairy-ingredients", /Butter \(Salted/],
+      ["sweeteners", /Malt Extract|Demerara/],
+      ["flavours", /Thermarome/],
     ],
     faqs: [
       {

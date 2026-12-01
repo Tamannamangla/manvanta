@@ -41,6 +41,8 @@ export const INDUSTRIES: Landing[] = [
       pick("Milk solids and dairy proteins", "Milk powders, whey, caseinates, butter, butter oil and mawa compound for richer bakes.", "dairy-ingredients", { use: "Bakery" }),
       pick("Sweeteners and syrups", "Sugars, icing sugar, liquid glucose, invert syrup, malt extract and sugar-reduction sweeteners.", "sweeteners", { use: "Bakery" }),
       pick("Cocoa powder", "Natural and alkalized cocoa powders for chocolate cakes, biscuits, creams and fillings.", "cocoa-powder", { use: "Bakery" }),
+      pick("Bakery flavours", "Thermarome and Flexarome heat-stable, encapsulated flavours that hold up in the oven, plus vanillin, fruit, cardamom and sweet brown flavours.", "flavours", { name: /Thermarome|Flexarome|Vanillin|Fruit Flavours|Sweet Brown|Cardamom/ }),
+      pick("Whipped cream stabiliser", "Ricovis 8835, a carrageenan grade for whipped cream and cake toppings.", "gums", { name: /8835/ }),
     ],
     industriesTitle: "What these ingredients are used for",
     industries: [
@@ -373,6 +375,7 @@ export const INDUSTRIES: Landing[] = [
       pick("Sweeteners", "Sucralose, stevia, isomaltulose and fructose.", "sweeteners", { name: /Sucralose|Stevia|Isomaltulose|Fructose/ }),
       pick("Polyols", "Erythritol, xylitol and maltitol for sugar-free bars and drinks.", "polyols", { name: /Erythritol|Xylitol|Maltitol/ }),
       pick("Carbohydrates and fibre", "Maltodextrin and resistant starch.", "starch", { name: /Maltodextrin|Resistant/ }),
+      pick("Malt extract", "Liquid malt extract for malted health drinks, cereals and nutrition bars.", "sweeteners", { name: /Malt Extract/ }),
       pick("Fats", "MCT oil.", "fatty-esters", { name: /MCT/ }),
       pick("Vitamins and minerals", "Vitamin premix, vitamin D powder, calcium carbonate and calcium phosphates.", "food-additives", { name: /Vitamin|Tricalcium|Dicalcium|Calcium Carbonate/ }),
       pick("Flavours", "Sweet brown, fruit, vanillin and sugar-reduction flavours.", "flavours", { name: /Sweet Brown|Fruit|Vanillin|TasteGem/ }),
@@ -421,6 +424,7 @@ export const INDUSTRIES: Landing[] = [
       pick("Emulsifiers", "Soya lecithin.", "emulsifiers", { name: /Lecithin/ }),
       pick("Savoury taste", "Yeast extract and soy sauce powder.", "flavours", { name: /Yeast Extract|Soy Sauce/ }),
       pick("Fortification", "Vitamin premix, vitamin D and calcium salts.", "food-additives", { name: /Vitamin|Tricalcium|Calcium Carbonate/ }),
+      pick("Tofu coagulant", "Calcium sulphate (INS 516), the traditional coagulant for firm tofu, which also adds calcium.", "food-additives", { name: /Calcium Sulphate/ }),
     ],
     industriesTitle: "Products we supply for",
     industries: [

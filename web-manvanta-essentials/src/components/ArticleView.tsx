@@ -3,6 +3,10 @@ import { Link } from "@/lib/router";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { CONTACT, itemLabel } from "@/data/products";
 import { GUIDES_AUTHOR, guideGrades, type BuyerGuide } from "@/data/buyerGuides";
+import { ingredientsForItem } from "@/data/ingredients";
+import { sectorsForItems } from "@/data/landings";
+import type { CatItem } from "@/data/landingKit";
+import { AddToQuoteButton } from "@/components/buyer/QuoteList";
 import { Reveal } from "@/components/motion";
 import { SectionHead } from "@/components/home/SectionHead";
 
@@ -143,6 +147,8 @@ export function ArticleView({
           </Reveal>
         </section>
 
+        <SourceBox grades={grades} from={`guide:${article.slug}`} />
+
         {/* Detail */}
         {article.sections.map((s) => (
           <section key={s.title} aria-label={s.title} className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
@@ -194,7 +200,7 @@ export function ArticleView({
 
         {/* Grades */}
         {grades.length > 0 && (
-          <section aria-labelledby="grades-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
+          <section id="grades" aria-labelledby="grades-title" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-20 lg:px-8">
             <SectionHead
               index={n()}
               label="Grades we supply"
@@ -293,5 +299,71 @@ export function ArticleView({
         </ul>
       </section>
     </>
+  );
+}
+
+/**
+ * "Source this ingredient": straight after the comparison table, the first few grades the article
+ * covers, each with its product page, a one-click enquiry prefilled with that grade and the quote
+ * list, plus the ingredient pages that hold every grade.
+ */
+function SourceBox({ grades, from }: { grades: CatItem[]; from: string }) {
+  if (!grades.length) return null;
+  const shown = grades.slice(0, 4);
+  const pages = [...new Map(shown.flatMap((i) => ingredientsForItem(i.id)).map((l) => [l.slug, l])).values()].slice(0, 3);
+  const sector = sectorsForItems(grades.map((i) => i.id))[0];
+  return (
+    <section aria-labelledby="source-title" className="mx-auto max-w-7xl px-5 pt-12 lg:px-8">
+      <div className="rounded-md border border-rule bg-paper p-5 sm:p-6 md:ml-[200px] lg:ml-[240px]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h2 id="source-title" className="eyebrow text-[hsl(209_26%_42%)]">
+            Source this ingredient
+          </h2>
+          <p className="text-[14px] text-muted-foreground">Supplied across India · written quotation within 24 hours</p>
+        </div>
+        <ul className="mt-4 border-t border-primary">
+          {shown.map((i) => (
+            <li key={i.id} className="flex flex-col gap-3 border-b border-rule py-3 sm:flex-row sm:items-center sm:justify-between">
+              <Link to={`/product/${i.id}`} className="group min-w-0">
+                <span className="block truncate font-semibold text-primary group-hover:underline">{itemLabel(i)}</span>
+                <span className="block truncate text-[13px] text-muted-foreground">
+                  {[i.category.name, i.origin ? `Origin: ${i.origin}` : i.grade].filter(Boolean).join(" · ")}
+                </span>
+              </Link>
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <Link
+                  to={`/contact?product=${encodeURIComponent(i.id)}`}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[hsl(210_23%_22%)]"
+                >
+                  Enquire about this grade <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
+                <AddToQuoteButton id={i.id} from={from} compact />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+          {grades.length > shown.length && (
+            <a href="#grades" className="font-bold text-primary hover:underline">
+              See all {grades.length} grades
+            </a>
+          )}
+          {pages.map((l) => (
+            <Link key={l.slug} to={`/${l.slug}`} className="inline-flex items-center gap-1 font-bold text-primary hover:underline">
+              Supplier page: {l.name} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+          ))}
+        </div>
+        {sector && (
+          <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
+            These grades are part of our{" "}
+            <Link to={`/${sector.slug}`} className="font-semibold text-primary underline-offset-4 hover:underline">
+              {sector.name.toLowerCase()} supply
+            </Link>
+            , with every family, origin and document in one place.
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

@@ -3,7 +3,7 @@ import { Link } from "@/lib/router";
 import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, FileText, MapPin, Phone } from "lucide-react";
 import { CONTACT, itemLabel } from "@/data/products";
-import { INGREDIENTS, getLanding } from "@/data/landings";
+import { INGREDIENTS, getLanding, sectorsForItems } from "@/data/landings";
 import { readingLinks } from "@/data/ingredients";
 import { getTool } from "@/data/tools";
 import { AddToQuoteButton } from "@/components/buyer/QuoteList";
@@ -46,6 +46,7 @@ export default function Landing() {
     landing.kind === "sector"
       ? INGREDIENTS.filter((x) => x.sections.some((s) => s.items.some((i) => gradeIds.includes(i.id))))
       : [];
+  const industrySectors = landing.kind === "industry" ? sectorsForItems(gradeIds) : [];
 
   return (
     <>
@@ -343,6 +344,24 @@ export default function Landing() {
 
       {landing.kind === "industry" && (
         <IngredientLinks pages={industryIngredients} title={`Ingredient pages for ${landing.name.toLowerCase()}`} className="pt-16" />
+      )}
+
+      {landing.kind === "industry" && industrySectors.length > 0 && (
+        <section aria-label="Supply ranges" className="mx-auto max-w-7xl px-5 pt-12 lg:px-8">
+          <p className="max-w-3xl border-t border-rule pt-6 text-[16px] leading-relaxed text-foreground/80">
+            The grades above come from our{" "}
+            {industrySectors.map((s, k) => (
+              <span key={s.slug}>
+                {k > 0 && (k === industrySectors.length - 1 ? " and " : ", ")}
+                <Link to={`/${s.slug}`} className="font-semibold text-primary underline-offset-4 hover:underline">
+                  {s.name.toLowerCase()}
+                </Link>
+              </span>
+            ))}{" "}
+            {industrySectors.length > 1 ? "ranges" : "range"}. Each range page lists every family we supply, with origins,
+            documents and how to order from Delhi.
+          </p>
+        </section>
       )}
 
       {landing.kind !== "location" && (

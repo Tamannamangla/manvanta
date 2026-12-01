@@ -30,6 +30,7 @@ import { getProductDetail, type ProductDetail } from "@/data/productDetails";
 import { getProductImage, mediaUrl } from "@/data/productImages";
 import { insOf } from "@/data/keywords";
 import { productFaqs } from "@/data/productFaq";
+import { getProductNote, type ProductNote } from "@/data/productNotes";
 import { USE_ICONS } from "@/components/UseFilter";
 import { QuickQuote } from "@/components/QuoteForm";
 import { GuideLinks } from "@/components/GuideLinks";
@@ -268,6 +269,8 @@ export default function ProductPage() {
           </p>
         </div>
       </section>
+
+      <BuyerNotes item={item} />
 
       <ProductFaqs item={item} detail={d} />
 
@@ -660,6 +663,75 @@ function DetailTabs({ item, detail }: { item: Row; detail: ProductDetail | undef
           </div>
         ),
       )}
+    </div>
+  );
+}
+
+/** "Buying X: what to specify" — written notes for grades whose catalogue entry is short (productNotes.ts). */
+function BuyerNotes({ item }: { item: Row }) {
+  const note: ProductNote | undefined = getProductNote(item.id);
+  if (!note) return null;
+  const name = itemLabel(item);
+  return (
+    <section aria-labelledby="buyer-notes-title" className="mx-auto max-w-7xl px-5 pb-12 lg:px-8">
+      <div className="border-t border-primary pt-8">
+        <p className="eyebrow text-[hsl(209_26%_42%)]">Buyer notes</p>
+        <h2 id="buyer-notes-title" className="mt-2 font-display text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">
+          Buying {name}: what to specify
+        </h2>
+        <div className="mt-6 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div className="max-w-3xl space-y-4">
+            {note.about.map((t) => (
+              <p key={t.slice(0, 32)} className="text-[16px] leading-relaxed text-foreground/85">
+                {t}
+              </p>
+            ))}
+            {note.storage && (
+              <p className="text-[15px] leading-relaxed text-foreground/80">
+                <span className="font-bold text-primary">Storage: </span>
+                {note.storage}
+              </p>
+            )}
+          </div>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
+            <NoteList title="Put this in your enquiry" items={note.specify} />
+            <NoteList title="Check on the COA and TDS" items={note.check} />
+          </div>
+        </div>
+        {note.links && note.links.length > 0 && (
+          <nav aria-label={`Related to ${name}`} className="mt-8">
+            <h3 className="font-display text-xs font-bold uppercase tracking-widest text-primary">Related pages</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {note.links.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-rule bg-white px-3 py-1.5 text-[14px] font-semibold text-primary transition hover:border-primary hover:bg-paper"
+                  >
+                    {l.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function NoteList({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div>
+      <h3 className="font-display text-xs font-bold uppercase tracking-widest text-primary">{title}</h3>
+      <ul className="mt-3 border-t border-rule">
+        {items.map((t) => (
+          <li key={t} className="flex gap-2.5 border-b border-rule py-2.5 text-[15px] leading-snug text-foreground/85">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(209_26%_45%)]" aria-hidden />
+            {t}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

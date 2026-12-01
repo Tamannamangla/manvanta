@@ -359,7 +359,13 @@ export const LOCATIONS: Landing[] = [
     focus: ["food-processing", "dairy", "pharma", "confectionery"],
     families: ["starch", "gums", "flavours", "acids-preservatives", "sweeteners", "food-additives"],
     near: ["surat", "mumbai", "jaipur", "indore", "vadodara"],
-    keywords: ["food ingredients supplier Gujarat", "chemical supplier Ahmedabad"],
+    keywords: ["food ingredients supplier Gujarat", "chemical supplier Ahmedabad", "bakery raw material dealers in Ahmedabad", "bakery raw material supplier Ahmedabad"],
+    faqs: [
+      {
+        q: "Do you supply bakery raw materials in Ahmedabad?",
+        a: "Yes. We supply bakeries and biscuit units in Ahmedabad, Changodar and Sanand with bakery raw materials: milk powders, sugars and liquid glucose, starches, yeast and baking powder, emulsifiers and cake gels, flavours and bread preservatives. Orders are dispatched from Delhi, with freight confirmed in the quotation.",
+      },
+    ],
   }),
   city({
     slug: "surat",
@@ -435,7 +441,13 @@ export const LOCATIONS: Landing[] = [
     focus: ["confectionery", "bakery", "food-processing", "dairy"],
     families: ["dairy-ingredients", "sweeteners", "bakery-ingredients", "flavours", "acids-preservatives"],
     near: ["lucknow", "kanpur", "delhi", "patna"],
-    keywords: ["food ingredients supplier West Bengal"],
+    keywords: ["food ingredients supplier West Bengal", "bakery raw material dealers in Kolkata", "bakery raw material supplier Kolkata"],
+    faqs: [
+      {
+        q: "Do you supply bakery raw materials in Kolkata?",
+        a: "Yes. We are a Delhi-based trader of bakery raw materials and supply bakeries, biscuit and sweets units in Kolkata, Howrah and Dankuni: milk powders, sugars and liquid glucose, yeast and baking powder, emulsifiers and cake gels, flavours and preservatives such as calcium propionate. Freight to Kolkata is confirmed with each quotation.",
+      },
+    ],
   }),
   city({
     slug: "vadodara",
@@ -448,8 +460,12 @@ export const LOCATIONS: Landing[] = [
     focus: ["pharma", "dairy", "food-processing"],
     families: ["sweeteners", "polyols", "food-additives", "acids-preservatives", "dairy-ingredients"],
     near: ["ankleshwar-bharuch", "ahmedabad", "surat"],
-    keywords: ["chemical supplier Vadodara", "chemical supplier Baroda", "pharma excipient supplier Vadodara", "chemical trader Vadodara"],
+    keywords: ["chemical supplier Vadodara", "chemical supplier Baroda", "pharma excipient supplier Vadodara", "chemical trader Vadodara", "dextrose supplier in Vadodara", "dextrose monohydrate supplier Vadodara"],
     faqs: [
+      {
+        q: "Do you supply dextrose in Vadodara?",
+        a: "Yes. We supply glucose powder (dextrose) to food, dairy and pharma units in Vadodara and its GIDC estates. Tell us the form (monohydrate or anhydrous) and grade you need, and we confirm what we can supply, with the COA and TDS, in the quotation.",
+      },
       {
         q: "Do you supply IP/BP grades to pharma units in Vadodara?",
         a: "Yes, where the catalogue lists a pharmacopoeia grade, for example sucrose and pulverised or icing sugar (IP/BP/USP), sorbitol (IP) and sucralose (USP). Each grade page shows its grade and country of origin, and a certificate of analysis is shared with the quotation.",
@@ -488,7 +504,13 @@ export const LOCATIONS: Landing[] = [
     focus: ["food-processing", "bakery", "confectionery"],
     families: ["starch", "flavours", "sweeteners", "bakery-ingredients", "acids-preservatives"],
     near: ["bhopal", "pune", "hyderabad", "nashik"],
-    keywords: ["chemical supplier Nagpur", "food ingredients supplier Vidarbha", "namkeen ingredients supplier Nagpur"],
+    keywords: ["chemical supplier Nagpur", "food ingredients supplier Vidarbha", "namkeen ingredients supplier Nagpur", "food grade chemicals Nagpur", "food grade chemicals supplier near Nagpur"],
+    faqs: [
+      {
+        q: "Where can I buy food-grade chemicals near Nagpur?",
+        a: "We supply food-grade chemicals to manufacturers in Nagpur, Butibori and Hingna, dispatched from Delhi: food acids such as citric and lactic acid, preservatives such as sodium benzoate, potassium sorbate and calcium propionate, phosphates, starches and sweeteners. Each grade is food grade, with a COA, and freight is confirmed in the quotation.",
+      },
+    ],
   }),
   city({
     slug: "nashik",

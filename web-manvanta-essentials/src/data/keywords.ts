@@ -82,7 +82,8 @@ export const FAMILY_SEO: Record<string, FamilySeo> = {
   flavours: {
     title: "Food Flavours Supplier in India | Flavouring Ingredients & MSG",
     eyebrow: "Food flavours and flavour enhancers supplier",
-    keywords: ["food flavours supplier India", "flavouring ingredients supplier", "encapsulated flavours", "heat stable flavours", "vanillin supplier", "MSG supplier", "I+G supplier", "yeast extract supplier", "seasoning supplier"],
+    keywords: ["food flavours supplier India", "flavouring ingredients supplier", "encapsulated flavours", "heat stable flavours", "vanillin supplier", "MSG supplier", "I+G supplier", "yeast extract supplier", "seasoning supplier", "taste enhancer supplier", "Indian ethnic flavours"],
+    note: "For baked goods, Thermarome heat-stable encapsulated flavours hold up to about 250 °C. For mithai, dairy and beverages, Indian ethnic flavours cover kesar, elaichi, rose, paan, mango and masala. For savoury products, the taste enhancers are MSG and yeast extract.",
   },
   gums: {
     title: "Gums & Stabilisers Supplier India | Xanthan, Guar, Carrageenan",
@@ -113,7 +114,8 @@ export const FAMILY_SEO: Record<string, FamilySeo> = {
   emulsifiers: {
     title: "Food Emulsifier Supplier in India | GMS, DMG, Lecithin, SSL",
     eyebrow: "Food emulsifiers supplier · Bakery, dairy and confectionery",
-    keywords: ["food emulsifier supplier India", "GMS supplier", "distilled monoglyceride supplier", "soya lecithin supplier", "DATEM supplier", "SSL supplier", "PGPR supplier", "cake gel supplier", "ice cream stabiliser supplier"],
+    keywords: ["food emulsifier supplier India", "GMS supplier", "distilled monoglyceride supplier", "soya lecithin supplier", "DATEM supplier", "SSL supplier", "PGPR supplier", "cake gel supplier", "ice cream stabiliser supplier", "cake emulsifier supplier", "baking emulsifier in India", "E471 emulsifier in India", "sponge cake emulsifier"],
+    note: "Baking emulsifiers by job: cake gels such as Admul Sponge 5306 for sponge and cake volume; GMS 40 and distilled monoglycerides (both INS 471, also known as E471) for softness and slower staling; DATEM (INS 472e) and SSL for dough strength in bread. We are a supplier and trader of these grades, with origin and documents confirmed in every quotation.",
   },
   "bakery-ingredients": {
     title: "Yeast, Leavening & Bakery Additives Supplier in India",

@@ -284,6 +284,10 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     grades: [["gums", /Xanthan|Guar Gum|Locust|CMC/]],
     faqs: [
       {
+        q: "Guar gum or xanthan gum: which is better?",
+        a: "Neither is better for every product. Xanthan gum is better for sauces, dressings and acidic or heated products, where it suspends particles and stays stable. Guar gum costs less and thickens strongly in cold systems such as ice cream, dairy and bakery. Many recipes use the two together.",
+      },
+      {
         q: "Can I replace xanthan gum with guar gum?",
         a: "Sometimes, but not one for one. Guar gives a different texture and is less stable in acidic or heated products, so a replacement needs trials.",
       },

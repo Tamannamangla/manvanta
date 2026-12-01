@@ -612,6 +612,454 @@ export const PRODUCT_NOTES: Record<string, ProductNote> = {
       { to: "/industries/indian-sweets", label: "Indian sweets industry" },
     ],
   },
+
+  /* ------------------------------------------------ search-matched notes (GSC, 1 Dec) */
+
+  "emulsifiers--admul-emulsifier-sponge-5306-cake-gel-for-sponges": {
+    about: [
+      "Admul Emulsifier Sponge 5306 is a sponge cake emulsifier: a ready-to-use cake gel from Malaysia, packed in 15 kg bags. Bakers often call this type of product an activated cake emulsifier or cake gel, because it is already hydrated and active, so it goes straight into the batter.",
+      "Added to an all-in-one sponge batter, it helps the batter whip faster and hold more air, giving higher volume and a soft, even crumb. It is made for sponges, Swiss rolls, cupcakes and muffins, and gives the same result batch after batch.",
+    ],
+    specify: [
+      "The cake: sponge, Swiss roll, cupcake, muffin or eggless sponge",
+      "Your mixing method (all-in-one or creaming) and mixer type",
+      "The cake emulsifier or gel you use now and its dosage, if you are switching",
+      "Monthly volume and delivery city, for a regular-supply quotation",
+      "Documents your quality team needs (COA, TDS, import documents)",
+    ],
+    check: [
+      "Recommended dosage on flour or batter weight (on the TDS)",
+      "Appearance and consistency of the gel",
+      "Shelf life and best-before date on the bag",
+      "Ingredient declaration for your label",
+    ],
+    storage: "Keep bags closed in a cool, dry place away from direct heat; a cake gel that has been stored too warm can separate and whip less well.",
+    faqs: [
+      {
+        q: "What is the best emulsifier for sponge cake?",
+        a: "Most bakeries use a cake gel (an activated cake emulsifier) such as Admul Sponge 5306, because it speeds up whipping and gives higher volume and a soft, even crumb in an all-in-one batter. The right dosage is given on the TDS and depends on your recipe.",
+      },
+      {
+        q: "What is an activated cake emulsifier?",
+        a: "It is a cake emulsifier sold as a ready, hydrated gel, so it works as soon as it is mixed into the batter, without being melted or pre-dispersed. Cake gel, sponge gel and activated cake emulsifier usually mean the same type of product.",
+      },
+      {
+        q: "Is a cake gel emulsifier suitable for eggless cakes?",
+        a: "Cake gels are used in eggless sponges too, often together with milk protein or starch to replace the structure eggs give. Tell us the recipe and we suggest the grades to trial.",
+      },
+    ],
+    links: [
+      { to: "/guides/cake-gel-emulsifier-guide", label: "Cake gel emulsifier guide" },
+      p("emulsifiers--gms-40-flakes-powder", "GMS 40"),
+      p("emulsifiers--myverol-18-04-dmg-distilled-monoglycerides", "Myverol 18-04 (DMG)"),
+      { to: "/applications/moisture-retention-in-cakes", label: "Moisture retention in cakes" },
+      { to: "/applications/egg-replacement-in-bakery", label: "Egg replacement in bakery" },
+      { to: "/products/emulsifiers", label: "All emulsifiers" },
+      { to: "/industries/bakery", label: "Bakery industry" },
+    ],
+  },
+
+  "emulsifiers--gms-40-flakes-powder": {
+    about: [
+      "GMS 40 is glycerol monostearate (INS 471), a mono- and diglyceride emulsifier in which roughly 40% is monoglyceride. We supply it in flakes and powder for bread and cakes, ice cream and confectionery, where it softens the crumb, improves aeration and keeps emulsions stable.",
+      "GMS 40 SE is the self-emulsifying version: a small amount of soap is added so it disperses easily in water. It is mainly used in creams and cosmetics. Ask for the SE grade by name if you need it, and we confirm availability. For a stronger anti-staling effect at a lower dose, distilled monoglycerides (about 90% monoglyceride) are the usual next step.",
+    ],
+    specify: [
+      "Form: flakes or powder",
+      "Standard GMS 40 or self-emulsifying (SE)",
+      "Your application: bread, cake, ice cream, confectionery, pasta or a cream",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Monoglyceride content",
+      "Free glycerol and acid value",
+      "Iodine value and melting range",
+      "Heavy metals",
+    ],
+    storage: "Store cool and dry, below its melting range, in closed bags; warm storage can make flakes stick and powder cake.",
+    faqs: [
+      {
+        q: "What does GMS 40 mean?",
+        a: "GMS is glycerol monostearate, and 40 refers to its monoglyceride content of roughly 40%. The rest is mainly diglycerides and some triglycerides. The exact value of each lot is on its COA.",
+      },
+      {
+        q: "What is the difference between GMS 40 and GMS 40 SE?",
+        a: "GMS 40 SE is self-emulsifying: a small amount of soap is added so it disperses in water without other emulsifiers. Standard GMS 40 is used in food; the SE grade is mostly used in creams and personal care.",
+      },
+      {
+        q: "Is GMS the same as E471?",
+        a: "Yes. GMS is one of the mono- and diglycerides of fatty acids, which carry the number INS 471 (E471 in Europe). Distilled monoglycerides carry the same number but are more concentrated.",
+      },
+    ],
+    links: [
+      { to: "/guides/gms-vs-dmg-emulsifier", label: "GMS vs DMG emulsifier" },
+      p("emulsifiers--myverol-18-04-dmg-distilled-monoglycerides", "Myverol 18-04 (DMG)"),
+      p("emulsifiers--sodium-stearoyl-lactylate-ssl", "SSL"),
+      { to: "/applications/bread-improvers", label: "Bread improvers" },
+      { to: "/guides/ice-cream-stabilisers-and-emulsifiers", label: "Ice cream stabilisers and emulsifiers" },
+      { to: "/products/emulsifiers", label: "All emulsifiers" },
+    ],
+  },
+
+  "emulsifiers--datem-powder-liquid": {
+    about: [
+      "DATEM (diacetyl tartaric acid esters of mono- and diglycerides, INS 472e) is a dough strengthener. It improves gas retention, giving bread and buns more volume and a finer crumb, and helps dough survive freezing and long fermentation.",
+      "We are a DATEM supplier and trader, not a manufacturer: we source DATEM powder and DATEM liquid from established producers and supply bakeries, premix makers and flour mills across India, with the origin and documents confirmed in each quotation.",
+    ],
+    specify: [
+      "Form: DATEM powder (for premixes and improvers) or DATEM liquid",
+      "Your product: bread, buns, pav, rusk, pizza base or frozen dough",
+      "How you dose it: directly into the dough or through a bread improver",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Acid value and saponification value",
+      "Total tartaric acid and acetic acid content",
+      "Free glycerol",
+      "Heavy metals",
+      "Physical form and flowability (powder) or viscosity (liquid)",
+    ],
+    storage: "Keep cool and dry in closed packs; DATEM powder can cake in humid or warm storage.",
+    faqs: [
+      {
+        q: "Who are the DATEM suppliers in India?",
+        a: "DATEM is made by a small number of emulsifier producers and sold through ingredient suppliers. Manvanta Essentials is a Delhi-based supplier and trader of DATEM powder and liquid for bakeries, flour mills and premix makers across India. We are not a manufacturer.",
+      },
+      {
+        q: "DATEM powder or DATEM liquid: which should I buy?",
+        a: "Powder is easier to blend into bread improvers, premixes and flour. The liquid is used where it can be dosed directly into the dough. Both do the same job. Choose by your process.",
+      },
+      {
+        q: "What is DATEM used for in bread?",
+        a: "It strengthens the gluten network so the dough holds more gas. The result is higher loaf volume, a finer crumb and better tolerance to mixing, proofing and freezing.",
+      },
+    ],
+    links: [
+      { to: "/guides/datem-emulsifier-guide", label: "DATEM emulsifier guide" },
+      { to: "/applications/bread-improvers", label: "Bread improvers" },
+      p("emulsifiers--sodium-stearoyl-lactylate-ssl", "SSL"),
+      p("emulsifiers--gms-40-flakes-powder", "GMS 40"),
+      { to: "/industries/bakery", label: "Bakery industry" },
+      { to: "/industries/frozen-foods", label: "Frozen foods industry" },
+    ],
+  },
+
+  "flavours--thermarome-heat-stable-encapsulated": {
+    about: [
+      "Thermarome is a range of heat-stable flavours from the USA. Each flavour is encapsulated, so it is protected during baking and other hot processes up to about 250 °C and released when the product is eaten.",
+      "Ordinary liquid flavours can lose much of their volatile notes in the oven. An encapsulated, heat-stable flavour keeps more of the taste in biscuits, cookies, cakes, breads and baked snacks, and can come as visible or invisible particles.",
+    ],
+    specify: [
+      "The flavour profile you need, or a sample of your current flavour",
+      "Your product and process: biscuit, cookie, cake, bread or baked snack, with baking temperature and time",
+      "Visible particles (a speckled look) or invisible",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Recommended dosage (on the TDS)",
+      "Particle size",
+      "Heat stability range",
+      "Carrier and ingredient declaration for your label",
+    ],
+    storage: "Keep sealed in a cool, dry place away from heat and strong odours.",
+    faqs: [
+      {
+        q: "What are heat-stable flavours?",
+        a: "Flavours formulated to survive high processing temperatures such as baking and frying. Thermarome uses encapsulation: the flavour is held inside a protective matrix and released when the product is eaten.",
+      },
+      {
+        q: "How hot can Thermarome flavours go?",
+        a: "They are heat stable up to about 250 °C, which covers normal baking. Check the TDS of the specific flavour for its stated range.",
+      },
+    ],
+    links: [
+      p("flavours--sweet-brown-flavours-caramel-chocolate-coffee", "Sweet brown flavours"),
+      p("flavours--indian-ethnic-flavours", "Indian ethnic flavours"),
+      { to: "/products/flavours", label: "All flavours" },
+      { to: "/industries/bakery", label: "Bakery industry" },
+      { to: "/industries/snacks-namkeen", label: "Snacks and namkeen industry" },
+    ],
+  },
+
+  "dairy-ingredients--milk-protein-concentrate-mp85-uht-stable": {
+    about: [
+      "MP85 is a milk protein concentrate 85 (MPC 85): 85% protein on dry matter, made by membrane filtration of skimmed milk in northern Spain. It keeps casein and whey in milk's natural ratio of about 80:20, with moisture of 6% max.",
+      "Because it is UHT stable, it raises the protein in milk drinks, yoghurts and desserts without gelling or settling in the pack. It has a clean, milky taste and less lactose than milk powder.",
+    ],
+    specify: [
+      "Your product: UHT protein milk, yoghurt, dessert, cheese or nutrition powder",
+      "Target protein per serving, so we can suggest how much MPC 85 to add",
+      "Process: UHT, retort or pasteurised",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Protein on dry matter (listed as 85%)",
+      "Moisture (listed as 6% max)",
+      "Fat, lactose and ash",
+      "Solubility and heat stability",
+      "Microbiology",
+    ],
+    storage: "Store cool and dry in closed bags, away from odours.",
+    faqs: [
+      {
+        q: "What is milk protein concentrate 85?",
+        a: "MPC 85 is a milk powder concentrated by filtration to about 85% protein on dry matter, with casein and whey in roughly the same 80:20 ratio as milk. It is used to raise protein in drinks, yoghurts, cheese and nutrition products.",
+      },
+      {
+        q: "What is the difference between MPC 85 and whey protein concentrate?",
+        a: "MPC 85 contains both casein and whey, as in milk, so it gives body and a milky taste. WPC contains only whey proteins. Choose MPC for UHT drinks, yoghurts and cheese, and WPC for sports nutrition and bakery.",
+      },
+    ],
+    links: [
+      p("dairy-ingredients--milk-protein-isolate-mpi", "Milk protein isolate (MPI)"),
+      p("dairy-ingredients--whey-protein-concentrate-wpcf-80", "WPCF 80"),
+      { to: "/applications/protein-fortification-of-drinks", label: "Protein fortification of drinks" },
+      { to: "/ingredients/casein-and-caseinates", label: "Casein and caseinates" },
+      { to: "/industries/dairy", label: "Dairy industry" },
+      { to: "/industries/nutrition", label: "Nutrition industry" },
+    ],
+  },
+
+  "dairy-ingredients--whey-protein-concentrate-wpcf-80": {
+    about: [
+      "WPCF 80 is a whey protein concentrate with about 80% protein (WPC 80) from the USA, packed in 20 kg bags. We supply it to nutrition, beverage, bakery and dairy manufacturers across India.",
+      "We list several WPC 80 grades, so you can pick the one that fits your process: WPCF 80, WPC 80 regular and instant, Lactobake 80 for bakery and Lactomin 80-S HG for high gelling. For higher protein and less lactose and fat, there is WPI 90.",
+    ],
+    specify: [
+      "Your application: protein powder, drink, bar, bakery or dairy",
+      "Regular or instant (agglomerated) if you mix it into liquids",
+      "Monthly volume and delivery city",
+      "Documents your quality team needs (COA, TDS, import documents)",
+    ],
+    check: [
+      "Protein (dry basis and as is)",
+      "Moisture, fat, lactose and ash",
+      "Solubility and bulk density",
+      "Microbiology: total plate count, coliforms, yeast and mould, Salmonella absent",
+    ],
+    storage: "Store cool and dry in closed bags, away from odours; keep opened bags tightly closed.",
+    faqs: [
+      {
+        q: "Who is a WPC 80 supplier in India?",
+        a: "Manvanta Essentials is a WPC 80 supplier based in Delhi. We supply WPCF 80 and other WPC 80 grades across India, with a written quotation, usually within 24 hours.",
+      },
+      {
+        q: "Which WPC 80 grade should I choose?",
+        a: "Instant WPC 80 for shakes and drinks, regular WPC 80 or WPCF 80 for general use, Lactobake 80 for bakery and Lactomin 80-S HG where you need a firm gel. Tell us the product and we suggest a grade.",
+      },
+    ],
+    links: [
+      { to: "/ingredients/whey-protein", label: "Whey protein supplier page" },
+      { to: "/guides/wpc-80-vs-wpi-90", label: "WPC 80 vs WPI 90" },
+      { to: "/guides/wpc-35-vs-wpc-80", label: "WPC 35 vs WPC 80" },
+      p("dairy-ingredients--whey-protein-concentrate-wpc-80-regular-instant", "WPC 80 regular and instant"),
+      p("dairy-ingredients--lactobake-80-wpc-80", "Lactobake 80"),
+      p("dairy-ingredients--whey-protein-isolate-90-wpi-90-instant", "WPI 90 instant"),
+    ],
+  },
+
+  "flavours--indian-ethnic-flavours": {
+    about: [
+      "Our Indian ethnic flavours come from Switzerland and cover the profiles Indian food manufacturers use most: kesar, elaichi, rose, paan, mango, masala and more, in liquid and powder forms.",
+      "They are developed for Indian recipes and processes, including mithai, lassi and flavoured milk, beverages, namkeen and bakery, and keep the taste the same from batch to batch.",
+    ],
+    specify: [
+      "The flavour profiles you need (for example kesar, elaichi, rose, paan, mango or masala)",
+      "Liquid or powder",
+      "Your product and process, including any heating or baking step",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Recommended dosage (on the TDS)",
+      "Solubility (water or oil) and carrier",
+      "Flavouring class for your label: natural, nature-identical or artificial",
+    ],
+    storage: "Keep tightly closed in a cool, dark place; flavours lose strength with heat, light and air.",
+    faqs: [
+      {
+        q: "What are ethnic flavours?",
+        a: "Flavours that recreate a region's traditional tastes. Our Indian ethnic flavours include kesar, elaichi, rose, paan, mango and masala, for sweets, dairy drinks, beverages, namkeen and bakery.",
+      },
+      {
+        q: "Do you have kesar and elaichi flavour for sweets and milk drinks?",
+        a: "Yes. Kesar and elaichi are part of the range, in liquid and powder forms. Tell us the product and we send the matching grades for trial.",
+      },
+    ],
+    links: [
+      { to: "/industries/indian-sweets", label: "Indian sweets industry" },
+      { to: "/applications/sugar-reduction-in-mithai", label: "Sugar reduction in mithai" },
+      p("flavours--thermarome-heat-stable-encapsulated", "Thermarome heat-stable flavours"),
+      p("flavours--vanillin-ethyl-vanillin", "Vanillin and ethyl vanillin"),
+      { to: "/products/flavours", label: "All flavours" },
+    ],
+  },
+
+  "food-additives--colours-annatto-colour": {
+    about: [
+      "Annatto (INS 160b) is a natural colour from the seeds of the achiote tree. It gives yellow to orange shades and is a long-standing colour for cheese and butter, as well as bakery and snacks.",
+      "Annatto comes in two main types: oil-soluble bixin, used in fats, butter and snack oils, and water-soluble norbixin, used in cheese, dairy and water-based foods. The shade, strength and type depend on the grade, so check the TDS.",
+    ],
+    specify: [
+      "Your product: cheese, butter, margarine, bakery, snacks or beverages",
+      "Oil-soluble (bixin) or water-soluble (norbixin)",
+      "The shade you want, or a sample of your current colour",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Colour strength (bixin or norbixin content)",
+      "Solubility type",
+      "Recommended dosage, with FSSAI limits for your food category",
+      "Heavy metals",
+    ],
+    storage: "Keep closed in a cool, dark place; light and heat fade natural colours.",
+    faqs: [
+      {
+        q: "What is annatto colouring used for?",
+        a: "It gives a natural yellow to orange colour to cheese, butter, margarine, bakery products, snacks and some drinks.",
+      },
+      {
+        q: "Is annatto colour natural?",
+        a: "Yes. It comes from the seeds of the achiote (annatto) tree and carries the number INS 160b. Check the FSSAI limits for your food category before setting the dosage.",
+      },
+    ],
+    links: [
+      { to: "/industries/dairy", label: "Dairy industry" },
+      { to: "/industries/snacks-namkeen", label: "Snacks and namkeen industry" },
+      { to: "/guides/fssai-food-additive-rules", label: "FSSAI food additive rules" },
+      { to: "/products/food-additives", label: "All food additives" },
+    ],
+  },
+
+  "gums--pectin-high-methoxyl-105-fruit-jelly": {
+    about: [
+      "HM 105 is a high methoxyl pectin (INS 440) from China with a rapid set. It sets quickly at high sugar into a firm, clear gel, for fruit jelly candy, pâte de fruit and jelly spreads.",
+      "High methoxyl pectin needs high sugar and an acidic pH to set, which is why it suits jellies and jams. For low-sugar products or cake glazes, a low methoxyl pectin, which sets with calcium, is the better fit. Exact sugar and pH ranges are on the TDS.",
+    ],
+    specify: [
+      "Your product: jelly candy, pâte de fruit or jelly spread",
+      "Sugar solids and pH of your recipe",
+      "Depositing temperature and the setting speed you need",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Degree of esterification",
+      "Setting speed (rapid set)",
+      "Gel strength (grade)",
+      "Moisture and particle size",
+    ],
+    storage: "Store dry and closed; pectin absorbs moisture and then lumps when it is added to the mix.",
+    faqs: [
+      {
+        q: "What is high methoxyl pectin?",
+        a: "Pectin with a degree of esterification above 50%. It sets with high sugar and acid, and is used for jams, jellies and jelly candy. Rapid-set grades such as HM 105 set at higher temperatures and faster.",
+      },
+      {
+        q: "Which high methoxyl pectin is best for jelly candy?",
+        a: "A rapid-set grade such as HM 105, which gives a firm, clear gel that holds its shape. For jams, HM 103 is listed. For buffered jellies, HM 151B.",
+      },
+    ],
+    links: [
+      { to: "/guides/high-vs-low-methoxyl-pectin", label: "High vs low methoxyl pectin" },
+      { to: "/ingredients/pectin", label: "Pectin supplier page" },
+      p("gums--pectin-high-methoxyl-103-jams", "HM 103 for jams"),
+      p("gums--pectin-high-methoxyl-151b-buffered-jelly", "HM 151B buffered"),
+      { to: "/industries/confectionery", label: "Confectionery industry" },
+      { to: "/industries/fruit-processing", label: "Fruit processing industry" },
+    ],
+  },
+
+  "emulsifiers--sorbitan-monostearate-sms": {
+    about: [
+      "Sorbitan monostearate (SMS, INS 491) is an emulsifier for aeration and fat crystal control. It is used in whipped toppings and non-dairy creams, compound coatings, where it helps prevent fat bloom, and cakes.",
+      "It is often combined with polysorbates or other emulsifiers to balance the emulsion. Tell us your system and we suggest a grade to trial.",
+    ],
+    specify: [
+      "Your product: whipped topping, non-dairy cream, compound coating, cake or another use",
+      "The emulsifier system you use now, if any",
+      "Form needed (flakes, beads or powder)",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Acid value and saponification value",
+      "Hydroxyl value",
+      "Moisture",
+      "Heavy metals",
+    ],
+    storage: "Store cool and dry in closed packs.",
+    faqs: [
+      {
+        q: "Who is a sorbitan monostearate supplier in India?",
+        a: "Manvanta Essentials is a Delhi-based sorbitan monostearate (SMS) supplier for food manufacturers across India. Send your grade and application for a written quotation.",
+      },
+      {
+        q: "What is sorbitan monostearate used for?",
+        a: "Mainly in whipped toppings and non-dairy creams for aeration, in compound coatings to control fat crystals and bloom, and in cakes.",
+      },
+    ],
+    links: [
+      p("emulsifiers--myverol-p-06-pgms-propylene-glycol-monostearate", "Myverol P-06 (PGMS)"),
+      p("emulsifiers--gms-40-flakes-powder", "GMS 40"),
+      { to: "/applications/compound-chocolate-and-coatings", label: "Compound chocolate and coatings" },
+      { to: "/products/emulsifiers", label: "All emulsifiers" },
+    ],
+  },
+
+  "emulsifiers--myverol-18-04-dmg-distilled-monoglycerides": {
+    about: [
+      "Myverol 18-04 is a distilled monoglyceride (DMG, INS 471) from Malaysia, packed in 25 kg bags. Distilled monoglycerides are a concentrated form of mono- and diglycerides, typically about 90% monoglyceride, so a smaller dose than GMS gives the effect.",
+      "They bind with starch to keep bread and cakes soft for longer, and stabilise emulsions and aeration in ice cream, dairy desserts, spreads and margarine.",
+    ],
+    specify: [
+      "Your product: bread, cake, ice cream, spread or confectionery",
+      "If you are moving from GMS, your current dosage",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Monoglyceride content",
+      "Free glycerol and acid value",
+      "Iodine value and melting range",
+      "Heavy metals",
+    ],
+    storage: "Store cool and dry in closed bags.",
+    faqs: [
+      {
+        q: "What is the difference between Myverol 18-04 and GMS 40?",
+        a: "Both are INS 471. Myverol 18-04 is distilled, so it has a much higher monoglyceride content than GMS 40 and works at a lower dose, especially for anti-staling in bread and cakes.",
+      },
+    ],
+    links: [
+      { to: "/guides/gms-vs-dmg-emulsifier", label: "GMS vs DMG emulsifier" },
+      p("emulsifiers--gms-40-flakes-powder", "GMS 40"),
+      { to: "/applications/bread-improvers", label: "Bread improvers" },
+      { to: "/guides/ice-cream-stabilisers-and-emulsifiers", label: "Ice cream stabilisers and emulsifiers" },
+    ],
+  },
+
+  "sweeteners--syrups-liquid-glucose": {
+    about: [
+      "We supply liquid glucose made in India, in 300 kg drums, for confectionery, Indian sweets, bakery, jams and ice cream. Liquid glucose is a starch-derived syrup that controls sugar crystallisation, adds body and shine, and keeps products soft.",
+      "Grades differ in DE (dextrose equivalent) and solids. The DE, solids and viscosity of each lot are on the TDS and COA.",
+    ],
+    specify: [
+      "Your product: hard-boiled candy, toffee, mithai, jam, ice cream or bakery",
+      "DE and solids you need, or your current grade",
+      "Monthly volume in drums and delivery city",
+    ],
+    check: ["DE (dextrose equivalent)", "Total solids or Brix", "Viscosity", "Colour", "Sulphur dioxide", "pH"],
+    storage: "Keep drums closed, upright and away from heat; liquid glucose thickens when cold and can darken if stored hot.",
+    faqs: [
+      {
+        q: "Who supplies liquid glucose in 300 kg drums?",
+        a: "Manvanta Essentials supplies Indian liquid glucose in 300 kg drums to manufacturers across India. Freight and delivery time are confirmed with each quotation.",
+      },
+    ],
+    links: [
+      { to: "/ingredients/maltodextrin-and-dextrose", label: "Maltodextrin and dextrose" },
+      p("sweeteners--syrups-invert-sugar-syrup", "Invert sugar syrup"),
+      { to: "/industries/confectionery", label: "Confectionery industry" },
+      { to: "/industries/indian-sweets", label: "Indian sweets industry" },
+    ],
+  },
 };
 
 export const getProductNote = (id: string): ProductNote | undefined => PRODUCT_NOTES[id];

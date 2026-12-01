@@ -9,6 +9,7 @@ import { api, errorText } from "../api";
 import { useAdmin, useGuardedNavigate } from "../context";
 import { STATUSES, STATUS_LABEL, type Enquiry, type Status } from "../types";
 import { Empty, Loading, PageHeader, Panel, StatusBadge, timeAgo } from "../ui";
+import MonitorPanel from "./MonitorPanel";
 
 interface ClarityRow {
   label: string;
@@ -142,6 +143,8 @@ export default function Dashboard() {
             <Stat label="Products" value={d.products} sub={`${d.published} published · ${d.products - d.published} hidden`} onClick={() => void go("/admin/products")} />
             <Stat label="Categories" value={d.categories} sub={`${d.enquiries} enquiries in total`} onClick={() => void go("/admin/categories")} />
           </div>
+
+          {Date.now() < Date.parse("2026-12-16T00:00:00+05:30") && <MonitorPanel canEdit={canEdit} />}
 
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
             <Panel

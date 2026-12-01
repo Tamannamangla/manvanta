@@ -12,6 +12,7 @@
 import { createRemoteJWKSet, decodeJwt, jwtVerify } from "jose";
 import type { CmsDb, EnquiryInput } from "./cms";
 import { indexNowLastmod, indexNowStatus, runIndexNow, verifyCronSignature } from "./indexnow";
+import { WINDOW, bearerMatches, readMonitor, runMonitorCheck, saveAgentReport, saveManual } from "./monitor";
 
 export { CmsDb } from "./cms";
 
@@ -32,6 +33,8 @@ interface Env {
   CLARITY_API_TOKEN?: string;
   /** Set by Rork for the project's Workers: verifies scheduled (cron) calls. */
   CRON_SECRET?: string;
+  /** Project secret: lets the Rork agent post its daily monitoring report to /monitor/report. */
+  MONITOR_TOKEN?: string;
 }
 
 // The project's id (EXPO_PUBLIC_PROJECT_ID): the audience of its sign-in tokens.
@@ -541,6 +544,21 @@ async function handleAdmin(request: Request, env: Env, url: URL, cors: Record<st
     return json(result);
   }
 
+  // 7-day monitoring of the deferred Clarity loading: read, enter the dashboard numbers, run now.
+  if (path === "/admin/monitor" && method === "GET") {
+    const since = Date.parse("2026-11-23T18:30:00Z"); // 24 November, 00:00 India time
+    return json({ window: WINDOW, ...(await readMonitor(env.CACHE)), enquiries: await db.enquiryDays(since) });
+  }
+  if (path === "/admin/monitor" && method === "PUT") {
+    if (!canWrite) return json({ error: "You don't have permission to do this." }, 403);
+    const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+    return json(await saveManual(env.CACHE, body, who.email));
+  }
+  if (path === "/admin/monitor/run" && method === "POST") {
+    if (!canWrite) return json({ error: "You don't have permission to do this." }, 403);
+    return json(await runMonitorCheck(env.CACHE, env.CLARITY_API_TOKEN, "manual"));
+  }
+
   // Automatic IndexNow (Bing / Copilot): status, and the owner's "send every page now".
   if (path === "/admin/indexnow" && method === "GET") return json(await indexNowStatus(env.CACHE));
   if (path === "/admin/indexnow/submit-all" && method === "POST") {
@@ -683,6 +701,29 @@ export default {
       const run = await runIndexNow(env.CACHE, "cron");
       return Response.json({ ok: !run.error, run });
     }
+    // Scheduled by Rork (rork.json crons): the daily Clarity monitoring check, 2–8 December.
+    if (url.pathname === "/cron/monitor" && request.method === "POST") {
+      const raw = await request.text();
+      if (!(await verifyCronSignature(env.CRON_SECRET, raw, request.headers.get("X-Rork-Cron-Signature"))))
+        return Response.json({ error: "unauthorised" }, { status: 401 });
+      return Response.json({ ok: true, check: await runMonitorCheck(env.CACHE, env.CLARITY_API_TOKEN, "cron") });
+    }
+    // The Rork agent's daily report (and its read of the panel), with the MONITOR_TOKEN secret.
+    if (url.pathname === "/monitor/report") {
+      if (!bearerMatches(env.MONITOR_TOKEN, request.headers.get("Authorization")))
+        return Response.json({ error: "unauthorised" }, { status: 401 });
+      if (request.method === "GET") {
+        const since = Date.parse("2026-11-23T18:30:00Z");
+        return Response.json({ window: WINDOW, ...(await readMonitor(env.CACHE)), enquiries: await env.CMS.getByName("main").enquiryDays(since) });
+      }
+      if (request.method === "POST") {
+        const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+        if (body.runCheck === true) await runMonitorCheck(env.CACHE, env.CLARITY_API_TOKEN, "manual");
+        return Response.json({ ok: true, day: await saveAgentReport(env.CACHE, body) });
+      }
+      return Response.json({ error: "method_not_allowed" }, { status: 405 });
+    }
+
     // Public, read-only: the IndexNow run log (public page addresses only, no keys or secrets),
     // and each page's last-changed day for the sitemap's <lastmod>.
     if (url.pathname === "/indexnow/status" && request.method === "GET")

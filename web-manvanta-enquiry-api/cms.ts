@@ -1212,6 +1212,16 @@ export class CmsDb extends DurableObject<Env> {
     return this.enquiryList({ ...q, all: "1" }).rows;
   }
 
+  /** Enquiries per India-time calendar day since `since` (ms), for the monitoring panel. */
+  enquiryDays(since: number): Record<string, number> {
+    const out: Record<string, number> = {};
+    for (const r of this.all<{ created_at: number }>("SELECT created_at FROM enquiries WHERE created_at >= ?", since)) {
+      const d = new Date(r.created_at + 5.5 * 3600_000).toISOString().slice(0, 10);
+      out[d] = (out[d] ?? 0) + 1;
+    }
+    return out;
+  }
+
   private dashboard() {
     const now = Date.now();
     const count = (q: string, ...a: unknown[]) => this.first<{ n: number }>(q, ...a)?.n ?? 0;

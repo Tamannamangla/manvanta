@@ -14,10 +14,23 @@ type Run = {
   added: string[];
   removed: string[];
   changed: string[];
+  retried?: string[];
   status: number | null;
   error?: string;
 };
-type Status = { key: string; keyLocation: string; schedule: string; knownUrls: number; fingerprinted: number; lastRun: Run | null; lastSubmission: Run | null; runs: Run[] };
+type Totals = { since: string; runs: number; runsWithSubmission: number; urlsSubmitted: number; failedSubmissions: number };
+type Status = {
+  key: string;
+  keyLocation: string;
+  schedule: string;
+  knownUrls: number;
+  fingerprinted: number;
+  retryQueue?: Record<string, { since: string; attempts: number; lastError: string }>;
+  totals?: Totals | null;
+  lastRun: Run | null;
+  lastSubmission: Run | null;
+  runs: Run[];
+};
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const path = (u: string) => u.replace("https://manvantaessentials.com", "") || "/";
@@ -55,6 +68,7 @@ export default function IndexNowPanel({ isOwner }: { isOwner: boolean }) {
 
   const healthy = !!s?.lastRun && !s.lastRun.error && Date.now() - new Date(s.lastRun.at).getTime() < 60 * 60 * 1000;
   const sent = (s?.runs ?? []).filter((r) => r.status !== null);
+  const queued = Object.keys(s?.retryQueue ?? {}).length;
 
   return (
     <Panel
@@ -81,6 +95,16 @@ export default function IndexNowPanel({ isOwner }: { isOwner: boolean }) {
               <dd className="font-medium text-[#384959]">{s.lastRun ? `${when(s.lastRun.at)} IST${s.lastRun.error ? ` · ${s.lastRun.error}` : ""}` : "Not yet"}</dd>
             </div>
             <div>
+              <dt className="text-xs text-[#7d8fa0]">Runs and submissions</dt>
+              <dd className="font-medium text-[#384959] tabular-nums">
+                {s.totals ? `${s.totals.runs} runs · ${s.totals.urlsSubmitted} pages sent · ${s.totals.failedSubmissions} failed` : "Counting from the next run"}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-[#7d8fa0]">Waiting to be retried</dt>
+              <dd className={`font-medium tabular-nums ${queued ? "text-[#9a5a2a]" : "text-[#384959]"}`}>{queued ? `${queued} page${queued === 1 ? "" : "s"} (sent again every 15 minutes)` : "None"}</dd>
+            </div>
+            <div>
               <dt className="text-xs text-[#7d8fa0]">IndexNow key file</dt>
               <dd className="truncate">
                 <a href={s.keyLocation} target="_blank" rel="noreferrer" className="font-mono text-xs text-[#384959] underline underline-offset-2">
@@ -97,7 +121,7 @@ export default function IndexNowPanel({ isOwner }: { isOwner: boolean }) {
             ) : (
               <ul className="divide-y divide-[#e8eff6]">
                 {sent.slice(0, 8).map((r) => {
-                  const urls = [...r.added.map((u) => `New ${path(u)}`), ...r.changed.map((u) => (u.startsWith("(") ? "Every page" : `Updated ${path(u)}`)), ...r.removed.map((u) => `Removed ${path(u)}`)];
+                  const urls = [...r.added.map((u) => `New ${path(u)}`), ...r.changed.map((u) => (u.startsWith("(") ? "Every page" : `Updated ${path(u)}`)), ...r.removed.map((u) => `Removed ${path(u)}`), ...(r.retried ?? []).map((u) => `Retried ${path(u)}`)];
                   return (
                     <li key={r.at} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
                       <span className="w-28 shrink-0 text-xs text-[#7d8fa0]">{when(r.at)}</span>

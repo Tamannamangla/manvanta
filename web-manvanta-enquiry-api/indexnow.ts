@@ -10,19 +10,44 @@
  *     a code publish that changed a page). Every page is re-checked about every 3½ hours.
  * The first run only records what exists (the whole site was submitted when Phase 3 went live).
  *
- * State lives in KV: the known URL list, each page's fingerprint, a cursor and the last 30 runs.
+ * Unchanged pages are never re-sent: a page is submitted only when it is new, removed, or its
+ * fingerprint differs from the one already stored.
+ * Failed submissions are retried: when IndexNow does not accept a batch (an HTTP error, a timeout,
+ * a network failure), every URL in it goes into a retry queue that each following run sends again,
+ * together with anything new, until IndexNow accepts it.
+ *
+ * State lives in KV: the known URL list, each page's fingerprint and last-changed date, a cursor,
+ * the retry queue, running totals and the last 300 runs (about three days).
  */
 
 const HOST = "manvantaessentials.com";
 const SITE = `https://${HOST}`;
 export const INDEXNOW_KEY = "022b8f9a741ed5d0f2e41c15b8f6abd0";
 const PAGES_PER_RUN = 30;
-const LOG_SIZE = 30;
+const LOG_SIZE = 300;
+/** The day every page present before change tracking began was last sent in full (Phase 3). */
+const BASELINE_DAY = "2026-11-30";
 
 const K_KNOWN = "indexnow:known";
 const K_HASHES = "indexnow:hashes";
 const K_CURSOR = "indexnow:cursor";
 const K_LOG = "indexnow:log";
+const K_PENDING = "indexnow:pending";
+const K_LASTMOD = "indexnow:lastmod";
+const K_TOTALS = "indexnow:totals";
+
+export interface PendingUrl {
+  since: string;
+  attempts: number;
+  lastError: string;
+}
+export interface IndexNowTotals {
+  since: string;
+  runs: number;
+  runsWithSubmission: number;
+  urlsSubmitted: number;
+  failedSubmissions: number;
+}
 
 export interface IndexNowRun {
   at: string;
@@ -32,7 +57,11 @@ export interface IndexNowRun {
   added: string[];
   removed: string[];
   changed: string[];
-  /** HTTP status from api.indexnow.org, or null when nothing needed submitting. */
+  /** URLs from earlier failed submissions, sent again in this run. */
+  retried?: string[];
+  /** How many URLs this run sent to IndexNow. */
+  submitted?: number;
+  /** HTTP status from api.indexnow.org (0 for a network failure), or null when nothing needed submitting. */
   status: number | null;
   error?: string;
 }
@@ -43,10 +72,14 @@ export interface IndexNowStatus {
   schedule: string;
   knownUrls: number;
   fingerprinted: number;
+  retryQueue: Record<string, PendingUrl>;
+  totals: IndexNowTotals | null;
   lastRun: IndexNowRun | null;
   lastSubmission: IndexNowRun | null;
   runs: IndexNowRun[];
 }
+
+export type Submitter = (urls: string[]) => Promise<number>;
 
 /** Rork signs each cron fire with HMAC-SHA256 of the raw body, keyed with CRON_SECRET. */
 export async function verifyCronSignature(secret: string | undefined, body: string, header: string | null): Promise<boolean> {
@@ -103,28 +136,42 @@ async function fingerprint(url: string): Promise<string | null> {
   }
 }
 
-export async function submitToIndexNow(urls: string[]): Promise<number> {
+export const submitToIndexNow: Submitter = async (urls) => {
   const res = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
     headers: { "Content-Type": "application/json; charset=utf-8" },
     body: JSON.stringify({ host: HOST, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: urls.slice(0, 10000) }),
+    signal: AbortSignal.timeout(20_000),
   });
   return res.status;
-}
+};
 
 async function logRun(kv: KVNamespace, run: IndexNowRun) {
   const log = (await kv.get<IndexNowRun[]>(K_LOG, "json")) ?? [];
   await kv.put(K_LOG, JSON.stringify([run, ...log].slice(0, LOG_SIZE)));
 }
 
-/** One pass. `all` (owner's "Send every page now") submits the whole sitemap. */
-export async function runIndexNow(kv: KVNamespace, trigger: "cron" | "manual", all = false): Promise<IndexNowRun> {
-  const run: IndexNowRun = { at: new Date().toISOString(), trigger, sitemapUrls: 0, checked: 0, added: [], removed: [], changed: [], status: null };
+/**
+ * One pass. `all` (owner's "Send every page now") submits the whole sitemap.
+ * `submit` is injectable so the retry and no-repeat behaviour can be tested without IndexNow.
+ */
+export async function runIndexNow(kv: KVNamespace, trigger: "cron" | "manual", all = false, submit: Submitter = submitToIndexNow): Promise<IndexNowRun> {
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
+  const run: IndexNowRun = { at: now.toISOString(), trigger, sitemapUrls: 0, checked: 0, added: [], removed: [], changed: [], retried: [], submitted: 0, status: null };
   try {
     const urls = await sitemapUrls();
     run.sitemapUrls = urls.length;
-    const known = await kv.get<string[]>(K_KNOWN, "json");
-    const hashes = (await kv.get<Record<string, string>>(K_HASHES, "json")) ?? {};
+    const [known, storedHashes, storedLastmod, storedPending, cursorRaw] = await Promise.all([
+      kv.get<string[]>(K_KNOWN, "json"),
+      kv.get<Record<string, string>>(K_HASHES, "json"),
+      kv.get<Record<string, string>>(K_LASTMOD, "json"),
+      kv.get<Record<string, PendingUrl>>(K_PENDING, "json"),
+      kv.get(K_CURSOR),
+    ]);
+    const hashes = storedHashes ?? {};
+    const lastmod = storedLastmod ?? {};
+    const pending = storedPending ?? {};
     const current = new Set(urls);
 
     if (known) {
@@ -133,48 +180,92 @@ export async function runIndexNow(kv: KVNamespace, trigger: "cron" | "manual", a
       run.removed = known.filter((u) => !current.has(u));
     }
     for (const u of Object.keys(hashes)) if (!current.has(u)) delete hashes[u];
+    for (const u of Object.keys(lastmod)) if (!current.has(u)) delete lastmod[u];
+    for (const u of run.added) lastmod[u] = today;
+    // Pages already live when change tracking began: the day the whole site was last sent.
+    for (const u of urls) lastmod[u] ??= BASELINE_DAY;
 
     // Fingerprint the next slice of pages (new pages are recorded when the cursor reaches them).
-    let cursor = Number(await kv.get(K_CURSOR)) || 0;
+    let cursor = Number(cursorRaw) || 0;
     if (cursor >= urls.length) cursor = 0;
     const slice = urls.slice(cursor, cursor + PAGES_PER_RUN);
     const prints = await Promise.all(slice.map((u) => fingerprint(u)));
-    const pending: Record<string, string> = {};
     slice.forEach((u, i) => {
       const fp = prints[i];
       if (!fp) return;
       run.checked++;
       if (hashes[u] && hashes[u] !== fp && !run.added.includes(u)) {
         run.changed.push(u);
-        pending[u] = fp;
-      } else hashes[u] = fp;
+        lastmod[u] = today;
+      }
+      hashes[u] = fp;
     });
     cursor = cursor + PAGES_PER_RUN >= urls.length ? 0 : cursor + PAGES_PER_RUN;
 
-    const submit = all ? urls : [...run.added, ...run.changed, ...run.removed];
-    if (submit.length) run.status = await submitToIndexNow(submit);
+    const fresh = [...run.added, ...run.changed, ...run.removed];
+    run.retried = Object.keys(pending).filter((u) => !fresh.includes(u));
+    const batch = all ? urls : [...fresh, ...run.retried];
+    if (batch.length) {
+      run.submitted = batch.length;
+      try {
+        run.status = await submit(batch);
+      } catch (err) {
+        run.status = 0;
+        run.error = `IndexNow could not be reached (${err instanceof Error ? err.message : String(err)})`;
+      }
+    }
     if (all) run.changed = ["(every page in the sitemap)"];
     const ok = run.status === null || run.status === 200 || run.status === 202;
-    if (!ok) run.error = `IndexNow answered HTTP ${run.status}; these URLs will be sent again next run.`;
+    if (ok) {
+      for (const u of batch) delete pending[u];
+    } else {
+      run.error ??= `IndexNow answered HTTP ${run.status}`;
+      run.error += `; ${batch.length} URL(s) queued and sent again next run.`;
+      for (const u of batch) {
+        const p = pending[u];
+        pending[u] = { since: p?.since ?? run.at, attempts: (p?.attempts ?? 0) + 1, lastError: String(run.status) };
+      }
+    }
 
-    // Only remember new and removed URLs once IndexNow accepted them, so a failure retries.
-    if (ok) await kv.put(K_KNOWN, JSON.stringify(urls));
-    // A changed page keeps its old fingerprint until IndexNow accepted it, so a failure retries.
-    if (ok) Object.assign(hashes, pending);
-    await kv.put(K_HASHES, JSON.stringify(hashes));
-    if (ok) await kv.put(K_CURSOR, String(cursor));
+    // Fingerprints always move forward: a failed batch is held in the retry queue instead, so the
+    // cursor keeps moving and unchanged pages are never submitted again.
+    await Promise.all([
+      kv.put(K_KNOWN, JSON.stringify(urls)),
+      kv.put(K_HASHES, JSON.stringify(hashes)),
+      kv.put(K_LASTMOD, JSON.stringify(lastmod)),
+      kv.put(K_PENDING, JSON.stringify(pending)),
+      kv.put(K_CURSOR, String(cursor)),
+    ]);
   } catch (err) {
     run.error = err instanceof Error ? err.message : String(err);
   }
   await logRun(kv, run);
+  const t = (await kv.get<IndexNowTotals>(K_TOTALS, "json")) ?? { since: run.at, runs: 0, runsWithSubmission: 0, urlsSubmitted: 0, failedSubmissions: 0 };
+  t.runs++;
+  if (run.status !== null) {
+    t.runsWithSubmission++;
+    if (run.status === 200 || run.status === 202) t.urlsSubmitted += run.submitted ?? 0;
+    else t.failedSubmissions++;
+  }
+  await kv.put(K_TOTALS, JSON.stringify(t));
+  console.log(
+    `indexnow_run trigger=${run.trigger} sitemap=${run.sitemapUrls} checked=${run.checked} added=${run.added.length} changed=${run.changed.length} removed=${run.removed.length} retried=${run.retried?.length ?? 0} submitted=${run.submitted ?? 0} status=${run.status ?? "none"}${run.error ? ` error=${JSON.stringify(run.error)}` : ""}`,
+  );
   return run;
 }
 
+/** Each page's last-changed day, for the sitemap's <lastmod>. */
+export async function indexNowLastmod(kv: KVNamespace): Promise<Record<string, string>> {
+  return (await kv.get<Record<string, string>>(K_LASTMOD, "json")) ?? {};
+}
+
 export async function indexNowStatus(kv: KVNamespace): Promise<IndexNowStatus> {
-  const [known, hashes, log] = await Promise.all([
+  const [known, hashes, log, pending, totals] = await Promise.all([
     kv.get<string[]>(K_KNOWN, "json"),
     kv.get<Record<string, string>>(K_HASHES, "json"),
     kv.get<IndexNowRun[]>(K_LOG, "json"),
+    kv.get<Record<string, PendingUrl>>(K_PENDING, "json"),
+    kv.get<IndexNowTotals>(K_TOTALS, "json"),
   ]);
   const runs = log ?? [];
   return {
@@ -183,6 +274,8 @@ export async function indexNowStatus(kv: KVNamespace): Promise<IndexNowStatus> {
     schedule: "Every 15 minutes",
     knownUrls: known?.length ?? 0,
     fingerprinted: Object.keys(hashes ?? {}).length,
+    retryQueue: pending ?? {},
+    totals: totals ?? null,
     lastRun: runs[0] ?? null,
     lastSubmission: runs.find((r) => r.status !== null) ?? null,
     runs,

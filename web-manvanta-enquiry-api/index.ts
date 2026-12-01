@@ -11,7 +11,7 @@
  */
 import { createRemoteJWKSet, decodeJwt, jwtVerify } from "jose";
 import type { CmsDb, EnquiryInput } from "./cms";
-import { indexNowStatus, runIndexNow, verifyCronSignature } from "./indexnow";
+import { indexNowLastmod, indexNowStatus, runIndexNow, verifyCronSignature } from "./indexnow";
 
 export { CmsDb } from "./cms";
 
@@ -683,6 +683,12 @@ export default {
       const run = await runIndexNow(env.CACHE, "cron");
       return Response.json({ ok: !run.error, run });
     }
+    // Public, read-only: the IndexNow run log (public page addresses only, no keys or secrets),
+    // and each page's last-changed day for the sitemap's <lastmod>.
+    if (url.pathname === "/indexnow/status" && request.method === "GET")
+      return Response.json(await indexNowStatus(env.CACHE), { headers: { ...publicHeaders, "Cache-Control": "no-store" } });
+    if (url.pathname === "/indexnow/lastmod" && request.method === "GET")
+      return Response.json(await indexNowLastmod(env.CACHE), { headers: { ...publicHeaders, "Cache-Control": "public, max-age=900" } });
 
     if (url.pathname === "/enquiry") {
       if (request.method !== "POST") return Response.json({ error: "method_not_allowed" }, { status: 405, headers: cors });

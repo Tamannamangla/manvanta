@@ -6,6 +6,7 @@
 import { CONTACT, getItem, itemLabel } from "@/data/products";
 import { BACKEND_URL } from "@/lib/backend";
 import { visitSource } from "@/lib/source";
+import { track } from "@/lib/track";
 
 export interface WaLine {
   slug: string;
@@ -66,8 +67,7 @@ function logWhatsApp(lines: WaLine[], note: string, phone: string) {
       body: JSON.stringify(body),
       keepalive: true,
     }).catch(() => undefined);
-    const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
-    gtag?.("event", "generate_lead", { form: "WhatsApp", page_path: location.pathname });
+    track("generate_lead", { form: "WhatsApp", lead_type: "whatsapp", items: lines.length });
   } catch {
     // Logging is best effort; WhatsApp still opens.
   }
@@ -82,4 +82,8 @@ export const onOpenWhatsAppPicker = (fn: Listener) => {
     listeners.delete(fn);
   };
 };
-export const openWhatsAppPicker = (preselect: string[] = []) => listeners.forEach((fn) => fn(preselect));
+export const openWhatsAppPicker = (preselect: string[] = []) => {
+  // Intent, not a lead: the lead is the WhatsApp message they then send (generate_lead).
+  track("whatsapp_click", { preselected: preselect.length });
+  listeners.forEach((fn) => fn(preselect));
+};

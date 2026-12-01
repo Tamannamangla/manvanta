@@ -44,8 +44,14 @@ export async function sendQuote(
 ) {
   await deliverQuote(fields, lines, opts);
   // Google Analytics 4 conversion (only when the tag is installed: public pages).
+  // lead_type groups them in reports: quotation, quote_list, document_request, technical_documents, ...
+  const form = fields.subject || "Quote request";
   const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
-  gtag?.("event", "generate_lead", { form: fields.subject || "Quote request", page_path: location.pathname });
+  gtag?.("event", "generate_lead", {
+    form,
+    lead_type: form.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40),
+    page_path: location.pathname,
+  });
 }
 
 async function deliverQuote(

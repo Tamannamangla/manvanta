@@ -44,6 +44,7 @@ import { Reveal } from "@/components/motion";
 import { MiniCard } from "@/components/ProductMiniCard";
 import { cn } from "@/lib/utils";
 import { useSeo } from "@/lib/seo";
+import { track } from "@/lib/track";
 import { itemMeta } from "@/data/pageMeta";
 import NotFound from "./NotFound";
 
@@ -60,12 +61,17 @@ export default function ProductPage() {
   const prev = idx > 0 ? siblings[idx - 1] : undefined;
   const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
 
-  useSeo(item ? itemMeta(item) : null);
+  useSeo(item ? itemMeta(item, getProductDetail(item, item.category)) : null);
 
   useEffect(() => {
     if (!item) return;
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [item]);
+
+  // GA4 product view, so enquiries can be compared with how often each product is seen.
+  useEffect(() => {
+    if (item) track("view_item", { items: [{ item_id: item.id, item_name: itemLabel(item), item_category: item.category.name }] });
+  }, [item?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ← / → step through the family
   useEffect(() => {

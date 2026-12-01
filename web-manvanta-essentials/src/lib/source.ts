@@ -2,6 +2,8 @@
  * Remembers how a visitor first arrived in this visit (landing page, referring site, campaign tags),
  * so each enquiry shows its source in the admin panel. Stored in this browser tab only.
  */
+import { PAID_CLICK_IDS } from "./channel";
+
 const KEY = "mv-source";
 
 export interface VisitSource {
@@ -15,9 +17,10 @@ export function rememberSource() {
     if (sessionStorage.getItem(KEY)) return;
     const q = new URLSearchParams(location.search);
     const utm: Record<string, string> = {};
-    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"]) {
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", ...PAID_CLICK_IDS]) {
       const v = q.get(k);
-      if (v) utm[k] = v.slice(0, 120);
+      // Ad-click ids only need to show they were there; the campaign tags are kept readable.
+      if (v) utm[k] = k.startsWith("utm_") ? v.slice(0, 120) : v.slice(0, 24);
     }
     const ref = document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : "";
     const src: VisitSource = { landing: location.pathname + location.search, referrer: ref.slice(0, 300), utm };

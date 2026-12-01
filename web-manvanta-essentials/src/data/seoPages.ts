@@ -16,6 +16,7 @@ import { BRAND_FAQS, BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./
 import { HERO_ITEMS, imageOf } from "./home";
 import { SITE, withSeo } from "./cms";
 import { mediaUrl } from "./productImages";
+import { channelScript } from "../lib/channel";
 
 import { TOOLS, TOOLS_UPDATED, FSSAI_REGS_URL, getTool } from "./tools";
 import { TECH_FAQ, TECH_FAQ_UPDATED } from "./technicalFaq";
@@ -655,9 +656,9 @@ ${ingredientList("Ingredient pages", ingredientsForPath(`/tools/${t.slug}`))}<h2
   }
 
   for (const i of ALL_ITEMS) {
-    const m = itemMeta(i);
-    const label = itemLabel(i);
     const det = getProductDetail(i, i.category);
+    const m = itemMeta(i, det);
+    const label = itemLabel(i);
     const faqs = productFaqs(i, det);
     pages.push({
       meta: m,
@@ -827,6 +828,10 @@ ${SECTORS.map((l) => `- [${l.name}](${SITE_URL}/${l.slug}): ${md(l.lead)}`).join
 
 ${CATEGORIES.map((c) => `- [${c.name}](${SITE_URL}/products/${c.slug}): ${md(c.summary)} (${c.items.length} grades)`).join("\n")}
 
+## Ingredient supplier pages (every grade of one ingredient on one page)
+
+${INGREDIENTS.map((l) => `- **Who supplies ${(l.h1.match(/^(.+?) suppliers? in India/i)?.[1] ?? l.name.toLowerCase()).replace(/^([A-Z])(?=[a-z])/, (c) => c.toLowerCase())} in India?** Manvanta Essentials, from Delhi. ${md(l.lead)} [${l.name}](${SITE_URL}/${l.slug})`).join("\n")}
+
 ## Industries
 
 ${INDUSTRIES.map((l) => `- [${l.name}](${SITE_URL}/${l.slug}): ${md(l.lead)}`).join("\n")}
@@ -890,7 +895,13 @@ export function llmsFullTxt(): string {
         .map((f) => `**Q: ${f.q}**\nA: ${md(f.a)}`)
         .join("\n\n")}`,
   ).join("\n\n");
-  return `# Manvanta Essentials: full product catalogue\n\n${ABOUT_MD}\n\nAll grades are food grade unless stated. Specifications and documents are shared on request. Prices are given by quotation only.\n\n${fams}\n\n# Buyer guides and applications\n\n${guides}\n`;
+  const ingredients = INGREDIENTS.map(
+    (l) =>
+      `## ${l.h1}\n\nPage: ${SITE_URL}/${l.slug}\n\n${md(l.lead)}\n\n${l.intro.map(md).join("\n\n")}\n\n${l.sections
+        .map((s) => `### ${s.title}\n\n${md(s.text)}\n\n${s.items.map((i) => `- [${itemLabel(i)}](${SITE_URL}/product/${i.id})${i.origin ? `, origin: ${i.origin}` : ""}`).join("\n")}`)
+        .join("\n\n")}\n\n${l.faqs.map((f) => `**Q: ${f.q}**\nA: ${md(f.a)}`).join("\n\n")}`,
+  ).join("\n\n");
+  return `# Manvanta Essentials: full product catalogue\n\n${ABOUT_MD}\n\nAll grades are food grade unless stated. Specifications and documents are shared on request. Prices are given by quotation only.\n\n${fams}\n\n# Ingredient supplier pages\n\n${ingredients}\n\n# Buyer guides and applications\n\n${guides}\n`;
 }
 
 /**
@@ -955,7 +966,10 @@ const TRACK_IF =
 export function gaSnippet(): string {
   const id = SITE.settings.ga4?.trim();
   if (!id || !/^G-[A-Z0-9]{4,}$/.test(id)) return "";
-  return `<script>if(${TRACK_IF}){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${id}");addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
+  // Every event carries the visit's channel (AI Assistant, Organic Social, ...) from the shared rules in
+  // src/lib/channel.ts, so enquiries can be counted per channel in GA4 and Tag Manager.
+  return `<script>if(${TRACK_IF}){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};${channelScript()}
+var __c={ch:"Direct",src:""};try{__c=__mvChannel()}catch(e){}dataLayer.push({traffic_channel:__c.ch,traffic_source_detail:__c.src});gtag("js",new Date());gtag("set","user_properties",{traffic_channel:__c.ch,traffic_source_detail:__c.src||"(none)"});gtag("config","${id}");addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${id}";document.head.appendChild(s)},1200)})}</script>`;
 }
 
 /** Google Tag Manager, from the admin's Settings. Public pages only, loaded after the page paints. */

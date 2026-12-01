@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { arrivedFrom } from "../arrivedFrom";
 import { api, download, errorText } from "../api";
 import { useAdmin } from "../context";
 import { STATUSES, STATUS_LABEL, type Enquiry, type EnquiryEvent, type Status } from "../types";
@@ -27,34 +28,6 @@ const pathOf = (u: string) => {
   }
 };
 
-/** AI assistants and AI search engines that send visitors with a referrer or utm_source. */
-const AI_SOURCES: [RegExp, string][] = [
-  [/chatgpt\.com|chat\.openai\.com|openai/, "ChatGPT"],
-  [/perplexity/, "Perplexity"],
-  [/gemini\.google|bard\.google/, "Gemini"],
-  [/copilot\.microsoft|copilot/, "Microsoft Copilot"],
-  [/claude\.ai|anthropic/, "Claude"],
-  [/you\.com/, "You.com"],
-  [/meta\.ai/, "Meta AI"],
-  [/deepseek/, "DeepSeek"],
-];
-const aiName = (s: string) => AI_SOURCES.find(([re]) => re.test(s.toLowerCase()))?.[1];
-
-function arrivedFrom(e: Enquiry): string {
-  const ai = aiName(`${e.utm?.source ?? ""} ${e.referrer ?? ""}`);
-  if (ai) return `AI assistant (${ai})`;
-  if (e.utm?.source) return [e.utm.source, e.utm.medium, e.utm.campaign].filter(Boolean).join(" / ");
-  if (!e.referrer) return "Direct (typed or bookmarked)";
-  try {
-    const h = new URL(e.referrer).hostname.replace(/^www\./, "");
-    if (/manvantaessentials\.com|rork\.app|rork\.live/.test(h)) return "Within the website";
-    if (/google\./.test(h)) return "Google search";
-    if (/bing\.|duckduckgo|yahoo/.test(h)) return `Search (${h})`;
-    return h;
-  } catch {
-    return e.referrer;
-  }
-}
 
 export default function EnquiryDetail() {
   const { id = "" } = useParams();
@@ -303,8 +276,11 @@ export default function EnquiryDetail() {
                 <dt>
                   <Label>Arrived via</Label>
                 </dt>
-                <dd className="mt-0.5">{arrivedFrom(e)}</dd>
-                {e.referrer && !e.utm?.source && <dd className="mt-0.5 break-all text-xs text-[#9fb1c2]">{e.referrer}</dd>}
+                <dd className="mt-0.5">
+                  <span className="font-medium">{arrivedFrom(e).channel}</span>
+                  {arrivedFrom(e).detail && <span className="text-[#5a6b7b]"> · {arrivedFrom(e).detail}</span>}
+                </dd>
+                {e.referrer && !e.utm?.utm_source && <dd className="mt-0.5 break-all text-xs text-[#9fb1c2]">{e.referrer}</dd>}
               </div>
               <div>
                 <dt>

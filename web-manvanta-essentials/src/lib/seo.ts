@@ -129,11 +129,9 @@ export function useSeo(
     const url = `${SITE_URL}${path === "/" ? "/" : path}`;
     document.title = title;
     setMeta("name", "description", description);
-    if (keywords) {
-      setMeta("name", "keywords", keywords);
-    } else {
-      document.head.querySelector<HTMLMetaElement>('meta[name="keywords"]')?.remove();
-    }
+    // Never remove head tags here: the router renders them and removes them itself on navigation,
+    // and a tag removed behind its back crashes the next page change.
+    if (keywords) setMeta("name", "keywords", keywords);
     setMeta("property", "og:title", ogTitle || title);
     setMeta("property", "og:description", ogDescription || description);
     setMeta("property", "og:url", url);
@@ -143,9 +141,5 @@ export function useSeo(
     }
     setMeta("name", "robots", noindex ? "noindex, follow" : "index, follow");
     setCanonical(canonical ? (canonical.startsWith("/") ? `${SITE_URL}${canonical}` : canonical) : url);
-    // Page data written for another address is dropped after in-app navigation.
-    document.head.querySelectorAll<HTMLScriptElement>("script[data-path]").forEach((s) => {
-      if (s.dataset.path !== path) s.remove();
-    });
   }, [title, description, path, keywords, noindex, canonical, ogTitle, ogDescription, ogImage]);
 }

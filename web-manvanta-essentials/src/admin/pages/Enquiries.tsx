@@ -9,6 +9,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { api, download, errorText } from "../api";
+import { arrivedFrom } from "../arrivedFrom";
 import { useAdmin } from "../context";
 import { STATUSES, STATUS_LABEL, type Enquiry } from "../types";
 import { Empty, Label, Loading, PageHeader, SearchInput, StatusBadge, timeAgo } from "../ui";
@@ -219,6 +220,9 @@ function EnquiryRow({ e }: { e: Enquiry }) {
                 <MailWarning className="h-3.5 w-3.5" /> Email failed
               </span>
             )}
+            <span className="rounded-[3px] bg-[#eaf3fd] px-1.5 py-0.5 text-[11px] font-medium text-[#384959]" title="How the visitor first arrived">
+              {arrivedFrom(e).channel}
+            </span>
           </div>
           <p className="mt-0.5 truncate text-[13px] text-[#5a6b7b]">
             <span className={e.type === "Document request" || e.type === "Quote list" ? "font-semibold text-[#384959]" : undefined}>{e.type}</span>

@@ -351,11 +351,18 @@ export const familyMeta = (c: Category): PageMeta => ({
   ].join(", "),
 });
 
-export const itemMeta = (i: Item & { category: Category }): PageMeta => {
+/**
+ * `detail` is the product's own overview and applications (src/data/productDetails.ts). Callers pass it
+ * in so this small file never loads the product text itself.
+ */
+export const itemMeta = (
+  i: Item & { category: Category },
+  detail?: { overview?: string[]; applications?: string[] },
+): PageMeta => {
   const ins = insOf(i);
   return {
   title: `${itemLabel(i)} | ${i.category.name} Supplier in India | Manvanta Essentials`,
-  description: itemDescription(i, ins),
+  description: itemDescription(i, ins, detail),
   path: `/product/${i.id}`,
   keywords: [
     `${itemLabel(i)} supplier India`,
@@ -372,13 +379,47 @@ export const itemMeta = (i: Item & { category: Category }): PageMeta => {
 };
 
 /** Product, key facts, then who we are, in as much detail as fits the limit. */
-function itemDescription(i: Item & { category: Category }, ins: string | undefined): string {
+function itemDescription(
+  i: Item & { category: Category },
+  ins: string | undefined,
+  detail?: { overview?: string[]; applications?: string[] },
+): string {
   const label = itemLabel(i);
   const cat = i.category.name.toLowerCase();
   const grade = (i.grade ?? "Food grade").toLowerCase();
   const facts = [ins ? `INS ${ins}` : "", grade, i.origin ? `origin ${i.origin}` : ""].filter(Boolean).join(", ");
   const lean = [ins ? `INS ${ins}` : "", grade].filter(Boolean).join(", ");
+  // Search results show what the product does first (its own overview), then the buying facts,
+  // so a buyer scanning the results sees why this page answers their search.
+  const sentence = detail?.overview?.[0]?.match(/^[^.!?]+[.!?]/)?.[0]?.trim();
+  // Several grades can share one overview: unless it already names this grade, the grade's name leads.
+  const base = i.name.replace(/\s*\(.*$/, "").toLowerCase();
+  const first = sentence && (sentence.toLowerCase().includes(base) ? sentence : `${label}${ins ? ` (INS ${ins})` : ""}: ${sentence}`);
+  const apps = (detail?.applications ?? [])
+    .slice(0, 3)
+    .map((a) => a.toLowerCase())
+    .join(", ")
+    .replace(/, ([^,]*)$/, " and $1");
+  const insP = ins ? ` (INS ${ins})` : "";
+  const Grade = grade[0].toUpperCase() + grade.slice(1);
+  const useful = [
+    ...(first
+      ? [
+          `${first} Wholesale ${grade} supply across India from Delhi. Documents and quotation on request.`,
+          `${first} Wholesale supply across India, with documents on request.`,
+          `${first} Wholesale supply across India.`,
+        ]
+      : []),
+    ...(apps
+      ? [
+          `${label}${insP} for ${apps}. ${Grade}${i.origin ? `, origin ${i.origin}` : ""}. Wholesale supply across India; documents and quotation on request.`,
+          `${label}${insP} for ${apps}. Wholesale supply across India from Manvanta Essentials, Delhi.`,
+          `${label}${insP} for ${apps}. Wholesale supply across India.`,
+        ]
+      : []),
+  ].filter((c) => c.length >= 90 && c.length <= DESC_MAX);
   return fit(
+    ...useful,
     `Buy ${label} (${facts}) from Manvanta Essentials, a Delhi-based wholesale supplier of ${cat} to manufacturers across India. Quotation and documents on request.`,
     `Buy ${label} (${facts}) from Manvanta Essentials, a Delhi-based wholesale ${cat} supplier serving manufacturers across India.`,
     `Buy ${label} (${facts}) wholesale from Manvanta Essentials, Delhi. B2B supply across India.`,

@@ -7,6 +7,7 @@ import { QuoteListSheet } from "./buyer/QuoteList";
 import { CompareTray } from "./buyer/Compare";
 import { rememberSource } from "@/lib/source";
 import { startCmsLive } from "@/lib/cmsLive";
+import { track } from "@/lib/track";
 
 export function Layout() {
   const { pathname, hash } = useLocation();
@@ -24,6 +25,13 @@ export function Layout() {
     // latest content (both browser-only).
     rememberSource();
     startCmsLive(false);
+    // Taps on any email or phone link count as contact intent in GA4 (contact_click).
+    const onClick = (ev: MouseEvent) => {
+      const a = (ev.target as Element | null)?.closest?.("a[href^='mailto:'], a[href^='tel:']");
+      if (a) track("contact_click", { method: a.getAttribute("href")!.startsWith("tel:") ? "phone" : "email" });
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
 
   return (

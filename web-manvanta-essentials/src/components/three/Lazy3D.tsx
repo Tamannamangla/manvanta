@@ -1,4 +1,4 @@
-import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from "react";
+import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 
 const HeroSceneLazy = lazy(() => import("./HeroScene"));
 const ProductJarSceneLazy = lazy(() => import("./ProductJarScene"));
@@ -29,29 +29,65 @@ function lightMode() {
   return !!c?.saveData || /(^|-)2g$/.test(c?.effectiveType ?? "");
 }
 
+// The first sign that a person is using the page (a mouse move, touch, scroll or key press).
+const INTERACTION = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+
 /**
  * False on the server and the first browser render (so built HTML matches), then the real answer.
- * The 3D engine is about 1 MB, so it starts only once the page has loaded and the browser is idle
- * (on phones, after a further short pause), and it never competes with the page's text and photos.
+ * The 3D engine is about 1 MB and its animation keeps the processor busy, so it starts only once the
+ * page has loaded, the visitor has started using the page and the browser is idle. Until then the
+ * static image shows, so the page's text, photos and buttons are ready first.
  */
 function useWebGL() {
   const [ok, setOk] = useState(false);
   useEffect(() => {
     if (lightMode()) return;
     let cancelled = false;
-    const phone = window.matchMedia("(max-width: 767px)").matches;
-    const start = () => {
+    let loaded = document.readyState === "complete";
+    let used = false;
+    const go = () => {
+      if (cancelled || !loaded || !used) return;
       const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
-      window.setTimeout(() => idle(() => !cancelled && setOk(hasWebGL())), phone ? 1500 : 0);
+      idle(() => !cancelled && setOk(hasWebGL()));
     };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    const onLoad = () => {
+      loaded = true;
+      go();
+    };
+    const onUse = () => {
+      used = true;
+      INTERACTION.forEach((e) => window.removeEventListener(e, onUse));
+      go();
+    };
+    if (!loaded) window.addEventListener("load", onLoad, { once: true });
+    INTERACTION.forEach((e) => window.addEventListener(e, onUse, { passive: true }));
     return () => {
       cancelled = true;
-      window.removeEventListener("load", start);
+      window.removeEventListener("load", onLoad);
+      INTERACTION.forEach((e) => window.removeEventListener(e, onUse));
     };
   }, []);
   return ok;
+}
+
+/** True while the scene is on screen and the tab is showing; the 3D scene draws frames only then. */
+function useOnScreen(ref: RefObject<HTMLElement | null>, enabled: boolean) {
+  const [inView, setInView] = useState(true);
+  const [shown, setShown] = useState(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!enabled || !el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
+    io.observe(el);
+    const onVis = () => setShown(document.visibilityState === "visible");
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [ref, enabled]);
+  return inView && shown;
 }
 
 const sealFallback = (
@@ -62,13 +98,17 @@ const sealFallback = (
 
 export function HeroScene3D() {
   const gl = useWebGL();
+  const box = useRef<HTMLDivElement>(null);
+  const active = useOnScreen(box, gl);
   if (!gl) return sealFallback;
   return (
-    <GLBoundary fallback={sealFallback}>
-      <Suspense fallback={sealFallback}>
-        <HeroSceneLazy />
-      </Suspense>
-    </GLBoundary>
+    <div ref={box} className="h-full w-full">
+      <GLBoundary fallback={sealFallback}>
+        <Suspense fallback={sealFallback}>
+          <HeroSceneLazy active={active} />
+        </Suspense>
+      </GLBoundary>
+    </div>
   );
 }
 
@@ -77,12 +117,16 @@ export function ProductJar3D(props: { name: string; brand: string; grade: string
     <img src={props.image} alt={props.name} className="h-full w-full rounded-3xl object-cover" />
   );
   const gl = useWebGL();
+  const box = useRef<HTMLDivElement>(null);
+  const active = useOnScreen(box, gl);
   if (!gl) return fallback;
   return (
-    <GLBoundary fallback={fallback}>
-      <Suspense fallback={<div className="h-full w-full animate-pulse rounded-3xl bg-secondary/60" />}>
-        <ProductJarSceneLazy {...props} />
-      </Suspense>
-    </GLBoundary>
+    <div ref={box} className="h-full w-full">
+      <GLBoundary fallback={fallback}>
+        <Suspense fallback={<div className="h-full w-full animate-pulse rounded-3xl bg-secondary/60" />}>
+          <ProductJarSceneLazy {...props} active={active} />
+        </Suspense>
+      </GLBoundary>
+    </div>
   );
 }

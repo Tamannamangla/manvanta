@@ -27,7 +27,7 @@ import {
 import { CONTACT, getItem, isRetired, itemLabel, type Category, type Item } from "@/data/products";
 import { WhatsAppButton } from "@/components/WhatsAppPicker";
 import { getProductDetail, type ProductDetail } from "@/data/productDetails";
-import { getProductImage, mediaUrl } from "@/data/productImages";
+import { getProductImage, mediaUrl, phoneUrl } from "@/data/productImages";
 import { insOf } from "@/data/keywords";
 import { productFaqs } from "@/data/productFaq";
 import { getProductNote, type ProductNote } from "@/data/productNotes";
@@ -338,12 +338,17 @@ function ZoomPhoto({ src, alt }: { src: string; alt: string }) {
           onPointerMove={onMove}
           className="group relative block aspect-[3/2] w-full cursor-zoom-in overflow-hidden rounded-[28px] border border-white bg-secondary shadow-[0_40px_80px_-40px_hsl(210_23%_20%/0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
         >
-          <img
-            src={src}
-            alt={alt}
-            className="h-full w-full object-cover transition-transform duration-300 ease-out"
-            style={{ transform: zoom ? "scale(1.7)" : "scale(1)", transformOrigin: origin }}
-          />
+          {/* The largest thing on the page: fetched first, and phones get the 800 px copy. */}
+          <picture>
+            {phoneUrl(src) && <source media="(max-width: 767px)" srcSet={phoneUrl(src)} type="image/webp" />}
+            <img
+              src={src}
+              alt={alt}
+              fetchPriority="high"
+              className="h-full w-full object-cover transition-transform duration-300 ease-out"
+              style={{ transform: zoom ? "scale(1.7)" : "scale(1)", transformOrigin: origin }}
+            />
+          </picture>
           <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-primary shadow-md backdrop-blur transition group-hover:opacity-0">
             <Maximize2 className="h-3.5 w-3.5" aria-hidden /> Enlarge
           </span>

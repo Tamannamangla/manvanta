@@ -14,7 +14,8 @@ function CardFront({ qr }: { qr: string | null }) {
       <div className="w-[1.8cqw] bg-primary" />
       <div className="w-[0.9cqw] bg-accent" />
       <div className="flex flex-1 flex-col justify-between py-[5cqw] pl-[5.5cqw]">
-        <img src="/images/manvanta-logo.png" alt="Manvanta Essentials logo" className="w-[38cqw]" draggable={false} />
+        {/* The on-screen card uses the light web copies; the print PDF still embeds the full-size PNGs. */}
+        <img src="/images/manvanta-logo-640.webp" alt="Manvanta Essentials logo" className="w-[38cqw]" draggable={false} />
         <div className="text-left">
           <p className="font-display text-[5.6cqw] font-extrabold leading-none text-primary">{CONTACT.name}</p>
           <p className="mt-[1.6cqw] text-[2.5cqw] font-bold uppercase tracking-[0.22em] text-[hsl(209_26%_45%)]">
@@ -66,7 +67,7 @@ function CardBack() {
       <div aria-hidden className="absolute -right-[12cqw] -top-[18cqw] h-[50cqw] w-[50cqw] rounded-full bg-leaf/25 blur-2xl" />
       <div aria-hidden className="absolute -bottom-[20cqw] -left-[10cqw] h-[45cqw] w-[45cqw] rounded-full bg-accent/20 blur-2xl" />
       <div className="relative flex h-[28cqw] w-[28cqw] items-center justify-center rounded-full bg-white ring-[1.4cqw] ring-leaf">
-        <img src="/images/manvanta-seal.png" alt="Manvanta Essentials seal" className="w-[19cqw]" draggable={false} />
+        <img src="/images/manvanta-seal-400.webp" alt="Manvanta Essentials seal" className="w-[19cqw]" draggable={false} loading="lazy" />
       </div>
       <p className="relative mt-[5cqw] font-display text-[3.6cqw] font-bold text-white">
         Trusted ingredients. Reliable partners.
@@ -107,7 +108,7 @@ const VisitingCard = () => {
   return (
     <section className="hero-wash relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 pb-20 pt-14 lg:px-8 lg:pt-20">
-        <Reveal className="max-w-2xl">
+        <Reveal eager className="max-w-2xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[hsl(209_26%_45%)]">Visiting card</p>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight text-primary md:text-5xl">
             Let's stay in touch.

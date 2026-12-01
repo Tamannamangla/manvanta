@@ -60,9 +60,14 @@ function Orbit() {
   );
 }
 
-export default function HeroScene() {
+export default function HeroScene({ active = true }: { active?: boolean }) {
   return (
-    <Canvas camera={{ position: [0, 0, 6.6], fov: 40 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+    <Canvas
+      camera={{ position: [0, 0, 6.6], fov: 40 }}
+      dpr={[1, 2]}
+      gl={{ antialias: true, alpha: true }}
+      frameloop={active ? "always" : "never"}
+    >
       <StudioLights />
       <PresentationControls
         global

@@ -32,8 +32,18 @@ for f in products/*.webp; do
   webp "$f" "products-240/$(basename "$f")" 240 72
 done
 
-# Smaller product photos for the homepage hero and cards.
+# Smaller product photos for the homepage hero and cards, and for product pages on phones.
 mkdir -p products-800
 for f in products/*.webp; do
   webp "$f" "products-800/$(basename "$f")" 800 74
 done
+
+# Family photos at 800 px: the product-page photo on phones for grades without a photo of their own.
+mkdir -p family-800
+for f in *.webp; do
+  case "$f" in manvanta-*|why_*|about_*) continue ;; esac
+  webp "$f" "family-800/$f" 800 74
+done
+
+# The /why-manvanta hero photo for phones (it sits under a dark wash).
+webp why_warehouse.webp why_warehouse-800.webp 800 72

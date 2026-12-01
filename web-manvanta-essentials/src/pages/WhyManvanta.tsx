@@ -77,12 +77,16 @@ function Ticks({ className }: { className?: string }) {
 function Hero() {
   return (
     <section aria-labelledby="why-hero" className="relative isolate overflow-hidden bg-primary text-white">
-      <img
-        src="/images/why_warehouse.webp"
-        alt=""
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
-        fetchPriority="high"
-      />
+      {/* Phones get an 800 px copy: the photo sits under a dark wash, so the full 1536 px file only costs time there. */}
+      <picture>
+        <source media="(max-width: 767px)" srcSet="/images/why_warehouse-800.webp" type="image/webp" />
+        <img
+          src="/images/why_warehouse.webp"
+          alt=""
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          fetchPriority="high"
+        />
+      </picture>
       {/* Readability: solid slate on the text side, photo shows through on the right */}
       <div
         aria-hidden

@@ -125,9 +125,23 @@ function Jar({ name, brand, grade, powder }: { name: string; brand: string; grad
   );
 }
 
-export default function ProductJarScene(props: { name: string; brand: string; grade: string; powder: string }) {
+export default function ProductJarScene({
+  active = true,
+  ...props
+}: {
+  name: string;
+  brand: string;
+  grade: string;
+  powder: string;
+  active?: boolean;
+}) {
   return (
-    <Canvas camera={{ position: [0, 0.6, 6], fov: 38 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
+    <Canvas
+      camera={{ position: [0, 0.6, 6], fov: 38 }}
+      dpr={[1, 2]}
+      gl={{ alpha: true, antialias: true }}
+      frameloop={active ? "always" : "never"}
+    >
       <StudioLights />
       <Float speed={1.4} rotationIntensity={0.15} floatIntensity={0.5}>
         <Jar {...props} />

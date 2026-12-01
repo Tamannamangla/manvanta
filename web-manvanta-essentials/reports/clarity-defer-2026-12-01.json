@@ -1,0 +1,782 @@
+{
+ "pages": 30,
+ "summary": {
+  "score": {
+   "before": 77,
+   "after": 83
+  },
+  "lcp": {
+   "before": 3084,
+   "after": 1419
+  },
+  "tbt": {
+   "before": 755,
+   "after": 706
+  },
+  "fcp": {
+   "before": 1172,
+   "after": 1147
+  },
+  "si": {
+   "before": 2066,
+   "after": 1439
+  },
+  "scriptKb": {
+   "before": 654,
+   "after": 629
+  },
+  "clarityMs": {
+   "before": 421,
+   "after": 0
+  },
+  "thirdPartyMs": {
+   "before": 864,
+   "after": 439
+  }
+ },
+ "byGroup": {
+  "categoryPages": {
+   "pages": 14,
+   "score": {
+    "before": 81,
+    "after": 87
+   },
+   "lcp": {
+    "before": 2339,
+    "after": 1568
+   },
+   "tbt": {
+    "before": 677,
+    "after": 487
+   }
+  },
+  "productPages": {
+   "pages": 14,
+   "score": {
+    "before": 74,
+    "after": 81
+   },
+   "lcp": {
+    "before": 3134,
+    "after": 1417
+   },
+   "tbt": {
+    "before": 839,
+    "after": 825
+   }
+  },
+  "otherPages": {
+   "pages": 2,
+   "score": {
+    "before": 83,
+    "after": 85
+   },
+   "lcp": {
+    "before": 1282,
+    "after": 1345
+   },
+   "tbt": {
+    "before": 699,
+    "after": 609
+   }
+  }
+ },
+ "counts": {
+  "scoreUp": 29,
+  "scoreDown": 1,
+  "lcpFaster": 24,
+  "tbtLower": 25
+ },
+ "rows": [
+  {
+   "path": "/products/polyols",
+   "before": {
+    "score": 80,
+    "lcp": 2361,
+    "tbt": 687,
+    "fcp": 1422,
+    "si": 2938,
+    "scriptKb": 664,
+    "clarityMs": 403,
+    "thirdPartyMs": 802
+   },
+   "after": {
+    "score": 85,
+    "lcp": 1418,
+    "tbt": 606,
+    "fcp": 1275,
+    "si": 1399,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 407
+   }
+  },
+  {
+   "path": "/products/fatty-esters",
+   "before": {
+    "score": 79,
+    "lcp": 3141,
+    "tbt": 557,
+    "fcp": 1126,
+    "si": 1349,
+    "scriptKb": 663,
+    "clarityMs": 359,
+    "thirdPartyMs": 769
+   },
+   "after": {
+    "score": 86,
+    "lcp": 1269,
+    "tbt": 544,
+    "fcp": 1137,
+    "si": 1258,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 457
+   }
+  },
+  {
+   "path": "/visiting-card",
+   "before": {
+    "score": 81,
+    "lcp": 1116,
+    "tbt": 767,
+    "fcp": 1116,
+    "si": 2701,
+    "scriptKb": 651,
+    "clarityMs": 338,
+    "thirdPartyMs": 745
+   },
+   "after": {
+    "score": 82,
+    "lcp": 1121,
+    "tbt": 739,
+    "fcp": 1121,
+    "si": 1947,
+    "scriptKb": 625,
+    "clarityMs": 0,
+    "thirdPartyMs": 498
+   }
+  },
+  {
+   "path": "/products/bakery-ingredients",
+   "before": {
+    "score": 81,
+    "lcp": 2465,
+    "tbt": 636,
+    "fcp": 1265,
+    "si": 1372,
+    "scriptKb": 663,
+    "clarityMs": 386,
+    "thirdPartyMs": 827
+   },
+   "after": {
+    "score": 88,
+    "lcp": 1567,
+    "tbt": 454,
+    "fcp": 1267,
+    "si": 1417,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 394
+   }
+  },
+  {
+   "path": "/products/plant-proteins",
+   "before": {
+    "score": 76,
+    "lcp": 3084,
+    "tbt": 736,
+    "fcp": 1131,
+    "si": 1394,
+    "scriptKb": 663,
+    "clarityMs": 438,
+    "thirdPartyMs": 891
+   },
+   "after": {
+    "score": 88,
+    "lcp": 2017,
+    "tbt": 443,
+    "fcp": 1145,
+    "si": 1386,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 438
+   }
+  },
+  {
+   "path": "/products/cocoa-powder",
+   "before": {
+    "score": 81,
+    "lcp": 1999,
+    "tbt": 759,
+    "fcp": 1130,
+    "si": 1366,
+    "scriptKb": 663,
+    "clarityMs": 425,
+    "thirdPartyMs": 983
+   },
+   "after": {
+    "score": 86,
+    "lcp": 1716,
+    "tbt": 537,
+    "fcp": 1132,
+    "si": 1399,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 416
+   }
+  },
+  {
+   "path": "/products/starch",
+   "before": {
+    "score": 75,
+    "lcp": 3211,
+    "tbt": 702,
+    "fcp": 1261,
+    "si": 1325,
+    "scriptKb": 663,
+    "clarityMs": 411,
+    "thirdPartyMs": 854
+   },
+   "after": {
+    "score": 88,
+    "lcp": 1722,
+    "tbt": 469,
+    "fcp": 1272,
+    "si": 1407,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 429
+   }
+  },
+  {
+   "path": "/products/dairy-ingredients",
+   "before": {
+    "score": 77,
+    "lcp": 3117,
+    "tbt": 667,
+    "fcp": 1261,
+    "si": 1477,
+    "scriptKb": 663,
+    "clarityMs": 388,
+    "thirdPartyMs": 824
+   },
+   "after": {
+    "score": 88,
+    "lcp": 2018,
+    "tbt": 444,
+    "fcp": 1268,
+    "si": 2001,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 414
+   }
+  },
+  {
+   "path": "/products/flavours",
+   "before": {
+    "score": 80,
+    "lcp": 2316,
+    "tbt": 733,
+    "fcp": 1266,
+    "si": 1365,
+    "scriptKb": 663,
+    "clarityMs": 412,
+    "thirdPartyMs": 992
+   },
+   "after": {
+    "score": 88,
+    "lcp": 1568,
+    "tbt": 449,
+    "fcp": 1268,
+    "si": 2116,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 467
+   }
+  },
+  {
+   "path": "/products/sweeteners",
+   "before": {
+    "score": 82,
+    "lcp": 2618,
+    "tbt": 557,
+    "fcp": 1268,
+    "si": 2686,
+    "scriptKb": 663,
+    "clarityMs": 433,
+    "thirdPartyMs": 820
+   },
+   "after": {
+    "score": 88,
+    "lcp": 1716,
+    "tbt": 443,
+    "fcp": 1266,
+    "si": 1498,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 445
+   }
+  },
+  {
+   "path": "/products/emulsifiers",
+   "before": {
+    "score": 82,
+    "lcp": 2004,
+    "tbt": 686,
+    "fcp": 1204,
+    "si": 1341,
+    "scriptKb": 663,
+    "clarityMs": 426,
+    "thirdPartyMs": 885
+   },
+   "after": {
+    "score": 87,
+    "lcp": 1868,
+    "tbt": 480,
+    "fcp": 1272,
+    "si": 1462,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 465
+   }
+  },
+  {
+   "path": "/product/dairy-ingredients--whey-protein-isolate-90-wpi-90-instant",
+   "before": {
+    "score": 74,
+    "lcp": 3101,
+    "tbt": 825,
+    "fcp": 1135,
+    "si": 2009,
+    "scriptKb": 654,
+    "clarityMs": 413,
+    "thirdPartyMs": 950
+   },
+   "after": {
+    "score": 81,
+    "lcp": 1268,
+    "tbt": 795,
+    "fcp": 1214,
+    "si": 1427,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 443
+   }
+  },
+  {
+   "path": "/products/food-additives",
+   "before": {
+    "score": 83,
+    "lcp": 1137,
+    "tbt": 658,
+    "fcp": 1137,
+    "si": 1637,
+    "scriptKb": 663,
+    "clarityMs": 408,
+    "thirdPartyMs": 847
+   },
+   "after": {
+    "score": 87,
+    "lcp": 1266,
+    "tbt": 504,
+    "fcp": 1266,
+    "si": 1389,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 471
+   }
+  },
+  {
+   "path": "/products/gums",
+   "before": {
+    "score": 85,
+    "lcp": 1265,
+    "tbt": 591,
+    "fcp": 1265,
+    "si": 1708,
+    "scriptKb": 663,
+    "clarityMs": 421,
+    "thirdPartyMs": 817
+   },
+   "after": {
+    "score": 87,
+    "lcp": 1268,
+    "tbt": 494,
+    "fcp": 1268,
+    "si": 1585,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 425
+   }
+  },
+  {
+   "path": "/products/acids-preservatives",
+   "before": {
+    "score": 84,
+    "lcp": 1136,
+    "tbt": 651,
+    "fcp": 1136,
+    "si": 1572,
+    "scriptKb": 663,
+    "clarityMs": 411,
+    "thirdPartyMs": 820
+   },
+   "after": {
+    "score": 87,
+    "lcp": 1266,
+    "tbt": 509,
+    "fcp": 1266,
+    "si": 1334,
+    "scriptKb": 637,
+    "clarityMs": 0,
+    "thirdPartyMs": 421
+   }
+  },
+  {
+   "path": "/products",
+   "before": {
+    "score": 77,
+    "lcp": 1440,
+    "tbt": 1097,
+    "fcp": 1440,
+    "si": 2252,
+    "scriptKb": 657,
+    "clarityMs": 732,
+    "thirdPartyMs": 1158
+   },
+   "after": {
+    "score": 76,
+    "lcp": 1445,
+    "tbt": 1215,
+    "fcp": 1445,
+    "si": 2246,
+    "scriptKb": 632,
+    "clarityMs": 0,
+    "thirdPartyMs": 486
+   }
+  },
+  {
+   "path": "/product/gums--acacia-locust-bean-gum-acacia-arabic-gum",
+   "before": {
+    "score": 72,
+    "lcp": 3197,
+    "tbt": 879,
+    "fcp": 1151,
+    "si": 2206,
+    "scriptKb": 654,
+    "clarityMs": 471,
+    "thirdPartyMs": 895
+   },
+   "after": {
+    "score": 80,
+    "lcp": 1419,
+    "tbt": 876,
+    "fcp": 1147,
+    "si": 1400,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 455
+   }
+  },
+  {
+   "path": "/product/flavours--tastegem-30-sugar-reduction",
+   "before": {
+    "score": 73,
+    "lcp": 3130,
+    "tbt": 869,
+    "fcp": 1144,
+    "si": 1893,
+    "scriptKb": 654,
+    "clarityMs": 472,
+    "thirdPartyMs": 957
+   },
+   "after": {
+    "score": 80,
+    "lcp": 1415,
+    "tbt": 842,
+    "fcp": 1149,
+    "si": 1397,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 403
+   }
+  },
+  {
+   "path": "/product/dairy-ingredients--whey-protein-concentrate-wpc-34-35",
+   "before": {
+    "score": 74,
+    "lcp": 3095,
+    "tbt": 844,
+    "fcp": 1305,
+    "si": 2160,
+    "scriptKb": 654,
+    "clarityMs": 408,
+    "thirdPartyMs": 834
+   },
+   "after": {
+    "score": 81,
+    "lcp": 1417,
+    "tbt": 808,
+    "fcp": 1144,
+    "si": 1494,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 434
+   }
+  },
+  {
+   "path": "/product/gums--carrageenan-ricovis-86370-bars-flavour-encapsulation",
+   "before": {
+    "score": 79,
+    "lcp": 1974,
+    "tbt": 838,
+    "fcp": 1171,
+    "si": 2345,
+    "scriptKb": 654,
+    "clarityMs": 408,
+    "thirdPartyMs": 871
+   },
+   "after": {
+    "score": 81,
+    "lcp": 1415,
+    "tbt": 775,
+    "fcp": 1133,
+    "si": 1445,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 415
+   }
+  },
+  {
+   "path": "/product/food-additives--processing-aids-potassium-carbonate",
+   "before": {
+    "score": 75,
+    "lcp": 3217,
+    "tbt": 735,
+    "fcp": 1172,
+    "si": 2364,
+    "scriptKb": 654,
+    "clarityMs": 434,
+    "thirdPartyMs": 865
+   },
+   "after": {
+    "score": 78,
+    "lcp": 1421,
+    "tbt": 1038,
+    "fcp": 1148,
+    "si": 1421,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 619
+   }
+  },
+  {
+   "path": "/product/dairy-ingredients--sodium-caseinate",
+   "before": {
+    "score": 78,
+    "lcp": 1972,
+    "tbt": 949,
+    "fcp": 1165,
+    "si": 2377,
+    "scriptKb": 654,
+    "clarityMs": 452,
+    "thirdPartyMs": 880
+   },
+   "after": {
+    "score": 80,
+    "lcp": 1415,
+    "tbt": 882,
+    "fcp": 1141,
+    "si": 1531,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 463
+   }
+  },
+  {
+   "path": "/product/dairy-ingredients--whey-protein-isolate-90-wpi-90-native",
+   "before": {
+    "score": 74,
+    "lcp": 3155,
+    "tbt": 825,
+    "fcp": 1177,
+    "si": 2202,
+    "scriptKb": 654,
+    "clarityMs": 483,
+    "thirdPartyMs": 933
+   },
+   "after": {
+    "score": 78,
+    "lcp": 1275,
+    "tbt": 1025,
+    "fcp": 1135,
+    "si": 1491,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 560
+   }
+  },
+  {
+   "path": "/product/cocoa-powder--cocoa-butter-natural-cocoa-butter",
+   "before": {
+    "score": 72,
+    "lcp": 3083,
+    "tbt": 1005,
+    "fcp": 1175,
+    "si": 2006,
+    "scriptKb": 654,
+    "clarityMs": 421,
+    "thirdPartyMs": 895
+   },
+   "after": {
+    "score": 81,
+    "lcp": 1564,
+    "tbt": 791,
+    "fcp": 1138,
+    "si": 1441,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 436
+   }
+  },
+  {
+   "path": "/product/flavours--vanillin-ethyl-vanillin",
+   "before": {
+    "score": 75,
+    "lcp": 3164,
+    "tbt": 750,
+    "fcp": 1172,
+    "si": 2095,
+    "scriptKb": 654,
+    "clarityMs": 450,
+    "thirdPartyMs": 864
+   },
+   "after": {
+    "score": 80,
+    "lcp": 1569,
+    "tbt": 873,
+    "fcp": 1147,
+    "si": 1426,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 473
+   }
+  },
+  {
+   "path": "/product/gums--carrageenan-ricogel-86130c-chewy-candy",
+   "before": {
+    "score": 73,
+    "lcp": 3138,
+    "tbt": 875,
+    "fcp": 1169,
+    "si": 2316,
+    "scriptKb": 654,
+    "clarityMs": 428,
+    "thirdPartyMs": 863
+   },
+   "after": {
+    "score": 80,
+    "lcp": 1420,
+    "tbt": 895,
+    "fcp": 1138,
+    "si": 1494,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 520
+   }
+  },
+  {
+   "path": "/product/gums--sodium-cmc-sodium-cmc-500-50-000-cps",
+   "before": {
+    "score": 73,
+    "lcp": 3192,
+    "tbt": 840,
+    "fcp": 1162,
+    "si": 2481,
+    "scriptKb": 654,
+    "clarityMs": 462,
+    "thirdPartyMs": 898
+   },
+   "after": {
+    "score": 83,
+    "lcp": 1418,
+    "tbt": 692,
+    "fcp": 1135,
+    "si": 1436,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 418
+   }
+  },
+  {
+   "path": "/product/food-additives--colours-annatto-colour",
+   "before": {
+    "score": 75,
+    "lcp": 3141,
+    "tbt": 767,
+    "fcp": 1188,
+    "si": 2392,
+    "scriptKb": 654,
+    "clarityMs": 410,
+    "thirdPartyMs": 824
+   },
+   "after": {
+    "score": 82,
+    "lcp": 1417,
+    "tbt": 720,
+    "fcp": 1138,
+    "si": 1334,
+    "scriptKb": 628,
+    "clarityMs": 0,
+    "thirdPartyMs": 403
+   }
+  },
+  {
+   "path": "/why-manvanta",
+   "before": {
+    "score": 84,
+    "lcp": 1447,
+    "tbt": 630,
+    "fcp": 1169,
+    "si": 2037,
+    "scriptKb": 651,
+    "clarityMs": 386,
+    "thirdPartyMs": 846
+   },
+   "after": {
+    "score": 88,
+    "lcp": 1568,
+    "tbt": 478,
+    "fcp": 1130,
+    "si": 1598,
+    "scriptKb": 625,
+    "clarityMs": 0,
+    "thirdPartyMs": 418
+   }
+  },
+  {
+   "path": "/product/plant-proteins--soy-flour-defatted-soy-flour-toasted",
+   "before": {
+    "score": 75,
+    "lcp": 3108,
+    "tbt": 794,
+    "fcp": 1171,
+    "si": 2465,
+    "scriptKb": 654,
+    "clarityMs": 436,
+    "thirdPartyMs": 852
+   },
+   "after": {
+    "score": 82,
+    "lcp": 1263,
+    "tbt": 741,
+    "fcp": 1128,
+    "si": 1593,
+    "scriptKb": 629,
+    "clarityMs": 0,
+    "thirdPartyMs": 439
+   }
+  }
+ ]
+}

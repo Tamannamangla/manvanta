@@ -981,17 +981,27 @@ export function gtmSnippet(): string {
 
 /**
  * Microsoft Clarity (heatmaps and recordings), project ID from the admin's Settings. Microsoft's
- * official tracking snippet, unchanged, wrapped in the public-visitor guard and a once-only check so
- * the tag is never added twice.
+ * official snippet, with one change approved by the owner on 1 Dec 2026: its script is fetched on the
+ * visitor's first page scroll, tap, click, key press or mouse movement, or 4 s after the page has loaded,
+ * whichever comes first, so it no longer competes with the page's own first load. The `clarity()`
+ * queue exists from the start, so nothing sent to it early is lost. Only the page's own scroll counts:
+ * carousels snapping into place on load fire scroll events on their list, not on the document. Public-visitor guard and a
+ * once-only check so the tag is never added twice.
  */
+const CLARITY_IDLE_MS = 4000;
 export function claritySnippet(): string {
   const id = SITE.settings.clarity?.trim().toLowerCase();
   if (!id || !/^[a-z0-9]{6,24}$/.test(id)) return "";
   return `<script type="text/javascript">if(${TRACK_IF}&&!window.__clarityTag){window.__clarityTag=1;
-(function(c,l,a,r,i,t,y){
+(function(c,l,a,r,i){
 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+var done=0,ev=["pointerdown","keydown","touchstart","wheel","scroll","mousemove"];
+function go(e){if(done||(e&&e.type==="scroll"&&e.target!==l))return;done=1;ev.forEach(function(e){c.removeEventListener(e,go,true)});
+var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}
+ev.forEach(function(e){c.addEventListener(e,go,{capture:true,passive:true})});
+function idle(){setTimeout(go,${CLARITY_IDLE_MS})}
+if(l.readyState==="complete")idle();else c.addEventListener("load",idle);
 })(window, document, "clarity", "script", "${id}");
 }</script>`;
 }

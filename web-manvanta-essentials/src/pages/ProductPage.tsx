@@ -137,12 +137,13 @@ export default function ProductPage() {
 
       {/* Hero */}
       <section className="hero-wash">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-8 lg:py-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-8 px-5 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-8 lg:py-12">
           <motion.div
             key={item.id}
             initial={{ scale: 0.97 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="min-w-0"
           >
             <Gallery item={item} main={image} />
           </motion.div>
@@ -152,7 +153,7 @@ export default function ProductPage() {
             initial={{ y: 16 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col"
+            className="flex min-w-0 flex-col"
           >
             <p className="text-xs font-bold uppercase tracking-widest text-[hsl(209_26%_45%)]">
               {cat.name}

@@ -1,0 +1,459 @@
+{
+ "generated": "2026-12-01",
+ "window": "2026-09-01..2026-11-30",
+ "pages": {
+  "/product/emulsifiers--admul-emulsifier-sponge-5306-cake-gel-for-sponges": {
+   "baseline": {
+    "impressions": 103,
+    "clicks": 0,
+    "position": 13.6
+   },
+   "queries": [
+    {
+     "q": "sponge emulsifier",
+     "imp": 52,
+     "clicks": 0,
+     "position": 7
+    },
+    {
+     "q": "activated cake emulsifier",
+     "imp": 16,
+     "clicks": 0,
+     "position": 26.8
+    },
+    {
+     "q": "emulsifier for cake",
+     "imp": 12,
+     "clicks": 0,
+     "position": 15.8
+    },
+    {
+     "q": "sponge cake emulsifier",
+     "imp": 11,
+     "clicks": 0,
+     "position": 21.2
+    },
+    {
+     "q": "cake gel emulsifier",
+     "imp": 8,
+     "clicks": 0,
+     "position": 20.6
+    }
+   ]
+  },
+  "/product/emulsifiers--gms-40-flakes-powder": {
+   "baseline": {
+    "impressions": 43,
+    "clicks": 0,
+    "position": 28.1
+   },
+   "queries": [
+    {
+     "q": "gms 40",
+     "imp": 36,
+     "clicks": 0,
+     "position": 28.9
+    },
+    {
+     "q": "gms 40 se",
+     "imp": 6,
+     "clicks": 0,
+     "position": 19.3
+    }
+   ]
+  },
+  "/product/emulsifiers--datem-powder-liquid": {
+   "baseline": {
+    "impressions": 45,
+    "clicks": 0,
+    "position": 13.1
+   },
+   "queries": [
+    {
+     "q": "datem manufacturers in india",
+     "imp": 9,
+     "clicks": 0,
+     "position": 9.4
+    },
+    {
+     "q": "datem liquid",
+     "imp": 7,
+     "clicks": 0,
+     "position": 8
+    },
+    {
+     "q": "datem powder",
+     "imp": 11,
+     "clicks": 0,
+     "position": 18.7
+    }
+   ]
+  },
+  "/product/flavours--thermarome-heat-stable-encapsulated": {
+   "baseline": {
+    "impressions": 39,
+    "clicks": 0,
+    "position": 41.4
+   },
+   "queries": [
+    {
+     "q": "heat stable flavors",
+     "imp": 23,
+     "clicks": 0,
+     "position": 35.9
+    },
+    {
+     "q": "heat stable flavor formulations",
+     "imp": 16,
+     "clicks": 0,
+     "position": 49.4
+    }
+   ]
+  },
+  "/product/dairy-ingredients--milk-protein-concentrate-mp85-uht-stable": {
+   "baseline": {
+    "impressions": 35,
+    "clicks": 0,
+    "position": 64.5
+   },
+   "queries": [
+    {
+     "q": "milk protein concentrate 85",
+     "imp": 34,
+     "clicks": 0,
+     "position": 66.4
+    }
+   ]
+  },
+  "/product/dairy-ingredients--whey-protein-concentrate-wpcf-80": {
+   "baseline": {
+    "impressions": 43,
+    "clicks": 0,
+    "position": 56.4
+   },
+   "queries": [
+    {
+     "q": "wpc80 supplier",
+     "imp": 15,
+     "clicks": 0,
+     "position": 70.9
+    },
+    {
+     "q": "wpc 80",
+     "imp": 8,
+     "clicks": 0,
+     "position": 56.5
+    }
+   ]
+  },
+  "/product/flavours--indian-ethnic-flavours": {
+   "baseline": {
+    "impressions": 25,
+    "clicks": 0,
+    "position": 11.5
+   },
+   "queries": [
+    {
+     "q": "ethnic flavour",
+     "imp": 21,
+     "clicks": 0,
+     "position": 10.6
+    },
+    {
+     "q": "ethnic flavours",
+     "imp": 3,
+     "clicks": 0,
+     "position": 13.7
+    }
+   ]
+  },
+  "/product/food-additives--colours-annatto-colour": {
+   "baseline": {
+    "impressions": 21,
+    "clicks": 0,
+    "position": 34.8
+   },
+   "queries": [
+    {
+     "q": "annatto coloring",
+     "imp": 7,
+     "clicks": 0,
+     "position": 6.7
+    },
+    {
+     "q": "annatto colour",
+     "imp": 0,
+     "clicks": 0,
+     "position": null
+    }
+   ]
+  },
+  "/product/gums--pectin-high-methoxyl-105-fruit-jelly": {
+   "baseline": {
+    "impressions": 19,
+    "clicks": 0,
+    "position": 41.6
+   },
+   "queries": [
+    {
+     "q": "pectin high methoxyl",
+     "imp": 16,
+     "clicks": 0,
+     "position": 43.3
+    }
+   ]
+  },
+  "/product/emulsifiers--sorbitan-monostearate-sms": {
+   "baseline": {
+    "impressions": 17,
+    "clicks": 0,
+    "position": 26.5
+   },
+   "queries": [
+    {
+     "q": "sorbitan monostearate supplier",
+     "imp": 9,
+     "clicks": 0,
+     "position": 22.8
+    }
+   ]
+  },
+  "/product/emulsifiers--myverol-18-04-dmg-distilled-monoglycerides": {
+   "baseline": {
+    "impressions": 14,
+    "clicks": 0,
+    "position": 3.1
+   },
+   "queries": [
+    {
+     "q": "myverol",
+     "imp": 6,
+     "clicks": 0,
+     "position": 2.5
+    }
+   ]
+  },
+  "/product/sweeteners--syrups-liquid-glucose": {
+   "baseline": {
+    "impressions": 21,
+    "clicks": 0,
+    "position": 51.7
+   },
+   "queries": [
+    {
+     "q": "liquid glucose",
+     "imp": 7,
+     "clicks": 0,
+     "position": 43
+    }
+   ]
+  },
+  "/guides/xanthan-gum-vs-guar-gum": {
+   "baseline": {
+    "impressions": 88,
+    "clicks": 0,
+    "position": 65.1
+   },
+   "queries": [
+    {
+     "q": "xanthan gum vs guar gum",
+     "imp": 7,
+     "clicks": 0,
+     "position": 62.4
+    },
+    {
+     "q": "guar gum vs xanthan gum",
+     "imp": 11,
+     "clicks": 0,
+     "position": 63.2
+    }
+   ]
+  },
+  "/locations/kolkata": {
+   "baseline": {
+    "impressions": 20,
+    "clicks": 0,
+    "position": 42.5
+   },
+   "queries": [
+    {
+     "q": "bakery raw material dealers in kolkata",
+     "imp": 6,
+     "clicks": 0,
+     "position": 22.7
+    }
+   ]
+  },
+  "/locations/ahmedabad": {
+   "baseline": {
+    "impressions": 31,
+    "clicks": 0,
+    "position": 45.2
+   },
+   "queries": [
+    {
+     "q": "bakery raw material dealers in ahmedabad",
+     "imp": 4,
+     "clicks": 0,
+     "position": 29.5
+    }
+   ]
+  },
+  "/locations/vadodara": {
+   "baseline": {
+    "impressions": 11,
+    "clicks": 0,
+    "position": 32.5
+   },
+   "queries": [
+    {
+     "q": "dextrose monohydrate supplier in vadodara",
+     "imp": 5,
+     "clicks": 0,
+     "position": 25
+    }
+   ]
+  },
+  "/locations/nagpur": {
+   "baseline": {
+    "impressions": 17,
+    "clicks": 0,
+    "position": 26.7
+   },
+   "queries": [
+    {
+     "q": "food grade chemicals near me",
+     "imp": 4,
+     "clicks": 0,
+     "position": 8
+    }
+   ]
+  },
+  "/products/emulsifiers": {
+   "baseline": {
+    "impressions": 54,
+    "clicks": 0,
+    "position": 48.8
+   },
+   "queries": [
+    {
+     "q": "cake emulsifier supplier",
+     "imp": 10,
+     "clicks": 0,
+     "position": 21.3
+    },
+    {
+     "q": "e 471 emulsifier in india",
+     "imp": 6,
+     "clicks": 0,
+     "position": 68.7
+    },
+    {
+     "q": "baking emulsifier in india",
+     "imp": 2,
+     "clicks": 0,
+     "position": 30
+    }
+   ]
+  },
+  "/products/flavours": {
+   "baseline": {
+    "impressions": 53,
+    "clicks": 0,
+    "position": 74
+   },
+   "queries": [
+    {
+     "q": "taste enhancer supplier",
+     "imp": 9,
+     "clicks": 0,
+     "position": 88.9
+    }
+   ]
+  },
+  "/guides/ip-vs-bp-vs-usp-grade": {
+   "baseline": {
+    "impressions": 110,
+    "clicks": 0,
+    "position": 10.7
+   },
+   "queries": [
+    {
+     "q": "ip and usp difference in medicine",
+     "imp": 10,
+     "clicks": 0,
+     "position": 9.7
+    },
+    {
+     "q": "bp grade",
+     "imp": 9,
+     "clicks": 0,
+     "position": 24.7
+    }
+   ]
+  },
+  "/guides/food-preservatives-list-ins-numbers": {
+   "baseline": {
+    "impressions": 228,
+    "clicks": 0,
+    "position": 13
+   },
+   "queries": [
+    {
+     "q": "ins 200",
+     "imp": 68,
+     "clicks": 0,
+     "position": 9.3
+    },
+    {
+     "q": "ins 200 preservative",
+     "imp": 34,
+     "clicks": 0,
+     "position": 9.9
+    },
+    {
+     "q": "ins preservatives",
+     "imp": 21,
+     "clicks": 0,
+     "position": 6.2
+    }
+   ]
+  },
+  "/guides/food-acids-compared": {
+   "baseline": {
+    "impressions": 45,
+    "clicks": 0,
+    "position": 21.9
+   },
+   "queries": [
+    {
+     "q": "lactic acid vs citric acid in food",
+     "imp": 10,
+     "clicks": 0,
+     "position": 13.4
+    },
+    {
+     "q": "citric acid vs lactic acid",
+     "imp": 6,
+     "clicks": 0,
+     "position": 10
+    }
+   ]
+  },
+  "/guides/sodium-benzoate-vs-potassium-sorbate": {
+   "baseline": {
+    "impressions": 98,
+    "clicks": 0,
+    "position": 24.1
+   },
+   "queries": [
+    {
+     "q": "ins 211 and 202",
+     "imp": 17,
+     "clicks": 0,
+     "position": 6.2
+    }
+   ]
+  }
+ }
+}

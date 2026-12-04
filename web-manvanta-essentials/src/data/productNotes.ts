@@ -197,6 +197,10 @@ export const PRODUCT_NOTES: Record<string, ProductNote> = {
         q: "Should I use a savoury flavour with MSG or I + G?",
         a: "They are often used together: the flavour gives the profile, and MSG or I + G round it out and lift its intensity. Check what your seasoning already contains and declare every enhancer on the label.",
       },
+      {
+        q: "Which chicken flavour suits noodle tastemakers and snack seasonings?",
+        a: "A chicken flavour powder built for dry seasonings, usually supported by MSG, I + G or yeast extract. Grades differ in whether they contain real chicken fat or powder, so check the vegetarian declaration on the TDS before approving one.",
+      },
     ],
     links: [
       p("flavours--i-g-flavour-enhancer-disodium-inosinate-guanylate", "I + G flavour enhancer"),
@@ -205,6 +209,7 @@ export const PRODUCT_NOTES: Record<string, ProductNote> = {
       { to: "/industries/noodles-pasta", label: "Noodles and pasta industry" },
       { to: "/industries/ready-to-eat", label: "Ready-to-eat foods" },
       { to: "/guides/sauce-and-ketchup-ingredients", label: "Sauce and ketchup ingredients" },
+      { to: "/applications/chicken-flavour-powder", label: "Chicken flavour powder uses" },
     ],
   },
 
@@ -884,10 +889,26 @@ export const PRODUCT_NOTES: Record<string, ProductNote> = {
         q: "Do you have kesar and elaichi flavour for sweets and milk drinks?",
         a: "Yes. Kesar and elaichi are part of the range, in liquid and powder forms. Tell us the product and we send the matching grades for trial.",
       },
+      {
+        q: "Is there a ghee flavour for biscuits and mithai?",
+        a: "Yes. Ghee flavours come as liquids for doughs, creams and dairy, and as encapsulated heat-stable grades that survive baking. See the ghee flavour page for uses and forms.",
+      },
+      {
+        q: "Can I get the mustard oil taste in namkeen without mustard oil?",
+        a: "Yes, with a mustard oil flavour: usually a powder in the seasoning blend or a liquid for oil-phase systems, with heat-stable grades for fried products.",
+      },
+      {
+        q: "Do you have flavours for ready-to-eat rajma and chole?",
+        a: "Yes. Rajma masala and chole masala flavours come as pastes and liquids for wet gravies and powders for dry mixes, with heat-stable grades for retort and reheating.",
+      },
     ],
     links: [
       { to: "/industries/indian-sweets", label: "Indian sweets industry" },
       { to: "/applications/sugar-reduction-in-mithai", label: "Sugar reduction in mithai" },
+      { to: "/applications/ghee-flavour", label: "Ghee flavour" },
+      { to: "/applications/mustard-oil-flavour", label: "Mustard oil flavour" },
+      { to: "/applications/rajma-masala-flavour", label: "Rajma masala flavour" },
+      { to: "/applications/chole-masala-flavour", label: "Chole masala flavour" },
       p("flavours--thermarome-heat-stable-encapsulated", "Thermarome heat-stable flavours"),
       p("flavours--vanillin-ethyl-vanillin", "Vanillin and ethyl vanillin"),
       { to: "/products/flavours", label: "All flavours" },
@@ -965,6 +986,51 @@ export const PRODUCT_NOTES: Record<string, ProductNote> = {
       p("gums--pectin-high-methoxyl-151b-buffered-jelly", "HM 151B buffered"),
       { to: "/industries/confectionery", label: "Confectionery industry" },
       { to: "/industries/fruit-processing", label: "Fruit processing industry" },
+    ],
+  },
+
+  "gums--sodium-cmc-sodium-cmc-500-50-000-cps": {
+    about: [
+      "Sodium carboxymethyl cellulose (CMC, INS 466) is a cellulose gum that thickens, binds and holds water cleanly. This grade range covers viscosities from 500 to 50,000 CPS, so the same ingredient can do light body in a drink or heavy water binding in a bakery mix.",
+      "CMC is used in bakery, sauces, ice cream, instant drinks and whiteners, among others. It is often paired with xanthan or other gums, where the two together give more than either alone. The grade's viscosity, mesh and recommended dosage are on the TDS.",
+    ],
+    specify: [
+      "Your product and process (bakery, sauce, dairy, instant drink and so on)",
+      "The viscosity you are aiming for, or the grade you use now",
+      "Whether your system is acidic, frozen or heated",
+      "Monthly volume and delivery city",
+    ],
+    check: [
+      "Viscosity grade (CPS) and mesh size",
+      "Degree of substitution",
+      "Moisture",
+      "Purity and heavy metals",
+      "Recommended dosage (on the TDS)",
+    ],
+    storage:
+      "Store dry and sealed; CMC picks up moisture from the air and then lumps when it is added to the mix.",
+    faqs: [
+      {
+        q: "What is sodium CMC used for?",
+        a: "Thickening, water retention and binding: bakery doughs and fills, sauces, ice cream, instant drinks, coffee whiteners and extruded snacks, among others. The grade's viscosity range decides which application it suits best.",
+      },
+      {
+        q: "What does the CPS number on CMC mean?",
+        a: "The viscosity of its solution, measured at a standard concentration. Higher CPS grades give more thickness at a lower dose; lower grades hydrate and mix in more easily. Match the grade to your application and trial it.",
+      },
+      {
+        q: "CMC or xanthan gum — which one?",
+        a: "CMC gives clean thickening and water retention at low cost; xanthan holds up better in acid and suspends particles. Many products use them together. See the comparison guide for the full trade-offs.",
+      },
+    ],
+    links: [
+      { to: "/guides/sodium-cmc-uses", label: "Sodium CMC uses" },
+      { to: "/guides/cmc-vs-xanthan-gum", label: "CMC vs xanthan gum" },
+      { to: "/guides/gum-specifications-viscosity-and-mesh", label: "Reading gum specifications" },
+      { to: "/tools/stabiliser-selector", label: "Stabiliser selector" },
+      { to: "/industries/bakery", label: "Bakery industry" },
+      { to: "/industries/sauces-condiments", label: "Sauces and condiments industry" },
+      { to: "/products/gums", label: "All gums" },
     ],
   },
 

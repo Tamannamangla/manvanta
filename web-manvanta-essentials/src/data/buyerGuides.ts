@@ -9,7 +9,7 @@ import { ALL_ITEMS } from "./products";
 import type { CatItem } from "./landingKit";
 import { RESOURCE_GUIDES } from "./resourceGuides";
 
-export const GUIDES_UPDATED = "2026-11-30";
+export const GUIDES_UPDATED = "2026-12-05";
 export const GUIDES_AUTHOR = "Manthan Mangla";
 
 export interface BuyerGuide {
@@ -2525,6 +2525,154 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       DOCS_FAQ,
     ],
     related: ["native-vs-modified-starch", "sucralose-vs-stevia-vs-erythritol", "namkeen-preservatives-and-antioxidants"],
+  },
+  {
+    slug: "sodium-cmc-uses",
+    name: "Sodium CMC uses",
+    topic: "Gums & hydrocolloids",
+    h1: "What is sodium CMC (INS 466) used for?",
+    lead: "The everyday jobs sodium CMC does in food and drink, from coffee whiteners and ice cream to sauces, noodles and jellies, and how to choose the right viscosity grade.",
+    title: "Sodium CMC Uses (INS 466) | Coffee, Ice Cream, Bakery | India",
+    description:
+      "Sodium CMC (carboxymethyl cellulose, INS 466) uses explained: coffee whiteners and premixes, ice cream, bakery fillings, sauces, instant noodles, squashes and jellies, plus how to pick a 500 to 50,000 cps viscosity grade.",
+    keywords:
+      "sodium CMC uses, what is sodium CMC used for, CMC in coffee, CMC in coffee whitener, carboxymethyl cellulose uses in food, INS 466, CMC in ice cream, CMC in noodles, CMC in sauces, CMC viscosity grades, sodium CMC supplier India, CMC powder supplier Delhi, food grade CMC India",
+    answer:
+      "Sodium CMC (carboxymethyl cellulose, INS 466) is a plant-derived thickener and water binder. It gives body and a smooth mouthfeel to coffee whiteners and tea premixes, helps keep ice crystals fine in ice cream, thickens sauces and bakery fillings, reduces breakage in instant noodles and keeps pulp suspended in squashes. It is supplied in viscosities from about 500 to 50,000 cps; the grade you need depends on the body your product requires, so check the TDS.",
+    table: {
+      caption: "Where sodium CMC is used and what it does",
+      head: ["Use", "What sodium CMC does"],
+      rows: [
+        ["Coffee and tea whiteners, premixes", "Body and creamy mouthfeel; keeps solids evenly dispersed so the powder mixes and pours well"],
+        ["Ice cream and frozen desserts", "Binds water, helps keep ice crystals fine, gives a fuller body and scoop"],
+        ["Bakery fillings and glazes", "Thickens fruit fillings and glazes; helps hold moisture in soft cakes"],
+        ["Sauces, ketchup and dressings", "Thickening with a smooth, controlled pour and good cling"],
+        ["Instant and fried noodles", "Binds the dough sheet so noodles break less and rehydrate better"],
+        ["Squashes and juice drinks", "Adds body and helps keep pulp and particles evenly spread"],
+        ["Jellies and water desserts", "Helps form a smooth gel texture, usually together with other gums"],
+        ["Toothpaste, paper and tablets", "Non-food industries use their own technical CMC grades, not food grade"],
+      ],
+    },
+    sections: [
+      {
+        title: "What sodium CMC is",
+        paras: [
+          "Sodium CMC (carboxymethyl cellulose) is made from cellulose, the natural fibre of plants, which has been modified so that it dissolves in water and thickens. It carries the food additive number INS 466 and is plant-derived, which makes it suitable for vegetarian products. As a permitted additive, its use is governed by FSSAI rules for each food category.",
+        ],
+      },
+      {
+        title: "Why the viscosity grade matters",
+        paras: [
+          "CMC is sold by the viscosity of its solution, and our range runs from 500 to 50,000 cps. A low-viscosity grade gives light body and fast hydration in drinks; a high-viscosity grade gives thick, gel-like body at small additions in pastes and fillings. The mesh size and how easily the powder disperses without lumping matter just as much, so read the TDS with your process in mind.",
+        ],
+      },
+      {
+        title: "CMC in coffee, tea and whitener premixes",
+        paras: [
+          "In whitener and premix powders, CMC is the ingredient that makes the cup feel full and creamy instead of thin and watery. It helps the powder disperse quickly without clumping, keeps the whitener floating evenly instead of settling, and holds body through the shelf life of the pack. It is a standard part of vending and 3-in-1 premix formulations.",
+        ],
+      },
+      {
+        title: "CMC or xanthan gum?",
+        paras: [
+          "Both thicken and stabilise, but they behave differently in acid, salt, heat and freezing, and give different textures on the palate. Many recipes use them together. See our CMC vs xanthan gum guide for the comparison.",
+        ],
+      },
+    ],
+    grades: [
+      ["gums", /Sodium CMC|Methylcellulose|HPMC/],
+    ],
+    faqs: [
+      {
+        q: "Is CMC used in coffee?",
+        a: "Yes. CMC is a standard thickener in coffee whiteners, tea and coffee premixes and vending powders, where it gives body, helps the powder disperse and keeps the drink smooth.",
+      },
+      {
+        q: "Is sodium CMC vegetarian?",
+        a: "Yes. It is made from plant cellulose and carries the additive number INS 466. Confirm the grade's specification for your label requirements.",
+      },
+      {
+        q: "Which CMC viscosity should I buy?",
+        a: "It depends on the body your product needs: lower viscosities (around 500 cps) suit drinks, higher ones suit pastes and fillings. Tell us the application and we suggest a grade, then check the TDS.",
+      },
+      {
+        q: "Can CMC replace xanthan gum?",
+        a: "Sometimes. They behave differently in acid, salt and heat, so it depends on your recipe and process. Many formulations use both. See the CMC vs xanthan gum comparison.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["cmc-vs-xanthan-gum", "xanthan-gum-vs-guar-gum", "ice-cream-stabilisers-and-emulsifiers", "sauce-and-ketchup-ingredients"],
+  },
+  {
+    slug: "ricogel-carrageenan-grades",
+    name: "Ricogel grades",
+    topic: "Gums & hydrocolloids",
+    h1: "Ricogel grades: which carrageenan blend for which product?",
+    lead: "Every Ricogel and Ricovis carrageenan grade we supply, matched to the product each was built for: jellies, ice cream, milk drinks, sauces, candy, marshmallow and more.",
+    title: "Ricogel Carrageenan Grades | Which Grade for Which Product | India",
+    description:
+      "All Ricogel carrageenan grades explained: 83209 water jelly, 83113 jelly premix, 83172 dessert jelly, 82192/82219/8858 ice cream, 86130C chewy candy, 86175 marshmallow and 86285 cakes and smoothies, plus the Ricovis stabilising grades.",
+    keywords:
+      "Ricogel, Ricogel carrageenan, Ricogel grades, Ricogel 83209, Ricogel 86175, Ricogel ice cream grade, carrageenan blend for jelly, carrageenan for marshmallow, gelatin alternative for marshmallow, Ricovis, carrageenan supplier India, carrageenan supplier Delhi",
+    answer:
+      "Ricogel is the brand name of the carrageenan blends we supply from the Philippines. Each grade is a ready-made system built for one application, so it works at the right dose without further formulation: 83209 for clear water jelly, 83113 for jelly premix, 83172 for dessert jelly, 82192/82219/8858 for ice cream, 86130C for chewy candy, 86175 for marshmallow and 86285 for cakes and smoothies. The Ricovis grades from the same maker are the stabilising and viscosity systems for milk drinks, sauces, cheese, glazes and bars. Tell us your product and we will point you to the grade.",
+    table: {
+      caption: "Ricogel grades by application",
+      head: ["Grade", "Built for", "What it does"],
+      rows: [
+        ["Ricogel 83209", "Water jelly", "Firm, transparent gel that sets quickly at room temperature and holds its shape in cups and moulds"],
+        ["Ricogel 83113", "Jelly premix", "Gelling system for dry jelly premixes"],
+        ["Ricogel 83172", "Dessert jelly", "Spoon-ready dessert jellies"],
+        ["Ricogel 82192 / 82219 / 8858", "Ice cream", "Keeps ice crystals fine, improves melt resistance, gives a smooth creamy scoop"],
+        ["Ricogel 86130C", "Chewy candy", "Gel texture in chewy confectionery"],
+        ["Ricogel 86175", "Marshmallow", "Stabilises the foam and gives a soft, springy texture; can be used as a gelatin alternative"],
+        ["Ricogel 86285", "Cakes, smoothies", "Holds moisture and softness in cakes; adds body and keeps pulp suspended in smoothies"],
+        ["Ricovis grades", "Milk drinks, chocolate milk, sauces, cheese, cold glaze, bars, whipped cream", "Viscosity and stabilising systems for the same maker's non-gelling applications"],
+      ],
+    },
+    sections: [
+      {
+        title: "Why one grade per application",
+        paras: [
+          "Carrageenan is not one ingredient: kappa, iota and lambda fractions gel, thicken and react with milk proteins in different ways. Instead of one generic powder, the Ricogel grades are blends tuned to a single product and process, which is why an ice cream grade will not make a clear water jelly and the other way round. If your application changes, tell us, because the grade choice changes with it.",
+        ],
+      },
+      {
+        title: "Ricogel or Ricovis?",
+        paras: [
+          "The names come from the maker. Ricogel grades are the gelling systems: jellies, candy, marshmallow and the gelling side of ice cream. Ricovis grades are the viscosity and stabilising systems: flavoured and chocolate milk, condiments and sauces, cheese and cheese sauce, cold glaze, bars and whipped cream. If your product needs body and stability rather than a set, start with the Ricovis range.",
+        ],
+      },
+      {
+        title: "Documents and trials",
+        paras: [
+          "Every grade has a technical data sheet with the recommended dosage and process notes, and every order carries a certificate of analysis. Grades are packed in 25 kg paper bags with a PE liner; confirm current packing and shelf life on the TDS. Send us your product and process and we will suggest the grade to trial.",
+        ],
+      },
+    ],
+    grades: [
+      ["gums", /Ricogel|Ricovis/],
+    ],
+    faqs: [
+      {
+        q: "What is Ricogel?",
+        a: "Ricogel is the brand name of our carrageenan blends from the Philippines. Each grade is a ready-made gelling system built for one application, such as water jelly, ice cream or marshmallow.",
+      },
+      {
+        q: "Which Ricogel grade is for water jelly?",
+        a: "Ricogel 83209 is the water jelly grade: a firm, transparent gel that sets quickly at room temperature. For jelly premixes use 83113, and for dessert jellies 83172.",
+      },
+      {
+        q: "Is Ricogel vegetarian?",
+        a: "Yes. Carrageenan is extracted from red seaweed, so Ricogel grades are plant-derived. Ricogel 86175 can even be used as a gelatin alternative in marshmallow.",
+      },
+      {
+        q: "What is the difference between Ricogel and Ricovis?",
+        a: "Ricogel grades gel; Ricovis grades thicken and stabilise without a set, for milk drinks, sauces, cheese, glazes and bars. Both come from the same maker.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["carrageenan-kappa-iota-lambda", "low-acyl-vs-high-acyl-gellan", "ice-cream-stabilisers-and-emulsifiers", "cmc-vs-xanthan-gum"],
   },
   ...RESOURCE_GUIDES,
 ];

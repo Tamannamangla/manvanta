@@ -765,9 +765,341 @@ export const APPLICATIONS: Application[] = [
     guides: ["cmc-vs-xanthan-gum", "low-acyl-vs-high-acyl-gellan", "sodium-benzoate-vs-potassium-sorbate", "food-acids-compared"],
     industries: ["industries/beverages", "industries/fruit-processing", "industries/dairy"],
   },
+  {
+    slug: "ghee-flavour",
+    name: "Ghee flavour",
+    topic: "Flavours",
+    h1: "Ghee flavour: where it is used and how to choose it",
+    lead: "How ghee flavour gives the cooked, buttery note of pure ghee in bakery, mithai, dairy and savoury products, and which form survives each process.",
+    title: "Ghee Flavour for Bakery, Mithai & Dairy | Supplier India",
+    description:
+      "Ghee flavour uses explained: biscuits, rusks and cream fillings, mithai and Indian sweets, milk drinks and ghee-fried snack notes. Liquid, powder and heat-stable encapsulated forms, with what to check before you order.",
+    keywords:
+      "ghee flavour, ghee flavour for biscuits, ghee essence for sweets, ghee flavour powder, ghee flavour liquid, ghee flavour for mithai, ghee flavour supplier India, ghee flavour Delhi, butter ghee flavour for bakery, ghee taste in namkeen, encapsulated ghee flavour, heat stable ghee flavour",
+    answer:
+      "Ghee flavour gives the cooked, buttery note of pure ghee where using ghee itself is not practical. Biscuit and rusk makers use it in doughs and cream fillings, mithai and dairy brands use it in sweets, milk drinks and ghee-substitute fats, and snack makers use it for the ghee-fried note in seasonings. It comes as a liquid for fats and doughs, a powder for dry mixes and an encapsulated heat-stable form for baking, so the flavour survives the process. The dosage is on the TDS of the grade you trial.",
+    table: {
+      caption: "Where ghee flavour is used",
+      head: ["Product type", "Why ghee flavour is used", "Usual form"],
+      rows: [
+        ["Biscuits, cookies and rusks", "Ghee note in the dough and creaming fat", "Liquid, or heat-stable for baking"],
+        ["Mithai and Indian sweets", "Ghee aroma where vegetable fat replaces ghee", "Liquid or powder"],
+        ["Milk drinks, lassi and ice cream", "Rich, cooked-dairy note", "Liquid or powder"],
+        ["Bakery creams and fillings", "Buttery-ghee note in creams and rusk fills", "Liquid"],
+        ["Namkeen and fried snacks", "Ghee-fried note in the seasoning", "Powder seasoning"],
+      ],
+    },
+    sections: [
+      {
+        title: "Liquid, powder or encapsulated",
+        paras: [
+          "The process decides the form. Liquid flavours suit fats, doughs and dairy where the flavour disperses in oil or water. Powders suit dry mixes and seasonings. Encapsulated heat-stable flavours are built to survive baking and extrusion and release the note when the product is bitten or warmed, which is what biscuits and rusks need.",
+        ],
+      },
+      {
+        title: "Flavour, not fat",
+        paras: [
+          "Ghee flavour gives the aroma and taste note of ghee; it is not a fat and does not replace ghee's functional role in a recipe, such as shortness or frying. Products that use vegetable fat in place of ghee combine the fat with the flavour to get close to the traditional profile at a workable cost.",
+        ],
+      },
+      {
+        title: "Labelling",
+        paras: [
+          "Every flavour carries a flavouring class on its specification: natural, nature-identical or artificial. The class decides how the product is declared on the label under FSSAI rules, so check it before approving a grade.",
+        ],
+      },
+    ],
+    grades: [
+      ["flavours", /Thermarome|Ethnic|Liquid, Oil|Vanillin/],
+    ],
+    faqs: [
+      {
+        q: "What is ghee flavour made from?",
+        a: "Flavouring substances that together give the cooked, buttery note of ghee. The exact composition and the flavouring class (natural, nature-identical or artificial) are stated on the TDS of each grade.",
+      },
+      {
+        q: "Can ghee flavour replace real ghee?",
+        a: "It gives the note of ghee, not the fat itself. Products that use vegetable fat instead of ghee combine the fat with the flavour; recipes that need ghee's functional role still need fat.",
+      },
+      {
+        q: "Which ghee flavour survives baking?",
+        a: "An encapsulated, heat-stable grade. Ordinary liquid flavours lose much of their strength in the oven, which is why biscuit makers use encapsulated forms.",
+      },
+      {
+        q: "Is ghee flavour vegetarian?",
+        a: "Ghee-type flavours are built to be vegetarian-friendly, but confirm the vegetarian declaration on the specification of the exact grade before you put it on the label.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["sugar-reduction-in-mithai", "moisture-retention-in-cakes", "compound-chocolate-and-coatings"],
+    guides: ["fssai-food-additive-rules", "raw-materials-for-small-food-manufacturers"],
+    industries: ["industries/bakery", "industries/indian-sweets", "industries/dairy", "industries/snacks-namkeen"],
+  },
+  {
+    slug: "mustard-oil-flavour",
+    name: "Mustard oil flavour",
+    topic: "Flavours",
+    h1: "Mustard oil flavour: the pungent note in namkeen, pickles and snacks",
+    lead: "How the sharp mustard oil note is added to snacks, pickles and instant foods, and when to use the flavour instead of the oil.",
+    title: "Mustard Oil Flavour for Namkeen, Pickles & Snacks | India",
+    description:
+      "Mustard oil flavour uses explained: namkeen and fried snack seasonings, pickles and chutneys, instant gravies and marinades. Powder and liquid forms, heat stability and labelling, from a flavours supplier in India.",
+    keywords:
+      "mustard oil flavour, mustard oil flavour for namkeen, mustard flavour powder, mustard oil essence for pickles, mustard oil taste in snacks, mustard flavouring, sarson ka tel flavour, mustard oil flavour supplier India, snack seasoning mustard, pungent flavour for bhujia",
+    answer:
+      "Mustard oil flavour adds the sharp, pungent note of mustard oil where the oil itself is not wanted. It is most used in namkeen and fried snack seasonings such as bhujia and sev, in pickles and chutneys, and in instant gravies and meal kits where a cooked mustard note is expected. It comes as a powder for seasoning blends or a liquid for oil and paste systems, and heat-stable grades survive frying. The flavouring class for your label is stated on the TDS.",
+    table: {
+      caption: "Where mustard oil flavour is used",
+      head: ["Product type", "Why the flavour is used", "Usual form"],
+      rows: [
+        ["Namkeen: bhujia, sev, mixtures", "The signature pungent mustard note in the seasoning", "Powder"],
+        ["Pickles and chutneys", "Mustard pungency alongside the oil in the recipe", "Liquid or powder"],
+        ["Fried snacks and pellets", "Mustard note in seasonings and slurry coatings", "Powder"],
+        ["Instant gravies and meal kits", "Cooked mustard note that survives rehydration", "Powder or liquid"],
+        ["Marinades and coatings", "Sharp top note in savoury coatings", "Liquid or powder"],
+      ],
+    },
+    sections: [
+      {
+        title: "Flavour or oil?",
+        paras: [
+          "Mustard oil in a recipe brings pungency but also fat, colour and handling constraints, and the pungency fades with heat. The flavour gives the note on its own, at the level the product needs, without adding oil. Many namkeen makers combine a small mustard note in the base oil with a mustard-note seasoning on top.",
+        ],
+      },
+      {
+        title: "Powder or liquid",
+        paras: [
+          "Powder suits dry seasoning blends, where it spreads evenly with the salt and masala. Liquid suits oil-phase and paste systems. For fried products, ask for a heat-stable or encapsulated grade so the note survives the fryer.",
+        ],
+      },
+      {
+        title: "Labelling",
+        paras: [
+          "The flavouring class (natural, nature-identical or artificial) is on the specification and decides the label declaration under FSSAI rules. Check it with your product category before approving a grade.",
+        ],
+      },
+    ],
+    grades: [
+      ["flavours", /Ethnic|Seasoning|Thermarome|Savoury/],
+    ],
+    faqs: [
+      {
+        q: "Which flavour gives the mustard oil taste in namkeen?",
+        a: "A mustard oil flavour, usually as a powder in the seasoning blend. Heat-stable grades are used where the snack is fried after coating.",
+      },
+      {
+        q: "Can mustard oil flavour replace mustard oil in a recipe?",
+        a: "It replaces the pungent note, not the oil's functional role. Recipes that need the oil for cooking or texture keep some oil and add the flavour for the top note.",
+      },
+      {
+        q: "Does the flavour survive frying?",
+        a: "Encapsulated and heat-stable grades are built for that. Ordinary liquid flavours lose strength at frying temperatures.",
+      },
+      {
+        q: "Is mustard oil flavour vegetarian?",
+        a: "Yes, it is a plant-derived note, but confirm the vegetarian declaration on the grade's specification before labelling.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["preserving-pickles-and-squash", "ghee-flavour", "chicken-flavour-powder"],
+    guides: ["namkeen-preservatives-and-antioxidants", "fssai-food-additive-rules"],
+    industries: ["industries/snacks-namkeen", "industries/sauces-condiments", "industries/food-processing"],
+  },
+  {
+    slug: "rajma-masala-flavour",
+    name: "Rajma masala flavour",
+    topic: "Flavours",
+    h1: "Rajma masala flavour: how it is used in packaged foods",
+    lead: "How the slow-cooked rajma profile is built into ready-to-eat curries, frozen meals, pastes and instant mixes.",
+    title: "Rajma Masala Flavour for RTE, Frozen & Mixes | Supplier India",
+    description:
+      "Rajma masala flavour uses explained: ready-to-eat curries and meal kits, frozen rajma, curry pastes and gravies, instant masala mixes. Powder, paste and heat-stable forms for retort and reheating.",
+    keywords:
+      "rajma masala flavour, rajma flavour for ready to eat, rajma curry flavour, RTE curry flavour India, rajma masala seasoning, rajma flavour powder, instant rajma mix flavour, rajma gravy flavour supplier, frozen rajma flavour, curry paste flavour India",
+    answer:
+      "Rajma masala flavour recreates the slow-cooked rajma (kidney bean curry) profile for food made at scale: ready-to-eat curries and meal kits, frozen rajma, curry pastes and gravies for caterers and QSRs, and instant masala mixes. It is supplied as a paste or liquid for wet curries and as a powder for dry mixes and seasonings, with heat-stable grades for retorting and reheating. The exact profile, spice level, tang and tomato note, is matched to your recipe in trials.",
+    table: {
+      caption: "Where rajma masala flavour is used",
+      head: ["Product type", "How the flavour is used", "Usual form"],
+      rows: [
+        ["Ready-to-eat curries and meal kits", "Cooked rajma note in the gravy, through retort or reheating", "Paste or heat-stable liquid"],
+        ["Frozen rajma and heat-and-eat packs", "Profile that survives freezing and reheating", "Paste or liquid"],
+        ["Curry pastes and gravies", "Base note for kitchens and QSR supply", "Paste"],
+        ["Instant masala and curry mixes", "Dry flavour in the masala blend", "Powder"],
+        ["Canned and retort gravies", "Stable profile through the retort process", "Heat-stable grade"],
+      ],
+    },
+    sections: [
+      {
+        title: "Matching the home-cooked profile",
+        paras: [
+          "Rajma eaten at home is slow-cooked, which builds depth that a factory process does not have time for. The flavour fills that gap: a measured rajma masala note on top of the recipe's own masala gives the cooked-through character consumers recognise. Share a reference product or your target recipe and we match grades in trial.",
+        ],
+      },
+      {
+        title: "Choosing the form",
+        paras: [
+          "Wet curries and pastes take a paste or liquid flavour; dry instant mixes take a powder. Anything retorted or repeatedly reheated needs a heat-stable grade, which is stated on the TDS. Vegetable-protein and umami helpers such as yeast extract can add body to the gravy alongside the flavour.",
+        ],
+      },
+    ],
+    grades: [
+      ["flavours", /Ethnic|Savoury|Seasoning|Yeast Extract/],
+    ],
+    faqs: [
+      {
+        q: "Is rajma masala flavour spicy?",
+        a: "It is matched to your target profile: the spice level, tang and tomato note are set in trial against a reference product, not fixed by the grade.",
+      },
+      {
+        q: "Powder or paste for a ready-to-eat curry?",
+        a: "Wet curries usually take a paste or heat-stable liquid; dry instant mixes take a powder. The process, especially retorting, decides which grade works.",
+      },
+      {
+        q: "Does the flavour survive retorting?",
+        a: "Heat-stable grades are built for retort and repeated reheating. Check the process suitability on the TDS before trials.",
+      },
+      {
+        q: "Is rajma flavour vegetarian?",
+        a: "Yes, it is built from plant-derived and savoury flavouring materials, but confirm the vegetarian declaration on the grade's specification.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["chole-masala-flavour", "chicken-flavour-powder", "preserving-pickles-and-squash"],
+    guides: ["raw-materials-for-small-food-manufacturers", "fssai-food-additive-rules"],
+    industries: ["industries/ready-to-eat", "industries/frozen-foods", "industries/food-processing"],
+  },
+  {
+    slug: "chole-masala-flavour",
+    name: "Chole masala flavour",
+    topic: "Flavours",
+    h1: "Chole masala flavour: how it is used in packaged foods",
+    lead: "How the tangy, spiced chole profile is built into ready-to-eat curries, instant mixes, pastes and street-food style products.",
+    title: "Chole Masala Flavour for RTE, Pastes & Mixes | Supplier India",
+    description:
+      "Chole masala flavour uses explained: ready-to-eat chole and chickpea curries, instant curry mixes, curry pastes and gravies, street-food style products. Powder, paste and heat-stable forms for retort.",
+    keywords:
+      "chole masala flavour, chana masala flavour, chole flavour for ready to eat, chole curry flavour, instant chole mix flavour, chana masala seasoning, chole gravy flavour supplier, chickpea curry flavour India, RTE chole flavour, chole masala powder flavour",
+    answer:
+      "Chole masala flavour recreates the tangy, spiced profile of chole (chana masala) for products made at scale: ready-to-eat chole and chickpea curries, instant curry mixes, curry pastes and gravies, and street-food style products for QSRs and caterers. It comes as a paste or liquid for wet gravies and as a powder for dry mixes, with heat-stable grades for retort and reheating. The balance of tang, spice and roasted note is matched to your recipe in trials.",
+    table: {
+      caption: "Where chole masala flavour is used",
+      head: ["Product type", "How the flavour is used", "Usual form"],
+      rows: [
+        ["Ready-to-eat chole and meal kits", "Tangy, spiced chole note through retort or reheating", "Paste or heat-stable liquid"],
+        ["Instant curry and chole mixes", "Dry flavour in the masala blend", "Powder"],
+        ["Curry pastes and gravies", "Base note for kitchens, caterers and QSR supply", "Paste"],
+        ["Chickpea snacks and salads", "Chole-style seasoning on chilled and shelf-stable products", "Powder"],
+        ["Canned and retort gravies", "Stable profile through the retort process", "Heat-stable grade"],
+      ],
+    },
+    sections: [
+      {
+        title: "What makes chole taste like chole",
+        paras: [
+          "Chole's identity is the tangy, darkly spiced gravy, not just the chickpeas. In packaged products the recipe's own masala does the base work and the flavour adds the cooked, street-style character that is hard to reach in a short process. Trials against a reference product set the level.",
+        ],
+      },
+      {
+        title: "Chole or rajma flavour?",
+        paras: [
+          "They are different profiles: chole is the tangy, spiced chickpea gravy; rajma is the slower, tomato-forward kidney bean curry. Makers of both usually build each separately. See our rajma masala flavour page for that profile.",
+        ],
+      },
+    ],
+    grades: [
+      ["flavours", /Ethnic|Savoury|Seasoning|Yeast Extract/],
+    ],
+    faqs: [
+      {
+        q: "Is chole flavour the same as chana masala?",
+        a: "They refer to the same dish profile. The flavour is matched to your target recipe, whether you call it chole or chana masala.",
+      },
+      {
+        q: "Powder or paste for instant chole mix?",
+        a: "Dry mixes take a powder; wet gravies and pastes take a paste or heat-stable liquid. The process decides, especially retorting.",
+      },
+      {
+        q: "Does the flavour survive retorting?",
+        a: "Heat-stable grades are built for retort and repeated reheating; process suitability is stated on the TDS.",
+      },
+      {
+        q: "Is chole flavour vegetarian?",
+        a: "Yes, it is built from plant-derived and savoury flavouring materials, but confirm the vegetarian declaration on the grade's specification.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["rajma-masala-flavour", "chicken-flavour-powder", "preserving-pickles-and-squash"],
+    guides: ["raw-materials-for-small-food-manufacturers", "fssai-food-additive-rules"],
+    industries: ["industries/ready-to-eat", "industries/frozen-foods", "industries/food-processing"],
+  },
+  {
+    slug: "chicken-flavour-powder",
+    name: "Chicken flavour powder",
+    topic: "Flavours",
+    h1: "Chicken flavour powder: where it is used and how to choose it",
+    lead: "How a cooked chicken note is built into noodles, soups, seasonings and coatings, with or without actual chicken in the recipe.",
+    title: "Chicken Flavour Powder for Noodles, Soups & Snacks | India",
+    description:
+      "Chicken flavour powder uses explained: instant noodles and tastemakers, soups and bouillon, snack seasonings, coatings and ready meals. Vegetarian-declared and meat-containing grades, with MSG, I + G and yeast extract.",
+    keywords:
+      "chicken flavour powder, chicken flavour for noodles, chicken seasoning powder, chicken bouillon powder, chicken flavour snacks, chicken tastemaker, chicken flavour supplier India, vegetarian chicken flavour, chicken powder for soup, chicken flavour for namkeen",
+    answer:
+      "Chicken flavour powder gives a cooked chicken, savoury note without meat in the recipe, or a stronger chicken note alongside it. Instant noodles and tastemakers, soups and bouillon, snack seasonings, coatings and ready meals all use it. It is usually built from a savoury flavour supported by umami enhancers such as MSG, I + G and yeast extract, and some grades contain real chicken fat or powder while others are meat-free. Which applies is stated on the TDS.",
+    table: {
+      caption: "Where chicken flavour powder is used",
+      head: ["Product type", "How the flavour is used", "Usual form"],
+      rows: [
+        ["Instant noodles and tastemakers", "Chicken note in the tastemaker sachet", "Powder"],
+        ["Soups and bouillon", "Chicken broth note in the dry mix", "Powder"],
+        ["Snack seasonings", "Chicken-seasoned coatings on extruded and fried snacks", "Powder"],
+        ["Coatings and batters", "Savoury chicken note in marinades and breadings", "Powder or liquid"],
+        ["Ready meals and pet food", "Chicken note in wet and dry formulations", "Powder or liquid"],
+      ],
+    },
+    sections: [
+      {
+        title: "A flavour plus umami enhancers",
+        paras: [
+          "A chicken note reads as rich when umami supports it. That is why chicken seasonings usually combine the flavour with MSG, I + G (disodium inosinate and guanylate) or yeast extract: the flavour gives the profile, the enhancers lift its intensity and round the taste. Check what your base seasoning already contains so nothing is double-declared on the label.",
+        ],
+      },
+      {
+        title: "Vegetarian-declared or containing meat",
+        paras: [
+          "Some chicken flavours are built entirely from vegetable proteins, yeast extracts and reaction flavours and can carry a vegetarian declaration; others contain chicken fat or powder and cannot. The specification of each grade states which it is, so confirm it before approving the grade for a vegetarian or non-vegetarian label.",
+        ],
+      },
+    ],
+    grades: [
+      ["flavours", /Savoury Flavours|Seasoning|I \+ G|Monosodium|Yeast Extract|Soy Sauce/],
+    ],
+    faqs: [
+      {
+        q: "Does chicken flavour powder contain real chicken?",
+        a: "It depends on the grade. Some are meat-free flavourings suitable for vegetarian labels; others contain chicken fat or powder. The TDS states which, so check it before you approve a grade.",
+      },
+      {
+        q: "What is I + G in chicken seasoning?",
+        a: "Disodium inosinate and guanylate, a flavour enhancer used with MSG. It lifts the savoury intensity of the chicken note at low levels.",
+      },
+      {
+        q: "Which chicken flavour suits instant noodles?",
+        a: "A powder grade built for dry tastemakers, usually with the enhancers already decided. Share your tastemaker specification and we suggest grades to trial.",
+      },
+      {
+        q: "Is the dosage on the TDS?",
+        a: "Yes. Each grade's TDS carries the recommended dosage for the application; your trials set the final level.",
+      },
+      DOCS_FAQ,
+    ],
+    related: ["rajma-masala-flavour", "chole-masala-flavour", "mustard-oil-flavour"],
+    guides: ["namkeen-preservatives-and-antioxidants", "fssai-food-additive-rules"],
+    industries: ["industries/snacks-namkeen", "industries/noodles-pasta", "industries/meat-poultry", "industries/ready-to-eat"],
+  },
 ];
 
-export const APPLICATIONS_UPDATED = "2026-11-30";
+export const APPLICATIONS_UPDATED = "2026-12-05";
 
 export const getApplication = (slug: string) => APPLICATIONS.find((a) => a.slug === slug);
 

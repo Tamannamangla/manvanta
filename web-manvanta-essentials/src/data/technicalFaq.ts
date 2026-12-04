@@ -4,7 +4,7 @@
  * Relative imports only: loaded by seoPages without path aliases.
  */
 
-export const TECH_FAQ_UPDATED = "2026-11-30";
+export const TECH_FAQ_UPDATED = "2026-12-05";
 
 export interface TechFaq {
   q: string;
@@ -121,6 +121,46 @@ export const TECH_FAQ: { topic: string; items: TechFaq[] }[] = [
         q: "Is shelf life the same once a bag is opened?",
         a: "No. The stated shelf life assumes the unopened pack stored as the label says. Once opened, reseal tightly and use it sooner, checking for lumps, odour or colour change.",
         more: { to: "/guides/storing-food-powders-and-shelf-life", label: "Storing food powders" },
+      },
+    ],
+  },
+  {
+    topic: "Gums, gelling and flavours",
+    items: [
+      {
+        q: "Which CMC viscosity grade should I use?",
+        a: "The viscosity grade (500 to 50,000 CPS for Sodium CMC 500) decides how much body the CMC gives at a given dose and how it behaves in your process. Lower grades mix in faster; higher grades give more viscosity at lower dosage. Match the grade to the application and trial it.",
+        more: { to: "/guides/sodium-cmc-uses", label: "Sodium CMC uses" },
+      },
+      {
+        q: "When is CMC better than xanthan gum?",
+        a: "CMC gives clean thickening and water retention at low cost and suits bakery, sauces and instant drinks; xanthan holds up better in acid and gives suspension. Many products use them together. The trade-offs are set out side by side in the comparison guide.",
+        more: { to: "/guides/cmc-vs-xanthan-gum", label: "CMC vs xanthan gum" },
+      },
+      {
+        q: "What is the difference between carrageenan grades?",
+        a: "Kappa gels with milk and potassium and gives a firm, brittle gel; iota gives a soft, elastic gel; lambda does not gel but thickens. Within a brand such as Ricogel, the number codes stand for different blends tuned to dairy, water gel or suspension uses.",
+        more: { to: "/guides/ricogel-carrageenan-grades", label: "Ricogel carrageenan grades" },
+      },
+      {
+        q: "How do I get a ghee note in biscuits without using ghee?",
+        a: "With a ghee flavour, chosen for the process: liquid for doughs and creams, an encapsulated heat-stable grade where the product is baked. The flavour gives the note; the fat's functional role still needs fat.",
+        more: { to: "/applications/ghee-flavour", label: "Ghee flavour" },
+      },
+      {
+        q: "How is the mustard oil taste added to namkeen?",
+        a: "With a mustard oil flavour, usually as a powder in the seasoning blend, or a liquid for oil-phase systems. Heat-stable grades survive frying.",
+        more: { to: "/applications/mustard-oil-flavour", label: "Mustard oil flavour" },
+      },
+      {
+        q: "Does chicken flavour powder contain real chicken?",
+        a: "Some grades do and some do not. Meat-free grades built from vegetable proteins and yeast extracts can carry a vegetarian declaration; grades with chicken fat or powder cannot. The TDS states which.",
+        more: { to: "/applications/chicken-flavour-powder", label: "Chicken flavour powder" },
+      },
+      {
+        q: "What gives instant noodles their chicken tastemaker taste?",
+        a: "A savoury chicken flavour supported by umami enhancers such as MSG, I + G or yeast extract. Check what your base seasoning already contains so nothing is double-declared on the label.",
+        more: { to: "/applications/chicken-flavour-powder", label: "Chicken flavour powder" },
       },
     ],
   },

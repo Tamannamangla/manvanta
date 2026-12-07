@@ -29,6 +29,20 @@ export default function Seo() {
         eyebrow="Pages"
         title="SEO and redirects"
         description="What Google shows for each page, and where old addresses forward to. Structured data (products, breadcrumbs, FAQs) stays automatic."
+        actions={
+          <>
+            <Button asChild variant="outline" size="sm">
+              <a href="https://search.google.com/search-console?resource_id=sc-domain%3Amanvantaessentials.com" target="_blank" rel="noreferrer">
+                Google Search Console <ExternalLink className="ml-1 h-3.5 w-3.5" />
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <a href="https://www.bing.com/webmasters?siteUrl=https://manvantaessentials.com/" target="_blank" rel="noreferrer">
+                Bing Webmaster Tools <ExternalLink className="ml-1 h-3.5 w-3.5" />
+              </a>
+            </Button>
+          </>
+        }
       />
       <Tabs value={tab} onValueChange={(v) => setParams(v === "pages" ? {} : { tab: v }, { replace: true })}>
         <TabsList className="mb-4 bg-[#e8f0f8]">

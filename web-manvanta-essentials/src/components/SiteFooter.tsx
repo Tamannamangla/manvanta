@@ -1,6 +1,6 @@
 import { Link } from "@/lib/router";
 import { useLocation } from "@tanstack/react-router";
-import { ArrowRight, Globe2, Linkedin, Mail, MapPin, Phone, Star } from "lucide-react";
+import { ArrowRight, Building2, Globe2, Linkedin, Mail, MapPin, Phone, Star, Store } from "lucide-react";
 import { CATEGORIES, CONTACT } from "@/data/products";
 import { INDUSTRIES, LOCATIONS } from "@/data/landings";
 import { cn } from "@/lib/utils";
@@ -154,6 +154,14 @@ export function SiteFooter() {
             <a href={CONTACT.googleReviewHref} target="_blank" rel="noreferrer" className={cn(link, "flex items-center gap-2")}>
               <Star className="h-4 w-4 shrink-0 text-accent" aria-hidden />
               Rate us on Google
+            </a>
+            <a href={CONTACT.mapsHref} target="_blank" rel="noreferrer" className={cn(link, "flex items-center gap-2")}>
+              <Building2 className="h-4 w-4 shrink-0 text-accent" aria-hidden />
+              Google Business Profile
+            </a>
+            <a href={CONTACT.indiamartHref} target="_blank" rel="noreferrer" className={cn(link, "flex items-center gap-2")}>
+              <Store className="h-4 w-4 shrink-0 text-accent" aria-hidden />
+              IndiaMART
             </a>
             <a href={CONTACT.mapsHref} target="_blank" rel="noreferrer" className={cn(link, "flex items-start gap-2")}>
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />

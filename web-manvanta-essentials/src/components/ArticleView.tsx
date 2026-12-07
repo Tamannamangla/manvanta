@@ -149,6 +149,31 @@ export function ArticleView({
 
         <SourceBox grades={grades} from={`guide:${article.slug}`} />
 
+        {/* Step-by-step method */}
+        {article.howTo && (
+          <section aria-labelledby="howto-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
+            <SectionHead index={n()} label="Step by step" id="howto-title" title={article.howTo.name} />
+            <Reveal>
+              <ol className="mt-8 max-w-3xl space-y-5 md:ml-[200px] lg:ml-[240px]" data-testid="guide-howto">
+                {article.howTo.steps.map((st, k) => (
+                  <li key={st.name} className="flex gap-4">
+                    <span
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-[15px] font-bold text-white"
+                      aria-hidden
+                    >
+                      {k + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-[17px] font-bold text-primary">{st.name}</h3>
+                      <p className="mt-1 text-[16px] leading-relaxed text-foreground/85">{st.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </section>
+        )}
+
         {/* Detail */}
         {article.sections.map((s) => (
           <section key={s.title} aria-label={s.title} className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">

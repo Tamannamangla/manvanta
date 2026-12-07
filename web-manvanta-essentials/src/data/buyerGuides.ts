@@ -8,6 +8,7 @@
 import { ALL_ITEMS } from "./products";
 import type { CatItem } from "./landingKit";
 import { RESOURCE_GUIDES } from "./resourceGuides";
+import { SMP_GUIDES } from "./smpGuides";
 
 export const GUIDES_UPDATED = "2026-12-05";
 export const GUIDES_AUTHOR = "Manthan Mangla";
@@ -33,6 +34,8 @@ export interface BuyerGuide {
   related: string[];
   /** Official sources (regulators, standards bodies) linked under the detail. */
   sources?: { label: string; url: string }[];
+  /** Step-by-step method, shown as a numbered list and marked up as HowTo. */
+  howTo?: { name: string; steps: { name: string; text: string }[] };
 }
 
 const DOCS_FAQ = {
@@ -2019,7 +2022,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
         title: "Why dairy whitener is different",
         paras: [
           "Dairy whitener is made for tea and coffee: it usually contains added sugar and is designed to dissolve and whiten. In manufacturing it is rarely a direct swap for SMP or WMP, because the sugar changes the recipe and the label.",
-          "FSSAI sets separate composition standards for each type of milk powder, including milk fat and milk protein. Check the current FSSAI dairy standards for the exact figures.",
+          "FSSAI sets separate composition standards for each type of milk powder under regulation 2.1.10. For skimmed milk powder the limits include milk fat of 1.5% at most, moisture of 5.0% at most and milk protein of at least 34% of milk solids-not-fat. Our guide to checking SMP quality lists all of them.",
         ],
       },
       {
@@ -2047,11 +2050,11 @@ export const BUYER_GUIDES: BuyerGuide[] = [
       },
       {
         q: "Do you show the origin of your milk powders?",
-        a: "Yes. Every grade on our site shows its country of origin.",
+        a: "Yes. Where a grade's country of origin is known it is listed on its product page; otherwise it is confirmed with your quotation.",
       },
       DOCS_FAQ,
     ],
-    related: ["wpc-35-vs-wpc-80", "bakery-raw-materials-list", "ice-cream-stabilisers-and-emulsifiers"],
+    related: ["skimmed-milk-powder-uses", "how-to-check-smp-quality", "smp-low-heat-medium-heat-high-heat", "wpc-35-vs-wpc-80"],
   },
   {
     slug: "wpc-35-vs-wpc-80",
@@ -2693,6 +2696,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     related: ["carrageenan-kappa-iota-lambda", "low-acyl-vs-high-acyl-gellan", "ice-cream-stabilisers-and-emulsifiers", "cmc-vs-xanthan-gum"],
   },
   ...RESOURCE_GUIDES,
+  ...SMP_GUIDES,
 ];
 
 export const getBuyerGuide = (slug: string) => BUYER_GUIDES.find((g) => g.slug === slug);

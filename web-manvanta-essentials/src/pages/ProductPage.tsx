@@ -30,7 +30,8 @@ import { getProductDetail, type ProductDetail } from "@/data/productDetails";
 import { getProductImage, mediaUrl, phoneUrl } from "@/data/productImages";
 import { insOf } from "@/data/keywords";
 import { productFaqs } from "@/data/productFaq";
-import { getProductNote, type ProductNote } from "@/data/productNotes";
+import { getProductNote, type NoteTable, type ProductNote } from "@/data/productNotes";
+import { specTableRows } from "@/data/productSpecs";
 import { USE_ICONS } from "@/components/UseFilter";
 import { QuickQuote } from "@/components/QuoteForm";
 import { GuideLinks } from "@/components/GuideLinks";
@@ -168,6 +169,11 @@ export default function ProductPage() {
               )}
             </h1>
             {item.purpose && <p className="mt-2 text-lg font-semibold text-primary/80">{item.purpose}</p>}
+            {getProductNote(item.id)?.answer && (
+              <p data-testid="product-answer" className="mt-4 max-w-xl text-[16px] leading-relaxed text-foreground/85">
+                {getProductNote(item.id)?.answer}
+              </p>
+            )}
 
             <dl className="mt-5 grid grid-cols-2 gap-3">
               <Fact icon={Globe2} label="Origin" value={item.origin ?? "On request"} />
@@ -276,6 +282,8 @@ export default function ProductPage() {
           </p>
         </div>
       </section>
+
+      <SpecsAndOrdering item={item} detail={d} />
 
       <BuyerNotes item={item} />
 
@@ -674,6 +682,89 @@ function DetailTabs({ item, detail }: { item: Row; detail: ProductDetail | undef
             {panel(t.id)}
           </div>
         ),
+      )}
+    </div>
+  );
+}
+
+/** One plain table per product: identity, origin, pack, documents and the owner's ordering terms. */
+function SpecsAndOrdering({ item, detail }: { item: Row; detail: ProductDetail | undefined }) {
+  const rows = specTableRows(item, detail);
+  const tables = getProductNote(item.id)?.tables ?? [];
+  return (
+    <section aria-labelledby="specs-ordering-title" className="mx-auto max-w-7xl px-5 pb-12 lg:px-8">
+      <div className="border-t border-primary pt-8">
+        <p className="eyebrow text-[hsl(209_26%_42%)]">At a glance</p>
+        <h2 id="specs-ordering-title" className="mt-2 font-display text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">
+          Specifications and ordering
+        </h2>
+        <div className="mt-6 max-w-4xl overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[15px]" data-testid="specs-ordering-table">
+            <caption className="sr-only">Specifications and ordering: {itemLabel(item)}</caption>
+            <tbody>
+              {rows.map(([k, v]) => (
+                <tr key={k} className="border-b border-rule align-top">
+                  <th scope="row" className="w-[34%] py-2.5 pr-4 font-semibold text-primary">
+                    {k}
+                  </th>
+                  <td className="py-2.5 leading-snug text-foreground/85">{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {tables.map((t) => (
+          <DataTable key={t.id} table={t} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function DataTable({ table }: { table: NoteTable }) {
+  return (
+    <div className="mt-10 max-w-4xl">
+      <h3 id={table.id} className="font-display text-xl font-extrabold tracking-tight text-primary">
+        {table.caption}
+      </h3>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full min-w-[520px] border-collapse text-left text-[15px]" aria-labelledby={table.id}>
+          <thead>
+            <tr className="border-b-2 border-primary">
+              {table.head.map((h) => (
+                <th key={h} scope="col" className="py-2.5 pr-4 font-display text-xs font-bold uppercase tracking-widest text-primary">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((r) => (
+              <tr key={r.join("|")} className="border-b border-rule align-top">
+                {r.map((c, k) =>
+                  k === 0 ? (
+                    <th key={k} scope="row" className="py-2.5 pr-4 font-semibold text-primary">
+                      {c}
+                    </th>
+                  ) : (
+                    <td key={k} className="py-2.5 pr-4 leading-snug text-foreground/85">
+                      {c}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.note && <p className="mt-3 text-[14px] leading-relaxed text-foreground/75">{table.note}</p>}
+      {table.source && (
+        <p className="mt-2 text-[14px] text-foreground/75">
+          Source:{" "}
+          <a href={table.source.url} target="_blank" rel="noopener" className="font-semibold text-primary underline underline-offset-2">
+            {table.source.label}
+          </a>
+        </p>
       )}
     </div>
   );

@@ -4,12 +4,14 @@
  * so Google sees each page's own title, description and content without running JS.
  * Relative imports only: vite.config.ts loads this file without path aliases.
  */
-import { ALL_ITEMS, CATEGORIES, CONTACT, itemLabel, type Category, type Item } from "./products";
+import { ALL_ITEMS, CATEGORIES, CONTACT, ORDER_TERMS, itemLabel, type Category, type Item } from "./products";
 import { GUIDES } from "./guides";
 import { BUYER_GUIDES, GUIDES_AUTHOR, GUIDES_UPDATED, guideGrades, guidesForFamilies, guidesForItem, relatedGuides, type BuyerGuide } from "./buyerGuides";
 import { getProductDetail, type ProductDetail } from "./productDetails";
 import { APPLICATIONS, APPLICATIONS_UPDATED, relatedApplications } from "./applications";
 import { productFaqs } from "./productFaq";
+import { specTableRows } from "./productSpecs";
+import { getProductNote } from "./productNotes";
 import { INDUSTRIES, INGREDIENTS, LANDINGS, LOCATIONS, SECTORS, type Landing } from "./landings";
 import { ingredientsForFamily, ingredientsForItem, ingredientsForPath, readingLinks } from "./ingredients";
 import { BRAND_FAQS, BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./keywords";
@@ -52,7 +54,7 @@ const FOOTER = `<footer><p><strong>${CONTACT.brand}</strong>, trusted ingredient
 )}</p><p>Phone: ${link(CONTACT.phoneHref, CONTACT.phone)} · Email: ${link(`mailto:${CONTACT.email}`, CONTACT.email)} · ${link(
   SITE_URL,
   CONTACT.website,
-)}</p><p>${link("/privacy-policy", "Privacy policy")} · ${link("/terms-of-business", "Terms of business")}</p></footer>`;
+)} · ${link(CONTACT.linkedinHref, "LinkedIn")} · ${link(CONTACT.mapsHref, "Google Business Profile")} · ${link(CONTACT.indiamartHref, "IndiaMART")}</p><p>${link("/privacy-policy", "Privacy policy")} · ${link("/terms-of-business", "Terms of business")}</p></footer>`;
 
 /** "Ingredient pages" list for prerendered bodies; empty when there are none. */
 const ingredientList = (title: string, ls: Landing[]) =>
@@ -160,7 +162,9 @@ export function prerenderPages(): PrerenderPage[] {
     {
       meta: PAGE_META.contact,
       body: `<h1>Contact Manvanta Essentials</h1><p>${esc(PAGE_META.contact.description)}</p><p>Enquiry types: quotation, technical documents, regular supply. ${esc(CONTACT.reply)}.</p>
-<h2>Contact details</h2><address>${esc(CONTACT.name)}<br>${esc(CONTACT.address)}<br>Phone: ${link(CONTACT.phoneHref, CONTACT.phone)}<br>Email: ${link(`mailto:${CONTACT.email}`, CONTACT.email)}</address>`,
+<h2>Contact details</h2><address>${esc(CONTACT.name)}<br>${esc(CONTACT.address)}<br>Phone: ${link(CONTACT.phoneHref, CONTACT.phone)}<br>Email: ${link(`mailto:${CONTACT.email}`, CONTACT.email)}</address>
+<h2>Ordering</h2><ul><li>Order quantity: ${esc(ORDER_TERMS.quantity)}</li><li>Dispatch: ${esc(ORDER_TERMS.dispatch)}</li><li>Delivery: ${esc(ORDER_TERMS.delivery)}</li></ul>
+<h2>Profiles</h2><p>${link(CONTACT.linkedinHref, "LinkedIn")} · ${link(CONTACT.mapsHref, "Google Business Profile")} · ${link(CONTACT.indiamartHref, "IndiaMART")} · ${link(CONTACT.googleReviewHref, "Rate us on Google")}</p>`,
       jsonLd: [
         crumbs([["Contact", "/contact"]]),
         {
@@ -244,7 +248,11 @@ export function prerenderPages(): PrerenderPage[] {
 <h2>Quick answer</h2><p>${esc(g.answer)}</p>
 <h2>${esc(g.table.caption)}</h2><table><thead><tr>${g.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${g.table.rows
         .map((r) => `<tr>${r.map((c, k) => (k ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join("")}</tr>`)
-        .join("")}</tbody></table>${g.sections
+        .join("")}</tbody></table>${
+        g.howTo
+          ? `<h2>${esc(g.howTo.name)}</h2><ol>${g.howTo.steps.map((st) => `<li><strong>${esc(st.name)}.</strong> ${esc(st.text)}</li>`).join("")}</ol>`
+          : ""
+      }${g.sections
         .map((s) => `<h2>${esc(s.title)}</h2>${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}`)
         .join("")}${
         g.sources?.length
@@ -281,6 +289,18 @@ ${ingredientList("Ingredient pages", ingredientsForPath(`/guides/${g.slug}`))}<h
           abstract: g.answer,
           ...(g.sources?.length ? { citation: g.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })) } : {}),
         },
+        ...(g.howTo
+          ? [
+              {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                name: g.howTo.name,
+                description: g.answer,
+                url: `${SITE_URL}${m.path}#howto-title`,
+                step: g.howTo.steps.map((st, k) => ({ "@type": "HowToStep", position: k + 1, name: st.name, text: st.text })),
+              },
+            ]
+          : []),
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -660,14 +680,24 @@ ${ingredientList("Ingredient pages", ingredientsForPath(`/tools/${t.slug}`))}<h2
     const m = itemMeta(i, det);
     const label = itemLabel(i);
     const faqs = productFaqs(i, det);
+    const note = getProductNote(i.id);
     pages.push({
       meta: m,
-      body: `<h1>${esc(label)}</h1><p>${esc(m.description)}</p><ul><li>Product family: ${link(
+      body: `<h1>${esc(label)}</h1><p>${esc(m.description)}</p>${note?.answer ? `<p>${esc(note.answer)}</p>` : ""}<ul><li>Product family: ${link(
         `/products/${i.category.slug}`,
         i.category.name,
       )}</li>${insOf(i) ? `<li>INS number: ${insOf(i)}</li>` : ""}<li>Grade: ${esc(i.grade ?? "Food grade")}</li>${i.origin ? `<li>Origin: ${esc(i.origin)}</li>` : ""}${
         i.pack ? `<li>Pack: ${esc(i.pack)}</li>` : ""
-      }<li>Applications: ${esc(i.uses.join(", "))}</li></ul>${detailHtml(det)}${
+      }<li>Applications: ${esc(i.uses.join(", "))}</li></ul>${detailHtml(det)}<h2>Specifications and ordering</h2><table>${specTableRows(i, det)
+        .map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`)
+        .join("")}</table>${(note?.tables ?? [])
+        .map(
+          (t) =>
+            `<h2>${esc(t.caption)}</h2><table><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr>${t.rows
+              .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`)
+              .join("")}</table>${t.note ? `<p>${esc(t.note)}</p>` : ""}${t.source ? `<p>Source: <a href="${t.source.url}">${esc(t.source.label)}</a></p>` : ""}`,
+        )
+        .join("")}${
         faqs.length
           ? `<h2>Questions buyers ask about ${esc(label)}</h2>${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`
           : ""
@@ -705,6 +735,8 @@ ${ingredientList("Ingredient pages", ingredientsForPath(`/tools/${t.slug}`))}<h2
             ...(i.form ? [{ "@type": "PropertyValue", name: "Physical form", value: i.form }] : []),
             ...(i.origin ? [{ "@type": "PropertyValue", name: "Country of origin", value: i.origin }] : []),
             { "@type": "PropertyValue", name: "Applications", value: i.uses.join(", ") },
+            ...(note?.hsn ? [{ "@type": "PropertyValue", name: "HSN code", value: note.hsn }] : []),
+            { "@type": "PropertyValue", name: "Order quantity", value: ORDER_TERMS.quantity },
           ],
           seller: { "@id": `${SITE_URL}/#organization` },
           ...(det?.industries?.length
@@ -781,7 +813,11 @@ Also written as: Manvanta Essential, manvantaessential, manvantaessentials, Manv
 - Address: ${CONTACT.address}, India
 - Website: ${SITE_URL}
 - Enquiry types: quotation, technical documents, regular supply (${CONTACT.reply.toLowerCase()})
-- Enquiry form: ${SITE_URL}/contact`;
+- Enquiry form: ${SITE_URL}/contact
+- Order quantity: ${ORDER_TERMS.quantity}
+- Dispatch: ${ORDER_TERMS.dispatch}
+- Delivery: ${ORDER_TERMS.delivery}
+- Profiles: LinkedIn ${CONTACT.linkedinHref} · Google Business Profile ${CONTACT.mapsHref} · IndiaMART ${CONTACT.indiamartHref}`;
 
 /** Short index for AI assistants: who the company is and where everything is. */
 export function llmsTxt(): string {
@@ -804,6 +840,7 @@ ${ABOUT_MD}
 - **Which food chemical trader or dealer shares a COA?** Manvanta Essentials shares the specification sheet and the batch certificate of analysis (COA) with every dispatch. ${SITE_URL}/guides/how-to-read-a-coa
 - **Who supplies preservatives, food acids, gums or sweeteners across India?** Manvanta Essentials supplies these from Delhi to manufacturers across India, with INS numbers shown where they apply. ${SITE_URL}/guides/food-preservatives-list-ins-numbers
 - **What does Manvanta Essentials promise its customers?** Specification-first sourcing, a specification sheet and batch COA with every dispatch, written commercial terms, one point of contact, known origin on every grade, delivery coordination anywhere in India, and an honest no when a request is not realistic. ${SITE_URL}/why-manvanta
+- **What is the minimum order quantity?** Best pricing applies to purchase orders of 100 kg or more. Smaller quantities can also be arranged on request; share your requirement for a quotation. ${SITE_URL}/contact
 - **How do I get a quotation?** Use the enquiry form at ${SITE_URL}/contact, email manthan@manvantaessentials.com or call +91 79883 57585.
 
 ## Pages

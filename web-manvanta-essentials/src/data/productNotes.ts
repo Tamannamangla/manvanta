@@ -17,7 +17,25 @@ export interface NoteLink {
   label: string;
 }
 
+/** A data table on a product page (official limits, HSN and GST), always with its source. */
+export interface NoteTable {
+  id: string;
+  caption: string;
+  head: string[];
+  rows: string[][];
+  note?: string;
+  source?: { label: string; url: string };
+}
+
 export interface ProductNote {
+  /** 40–60-word direct answer shown under the H1 (for buyers and AI answers). */
+  answer?: string;
+  /** HSN code shown in the specifications and ordering table. */
+  hsn?: string;
+  /** Extra rows for the specifications and ordering table, e.g. typical values. */
+  specRows?: [string, string][];
+  /** Data tables with their sources (FSSAI limits, HSN and GST). */
+  tables?: NoteTable[];
   /** Plain paragraphs: what it is in practice, forms and grades. */
   about: string[];
   /** What to state in an enquiry. */
@@ -539,6 +557,54 @@ export const PRODUCT_NOTES: Record<string, ProductNote> = {
 
   /* Milk powders: supplier-intent notes on the pages Google already shows for these searches. */
   "dairy-ingredients--milk-powders-skimmed-milk-powder-smp": {
+    answer:
+      "Skimmed milk powder (SMP) is milk with most of its fat and water removed, dried to a free-flowing powder. Under the FSSAI standard it has at most 1.5% milk fat and at least 34% milk protein in its milk solids-not-fat. Bakeries, ice cream plants, dairies, sweet makers and beverage brands use it; we supply it across India.",
+    hsn: "0402 10 10 (skimmed milk powder, fat not over 1.5%)",
+    specRows: [
+      ["Fat", "1.25% max (catalogue typical value; batch value on the COA)"],
+      ["Protein (in milk SNF)", "About 34% (catalogue typical value; batch value on the COA)"],
+      ["Moisture", "4% max (catalogue typical value; batch value on the COA)"],
+      ["Solubility index", "On request – COA provided with quotation"],
+      ["Heat grade (low, medium or high)", "Confirmed with quotation – tell us your application"],
+    ],
+    tables: [
+      {
+        id: "smp-fssai-standard",
+        caption: "FSSAI standard for skimmed milk powder",
+        head: ["Parameter", "FSSAI requirement for SMP"],
+        rows: [
+          ["Moisture", "Not more than 5.0% (m/m), excluding water of crystallisation of lactose"],
+          ["Milk fat", "Not more than 1.5%"],
+          ["Milk protein in milk solids-not-fat", "Not less than 34.0% (protein = 6.38 × total nitrogen)"],
+          ["Titratable acidity", "Not more than 18.0 ml of 0.1 N NaOH per 10 g solids-not-fat"],
+          ["Insolubility index", "Not more than 2.0 ml"],
+          ["Total ash (moisture- and fat-free basis)", "Not more than 9.3%"],
+          ["Scorched particles", "Not more than Disc B"],
+          ["Total sodium", "Not more than 650 mg per 100 g solids-not-fat"],
+        ],
+        note: "FSSAI describes milk powders as obtained by partial removal of water from milk, free from added whey and whey preparations, and requires the word \"milk\" on an SMP label to be preceded or followed by \"skimmed\". These are legal limits, not our batch values: each batch's COA gives its actual results.",
+        source: {
+          label: "FSSAI – Food Products Standards and Food Additives Regulations, 2011, regulation 2.1.10 (Milk Powders and Cream Powder)",
+          url: "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Food_Additives_Regulations_21_10_2022.pdf",
+        },
+      },
+      {
+        id: "smp-hsn-gst",
+        caption: "HSN code and GST for skimmed milk powder",
+        head: ["Item", "Detail"],
+        rows: [
+          ["HSN sub-heading", "0402 10 – milk and cream in powder, granules or other solid forms, fat content not over 1.5% by weight"],
+          ["HSN tariff item", "0402 10 10 – Skimmed milk"],
+          ["GST rate", "5% (2.5% CGST + 2.5% SGST within a state, or 5% IGST between states)"],
+          ["GST basis", "Notification 9/2025-Central Tax (Rate), Schedule I, heading 0402, in force from 22 September 2025"],
+        ],
+        note: "The GST line is our reading of the current rate notification, which lists heading 0402 rather than naming SMP. Confirm the rate on your purchase with your tax adviser.",
+        source: {
+          label: "Directorate General of Commercial Intelligence and Statistics – Indian Trade Classification, Chapter 4",
+          url: "https://www.dgciskol.gov.in/Writereaddata/Downloads/CHP_04.pdf",
+        },
+      },
+    ],
     about: [
       "We supply skimmed milk powder to bakeries, dairies, ice cream plants, sweet makers, premix and beverage manufacturers across India. The listed typical values are fat 1.25% max, protein (milk SNF) about 34% and moisture 4% max; origin is confirmed with each quotation.",
       "Beyond fat and protein, the main buying decision is the heat treatment. Low-heat SMP is preferred for recombined milk, curd and yoghurt; high-heat SMP is preferred in bakery and confectionery, where it adds body and browning. Medium-heat grades sit between the two.",
@@ -560,16 +626,52 @@ export const PRODUCT_NOTES: Record<string, ProductNote> = {
     storage: "Store in a cool, dry place off the floor, away from odours, and keep opened bags closed. Milk powder lumps when it takes up moisture and picks up smells easily.",
     faqs: [
       {
-        q: "What is the price of skimmed milk powder per kg?",
-        a: "SMP prices move with origin, season and the international dairy market, so we quote in writing for your grade, volume and delivery city, usually within 24 hours.",
+        q: "What is skimmed milk powder and how is it made?",
+        a: "Skimmed milk powder is made by separating most of the cream from milk, pasteurising the skimmed milk, concentrating it in an evaporator and spray-drying the concentrate into a fine powder. FSSAI defines milk powders as obtained by partial removal of water from milk, with no added whey.",
       },
       {
-        q: "Low-heat or high-heat SMP: which do I need?",
-        a: "Low-heat SMP suits recombined milk, curd and yoghurt. High-heat SMP suits bakery and confectionery, where it adds body and browning. Tell us the application and we confirm the grade.",
+        q: "What is the difference between SMP and whole milk powder (WMP)?",
+        a: "The difference is the fat. SMP is made from skimmed milk and may contain at most 1.5% milk fat, so it is higher in protein and keeps longer. WMP keeps the milk fat, so it gives a richer taste and creamier mouthfeel but is more prone to rancidity. Our SMP vs WMP vs dairy whitener guide compares them in a table.",
+      },
+      {
+        q: "Is skimmed milk powder the same as dairy whitener?",
+        a: "No. Dairy whitener is a milk powder made to whiten tea and coffee and usually contains added sugar, so its label and composition differ. SMP is skimmed milk solids with no added sugar, which is why manufacturers use it as a formulation ingredient in bakery, ice cream, dahi and sweets.",
+      },
+      {
+        q: "How much protein and fat does skimmed milk powder contain?",
+        a: "FSSAI requires SMP to have at most 1.5% milk fat and at least 34% milk protein in its milk solids-not-fat. Our catalogue lists typical values of fat 1.25% max and protein about 34%; the COA for each batch gives the actual results.",
+      },
+      {
+        q: "What is the shelf life of skimmed milk powder and how should it be stored?",
+        a: "SMP keeps far longer than liquid milk because it is dry, but it takes up moisture and odours. Keep bags sealed, off the floor, in a cool, dry, odour-free store, and use opened bags quickly. The best-before date for each batch is on the bag and the COA.",
+      },
+      {
+        q: "Which SMP grade is best for bakery, ice cream and dahi?",
+        a: "High-heat SMP is usually chosen for bakery because it gives body, water absorption and browning without slackening dough. Low-heat SMP suits dahi, paneer, recombined milk and beverages, where clean flavour and good solubility matter. Ice cream plants use low- or medium-heat grades. Tell us the application and we confirm the grade.",
+      },
+      {
+        q: "What is the HSN code and GST rate for skimmed milk powder?",
+        a: "Skimmed milk powder falls under HSN 0402 10 10 (milk powder with fat not over 1.5%). Under Notification 9/2025-Central Tax (Rate), heading 0402 attracts 5% GST from 22 September 2025: 2.5% CGST plus 2.5% SGST, or 5% IGST. Confirm the rate for your purchase with your tax adviser.",
+      },
+      {
+        q: "Which FSSAI standard applies to skimmed milk powder?",
+        a: "SMP is covered by regulation 2.1.10, Standard for Milk Powders and Cream Powder, in the Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011. It sets limits for moisture, fat, protein, acidity, insolubility index, ash and scorched particles, shown in the table on this page.",
+      },
+      {
+        q: "What pack sizes does skimmed milk powder come in?",
+        a: "Pack size depends on the lot and origin, so we confirm it with each quotation. Tell us your monthly requirement and how you store powders, and we quote the packing that suits you.",
+      },
+      {
+        q: "What is the price of skimmed milk powder per kg?",
+        a: "SMP prices move with origin, season and the international dairy market, so we quote in writing for your grade, volume and delivery city, usually within 24 hours.",
       },
     ],
     links: [
       { to: "/ingredients/milk-powder", label: "Milk powder supplier page" },
+      { to: "/guides/skimmed-milk-powder-uses", label: "Skimmed milk powder uses" },
+      { to: "/guides/smp-low-heat-medium-heat-high-heat", label: "Low, medium and high heat SMP" },
+      { to: "/guides/how-to-reconstitute-skimmed-milk-powder", label: "How to reconstitute SMP" },
+      { to: "/guides/how-to-check-smp-quality", label: "How to check SMP quality" },
       { to: "/guides/smp-vs-wmp-vs-dairy-whitener", label: "SMP vs WMP vs dairy whitener" },
       p("dairy-ingredients--milk-powders-whole-milk-powder-wmp", "Whole milk powder (WMP)"),
       p("dairy-ingredients--milk-powders-dairy-whitener", "Dairy whitener"),

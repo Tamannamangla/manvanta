@@ -41,7 +41,11 @@ export const SITE_JSONLD = JSON.stringify({
       founder: { "@type": "Person", name: "Manthan Mangla" },
       address,
       areaServed: { "@type": "Country", name: "India" },
-      sameAs: ["https://www.linkedin.com/company/manvantaessentials/"],
+      sameAs: [
+        "https://www.linkedin.com/company/manvantaessentials/",
+        "https://www.google.com/maps/place/Manvanta+Essentials/data=!4m2!3m1!1s0x390d013cffb51209:0x44971b0e00dfc462",
+        "https://www.indiamart.com/manvanta-essentials/",
+      ],
       knowsAbout: [
         "Food ingredients",
         "Dairy ingredients",
@@ -81,7 +85,7 @@ export const SITE_JSONLD = JSON.stringify({
       address,
       areaServed: { "@type": "Country", name: "India" },
       currenciesAccepted: "INR",
-      hasMap: "https://www.google.com/maps/search/?api=1&query=Budhpur+Bijapur+Delhi+110036",
+      hasMap: "https://www.google.com/maps/place/Manvanta+Essentials/data=!4m2!3m1!1s0x390d013cffb51209:0x44971b0e00dfc462",
       parentOrganization: { "@id": "https://manvantaessentials.com/#organization" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",

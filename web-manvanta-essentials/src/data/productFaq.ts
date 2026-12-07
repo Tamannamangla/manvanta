@@ -44,6 +44,10 @@ export function productFaqs(item: Item & { category: Category }, detail: Product
       item.origin ? ` (origin: ${item.origin})` : ""
     }. Ask for a quotation, technical documents or regular supply at manvantaessentials.com, call ${CONTACT.phone} or email ${CONTACT.email}.`,
   });
+  out.push({
+    q: `What is the minimum order quantity for ${name}?`,
+    a: "Best pricing applies to purchase orders of 100 kg or more. Smaller quantities can also be arranged on request; share your requirement for a quotation.",
+  });
   const ins = insOf(item);
   if (ins) {
     out.push({ q: `What is the INS number of ${name}?`, a: `${name} carries INS number ${ins}.` });

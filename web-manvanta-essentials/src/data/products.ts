@@ -217,7 +217,10 @@ export const CONTACT = {
   addressLines: ["Kh. No. 152/1, Ground Floor", "Budhpur, Bijapur, Delhi 110036"] as const,
   /** Structured parts for the saved contact (vCard). */
   addressParts: { street: "Kh. No. 152/1, Ground Floor, Budhpur, Bijapur", city: "Delhi", region: "Delhi", postcode: "110036" },
-  mapsHref: "https://www.google.com/maps/search/?api=1&query=Budhpur%20Bijapur%2C%20Delhi%20110036",
+  /** Google Business Profile on Google Maps (place 0x390d013cffb51209:0x44971b0e00dfc462). */
+  mapsHref: "https://www.google.com/maps/place/Manvanta+Essentials/data=!4m2!3m1!1s0x390d013cffb51209:0x44971b0e00dfc462",
+  /** IndiaMART seller page. */
+  indiamartHref: "https://www.indiamart.com/manvanta-essentials/",
   /** Google Business Profile review link: opens the star-rating form directly. */
   googleReviewHref: "https://g.page/r/CWLE3wAOG5dEECE/review",
   /** The official website, used on the catalogue, visiting card, QR codes and banner. */
@@ -228,6 +231,13 @@ export const CONTACT = {
   linkedinHref: "https://www.linkedin.com/company/manvantaessentials/",
   reply: "We reply within 24 hours",
 };
+
+/** Ordering terms in the owner's own words (7 Dec 2026). Shown on every product page, the contact page and llms.txt. */
+export const ORDER_TERMS = {
+  quantity: "Best pricing on purchase orders of 100 kg or more. Smaller quantities can be arranged on request.",
+  dispatch: "Dispatch timing as per your requirement. Confirmed with your quotation.",
+  delivery: "Delivery time depends on your location. We confirm it with your quotation.",
+} as const;
 
 /** Business details edited in the admin's Settings. */
 function applyContact() {

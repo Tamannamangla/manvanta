@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "@/lib/useSearchParams";
-import { CheckCircle2, Headset, Linkedin, Mail, MapPin, Phone, Star } from "lucide-react";
-import { CONTACT, getCategory, getItem, itemLabel } from "@/data/products";
+import { Building2, CheckCircle2, Headset, Linkedin, Mail, MapPin, Phone, Star, Store } from "lucide-react";
+import { CONTACT, ORDER_TERMS, getCategory, getItem, itemLabel } from "@/data/products";
 import { FullQuoteForm, type QuoteLine } from "@/components/QuoteForm";
 import { FloatingShapes, Reveal } from "@/components/motion";
 import { DocumentRequestForm } from "@/components/buyer/DocumentRequest";
@@ -82,6 +82,20 @@ export default function Contact() {
                   </li>
                 ))}
               </ul>
+              <dl className="mt-5 space-y-3 border-t border-primary/10 pt-5 text-sm" aria-label="Ordering terms">
+                {(
+                  [
+                    ["Order quantity", ORDER_TERMS.quantity],
+                    ["Dispatch", ORDER_TERMS.dispatch],
+                    ["Delivery", ORDER_TERMS.delivery],
+                  ] as const
+                ).map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-xs font-bold uppercase tracking-widest text-primary">{k}</dt>
+                    <dd className="mt-0.5 leading-snug text-foreground/85">{v}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </Reveal>
 
@@ -118,6 +132,18 @@ export default function Contact() {
                 <Star className="h-5 w-5 text-leaf" aria-hidden />
                 <a href={CONTACT.googleReviewHref} target="_blank" rel="noreferrer" className="hover:text-primary">
                   Rate us on Google
+                </a>
+              </p>
+              <p className="flex items-center gap-3 font-medium">
+                <Building2 className="h-5 w-5 text-primary" aria-hidden />
+                <a href={CONTACT.mapsHref} target="_blank" rel="noreferrer" className="hover:text-primary">
+                  Google Business Profile
+                </a>
+              </p>
+              <p className="flex items-center gap-3 font-medium">
+                <Store className="h-5 w-5 text-primary" aria-hidden />
+                <a href={CONTACT.indiamartHref} target="_blank" rel="noreferrer" className="hover:text-primary">
+                  IndiaMART
                 </a>
               </p>
               <p className="flex items-center gap-3 font-medium">

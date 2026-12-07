@@ -120,9 +120,9 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     topic: "Grades and documents",
     h1: "IP vs BP vs USP grade: what is the difference?",
     lead: "What the three pharmacopoeia grades mean, how they differ from food grade, and which one to ask for.",
-    title: "IP vs BP vs USP Grade Explained | Pharma Raw Materials India",
+    title: "IP vs BP vs USP Grade: Comparison Table + Pharma vs Food Grade",
     description:
-      "IP vs BP vs USP in medicine: which is better? Each is a national pharmacopoeia standard (India, UK, US). The difference in one table, plus pharma grade vs food grade.",
+      "IP, BP and USP grades compared in one table: what each pharmacopoeia standard guarantees, how pharma grade differs from food grade, and which one to buy.",
     keywords:
       "IP vs BP vs USP, what is IP grade, what is USP grade, BP grade meaning, pharmacopoeia grade, food grade vs pharma grade, IP grade sugar, USP sucralose, sorbitol IP, pharma raw material supplier India",
     answer:
@@ -507,6 +507,12 @@ export const BUYER_GUIDES: BuyerGuide[] = [
         ],
       },
       {
+        title: "Inscosity B656 / B658 / B672",
+        paras: [
+          "Inscosity is our range of pregelatinised, cold-water-swelling modified starches from the USA. They thicken instantly in cold water or milk with no cooking, which suits instant fillings, creams and premixes. Tell us your product and we will confirm which of the three grades to trial.",
+        ],
+      },
+      {
         title: "Labelling",
         paras: [
           "Modified starches carry INS numbers on the label, while native starches are usually declared simply as starch. Check FSSAI labelling rules for your product.",
@@ -626,6 +632,12 @@ export const BUYER_GUIDES: BuyerGuide[] = [
         title: "Choosing a grade",
         paras: [
           "Choose by product and process: dough strength, crumb softness and aeration need different emulsifiers. Send us your product and we suggest the grades to trial.",
+        ],
+      },
+      {
+        title: "Myverol 18-04 and Myverol P-06",
+        paras: [
+          "Myverol is the brand name of our monoglycerides from Malaysia. Myverol 18-04 is a distilled monoglyceride (DMG, INS 471) with a monoglyceride content of about 90%, so it works at a lower dose than GMS 40, especially for anti-staling in bread and cakes. Myverol P-06 is propylene glycol monostearate (PGMS), used for aeration in cakes and toppings. Both are packed in 25 kg bags.",
         ],
       },
     ],
@@ -1001,9 +1013,9 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     topic: "Preservatives",
     h1: "Food preservatives and antioxidants: list with INS numbers and uses",
     lead: "The preservatives and antioxidants most used by Indian food manufacturers, with their INS numbers, how they work and the products they usually go into.",
-    title: "Food Preservatives List with INS Numbers | Uses & Supplier India",
+    title: "Preservatives List with INS Numbers: INS 200, 202, 211, 282",
     description:
-      "INS 200 is sorbic acid, 202 potassium sorbate, 211 sodium benzoate and 300 ascorbic acid. Full list of food preservatives and antioxidants by INS number, with uses.",
+      "The food preservatives list for India: INS 200, 202, 211, 282 and more, with what each preservative does, typical products and how to choose the right one.",
     keywords:
       "food preservatives list, list of preservatives with INS number, food preservatives INS numbers, INS 200, INS 200 preservative, INS preservatives, preservatives used in food industry, food antioxidants list, INS 202, INS 211, INS 282, INS 223, INS 319, food preservative supplier India, preservative supplier Delhi, food chemicals supplier",
     answer:
@@ -1153,9 +1165,9 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     topic: "Phosphates and minerals",
     h1: "STPP vs TCP vs DCP: food phosphates and calcium salts compared",
     lead: "What sodium tripolyphosphate, tricalcium phosphate, dicalcium phosphate, calcium carbonate and calcium sulphate each do, and where they are used.",
-    title: "STPP vs TCP vs DCP | Food Phosphates & Calcium Salts Guide",
+    title: "TCP vs DCP: Food Phosphates & Calcium Salts (STPP, TCP, DCP)",
     description:
-      "STPP (INS 451(i)) vs TCP (341(iii)) vs DCP (341(ii)), calcium carbonate (170(i)) and calcium sulphate (516): functions, typical uses and food grades supplied across India.",
+      "TCP vs DCP vs STPP explained: what tricalcium phosphate, dicalcium phosphate and sodium tripolyphosphate each do, with INS numbers, uses and food grades.",
     keywords:
       "STPP vs TCP, TCP vs DCP, sodium tripolyphosphate uses, tricalcium phosphate uses, dicalcium phosphate uses, food grade phosphates, food phosphate supplier India, STPP supplier India, TCP supplier Delhi, calcium carbonate food grade supplier, calcium sulphate food grade",
     answer:
@@ -1624,9 +1636,9 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     topic: "Preservatives",
     h1: "What is INS 200? Sorbic acid explained, and how it differs from INS 202",
     lead: "What the preservative INS 200 is, where it is used, and how it compares with potassium sorbate (INS 202) and sodium benzoate (INS 211).",
-    title: "INS 200 Preservative (Sorbic Acid) | Uses & INS 200 vs 202",
+    title: "INS 200 Preservative: Sorbic Acid Uses, Limits & INS 200 vs 202",
     description:
-      "INS 200 is sorbic acid, a preservative against moulds and yeasts. Where it is used, how it differs from potassium sorbate (INS 202) and sodium benzoate (211), and grades supplied in India.",
+      "INS 200 is sorbic acid, a preservative that stops moulds and yeasts in cheese, bakery, jams and sauces. Compare INS 200 vs 202 and 211 with FSSAI limits.",
     keywords:
       "INS 200, INS 200 preservative, ins200, sorbic acid, sorbic acid uses, INS 200 vs INS 202, INS 200 and 202, sorbic acid vs potassium sorbate, preservative 200, E200, sorbic acid supplier India, sorbic acid food grade, INS 200 in food",
     answer:
@@ -1763,9 +1775,9 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     topic: "Emulsifiers",
     h1: "Cake gel emulsifier: what it does, and how it differs from GMS",
     lead: "What a cake gel or sponge emulsifier does in batter, when to use it instead of GMS, and what it can and cannot do for eggless cakes.",
-    title: "Cake Gel Emulsifier | Sponge Emulsifier vs GMS Guide",
+    title: "Cake Gel vs Sponge Emulsifier: Activated Cake Emulsifier Guide",
     description:
-      "Cake gel (sponge or activated cake emulsifier) vs GMS: how each works in cake batter, all-in-one mixing, eggless cakes, and cake emulsifiers supplied across India.",
+      "Cake gel (sponge or activated cake emulsifier) vs GMS: how each works in cake batter, all-in-one mixing, eggless cakes, and which cake emulsifier to buy.",
     keywords:
       "cake gel emulsifier, cake gel, sponge emulsifier, activated cake emulsifier, emulsifier for cake, cake emulsifier supplier, cake emulsifier in India, cake gel vs GMS, GMS for cake, emulsifier for eggless cake, sponge cake improver, baking emulsifier in India, Admul sponge emulsifier",
     answer:
@@ -2189,7 +2201,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     lead: "The two forms of citric acid compared by water content, caking, conversion and where each is used.",
     title: "Citric Acid Monohydrate vs Anhydrous | Difference and Uses",
     description:
-      "Citric acid monohydrate vs anhydrous (INS 330): water of crystallisation, how to convert between them, caking in dry mixes and typical uses in food and beverages.",
+      "Citric acid monohydrate vs anhydrous (INS 330): the water of crystallisation, converting one to the other in a recipe, caking in dry mixes and typical uses.",
     keywords:
       "citric acid monohydrate vs anhydrous, difference between citric acid monohydrate and anhydrous, anhydrous citric acid uses, citric acid monohydrate uses, INS 330, citric acid for beverages, citric acid for powder drinks, citric acid conversion, citric acid supplier India, citric acid supplier Delhi",
     answer:
@@ -2258,7 +2270,7 @@ export const BUYER_GUIDES: BuyerGuide[] = [
     lead: "The two types of gellan gum compared by gel texture, clarity and the products each suits.",
     title: "Low Acyl vs High Acyl Gellan Gum | Differences and Uses",
     description:
-      "Low-acyl vs high-acyl gellan gum (INS 418): firm and brittle versus soft and elastic gels, clarity, suspension in drinks and typical uses in desserts and plant milks.",
+      "Low-acyl vs high-acyl gellan gum (INS 418) compared: firm brittle gels versus soft elastic ones, clarity, drink suspension and uses in desserts and milks.",
     keywords:
       "low acyl vs high acyl gellan, gellan gum types, low acyl gellan gum uses, high acyl gellan gum uses, gellan gum for plant milk, gellan gum for suspension, gellan gum for jelly, INS 418, gellan gum supplier India, gellan gum supplier Delhi, gelatin substitute",
     answer:
@@ -2641,6 +2653,12 @@ export const BUYER_GUIDES: BuyerGuide[] = [
         title: "Ricogel or Ricovis?",
         paras: [
           "The names come from the maker. Ricogel grades are the gelling systems: jellies, candy, marshmallow and the gelling side of ice cream. Ricovis grades are the viscosity and stabilising systems: flavoured and chocolate milk, condiments and sauces, cheese and cheese sauce, cold glaze, bars and whipped cream. If your product needs body and stability rather than a set, start with the Ricovis range.",
+        ],
+      },
+      {
+        title: "Ricovis carrageenan grades",
+        paras: [
+          "The Ricovis range from the same maker covers the non-gelling jobs: Ricovis 8506 / 85204 for chocolate milk, Ricovis 86116A / 8834 for flavoured milk, Ricovis 86119A for condiments and sauces, Ricovis 86233 for cheese and cheese sauce, Ricovis 86235A for cold glaze, Ricovis 86370 for bars and flavour encapsulation, and Ricovis 8835 for whipped cream. Each grade's data sheet carries the recommended dose and process notes.",
         ],
       },
       {

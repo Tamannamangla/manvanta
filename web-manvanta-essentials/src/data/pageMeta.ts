@@ -144,7 +144,7 @@ export const PAGE_META = {
   ingredients: {
     title: "Food Ingredients by Name | All Grades, Documents & FAQs | Manvanta",
     description:
-      "Ingredient pages for buyers in India: xanthan gum, carrageenan, pectin, whey protein, milk powder, caseinates, soy protein, HPMC, modified starch, preservatives, phosphates, sugar.",
+      "Ingredient pages for buyers in India: xanthan gum, carrageenan, pectin, whey protein, milk powder, caseinates, soy protein, HPMC, modified starch and more.",
     path: "/ingredients",
     keywords: [
       "food ingredients supplier India",
@@ -337,6 +337,7 @@ export const familyMeta = (c: Category): PageMeta => ({
     `${c.summary} ${c.items.length} food-grade grades, wholesale supply across India with technical documents on request. Request a quotation from Manvanta Essentials.`,
     `${c.summary} ${c.items.length} grades, wholesale supply across India from Manvanta Essentials. Quotation on request.`,
     `${c.summary} ${c.items.length} grades, supplied across India by Manvanta Essentials.`,
+    `${c.summary} Wholesale supply across India.`,
     fitSentences(c.summary),
   ),
   path: `/products/${c.slug}`,
@@ -352,6 +353,23 @@ export const familyMeta = (c: Category): PageMeta => ({
 });
 
 /**
+ * Product name for titles and meta descriptions: the grade's own name, without the category
+ * prefix, so nothing reads "Acids Citric Acid" or "Fibres Wheat Fibre". A short noun is added
+ * where the bare name is too generic ("Natural Light Brown" → "Natural Light Brown Cocoa Powder").
+ */
+const TITLE_NOUN: Record<string, string> = {
+  "cocoa-powder": "Cocoa Powder",
+  flavours: "Flavour",
+};
+
+export const titleName = (i: Item & { category: Category }) => {
+  const noun = TITLE_NOUN[i.category.slug];
+  const has = `${i.name} ${i.purpose ?? ""}`.toLowerCase().includes(noun ? noun.split(" ")[0].toLowerCase() : "");
+  const withNoun = noun && !has ? ` ${noun}` : "";
+  return `${i.name}${withNoun}${i.purpose ? ` (${i.purpose})` : ""}`;
+};
+
+/**
  * `detail` is the product's own overview and applications (src/data/productDetails.ts). Callers pass it
  * in so this small file never loads the product text itself.
  */
@@ -360,8 +378,21 @@ export const itemMeta = (
   detail?: { overview?: string[]; applications?: string[] },
 ): PageMeta => {
   const ins = insOf(i);
+  const name = titleName(i);
+  const noun = TITLE_NOUN[i.category.slug];
+  const hasNoun = `${i.name} ${i.purpose ?? ""}`.toLowerCase().includes(noun ? noun.split(" ")[0].toLowerCase() : "");
+  const bare = `${i.name}${noun && !hasNoun ? ` ${noun}` : ""}`;
+  const tag = ins ? `INS ${ins}` : i.grade && !/^food grade$/i.test(i.grade) ? i.grade : undefined;
+  const withTag = tag ? `${name} (${tag})` : name;
+  const title =
+    [
+      `${withTag} Supplier in India | Manvanta`,
+      `${withTag} Supplier in India`,
+      `${name} Supplier in India`,
+      `${bare} Supplier in India`,
+    ].find((t) => t.length <= 65) ?? `${bare} Supplier in India`;
   return {
-  title: `${itemLabel(i)} | ${i.category.name} Supplier in India | Manvanta Essentials`,
+  title,
   description: itemDescription(i, ins, detail),
   path: `/product/${i.id}`,
   keywords: [
@@ -384,7 +415,7 @@ function itemDescription(
   ins: string | undefined,
   detail?: { overview?: string[]; applications?: string[] },
 ): string {
-  const label = itemLabel(i);
+  const label = titleName(i);
   const cat = i.category.name.toLowerCase();
   const grade = (i.grade ?? "Food grade").toLowerCase();
   const facts = [ins ? `INS ${ins}` : "", grade, i.origin ? `origin ${i.origin}` : ""].filter(Boolean).join(", ");

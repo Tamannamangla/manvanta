@@ -283,7 +283,7 @@ export const INGREDIENTS: Landing[] = [
     lead: "Acid and rennet casein, sodium and calcium caseinate, milk protein concentrate and milk protein isolate for cheese, nutrition, beverages and bakery.",
     title: "Casein & Caseinate Supplier India | Acid, Rennet, Sodium, MPC",
     description:
-      "Casein and milk proteins for manufacturers in India: acid casein, rennet casein, sodium and calcium caseinate, milk protein concentrate MP85 and milk protein isolate.",
+      "Casein and milk proteins for manufacturers in India: acid casein, rennet casein, sodium and calcium caseinate, milk protein concentrate MP85 and MPI.",
     keywords:
       "casein supplier India, acid casein supplier, rennet casein supplier, sodium caseinate supplier, calcium caseinate supplier, milk protein concentrate supplier, MPC 85, milk protein isolate supplier, caseinate wholesale Delhi, Manvanta Essentials",
     overviewTitle: "Casein and milk protein grades",

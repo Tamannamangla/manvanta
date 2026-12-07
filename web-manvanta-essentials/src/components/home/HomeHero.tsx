@@ -46,24 +46,32 @@ export function HomeHero() {
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-12 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:px-8 lg:pb-16 lg:pt-16">
         <div className="flex flex-col">
-          {/* One H1 for search engines: the keyword line (eyebrow) plus the tagline. Text is visible from the
-              first paint (only a slide, no fade) so it counts as the page's main content straight away. */}
-          <h1 id="hero-title">
-            <span className="eyebrow flex items-center gap-3 text-[hsl(209_26%_42%)]">
-              <span className="h-px w-8 bg-primary/40" aria-hidden />
-              Food ingredients &amp; chemicals supplier · India
-            </span>
-            <motion.span
-              initial={reduce ? false : { y: 14 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 block text-[42px] font-extrabold leading-[1.02] tracking-[-0.035em] text-primary sm:text-[58px] lg:text-[72px]"
-            >
-              Trusted ingredients.
-              <br />
-              <span className="font-semibold text-[hsl(209_26%_45%)]">Reliable partners.</span>
-            </motion.span>
-          </h1>
+          {/* One H1 for search engines: the keyword line only, visible from the first paint (only a
+              slide, no fade) so it counts as the page's main content straight away. The tagline is a
+              plain paragraph below it, not part of the H1. */}
+          <p className="eyebrow flex items-center gap-3 text-[hsl(209_26%_42%)]">
+            <span className="h-px w-8 bg-primary/40" aria-hidden />
+            Delhi, India
+          </p>
+          <motion.h1
+            id="hero-title"
+            initial={reduce ? false : { y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 text-[34px] font-extrabold leading-[1.06] tracking-[-0.03em] text-primary sm:text-[48px] lg:text-[60px]"
+          >
+            Food Ingredients &amp; Chemicals
+            <br />
+            <span className="font-semibold text-[hsl(209_26%_45%)]">Supplier in Delhi, India</span>
+          </motion.h1>
+          <motion.p
+            initial={reduce ? false : { y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 text-2xl font-semibold text-primary/70 sm:text-3xl"
+          >
+            Trusted ingredients. Reliable partners.
+          </motion.p>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">
             Manvanta Essentials is a Delhi-based wholesale supplier of{" "}

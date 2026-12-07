@@ -41,6 +41,22 @@ const familySection = (slug: string): LandingSection => {
 
 const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
+/** Meta description for a location page: a first sentence under 160 characters (the industry list
+ *  is shortened until it fits, so the fitter never cuts it mid-way), then the areas and documents. */
+const locationDescription = (c: CityInput, names: string[], delhi: boolean): string => {
+  const tail = delhi ? "supplied across Delhi NCR and India" : "supplied wholesale from Delhi";
+  const first =
+    ([3, 2, 1] as const)
+      .map(
+        (n) =>
+          `Food ingredients, food chemicals and additives for ${list(names.slice(0, n))} manufacturers in ${c.name}, ${tail}.`,
+      )
+      .find((s) => s.length <= 160) ??
+    `Food ingredients, food chemicals and additives supplied wholesale from Delhi to manufacturers in ${c.name}.`;
+  const second = `Supplying ${list(c.areas.slice(0, 3))}, with documents and a quotation usually within 24 hours.`;
+  return `${first} ${second}`;
+};
+
 const city = (c: CityInput): Landing => {
   const industries = c.focus.map(industryOf);
   const names = industries.map((i) => i.name.toLowerCase());
@@ -57,9 +73,7 @@ const city = (c: CityInput): Landing => {
       delhi ? ", from our base in North-West Delhi" : ", supplied from Delhi"
     }.`,
     title: c.title ?? `Food Ingredients & Chemical Supplier in ${c.name} | Manvanta`,
-    description: `Food ingredients, food chemicals and additives for ${list(names.slice(0, 3))} manufacturers in ${c.name}: ${list(
-      c.areas.slice(0, 3),
-    )}. Origin on every grade, quotation usually within 24 hours.`,
+    description: locationDescription(c, names, delhi),
     keywords: [
       `food ingredients supplier ${c.name}`,
       `food ingredients supplier in ${c.name}`,

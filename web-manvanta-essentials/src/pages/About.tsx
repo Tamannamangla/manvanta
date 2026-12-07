@@ -39,11 +39,12 @@ export default function About() {
           </motion.div>
           <div className="hidden h-40 w-px bg-primary/20 lg:block" aria-hidden />
           <Reveal eager>
-            <h1 className="text-[42px] font-extrabold leading-[1.05] text-primary sm:text-[54px]">
-              Trusted ingredients.
+            <h1 className="text-[36px] font-extrabold leading-[1.08] text-primary sm:text-[48px]">
+              About Manvanta Essentials:
               <br />
-              Reliable partners.
+              <span className="text-[hsl(209_26%_45%)]">Food Ingredient Supplier in Delhi, India</span>
             </h1>
+            <p className="mt-4 text-xl font-semibold text-primary/70 sm:text-2xl">Trusted ingredients. Reliable partners.</p>
           </Reveal>
         </div>
       </section>

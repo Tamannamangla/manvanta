@@ -32,7 +32,7 @@ export const TOOLS: Tool[] = [
     lead: "Type an INS or E number, or an ingredient name, and see what the additive is, its job in food and the grades we supply.",
     title: "INS Number Lookup | Food Additive E Numbers List | Manvanta",
     description:
-      "Look up food additive INS and E numbers: sodium benzoate 211, xanthan gum 415, citric acid 330 and more, with each additive's role and food-grade supply in India.",
+      "Look up any food additive INS or E number, from sodium benzoate (211) to xanthan gum (415): each additive's role, and the food-grade grades we supply in India.",
     keywords:
       "INS number lookup, INS number list, E number lookup, food additive codes, INS 211, INS 415, INS 330, INS 471, food additive numbers India",
     how: [
@@ -67,7 +67,7 @@ export const TOOLS: Tool[] = [
     lead: "Enter the sugar in your recipe and see roughly how much sucralose, stevia, erythritol or another sweetener gives the same sweetness.",
     title: "Sweetener Equivalence Calculator | Sugar to Sucralose, Stevia",
     description:
-      "Work out how much sucralose, stevia, erythritol, maltitol or xylitol matches the sweetness of your sugar. Free calculator with typical sweetness ranges and caveats.",
+      "Work out how much sucralose, stevia, erythritol, maltitol or xylitol matches the sweetness of your sugar, with typical sweetness ranges and caveats.",
     keywords:
       "sweetener equivalence calculator, sugar to sucralose conversion, sugar to stevia conversion, erythritol sugar ratio, how much sucralose replaces sugar, sweetness equivalence",
     how: [

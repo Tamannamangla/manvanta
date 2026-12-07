@@ -29,11 +29,11 @@ export default function Products() {
               initial={{ y: 24 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[44px] font-extrabold leading-[1.02] text-primary sm:text-6xl lg:text-[68px]"
+              className="text-[40px] font-extrabold leading-[1.05] text-primary sm:text-5xl lg:text-[64px]"
             >
-              Pure ingredients.
+              Food Ingredients Catalogue:
               <br />
-              Reliable supply.
+              {ALL_ITEMS.length} Grades in {CATEGORIES.length} Families
             </motion.h1>
             <motion.p
               initial={{ y: 16 }}

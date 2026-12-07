@@ -94,11 +94,20 @@ export async function verifyCronSignature(secret: string | undefined, body: stri
   return diff === 0;
 }
 
+async function fetchSitemap(url: string): Promise<string> {
+  const res = await fetch(url, { headers: { "User-Agent": "ManvantaIndexNow/1.0" }, cf: { cacheTtl: 0 } } as RequestInit);
+  if (!res.ok) throw new Error(`Sitemap ${url} returned HTTP ${res.status}`);
+  return res.text();
+}
+
+/** Every page URL in the live sitemap; a sitemap index is followed into its child sitemaps. */
 async function sitemapUrls(): Promise<string[]> {
-  const res = await fetch(`${SITE}/sitemap.xml`, { headers: { "User-Agent": "ManvantaIndexNow/1.0" }, cf: { cacheTtl: 0 } } as RequestInit);
-  if (!res.ok) throw new Error(`Sitemap returned HTTP ${res.status}`);
-  const xml = await res.text();
-  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!.trim()).filter((u) => u.startsWith(SITE));
+  const root = await fetchSitemap(`${SITE}/sitemap.xml`);
+  const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!.trim());
+  const xmls = /<sitemapindex/.test(root)
+    ? await Promise.all(locs(root).filter((u) => u.startsWith(SITE)).map(fetchSitemap))
+    : [root];
+  const urls = xmls.flatMap(locs).filter((u) => u.startsWith(SITE));
   if (urls.length < 50) throw new Error(`Sitemap has only ${urls.length} URLs; skipping this run to be safe`);
   return [...new Set(urls)].sort();
 }

@@ -13,6 +13,7 @@ import { productFaqs } from "./productFaq";
 import { specTableRows } from "./productSpecs";
 import { getProductNote } from "./productNotes";
 import { INDUSTRIES, INGREDIENTS, LANDINGS, LOCATIONS, SECTORS, type Landing } from "./landings";
+import { CITY_PAGES, LOCATIONS_HUB, MAIN_LOCATIONS, REGIONS, STATE_PAGES } from "./locations";
 import { ingredientsForFamily, ingredientsForItem, ingredientsForPath, readingLinks } from "./ingredients";
 import { BRAND_FAQS, BRAND_KEYWORDS, FAMILY_SEO, familyInsLine, insOf } from "./keywords";
 import { HERO_ITEMS, imageOf } from "./home";
@@ -33,6 +34,13 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const link = (href: string, text: string) => `<a href="${href}">${esc(text)}</a>`;
+
+function locationsHubBody(): string {
+  const regions = [...new Set(CITY_PAGES.map((p) => p.group ?? ""))];
+  return `<h1>${esc(LOCATIONS_HUB.h1)}</h1><p>${esc(LOCATIONS_HUB.lead)}</p><h2>${esc(LOCATIONS_HUB.statesTitle)}</h2><ul>${STATE_PAGES.map((p) => `<li>${link(`/${p.slug}`, p.name)}</li>`).join("")}</ul>${regions
+    .map((r) => `<h2>${esc(`${LOCATIONS_HUB.citiesTitle} · ${r}`)}</h2><ul>${CITY_PAGES.filter((p) => (p.group ?? "") === r).map((p) => `<li>${link(`/${p.slug}`, p.name)}</li>`).join("")}</ul>`)
+    .join("")}<h2>${esc(LOCATIONS_HUB.otherTitle)}</h2><p>${esc(LOCATIONS_HUB.otherText)}</p><p>${esc(REGIONS.filter((r) => !r.page).map((r) => r.name).join(", "))}</p><p>${link("/contact", "Request a quotation")}</p>`;
+}
 
 const NAV = `<nav aria-label="Main">${[
   link("/", "Home"),
@@ -92,7 +100,7 @@ export function prerenderPages(): PrerenderPage[] {
 <h2>What we supply</h2><ul>${SECTORS.map((l) => `<li>${link(`/${l.slug}`, l.name)}: ${esc(l.lead)}</li>`).join("")}</ul>
 <h2>Industries we supply</h2><ul>${INDUSTRIES.map((l) => `<li>${link(`/${l.slug}`, l.name)}</li>`).join("")}</ul>
 <h2>Ingredients</h2><ul>${INGREDIENTS.map((l) => `<li>${link(`/${l.slug}`, l.name)}</li>`).join("")}</ul>
-<h2>Where we supply</h2><p>From Delhi to manufacturers across India: ${LOCATIONS.map((l) => link(`/${l.slug}`, l.name)).join(", ")}.</p>
+<h2>Where we supply</h2><p>From Delhi to manufacturers across India: ${MAIN_LOCATIONS.map((l) => link(`/${l.slug}`, l.name)).join(", ")}.</p>
 <h2>Product families</h2>${familyLinks()}
 <h2>Buyer guides</h2><ul>${BUYER_GUIDES.map((g) => `<li>${link(`/guides/${g.slug}`, g.name)}</li>`).join("")}</ul>
 <h2>Applications</h2><ul>${APPLICATIONS.map((a) => `<li>${link(`/applications/${a.slug}`, a.name)}</li>`).join("")}</ul>
@@ -184,14 +192,17 @@ export function prerenderPages(): PrerenderPage[] {
 
   for (const [meta, kind, h1] of [
     [PAGE_META.industries, INDUSTRIES, "Industries we supply"],
-    [PAGE_META.locations, LOCATIONS, "Where we supply: food ingredients and chemicals across India"],
+    [PAGE_META.locations, LOCATIONS, LOCATIONS_HUB.h1],
     [PAGE_META.ingredients, INGREDIENTS, "Food ingredients by name: every grade we supply"],
   ] as const) {
     pages.push({
       meta,
-      body: `<h1>${esc(h1)}</h1><p>${esc(meta.description)}</p><ul>${kind
-        .map((l) => `<li>${link(`/${l.slug}`, l.name)}: ${esc(l.lead)}</li>`)
-        .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
+      body:
+        meta === PAGE_META.locations
+          ? locationsHubBody()
+          : `<h1>${esc(h1)}</h1><p>${esc(meta.description)}</p><ul>${kind
+              .map((l) => `<li>${link(`/${l.slug}`, l.name)}: ${esc(l.lead)}</li>`)
+              .join("")}</ul><p>${link("/contact", "Request a quotation")}</p>`,
       jsonLd: [
         crumbs([[meta === PAGE_META.industries ? "Industries" : meta === PAGE_META.ingredients ? "Ingredients" : "Locations", meta.path]]),
         {

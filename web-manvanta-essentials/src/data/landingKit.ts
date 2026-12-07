@@ -45,9 +45,11 @@ export interface Landing {
   faqs: { q: string; a: string }[];
   /** Slugs of closely related pages shown at the end. */
   related?: string[];
+  /** Heading for the related pages (location pages: "Cities we supply in Gujarat"). */
+  relatedTitle?: string;
   /** Ingredient pages: site paths of guides, applications and tools to read next. */
   reading?: string[];
-  /** Official sources for regulatory points (FSSAI). */
+  /** Official sources for regulatory points (FSSAI), or for the industrial areas on a location page. */
   sources?: { label: string; url: string }[];
 }
 
@@ -89,8 +91,8 @@ export const COMMON_POINTS = [
     text: "Specifications, certificates of analysis and other technical documents are shared on request, before and with each order.",
   },
   {
-    title: "Origin shown for every grade",
-    text: "Each grade lists its country of origin, so your quality and purchase teams know exactly what they are approving.",
+    title: "Origin stated for each grade",
+    text: "Grade pages list the country of origin where we hold it, and the quotation confirms it, so your quality and purchase teams know exactly what they are approving.",
   },
   {
     title: "Clear, quotation-based pricing",

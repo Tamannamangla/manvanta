@@ -7,6 +7,7 @@
  *
  * The report comes from bing-report.ts. Needs BING_WEBMASTER_API_KEY; the key is never printed.
  */
+import { fetchSitemapXml } from "./sitemap-xml.mjs";
 const KEY = process.env.BING_WEBMASTER_API_KEY?.trim();
 if (!KEY) throw new Error("BING_WEBMASTER_API_KEY is not set");
 const REPORT = process.argv[2];
@@ -29,7 +30,7 @@ type Page = { url: string; lastCrawled: string | null; error?: string };
 const report = (await Bun.file(REPORT).json()) as { pages?: Page[] };
 const crawled = new Set((report.pages ?? []).filter((p) => p.lastCrawled).map((p) => p.url));
 
-const xml = await (await fetch(`${SITE}sitemap.xml`)).text();
+const xml = await fetchSitemapXml(SITE);
 const entries = [...xml.matchAll(/<loc>([^<]+)<\/loc>[\s\S]*?<priority>([\d.]+)<\/priority>/g)].map((m, i) => ({ url: m[1]!, priority: Number(m[2]), i }));
 const todo = entries.filter((e) => !crawled.has(e.url)).sort((a, b) => b.priority - a.priority || a.i - b.i);
 

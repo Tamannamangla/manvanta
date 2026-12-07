@@ -2,7 +2,8 @@ import { Link } from "@/lib/router";
 import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, Building2, Globe2, Linkedin, Mail, MapPin, Phone, Star, Store } from "lucide-react";
 import { CATEGORIES, CONTACT } from "@/data/products";
-import { INDUSTRIES, LOCATIONS } from "@/data/landings";
+import { INDUSTRIES } from "@/data/landings";
+import { MAIN_LOCATIONS } from "@/data/locations";
 import { cn } from "@/lib/utils";
 import { DownloadCatalog } from "./DownloadCatalog";
 
@@ -181,7 +182,7 @@ export function SiteFooter() {
         <div className="mx-auto max-w-7xl px-5 py-6 lg:px-8">
           <p className="eyebrow text-accent">Supplying across India</p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[13px]">
-            {LOCATIONS.map((l) => (
+            {MAIN_LOCATIONS.map((l) => (
               <li key={l.slug}>
                 <Link to={`/${l.slug}`} className={link}>
                   {l.name}

@@ -41,12 +41,12 @@ await pool(rules, 8, async ([from, to]) => {
 console.log(`redirects: ${rules.length} checked`);
 
 // 2. sitemap (served by the site's server)
-const smRes = await fetch(BASE + "/sitemap.xml");
-if (!smRes.ok) {
-  console.log(`FAILED: sitemap.xml answers ${smRes.status}`);
+const { fetchSitemapXml } = await import(join(root, "scripts/sitemap-xml.mjs"));
+const smXml = await fetchSitemapXml(BASE).catch((e) => {
+  console.log(`FAILED: ${e.message}`);
   process.exit(1);
-}
-const sitemap = [...(await smRes.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, "") || "/");
+});
+const sitemap = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, "") || "/");
 const live = new Set(sitemap);
 const pages = new Map();
 await pool(sitemap, 8, async (p) => {

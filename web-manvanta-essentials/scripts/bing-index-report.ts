@@ -11,6 +11,7 @@
  * so they run one at a time with back-off; a page that stays throttled is reported as "not checked",
  * never as "not crawled". Needs BING_WEBMASTER_API_KEY; the key is never printed.
  */
+import { fetchSitemapXml } from "./sitemap-xml.mjs";
 const KEY = process.env.BING_WEBMASTER_API_KEY?.trim();
 if (!KEY) throw new Error("BING_WEBMASTER_API_KEY is not set");
 const SITE = "https://manvantaessentials.com/";
@@ -42,7 +43,7 @@ const section = (url: string) => {
 };
 
 // ---- Sitemap and submissions -------------------------------------------------------------
-const xml = await (await fetch(`${SITE}sitemap.xml`)).text();
+const xml = await fetchSitemapXml(SITE);
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
 const feeds = await call<{ Url: string; Status: string; UrlCount: number; Submitted: string; LastCrawled: string }[]>("GetFeeds");
 const feed = feeds.find((f) => f.Url === `${SITE}sitemap.xml`);

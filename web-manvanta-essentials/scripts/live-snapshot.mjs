@@ -9,6 +9,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { fetchSitemapXml } from "./sitemap-xml.mjs";
 
 const [mode, a, b] = process.argv.slice(2);
 const root = new URL("..", import.meta.url).pathname;
@@ -42,7 +43,7 @@ async function get(url, redirect = "follow") {
 
 async function save(base, file) {
   base = base.replace(/\/$/, "");
-  const sitemap = await (await get(`${base}/sitemap.xml`)).text();
+  const sitemap = await fetchSitemapXml(base);
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const paths = urls.map((u) => new URL(u).pathname);
   const pages = {};

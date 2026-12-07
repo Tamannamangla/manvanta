@@ -1,7 +1,8 @@
 import { Link } from "@/lib/router";
 import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
-import { INDUSTRIES, INGREDIENTS, LOCATIONS, type Landing } from "@/data/landings";
+import { INDUSTRIES, INGREDIENTS, type Landing } from "@/data/landings";
+import { CITY_PAGES, LOCATIONS, LOCATIONS_HUB, REGIONS, STATE_PAGES } from "@/data/locations";
 import { PAGE_META } from "@/data/pageMeta";
 import { Reveal } from "@/components/motion";
 import { useSeo } from "@/lib/seo";
@@ -19,8 +20,8 @@ const HUBS = {
     meta: PAGE_META.locations,
     name: "Locations",
     eyebrow: "Locations · India only",
-    h1: "Where we supply: food ingredients and chemicals across India",
-    lead: "Manvanta Essentials supplies manufacturers across India from Delhi. Freight and delivery time are confirmed with each quotation.",
+    h1: LOCATIONS_HUB.h1,
+    lead: LOCATIONS_HUB.lead,
     pages: LOCATIONS,
   },
   "/ingredients": {
@@ -40,6 +41,11 @@ export default function Hub() {
   useSeo(hub.meta);
 
   const groups = [...new Set(hub.pages.map((p) => p.group ?? ""))];
+  const blocks: { title: string; pages: Landing[] }[] =
+    pathname.replace(/\/$/, "") === "/locations"
+      ? locationBlocks()
+      : groups.map((g) => ({ title: g, pages: hub.pages.filter((p) => (p.group ?? "") === g) }));
+  const isLocations = hub === HUBS["/locations"];
 
   return (
     <>
@@ -72,20 +78,31 @@ export default function Hub() {
       </section>
 
       <div className="mx-auto max-w-7xl space-y-14 px-5 lg:px-8">
-        {groups.map((g) => (
+        {blocks.map(({ title: g, pages }) => (
           <section key={g || "all"} aria-label={g || hub.name}>
             {g && <h2 className="eyebrow border-t border-primary pt-6 text-primary">{g}</h2>}
             <Reveal eager>
               <ul className={g ? "mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-4 border-t border-primary pt-8 sm:grid-cols-2 lg:grid-cols-3"}>
-                {hub.pages
-                  .filter((p) => (p.group ?? "") === g)
-                  .map((p) => (
-                    <HubCard key={p.slug} page={p} />
-                  ))}
+                {pages.map((p) => (
+                  <HubCard key={p.slug} page={p} />
+                ))}
               </ul>
             </Reveal>
           </section>
         ))}
+        {isLocations && (
+          <section aria-labelledby="other-regions">
+            <h2 id="other-regions" className="eyebrow border-t border-primary pt-6 text-primary">
+              {LOCATIONS_HUB.otherTitle}
+            </h2>
+            <p className="mt-6 max-w-3xl text-[16px] leading-relaxed text-foreground/80">{LOCATIONS_HUB.otherText}</p>
+            <p className="mt-4 max-w-4xl text-[16px] leading-relaxed text-primary">
+              {REGIONS.filter((r) => !r.page)
+                .map((r) => r.name)
+                .join(" · ")}
+            </p>
+          </section>
+        )}
       </div>
 
       <section className="mx-auto max-w-7xl px-5 pt-16 lg:px-8">
@@ -101,6 +118,17 @@ export default function Hub() {
       </section>
     </>
   );
+}
+
+/** /locations: states (with Delhi NCR and Chandigarh), then city pages by region. */
+function locationBlocks(): { title: string; pages: Landing[] }[] {
+  const ut = CITY_PAGES.filter((p) => p.slug === "locations/delhi" || p.slug === "locations/chandigarh");
+  const cities = CITY_PAGES.filter((p) => !ut.includes(p));
+  const regions = [...new Set(cities.map((p) => p.group ?? ""))];
+  return [
+    { title: LOCATIONS_HUB.statesTitle, pages: [...STATE_PAGES, ...ut].sort((a, b) => a.name.localeCompare(b.name)) },
+    ...regions.map((r) => ({ title: `${LOCATIONS_HUB.citiesTitle} · ${r}`, pages: cities.filter((p) => p.group === r) })),
+  ];
 }
 
 function HubCard({ page }: { page: Landing }) {

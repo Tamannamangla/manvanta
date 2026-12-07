@@ -8,6 +8,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fetchSitemapXml } from "./sitemap-xml.mjs";
 
 const SITE = "sc-domain:manvantaessentials.com";
 const ORIGIN = "https://manvantaessentials.com";
@@ -15,7 +16,7 @@ const CONC = Number(process.argv[2] ?? 4);
 const reports = join(import.meta.dir, "..", "reports");
 const today = new Date().toISOString().slice(0, 10);
 
-const sitemap = await (await fetch(`${ORIGIN}/sitemap.xml`)).text();
+const sitemap = await fetchSitemapXml(ORIGIN);
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
 type Row = {

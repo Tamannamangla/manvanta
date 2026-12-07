@@ -8,6 +8,7 @@
  * Exits 1 on any failure.
  */
 import { prerenderPages } from "../src/data/seoPages";
+import { fetchSitemapXml } from "./sitemap-xml.mjs";
 
 const base = (process.argv[2] ?? "https://manvantaessentials.com").replace(/\/$/, "");
 const oldFile = process.argv[3];
@@ -49,8 +50,8 @@ async function get(url: string) {
 }
 
 // 1. Sitemap
-const sm = await get(`${base}/sitemap.xml`);
-const locs = [...sm.html.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, "").replace(base, "") || "/");
+const smXml = await fetchSitemapXml(base);
+const locs = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, "").replace(base, "") || "/");
 const locSet = new Set(locs);
 if (locs.length !== locSet.size) fail(`sitemap: ${locs.length - locSet.size} duplicate entries`);
 const defined = new Set(pages.map((p) => p.meta.path));

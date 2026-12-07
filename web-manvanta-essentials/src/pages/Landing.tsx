@@ -154,7 +154,7 @@ export default function Landing() {
           label="The range"
           id="range-title"
           title="What we supply"
-          intro="Every grade shows its country of origin. Open a grade for its overview, applications and typical specifications."
+          intro="Open a grade for its overview, applications, typical specifications and, where we hold it, its country of origin."
         />
         <div className="mt-10 space-y-12">
           {landing.sections.map((s) => {
@@ -244,7 +244,7 @@ export default function Landing() {
             label="Areas"
             id="areas-title"
             title={landing.areas.title}
-            intro="Orders are dispatched from Delhi. Freight and delivery time are confirmed with each quotation."
+            intro="We supply from Delhi. Delivery time depends on your location. We confirm it with your quotation."
           />
           <Reveal>
             <ul className="mt-8 flex flex-wrap gap-2.5 md:ml-[200px] lg:ml-[240px]">
@@ -308,9 +308,9 @@ export default function Landing() {
         </Reveal>
       </section>
 
-      {ingredient && (
+      {ingredient && <PageLinks title="Guides, applications and tools" links={reading} className="pt-20" />}
+      {(ingredient || landing.kind === "location") && (
         <>
-          <PageLinks title="Guides, applications and tools" links={reading} className="pt-20" />
           {!!landing.sources?.length && (
             <section aria-labelledby="sources-title" className="mx-auto max-w-7xl px-5 pt-16 lg:px-8">
               <h2 id="sources-title" className="eyebrow border-t border-rule pt-6 text-[hsl(209_26%_42%)]">
@@ -331,7 +331,9 @@ export default function Landing() {
                 ))}
               </ul>
               <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
-                Legal limits and labelling rules are set by FSSAI. Check the current official text for your product category.
+                {landing.kind === "location"
+                  ? "Industrial areas and food parks on this page are named from these official sources."
+                  : "Legal limits and labelling rules are set by FSSAI. Check the current official text for your product category."}
               </p>
             </section>
           )}
@@ -387,7 +389,9 @@ export default function Landing() {
       {/* Other sectors */}
       <section aria-labelledby="more-title" className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
         <h2 id="more-title" className="eyebrow border-t border-rule pt-6 text-[hsl(209_26%_42%)]">
-          {landing.kind === "location"
+          {landing.relatedTitle
+            ? landing.relatedTitle
+            : landing.kind === "location"
             ? "Nearby locations"
             : landing.kind === "industry"
               ? "Related industries"

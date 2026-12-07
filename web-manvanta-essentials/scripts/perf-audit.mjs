@@ -11,6 +11,7 @@
  * every page, so a long run can be read while it is going.
  */
 import { writeFileSync, existsSync, readFileSync } from "node:fs";
+import { fetchSitemapXml } from "./sitemap-xml.mjs";
 
 const LH = process.env.LH_DIR;
 if (!LH) throw new Error("Set LH_DIR to the folder where lighthouse and chrome-launcher are installed");
@@ -24,7 +25,7 @@ let urls = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--runs") runs = Number(args[++i]);
   else if (args[i] === "--sitemap") {
-    const xml = await (await fetch(`${args[++i]}/sitemap.xml`)).text();
+    const xml = await fetchSitemapXml(args[++i]);
     urls.push(...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   } else if (args[i] === "--from") urls.push(...JSON.parse(readFileSync(args[++i], "utf8")));
   else urls.push(args[i]);

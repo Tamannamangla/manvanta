@@ -8,6 +8,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fetchSitemapXml } from "./sitemap-xml.mjs";
 
 const ORIGIN = "https://manvantaessentials.com";
 const reports = join(import.meta.dir, "..", "reports");
@@ -74,7 +75,7 @@ const gscPages = load(/^gsc-pages-.*\.json$/)?.rows ?? [];
 const gscQP = load(/^gsc-query-page-.*\.json$/)?.rows ?? [];
 const gIndex = load(/^google-index-.*\.json$/)?.pages ?? [];
 const bing = load(/^bing-index-.*\.json$/)?.pages ?? [];
-const sitemap = await (await fetch(`${ORIGIN}/sitemap.xml`)).text();
+const sitemap = await fetchSitemapXml(ORIGIN);
 const inSitemap = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, "") || "/"));
 
 // Inbound links from main content, counted live (menus/footer excluded), for these 50 pages only.

@@ -3,10 +3,12 @@
  * Copilot) about every URL in the live sitemap, so new and changed pages are crawled quickly.
  * Run after publishing: node scripts/indexnow.mjs
  */
+import { fetchSitemapXml } from "./sitemap-xml.mjs";
+
 const HOST = "manvantaessentials.com";
 const KEY = "022b8f9a741ed5d0f2e41c15b8f6abd0";
 
-const xml = await (await fetch(`https://${HOST}/sitemap.xml`)).text();
+const xml = await fetchSitemapXml(`https://${HOST}`);
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (!urls.length) throw new Error("No URLs found in the live sitemap");
 

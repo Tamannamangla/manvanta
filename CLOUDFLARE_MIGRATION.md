@@ -2,7 +2,11 @@
 
 This repository (`Tamannamangla/manvanta`) is configured to run independently on your own **Cloudflare** account with **Direct Google OAuth 2.0** (no `rork.app`, `rork.live`, or `api.rork.com` dependencies).
 
-Both **`manthanmangla@gmail.com`** and **`manglastamanna@gmail.com`** are pre-seeded as `owner` admins in [`web-manvanta-enquiry-api/cms.ts`](web-manvanta-enquiry-api/cms.ts).
+Access to `/admin` uses **Continue with Google** (Direct Google OAuth 2.0, no separate password) and is permanently locked in server code ([`web-manvanta-enquiry-api/cms.ts`](web-manvanta-enquiry-api/cms.ts)) to only these 4 owner accounts (adding, editing, or removing admins is disabled):
+- `manthanmangla@gmail.com`
+- `manglastamanna@gmail.com`
+- `manglasmanthan123@gmail.com`
+- `manthan@manvantaessentials.com`
 
 ---
 
@@ -15,7 +19,7 @@ Both **`manthanmangla@gmail.com`** and **`manglastamanna@gmail.com`** are pre-se
 
 ## Step 1: Create Google Cloud OAuth 2.0 Credentials
 1. Go to [Google Cloud Console → APIs & Services → Credentials](https://console.cloud.google.com/apis/credentials).
-2. Configure the **OAuth consent screen** (External or Internal; add `manthanmangla@gmail.com` and `manglastamanna@gmail.com` as test users if in Testing mode, or publish the app).
+2. Configure the **OAuth consent screen** (External or Internal; if in Testing mode, add `manthanmangla@gmail.com`, `manglastamanna@gmail.com`, `manglasmanthan123@gmail.com`, and `manthan@manvantaessentials.com` as test users, or publish the app).
 3. Click **Create Credentials → OAuth client ID → Web application**.
 4. Add **Authorized redirect URIs**:
    - `https://manvantaessentials.com/auth/callback`
@@ -47,7 +51,7 @@ Both **`manthanmangla@gmail.com`** and **`manglastamanna@gmail.com`** are pre-se
    ```
 4. Deploy the API Worker:
    ```bash
-   npx wrangler deploy
+   npm run deploy
    ```
 5. Bind a custom domain (recommended: **`api.manvantaessentials.com`**) in Cloudflare Dashboard → Workers & Pages → `manvanta-enquiry-api` → Settings → Domains & Routes.
    - *(If deploying to `*.workers.dev` first without `api.manvantaessentials.com`, build the frontend with `VITE_API_URL=https://manvanta-enquiry-api.<your-subdomain>.workers.dev`.)*
@@ -59,10 +63,9 @@ Both **`manthanmangla@gmail.com`** and **`manglastamanna@gmail.com`** are pre-se
    ```bash
    cd ../web-manvanta-essentials
    npm install   # or bun install
-   npm run build
-   npx wrangler deploy
+   npm run deploy
    ```
-   *(To point to a custom API URL other than `https://api.manvantaessentials.com`, run `VITE_API_URL=https://... npm run build`.)*
+   *(To point to a custom API URL other than `https://api.manvantaessentials.com`, run `VITE_API_URL=https://... npm run deploy`.)*
 2. Bind **`manvantaessentials.com`** and **`www.manvantaessentials.com`** to `manvanta-essentials` in Cloudflare Dashboard → Workers & Pages → `manvanta-essentials` → Settings → Domains & Routes.
 
 ---
@@ -75,7 +78,7 @@ Both **`manthanmangla@gmail.com`** and **`manglastamanna@gmail.com`** are pre-se
 
 ## Step 5: Import the Saved Catalogue & Suppliers
 1. Open `https://manvantaessentials.com/admin`.
-2. Sign in with **`manglastamanna@gmail.com`** or **`manthanmangla@gmail.com`**.
+2. Click **Continue with Google** and sign in with any of the 4 locked owner accounts (`manthanmangla@gmail.com`, `manglastamanna@gmail.com`, `manglasmanthan123@gmail.com`, or `manthan@manvantaessentials.com`).
 3. On the one-time setup screen, click **"Copy the catalogue into the admin"**.
    - This imports the latest synced snapshot (`vmx2i8y0a` from `rork-snapshots/2026-12-09/live-cms-public.json`: 13 categories, 200 products, guides, settings, redirects) into your Cloudflare Durable Object and automatically links all confidential supplier mappings from `web-manvanta-enquiry-api/suppliers.ts`.
 4. *(Optional)* If you can still sign into the old Rork admin (`https://manvanta-essentials.rork.app/admin`) with `manthanmangla@gmail.com` before shutting down Rork, download `/admin/backup` (`Admins → Download full backup`) to preserve historical enquiries and activity logs.

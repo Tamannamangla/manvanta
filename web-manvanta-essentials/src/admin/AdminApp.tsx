@@ -196,10 +196,10 @@ function SignIn() {
         className="mt-7 flex h-12 w-full items-center justify-center gap-3 rounded-md border border-[#cfdbe7] bg-white text-[15px] font-semibold text-[#384959] transition hover:border-[#88BDF2] hover:shadow-[0_0_0_3px_#BDDDFC] active:scale-[0.99] disabled:opacity-60"
       >
         <GoogleMark />
-        {isSigningIn ? "Opening Google…" : "Sign in with Google"}
+        {isSigningIn ? "Opening Google…" : "Continue with Google"}
       </button>
       <p className="mt-6 text-xs leading-relaxed text-[#7d8fa0]">
-        Passwords and two-step verification are handled by Google. Only approved email addresses can open the panel.
+        No separate password is needed. Only the 4 locked owner Google accounts can open this panel.
       </p>
     </AuthScreen>
   );
@@ -212,8 +212,8 @@ function NotAuthorised({ email }: { email: string }) {
       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6A89A7]">Not authorised</p>
       <h1 className="mt-2 font-display text-[28px] font-extrabold leading-tight">This account can't open the admin</h1>
       <p className="mt-3 text-sm text-[#5a6b7b]">
-        You're signed in as <strong className="text-[#384959]">{email || "an unknown account"}</strong>. Ask the owner to add this email under Admins, or
-        sign in with a different Google account.
+        You're signed in as <strong className="text-[#384959]">{email || "an unknown account"}</strong>. Access is locked to the 4 approved owner
+        Google accounts; sign in with one of those accounts.
       </p>
       <Button
         className="mt-7"

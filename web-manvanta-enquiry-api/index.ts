@@ -532,6 +532,11 @@ async function handleGoogleToken(request: Request, env: Env, cors: Record<string
     return json({ error: "Could not verify Google identity token." }, 401);
   }
 
+  const role = await env.CMS.getByName("main").roleOf(googleUser.email);
+  if (!role) {
+    return json({ error: `The Google account ${googleUser.email} is not authorised to access the admin panel.` }, 403);
+  }
+
   const baseClaims = {
     sub: googleUser.sub || googleUser.email,
     email: googleUser.email,

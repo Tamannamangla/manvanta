@@ -1,82 +1,20 @@
 import { useState } from "react";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
-import { DatabaseBackup, LogOut, Plus, Trash2 } from "lucide-react";
+import { DatabaseBackup, Lock, LogOut } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { signOut } from "../auth";
 import { api, download, errorText } from "../api";
 import { confirmAction, useAdmin } from "../context";
-import type { Activity, AdminUser, Role } from "../types";
+import type { Activity, AdminUser } from "../types";
 import { Empty, Label, Loading, PageHeader, Panel, fmtDate, timeAgo } from "../ui";
-
-const ROLES: { value: Role; label: string; text: string }[] = [
-  { value: "owner", label: "Owner", text: "Everything, including admins and settings" },
-  { value: "editor", label: "Editor", text: "Products, categories, SEO, media and enquiries" },
-  { value: "viewer", label: "Viewer", text: "Can look, can't change anything" },
-];
 
 export default function Admins() {
   const { me } = useAdmin();
   const qc = useQueryClient();
   const admins = useQuery({ queryKey: ["admin", "admins"], queryFn: () => api<AdminUser[]>("GET", "/admin/admins") });
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState<Role>("editor");
-  const [busy, setBusy] = useState(false);
   const [backingUp, setBackingUp] = useState(false);
-
-  const reload = () => qc.invalidateQueries({ queryKey: ["admin", "admins"] }).then(() => qc.invalidateQueries({ queryKey: ["admin", "activity"] }));
-
-  const add = async () => {
-    const e = email.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return toast.error("Enter the Google account email they'll sign in with.");
-    setBusy(true);
-    try {
-      await api("POST", "/admin/admins", { email: e, role });
-      await reload();
-      setEmail("");
-      toast.success(`${e} can now sign in at /admin`);
-    } catch (err) {
-      toast.error(errorText(err));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const changeRole = async (a: AdminUser, r: Role) => {
-    if (r === a.role) return;
-    if (a.email === me.email && a.role === "owner") {
-      const ok = await confirmAction({ title: "Change your own role?", description: "You'll lose access to Settings and Admins straight away.", confirmLabel: "Change my role" });
-      if (!ok) return;
-    }
-    try {
-      await api("PUT", `/admin/admins/${encodeURIComponent(a.email)}`, { role: r });
-      await reload();
-      if (a.email === me.email) await qc.invalidateQueries({ queryKey: ["admin"] });
-      toast.success("Role updated");
-    } catch (err) {
-      toast.error(errorText(err));
-    }
-  };
-
-  const remove = async (a: AdminUser) => {
-    const ok = await confirmAction({
-      title: `Remove ${a.email}?`,
-      description: "They lose access immediately, on every device, the next time the panel talks to the server.",
-      confirmLabel: "Remove access",
-      danger: true,
-    });
-    if (!ok) return;
-    try {
-      await api("DELETE", `/admin/admins/${encodeURIComponent(a.email)}`);
-      await reload();
-      toast.success("Access removed");
-    } catch (err) {
-      toast.error(errorText(err));
-    }
-  };
 
   const backup = async () => {
     setBackingUp(true);
@@ -102,11 +40,11 @@ export default function Admins() {
       <PageHeader
         eyebrow="Account"
         title="Admins and activity"
-        description="Who can sign in to this panel with Google, and what's been changed. Passwords and two-step verification are handled by Google."
+        description="Access is permanently locked to the 4 approved Google owner accounts. Passwords and two-step verification are handled by Google."
       />
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="space-y-5">
-          <Panel title="People with access">
+          <Panel title="Authorised owners (locked)">
             {admins.isLoading ? (
               <Loading />
             ) : admins.isError ? (
@@ -130,62 +68,17 @@ export default function Admins() {
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 pl-12 sm:pl-0">
-                      <Select value={a.role} onValueChange={(v) => void changeRole(a, v as Role)}>
-                        <SelectTrigger className="h-8 w-28 bg-white text-[13px]">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {ROLES.map((r) => (
-                            <SelectItem key={r.value} value={r.value}>
-                              {r.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <button
-                        onClick={() => void remove(a)}
-                        disabled={a.email === me.email}
-                        className="rounded p-2 text-[#6A89A7] hover:bg-[#fbeeee] hover:text-[#b4232a] disabled:opacity-30 disabled:hover:bg-transparent"
-                        aria-label="Remove access"
-                        title={a.email === me.email ? "You can't remove yourself" : "Remove access"}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
+                    <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#dbe6f1] bg-[#f6f9fc] px-2.5 py-1 text-xs font-medium text-[#5a6b7b] sm:self-center">
+                      <Lock className="h-3 w-3 text-[#6A89A7]" />
+                      Owner · Locked
+                    </span>
                   </li>
                 ))}
               </ul>
             )}
-          </Panel>
-
-          <Panel title="Add someone">
-            <div className="grid gap-2 sm:grid-cols-[1fr_150px_auto]">
-              <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@gmail.com" onKeyDown={(e) => e.key === "Enter" && void add()} />
-              <Select value={role} onValueChange={(v) => setRole(v as Role)}>
-                <SelectTrigger className="bg-white">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {ROLES.map((r) => (
-                    <SelectItem key={r.value} value={r.value}>
-                      {r.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Button onClick={() => void add()} disabled={busy}>
-                <Plus className="h-4 w-4" /> Add
-              </Button>
-            </div>
-            <ul className="mt-3 space-y-1 text-xs text-[#7d8fa0]">
-              {ROLES.map((r) => (
-                <li key={r.value}>
-                  <span className="font-semibold text-[#384959]">{r.label}:</span> {r.text}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-xs text-[#7d8fa0]">They sign in at manvantaessentials.com/admin with that Google account. No invitation email is sent, so let them know.</p>
+            <p className="mt-4 text-xs text-[#7d8fa0]">
+              Admin permissions are fixed in server code and cannot be added, edited, or removed from this panel.
+            </p>
           </Panel>
 
           <div className="grid gap-5 sm:grid-cols-2">
@@ -196,7 +89,7 @@ export default function Admins() {
               </Button>
             </Panel>
             <Panel title="This device">
-              <p className="mb-3 text-sm text-[#5a6b7b]">Signed in as {me.email}. To cut off another device, remove that person's access above.</p>
+              <p className="mb-3 text-sm text-[#5a6b7b]">Signed in as {me.email}.</p>
               <Button variant="outline" onClick={() => void doSignOut()}>
                 <LogOut className="h-4 w-4" /> Sign out
               </Button>

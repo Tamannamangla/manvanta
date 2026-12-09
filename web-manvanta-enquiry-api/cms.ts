@@ -27,7 +27,13 @@ interface Env {
 }
 
 export const OWNER_EMAIL = "manthanmangla@gmail.com";
-export const OWNER_EMAILS = ["manthanmangla@gmail.com", "manglastamanna@gmail.com"] as const;
+export const ALLOWED_ADMIN_EMAILS = [
+  "manthanmangla@gmail.com",
+  "manglastamanna@gmail.com",
+  "manglasmanthan123@gmail.com",
+  "manthan@manvantaessentials.com",
+] as const;
+const ALLOWED_ADMIN_SET = new Set<string>(ALLOWED_ADMIN_EMAILS);
 const USES = ["Bakery", "Beverages", "Confectionery", "Dairy", "Savoury", "Spreads", "Pharma"];
 export const STATUSES = ["new", "contacted", "in_progress", "converted", "closed"] as const;
 const KEEP_VERSIONS = 25;
@@ -62,6 +68,10 @@ const MIGRATIONS = [
   `CREATE TABLE activity (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, email TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL DEFAULT '', detail TEXT NOT NULL DEFAULT '')`,
   `INSERT INTO admins (email, role, added_at, added_by) VALUES ('${OWNER_EMAIL}', 'owner', 0, 'setup')`,
   `INSERT OR IGNORE INTO admins (email, role, added_at, added_by) VALUES ('manglastamanna@gmail.com', 'owner', 0, 'setup')`,
+  `INSERT OR IGNORE INTO admins (email, role, added_at, added_by) VALUES ('manglasmanthan123@gmail.com', 'owner', 0, 'setup')`,
+  `INSERT OR IGNORE INTO admins (email, role, added_at, added_by) VALUES ('manthan@manvantaessentials.com', 'owner', 0, 'setup')`,
+  `DELETE FROM admins WHERE email NOT IN ('manthanmangla@gmail.com', 'manglastamanna@gmail.com', 'manglasmanthan123@gmail.com', 'manthan@manvantaessentials.com')`,
+  `UPDATE admins SET role = 'owner' WHERE role != 'owner'`,
 ];
 
 // ---------- small validation helpers ----------
@@ -600,10 +610,9 @@ export class CmsDb extends DurableObject<Env> {
 
   // ----- admin -----
 
-  /** The signed-in person's admin role, or null when they are not on the list. */
+  /** The signed-in person's admin role, strictly locked to the 4 approved owner emails. */
   roleOf(email: string): Role | null {
-    const r = this.first<{ role: Role }>("SELECT role FROM admins WHERE email = ?", email.toLowerCase());
-    return r?.role ?? null;
+    return ALLOWED_ADMIN_SET.has(email.trim().toLowerCase()) ? "owner" : null;
   }
 
   recordMedia(by: string, m: { id: string; name: string; type: string; size: number; alt: string; width: number; height: number }) {
@@ -719,10 +728,13 @@ export class CmsDb extends DurableObject<Env> {
     }
     if (area === "settings" && M === "PUT") return this.saveSettings(by, b);
     if (area === "admins") {
-      if (M === "GET") return this.all("SELECT email, role, name, added_at, added_by, last_seen FROM admins ORDER BY added_at");
-      if (!id && M === "POST") return this.saveAdmin(by, null, b);
-      if (id && M === "PUT") return this.saveAdmin(by, id, b);
-      if (id && M === "DELETE") return this.deleteAdmin(by, id);
+      if (M === "GET") {
+        const rows = this.all<{ email: string; role: string; name: string; added_at: number; added_by: string; last_seen: number }>(
+          "SELECT email, role, name, added_at, added_by, last_seen FROM admins ORDER BY added_at, email",
+        );
+        return rows.filter((r) => ALLOWED_ADMIN_SET.has(r.email.toLowerCase()));
+      }
+      throw new Bad("Admin access is locked to the 4 approved owner accounts and cannot be changed.", 403);
     }
     if (area === "activity" && M === "GET") {
       const before = Number(q.before) || Number.MAX_SAFE_INTEGER;
@@ -1301,36 +1313,6 @@ export class CmsDb extends DurableObject<Env> {
       this.bump();
       this.log(by, "edited settings");
     });
-    return { ok: true };
-  }
-
-  private saveAdmin(by: string, target: string | null, b: Json) {
-    const email = (target ?? str(b.email, 160, "Email")).toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Bad("Enter a valid Google account email");
-    const role = str(b.role, 10, "Role") as Role;
-    if (!["owner", "editor", "viewer"].includes(role)) throw new Bad("Choose a role");
-    const existing = this.first<{ role: Role }>("SELECT role FROM admins WHERE email = ?", email);
-    if (target === null && existing) throw new Bad("This person is already an admin", 409);
-    if (target !== null && !existing) throw new Bad("Admin not found", 404);
-    if (existing?.role === "owner" && role !== "owner" && this.ownerCount() <= 1) throw new Bad("There must always be at least one owner");
-    if (target === null) this.sql.exec("INSERT INTO admins (email, role, added_at, added_by) VALUES (?, ?, ?, ?)", email, role, Date.now(), by);
-    else this.sql.exec("UPDATE admins SET role = ? WHERE email = ?", role, email);
-    this.log(by, target === null ? "added admin" : "changed admin role", email, role);
-    return { ok: true };
-  }
-
-  private ownerCount() {
-    return this.first<{ n: number }>("SELECT COUNT(*) AS n FROM admins WHERE role = 'owner'")?.n ?? 0;
-  }
-
-  private deleteAdmin(by: string, email: string) {
-    const e = email.toLowerCase();
-    if (e === by) throw new Bad("You cannot remove yourself");
-    const existing = this.first<{ role: Role }>("SELECT role FROM admins WHERE email = ?", e);
-    if (!existing) throw new Bad("Admin not found", 404);
-    if (existing.role === "owner" && this.ownerCount() <= 1) throw new Bad("There must always be at least one owner");
-    this.sql.exec("DELETE FROM admins WHERE email = ?", e);
-    this.log(by, "removed admin", e);
     return { ok: true };
   }
 

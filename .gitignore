@@ -1,6 +1,8 @@
 node_modules
 .env
 .dev.vars
+.wrangler/state/
+.wrangler/tmp/
 .expo
 .rork
 .rork/tmp/

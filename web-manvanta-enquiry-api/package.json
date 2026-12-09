@@ -2,6 +2,10 @@
   "name": "web-manvanta-enquiry-api",
   "private": true,
   "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260505.1",
     "wrangler": "^4.154.0"

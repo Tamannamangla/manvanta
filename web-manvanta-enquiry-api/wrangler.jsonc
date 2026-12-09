@@ -9,7 +9,7 @@
     "bindings": [{ "name": "CMS", "class_name": "CmsDb" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CmsDb"] }],
-  "kv_namespaces": [{ "binding": "CACHE" }],
+  "kv_namespaces": [{ "binding": "CACHE", "id": "9a7544c2fce04af2ba3728afbbea434a" }],
   "triggers": {
     "crons": ["*/15 * * * *"]
   }

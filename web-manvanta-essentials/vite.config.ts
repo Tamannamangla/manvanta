@@ -97,6 +97,7 @@ export default defineConfig({
   server: {
     host: "::",
     port: 8080,
+    allowedHosts: [".loca.lt", ".trycloudflare.com", ".ngrok-free.app", ".ngrok.io"],
     hmr: {
       overlay: false,
     },

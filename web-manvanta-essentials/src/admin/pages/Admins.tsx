@@ -185,7 +185,7 @@ export default function Admins() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-[#7d8fa0]">They sign in at manvanta-essentials.rork.app/admin with that Google account. No invitation email is sent, so let them know.</p>
+            <p className="mt-3 text-xs text-[#7d8fa0]">They sign in at manvantaessentials.com/admin with that Google account. No invitation email is sent, so let them know.</p>
           </Panel>
 
           <div className="grid gap-5 sm:grid-cols-2">

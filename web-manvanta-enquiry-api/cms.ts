@@ -27,6 +27,7 @@ interface Env {
 }
 
 export const OWNER_EMAIL = "manthanmangla@gmail.com";
+export const OWNER_EMAILS = ["manthanmangla@gmail.com", "manglastamanna@gmail.com"] as const;
 const USES = ["Bakery", "Beverages", "Confectionery", "Dairy", "Savoury", "Spreads", "Pharma"];
 export const STATUSES = ["new", "contacted", "in_progress", "converted", "closed"] as const;
 const KEEP_VERSIONS = 25;
@@ -60,6 +61,7 @@ const MIGRATIONS = [
   `CREATE TABLE admins (email TEXT PRIMARY KEY, role TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', added_at INTEGER NOT NULL, added_by TEXT NOT NULL, last_seen INTEGER NOT NULL DEFAULT 0)`,
   `CREATE TABLE activity (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, email TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL DEFAULT '', detail TEXT NOT NULL DEFAULT '')`,
   `INSERT INTO admins (email, role, added_at, added_by) VALUES ('${OWNER_EMAIL}', 'owner', 0, 'setup')`,
+  `INSERT OR IGNORE INTO admins (email, role, added_at, added_by) VALUES ('manglastamanna@gmail.com', 'owner', 0, 'setup')`,
 ];
 
 // ---------- small validation helpers ----------

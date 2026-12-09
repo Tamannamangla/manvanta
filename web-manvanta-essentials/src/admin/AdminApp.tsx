@@ -47,16 +47,8 @@ import Admins from "./pages/Admins";
 const Seo = lazy(() => import("./pages/Seo"));
 const Landings = lazy(() => import("./pages/Landings"));
 
-/** Sign-in only works on the rork.app address (custom domains are not supported for sign-in yet). */
-const SIGN_IN_HOST = "https://manvanta-essentials.rork.app";
-
 export default function AdminApp() {
-  const custom = typeof location !== "undefined" && /(^|\.)manvantaessentials\.com$/.test(location.hostname);
-  useEffect(() => {
-    if (custom) location.replace(`${SIGN_IN_HOST}${location.pathname}${location.search}`);
-  }, [custom]);
   useAdminDocument();
-  if (custom) return <Splash label="Opening the admin panel…" />;
   return (
     <AuthProvider>
       <div className="min-h-screen bg-[#f6f9fc] font-sans text-[#384959] antialiased">

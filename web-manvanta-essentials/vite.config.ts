@@ -13,32 +13,33 @@ import { defineConfig, type Plugin } from "vite";
  */
 async function syncCmsSnapshot(root: string) {
   if (process.env.CMS_SNAPSHOT === "off") return console.log("[cms] snapshot refresh skipped");
-  const sources = ["https://manvanta-enquiry-api.rork.app", "https://i9a5mvzrdkc2tsqpoq1m2-web-manvanta-enquiry-api.rork.live"];
-  for (const base of sources) {
-    try {
-      const res = await fetch(`${base}/cms/public`, { signal: AbortSignal.timeout(10_000) });
-      if (!res.ok) continue;
+  const base = (process.env.CMS_SOURCE_URL || process.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
+  if (!base) return console.log("[cms] using committed src/data/cms-*.json snapshot");
+  try {
+    const res = await fetch(`${base}/cms/public`, { signal: AbortSignal.timeout(10_000) });
+    if (res.ok) {
       const live = (await res.json()) as {
         version?: string;
         catalogue?: { items?: unknown[] };
         details?: { products?: unknown };
         site?: { version?: string };
       };
-      if (!live.version || !live.catalogue?.items?.length || !live.details?.products || !live.site?.version) continue;
-      const dir = path.join(root, "src/data");
-      const write = (f: string, data: unknown, pretty = false) => {
-        const next = JSON.stringify(data, null, pretty ? 1 : undefined);
-        const file = path.join(dir, f);
-        if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== next) fs.writeFileSync(file, next);
-      };
-      write("cms-catalogue.json", live.catalogue);
-      write("cms-details.json", live.details);
-      write("cms-site.json", live.site, true);
-      console.log(`[cms] snapshot ${live.version} from ${base}: ${live.catalogue.items.length} products`);
-      return;
-    } catch {
-      // try the next address
+      if (live.version && live.catalogue?.items?.length && live.details?.products && live.site?.version) {
+        const dir = path.join(root, "src/data");
+        const write = (f: string, data: unknown, pretty = false) => {
+          const next = JSON.stringify(data, null, pretty ? 1 : undefined);
+          const file = path.join(dir, f);
+          if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== next) fs.writeFileSync(file, next);
+        };
+        write("cms-catalogue.json", live.catalogue);
+        write("cms-details.json", live.details);
+        write("cms-site.json", live.site, true);
+        console.log(`[cms] snapshot ${live.version} from ${base}: ${live.catalogue.items.length} products`);
+        return;
+      }
     }
+  } catch {
+    // fall back to committed snapshot
   }
   console.log("[cms] admin server not reachable or not set up yet; using the committed snapshot");
 }

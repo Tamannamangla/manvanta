@@ -1,5 +1,5 @@
 {
-  "name": "web-manvanta-enquiry-api",
+  "name": "manvanta-enquiry-api",
   "main": "index.ts",
   "compatibility_date": "2026-04-29",
   "compatibility_flags": [
@@ -9,5 +9,8 @@
     "bindings": [{ "name": "CMS", "class_name": "CmsDb" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CmsDb"] }],
-  "kv_namespaces": [{ "binding": "CACHE" }]
+  "kv_namespaces": [{ "binding": "CACHE" }],
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  }
 }

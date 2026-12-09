@@ -6,10 +6,11 @@
  * for each product and forwards it to the owner's inbox through FormSubmit. Responses carry no
  * supplier data: only { ok: true } or { error }.
  *
- * Admin: /admin/* needs a signed-in Google account on the admin list (Rork Auth). /cms/* and
- * /media/* are public and never include supplier data.
+ * Admin: /admin/* needs a signed-in Google account on the admin list (direct Google OAuth 2.0
+ * verified by this Worker, issuing HS256 session JWTs). /cms/* and /media/* are public and never
+ * include supplier data.
  */
-import { createRemoteJWKSet, decodeJwt, jwtVerify } from "jose";
+import { SignJWT, createRemoteJWKSet, decodeJwt, jwtVerify } from "jose";
 import type { CmsDb, EnquiryInput } from "./cms";
 import { indexNowLastmod, indexNowStatus, runIndexNow, verifyCronSignature } from "./indexnow";
 import { WINDOW, bearerMatches, readMonitor, runMonitorCheck, saveAgentReport, saveManual } from "./monitor";
@@ -23,6 +24,15 @@ interface Env {
   DEV_AUTH_EMAIL?: string;
   /** Local development only: "1" skips the email step on localhost. */
   DEV_SKIP_EMAIL?: string;
+  /** Google Cloud OAuth 2.0 Web Client ID & Secret for /admin Google Sign-In. */
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  /** Secret (32+ random chars) for signing admin session JWTs and OAuth state. */
+  ADMIN_JWT_SECRET?: string;
+  /** Primary public site URL (defaults to https://manvantaessentials.com). */
+  SITE_URL?: string;
+  /** Optional comma-separated extra allowed CORS origins (e.g. https://manvanta-essentials.yourname.workers.dev). */
+  ALLOWED_ORIGINS?: string;
   /** Resend API key (project env). When set, enquiry emails go through Resend; FormSubmit is the backup. */
   RESEND_API_KEY?: string;
   /** Optional sender once a domain is verified in Resend, e.g. "Manvanta Website <enquiries@manvantaessentials.com>". */
@@ -31,15 +41,17 @@ interface Env {
   ENQUIRY_EMAIL_TO?: string;
   /** Microsoft Clarity Data Export API token (project env). Powers the dashboard's Clarity panel. */
   CLARITY_API_TOKEN?: string;
-  /** Set by Rork for the project's Workers: verifies scheduled (cron) calls. */
+  /** Optional secret for manual/external POST /cron/* calls. */
   CRON_SECRET?: string;
-  /** Project secret: lets the Rork agent post its daily monitoring report to /monitor/report. */
+  /** Optional bearer token for /monitor/report. */
   MONITOR_TOKEN?: string;
 }
 
-// The project's id (EXPO_PUBLIC_PROJECT_ID): the audience of its sign-in tokens.
-const PROJECT_ID = "i9a5mvzrdkc2tsqpoq1m2";
-const JWKS = createRemoteJWKSet(new URL("https://api.rork.com/.well-known/jwks.json"));
+const GOOGLE_JWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
+const JWT_ISSUER = "manvanta-enquiry-api";
+const JWT_AUDIENCE = "manvanta-admin";
+const ACCESS_TTL = "15m";
+const REFRESH_TTL = "7d";
 const MAX_MEDIA_BYTES = 20 * 1024 * 1024;
 
 const INBOX = "manthan@manvantaessentials.com";
@@ -75,27 +87,34 @@ interface Line {
   qty: string;
 }
 
-function allowedOrigin(origin: string | null): string | null {
+function allowedOrigin(origin: string | null, env?: Env): string | null {
   if (!origin) return null;
   try {
-    const { protocol, hostname } = new URL(origin);
-    if (protocol !== "https:" && hostname !== "localhost") return null;
-    if (
-      hostname === "manvantaessentials.com" ||
-      hostname === "www.manvantaessentials.com" ||
-      hostname === "manvanta-essentials.rork.app" ||
-      hostname.endsWith(".rork.live") ||
-      hostname === "localhost"
-    )
-      return origin;
+    const { protocol, hostname, origin: normalized } = new URL(origin);
+    if (hostname === "localhost" || hostname === "127.0.0.1") {
+      return protocol === "http:" || protocol === "https:" ? normalized : null;
+    }
+    if (protocol !== "https:") return null;
+    if (hostname === "manvantaessentials.com" || hostname === "www.manvantaessentials.com") return normalized;
+    if (env?.SITE_URL) {
+      try {
+        if (new URL(env.SITE_URL).origin === normalized) return normalized;
+      } catch {
+        /* ignore invalid SITE_URL */
+      }
+    }
+    if (env?.ALLOWED_ORIGINS) {
+      const extra = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean);
+      if (extra.includes(normalized)) return normalized;
+    }
   } catch {
     /* bad origin header */
   }
   return null;
 }
 
-function corsHeaders(origin: string | null): Record<string, string> {
-  const ok = allowedOrigin(origin);
+function corsHeaders(origin: string | null, env?: Env): Record<string, string> {
+  const ok = allowedOrigin(origin, env);
   return {
     ...(ok ? { "Access-Control-Allow-Origin": ok } : {}),
     "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
@@ -147,7 +166,8 @@ function sourceText(f: Record<Field, string>): string {
   return parts.join(" · ");
 }
 
-function buildPayload(f: Record<Field, string>, lines: Line[], unit: string, suppliers: Record<string, string>, savedId?: number): Record<string, string> {
+function buildPayload(f: Record<Field, string>, lines: Line[], unit: string, suppliers: Record<string, string>, savedId?: number, siteUrl = SITE): Record<string, string> {
+  const base = siteUrl.replace(/\/$/, "");
   const payload: Record<string, string> = {
     _subject: `${f.subject || "Quote request"} — ${f.company || f.name || "New enquiry"}${f.email ? ` (${f.email})` : ""}`,
     _template: "table",
@@ -162,7 +182,7 @@ function buildPayload(f: Record<Field, string>, lines: Line[], unit: string, sup
     Notes: f.notes,
     Page: f.page,
     Source: sourceText(f),
-    "Admin panel": savedId ? `https://manvanta-essentials.rork.app/admin/enquiries/${savedId}` : "",
+    "Admin panel": savedId ? `${base}/admin/enquiries/${savedId}` : "",
   };
   if (f.email) payload._replyto = f.email;
   for (const k of Object.keys(payload)) if (!payload[k]) delete payload[k];
@@ -361,7 +381,7 @@ async function handleEnquiry(request: Request, cors: Record<string, string>, env
   } catch {
     /* send without suppliers */
   }
-  const payload = buildPayload(f, lines, unit, suppliers, savedId);
+  const payload = buildPayload(f, lines, unit, suppliers, savedId, env.SITE_URL || SITE);
   const local = ["localhost", "127.0.0.1"].includes(new URL(request.url).hostname);
   if (local && env.DEV_SKIP_EMAIL === "1") return reply({ ok: true, saved: !!savedId, emailSkipped: true });
   try {
@@ -376,27 +396,202 @@ async function handleEnquiry(request: Request, cors: Record<string, string>, env
   return reply({ ok: true });
 }
 
-// ---------- admin ----------
+// ---------- admin & direct Google OAuth ----------
 
 interface Identity {
   email: string;
   name?: string;
+  picture?: string;
+  sub?: string;
 }
 
-/** The signed-in Google account, verified by the platform (or by checking the token here). */
+function jwtSecretKey(env: Env): Uint8Array | null {
+  const raw = env.ADMIN_JWT_SECRET?.trim();
+  if (!raw || raw.length < 16) return null;
+  return new TextEncoder().encode(raw);
+}
+
+async function signSessionJwt(
+  secret: Uint8Array,
+  payload: { sub: string; email: string; name?: string; picture?: string; typ: "access" | "refresh" },
+  ttl: string,
+): Promise<string> {
+  return new SignJWT(payload)
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuer(JWT_ISSUER)
+    .setAudience(JWT_AUDIENCE)
+    .setIssuedAt()
+    .setExpirationTime(ttl)
+    .sign(secret);
+}
+
+async function handleGoogleInitiate(request: Request, env: Env, cors: Record<string, string>): Promise<Response> {
+  const json = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
+  const clientId = env.GOOGLE_CLIENT_ID?.trim();
+  const secret = jwtSecretKey(env);
+  if (!clientId || !env.GOOGLE_CLIENT_SECRET?.trim() || !secret) {
+    return json({ error: "Google OAuth is not configured on the API Worker yet (set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, ADMIN_JWT_SECRET)." }, 503);
+  }
+  const body = (await request.json().catch(() => ({}))) as { code_challenge?: unknown; redirect_uri?: unknown };
+  const codeChallenge = clean(body.code_challenge, 200);
+  const redirectUri = clean(body.redirect_uri, 300);
+  if (!codeChallenge || !redirectUri) return json({ error: "Missing OAuth parameters." }, 400);
+  let parsed: URL;
+  try {
+    parsed = new URL(redirectUri);
+  } catch {
+    return json({ error: "Invalid redirect URI." }, 400);
+  }
+  if (!allowedOrigin(parsed.origin, env) || parsed.pathname !== "/auth/callback") {
+    return json({ error: "Redirect URI origin is not allowed." }, 403);
+  }
+  const state = await new SignJWT({ typ: "oauth_state", redirect_uri: redirectUri, nonce: randomId() })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuer(JWT_ISSUER)
+    .setAudience(JWT_AUDIENCE)
+    .setIssuedAt()
+    .setExpirationTime("10m")
+    .sign(secret);
+
+  const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authUrl.searchParams.set("client_id", clientId);
+  authUrl.searchParams.set("redirect_uri", redirectUri);
+  authUrl.searchParams.set("response_type", "code");
+  authUrl.searchParams.set("scope", "openid email profile");
+  authUrl.searchParams.set("code_challenge", codeChallenge);
+  authUrl.searchParams.set("code_challenge_method", "S256");
+  authUrl.searchParams.set("state", state);
+  authUrl.searchParams.set("prompt", "select_account");
+  return json({ auth_url: authUrl.toString() });
+}
+
+async function handleGoogleToken(request: Request, env: Env, cors: Record<string, string>): Promise<Response> {
+  const json = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
+  const clientId = env.GOOGLE_CLIENT_ID?.trim();
+  const clientSecret = env.GOOGLE_CLIENT_SECRET?.trim();
+  const secret = jwtSecretKey(env);
+  if (!clientId || !clientSecret || !secret) {
+    return json({ error: "Google OAuth is not configured on the API Worker." }, 503);
+  }
+  const body = (await request.json().catch(() => ({}))) as {
+    code?: unknown;
+    state?: unknown;
+    code_verifier?: unknown;
+    redirect_uri?: unknown;
+  };
+  const code = clean(body.code, 1000);
+  const state = clean(body.state, 2000);
+  const codeVerifier = clean(body.code_verifier, 200);
+  const redirectUri = clean(body.redirect_uri, 300);
+  if (!code || !state || !codeVerifier || !redirectUri) {
+    return json({ error: "Missing code, state, or PKCE verifier." }, 400);
+  }
+  try {
+    const { payload } = await jwtVerify(state, secret, { issuer: JWT_ISSUER, audience: JWT_AUDIENCE, algorithms: ["HS256"] });
+    if (payload.typ !== "oauth_state" || payload.redirect_uri !== redirectUri) {
+      return json({ error: "OAuth state mismatch — sign in again." }, 400);
+    }
+  } catch {
+    return json({ error: "Sign-in session expired — please try again." }, 400);
+  }
+
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: clientId,
+      client_secret: clientSecret,
+      code,
+      code_verifier: codeVerifier,
+      redirect_uri: redirectUri,
+      grant_type: "authorization_code",
+    }),
+  });
+  const tokenData = (await tokenRes.json().catch(() => ({}))) as { id_token?: string; error?: string; error_description?: string };
+  if (!tokenRes.ok || !tokenData.id_token) {
+    return json({ error: tokenData.error_description || tokenData.error || "Google sign-in failed." }, 401);
+  }
+
+  let googleUser: Identity;
+  try {
+    const { payload } = await jwtVerify(tokenData.id_token, GOOGLE_JWKS, {
+      issuer: ["https://accounts.google.com", "accounts.google.com"],
+      audience: clientId,
+    });
+    const email = typeof payload.email === "string" ? payload.email.toLowerCase() : "";
+    if (!email || payload.email_verified !== true) {
+      return json({ error: "Google account email is not verified." }, 403);
+    }
+    googleUser = {
+      sub: typeof payload.sub === "string" ? payload.sub : email,
+      email,
+      name: typeof payload.name === "string" ? payload.name : undefined,
+      picture: typeof payload.picture === "string" ? payload.picture : undefined,
+    };
+  } catch {
+    return json({ error: "Could not verify Google identity token." }, 401);
+  }
+
+  const baseClaims = {
+    sub: googleUser.sub || googleUser.email,
+    email: googleUser.email,
+    ...(googleUser.name ? { name: googleUser.name } : {}),
+    ...(googleUser.picture ? { picture: googleUser.picture } : {}),
+  };
+  const [access_token, refresh_token] = await Promise.all([
+    signSessionJwt(secret, { ...baseClaims, typ: "access" }, ACCESS_TTL),
+    signSessionJwt(secret, { ...baseClaims, typ: "refresh" }, REFRESH_TTL),
+  ]);
+  return json({
+    access_token,
+    refresh_token,
+    user: { id: baseClaims.sub, email: baseClaims.email, name: baseClaims.name, picture: baseClaims.picture },
+  });
+}
+
+async function handleRefresh(request: Request, env: Env, cors: Record<string, string>): Promise<Response> {
+  const json = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
+  const secret = jwtSecretKey(env);
+  if (!secret) return json({ error: "auth_not_configured" }, 503);
+  const body = (await request.json().catch(() => ({}))) as { refresh_token?: unknown };
+  const refreshToken = typeof body.refresh_token === "string" ? body.refresh_token : "";
+  if (!refreshToken) return json({ error: "missing_refresh_token" }, 401);
+  try {
+    const { payload } = await jwtVerify(refreshToken, secret, { issuer: JWT_ISSUER, audience: JWT_AUDIENCE, algorithms: ["HS256"] });
+    const email = typeof payload.email === "string" ? payload.email.toLowerCase() : "";
+    if (payload.typ !== "refresh" || !email) return json({ error: "invalid_refresh_token" }, 401);
+    const role = await env.CMS.getByName("main").roleOf(email);
+    if (!role) return json({ error: "not_authorised" }, 401);
+    const access_token = await signSessionJwt(
+      secret,
+      {
+        sub: typeof payload.sub === "string" ? payload.sub : email,
+        email,
+        ...(typeof payload.name === "string" ? { name: payload.name } : {}),
+        ...(typeof payload.picture === "string" ? { picture: payload.picture } : {}),
+        typ: "access",
+      },
+      ACCESS_TTL,
+    );
+    return json({ access_token });
+  } catch {
+    return json({ error: "session_expired" }, 401);
+  }
+}
+
+/** The signed-in Google account, verified by our Worker session JWT (or DEV_AUTH_EMAIL on localhost). */
 async function identify(request: Request, env: Env, url: URL): Promise<Identity | null> {
   if (env.DEV_AUTH_EMAIL && (url.hostname === "localhost" || url.hostname === "127.0.0.1")) return { email: env.DEV_AUTH_EMAIL };
-  const header = request.headers.get("X-Rork-User-Email");
-  if (header) return { email: header, name: request.headers.get("X-Rork-User-Name") ?? undefined };
   const auth = request.headers.get("Authorization");
   const token = auth?.startsWith("Bearer ") ? auth.slice(7) : null;
-  if (!token) return null;
+  const secret = jwtSecretKey(env);
+  if (!token || !secret) return null;
   try {
-    const { payload } = await jwtVerify(token, JWKS, { issuer: "https://api.rork.com", audience: PROJECT_ID, algorithms: ["RS256"] });
+    const { payload } = await jwtVerify(token, secret, { issuer: JWT_ISSUER, audience: JWT_AUDIENCE, algorithms: ["HS256"] });
+    if (payload.typ !== "access") return null;
     const email = typeof payload.email === "string" ? payload.email : "";
     return email ? { email, name: typeof payload.name === "string" ? payload.name : undefined } : null;
   } catch {
-    // Expired or not for this app: decodeJwt is only used to log which.
     try {
       const p = decodeJwt(token);
       console.warn("admin token rejected", p.exp && p.exp * 1000 < Date.now() ? "expired" : "invalid");
@@ -684,14 +879,30 @@ async function handleAdmin(request: Request, env: Env, url: URL, cors: Record<st
 }
 
 export default {
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(runIndexNow(env.CACHE, "cron"));
+  },
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const origin = request.headers.get("Origin");
-    const cors = corsHeaders(origin);
+    const cors = corsHeaders(origin, env);
     const url = new URL(request.url);
     const publicHeaders = { "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" };
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (url.pathname === "/ping") return Response.json({ ok: true }, { headers: cors });
+
+    if (url.pathname === "/auth/google/initiate" && request.method === "POST") {
+      if (origin && !allowedOrigin(origin, env)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
+      return handleGoogleInitiate(request, env, cors);
+    }
+    if (url.pathname === "/auth/google/token" && request.method === "POST") {
+      if (origin && !allowedOrigin(origin, env)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
+      return handleGoogleToken(request, env, cors);
+    }
+    if (url.pathname === "/auth/refresh" && request.method === "POST") {
+      if (origin && !allowedOrigin(origin, env)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
+      return handleRefresh(request, env, cors);
+    }
 
     // Scheduled by Rork (rork.json crons): automatic IndexNow submissions.
     if (url.pathname === "/cron/indexnow" && request.method === "POST") {
@@ -733,12 +944,12 @@ export default {
 
     if (url.pathname === "/enquiry") {
       if (request.method !== "POST") return Response.json({ error: "method_not_allowed" }, { status: 405, headers: cors });
-      if (!allowedOrigin(origin)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
+      if (!allowedOrigin(origin, env)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
       return handleEnquiry(request, cors, env, ctx);
     }
     if (url.pathname === "/whatsapp") {
       if (request.method !== "POST") return Response.json({ error: "method_not_allowed" }, { status: 405, headers: cors });
-      if (!allowedOrigin(origin)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
+      if (!allowedOrigin(origin, env)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
       return handleWhatsApp(request, cors, env);
     }
 
@@ -768,7 +979,7 @@ export default {
     }
 
     if (url.pathname.startsWith("/admin/") || url.pathname === "/admin") {
-      if (origin && !allowedOrigin(origin)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
+      if (origin && !allowedOrigin(origin, env)) return Response.json({ error: "forbidden" }, { status: 403, headers: cors });
       return handleAdmin(request, env, url, cors);
     }
     return Response.json({ error: "not_found" }, { status: 404, headers: cors });

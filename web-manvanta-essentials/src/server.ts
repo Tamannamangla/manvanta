@@ -20,11 +20,8 @@ export default createServerEntry({
   fetch(request, opts) {
     const url = new URL(request.url);
     // www.manvantaessentials.com and manvantaessentials.com are one site: the www host moves to
-    // the canonical one permanently (the old client-side script did the same in the browser).
-    // The rork.app address is the same site under Rork's default domain: public pages move to the
-    // custom domain so search engines (Bing especially) index one copy. Admin and sign-in stay.
-    const backupHost = url.hostname === "manvanta-essentials.rork.app" && !/^\/(admin|auth)(\/|$)/.test(url.pathname);
-    if (url.hostname === "www.manvantaessentials.com" || backupHost) {
+    // the canonical one permanently.
+    if (url.hostname === "www.manvantaessentials.com") {
       // The location must name the canonical host: a bare path would keep the visitor on www
       // and loop forever.
       return new Response(null, {

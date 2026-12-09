@@ -1,21 +1,8 @@
+import { BACKEND_URL } from "@/lib/backend";
 import type { Category, Item } from "./products";
 
-/** Admin-uploaded files live on the private admin server; everything else ships with the site. */
-const PREVIEW_API = "https://i9a5mvzrdkc2tsqpoq1m2-web-manvanta-enquiry-api.rork.live";
-const PUBLISHED_API = "https://manvanta-enquiry-api.rork.app";
-const host = (globalThis as { location?: { hostname: string } }).location?.hostname ?? "";
-const localApi = (() => {
-  if (!/^(localhost|127\.0\.0\.1)$/.test(host)) return "";
-  try {
-    return (globalThis as { localStorage?: Storage }).localStorage?.getItem("mv-api") || "";
-  } catch {
-    return "";
-  }
-})();
-const API = localApi || (host.endsWith(".rork.live") ? PREVIEW_API : PUBLISHED_API);
-
 /** Full address for a stored image or file ("/media/..." paths come from the admin's media library). */
-export const mediaUrl = (src: string) => (src.startsWith("/media/") ? `${API}${src}` : src);
+export const mediaUrl = (src: string) => (src.startsWith("/media/") ? `${BACKEND_URL}${src}` : src);
 
 /** Main photo for a grade, set in the admin; falls back to the family image. */
 export function getProductImage(item: Item, category: Category): string {

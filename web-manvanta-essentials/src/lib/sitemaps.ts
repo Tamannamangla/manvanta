@@ -1,5 +1,6 @@
 import { prerenderPages } from "@/data/seoPages";
 import { withSeo } from "@/data/cms";
+import { BACKEND_URL } from "@/lib/backend";
 
 /*
  * The sitemap is split by type: /sitemap.xml is a sitemap index listing one child sitemap per
@@ -8,7 +9,7 @@ import { withSeo } from "@/data/cms";
  * it has not seen yet (or when the server cannot be reached) gets today's date.
  */
 const SITE = "https://manvantaessentials.com";
-const LASTMOD_URL = "https://manvanta-enquiry-api.rork.app/indexnow/lastmod";
+const LASTMOD_URL = `${BACKEND_URL}/indexnow/lastmod`;
 const SECTORS = ["/food-ingredients", "/industrial-chemicals", "/specialty-materials"];
 const priority = (p: string) =>
   p === "/" ? "1.0" : p === "/products" || SECTORS.includes(p) ? "0.9" : p.startsWith("/products/") ? "0.8" : p.startsWith("/product/") ? "0.6" : "0.7";

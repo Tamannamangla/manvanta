@@ -1,8 +1,13 @@
 {
- "version": "vmwjqxjnb",
+ "version": "vmx2i8y0a",
  "seo": {},
  "landings": {},
- "redirects": [],
+ "redirects": [
+  [
+   "/msvalidate.01",
+   "/B4CE465E349E12967B3D3B39F0FAF778"
+  ]
+ ],
  "settings": {
   "ga4": "G-E6S23LDNYL",
   "clarity": "zlgub9wbab"

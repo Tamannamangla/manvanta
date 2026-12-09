@@ -1,0 +1,41 @@
+# Search engines and AI assistants are welcome to read and cite this site.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /auth/
+
+# Search engines and AI search / answer crawlers (they find and cite pages in answers)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: YouBot
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin
+Disallow: /auth/
+
+# AI model-training crawlers: allowed by the owner's decision (2026-11-17)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin
+Disallow: /auth/
+
+Sitemap: https://manvantaessentials.com/sitemap.xml
+
+# Plain-text summaries for AI assistants:
+# https://manvantaessentials.com/llms.txt
+# https://manvantaessentials.com/llms-full.txt
